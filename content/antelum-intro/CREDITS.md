@@ -44,3 +44,9 @@ Composition: `v3/index.html`, render `renders/antelum-intro-v3-en.mp4`. Local an
 | Fonts, icons, symbol geometry, GSAP | `v3/assets/` | As v2. Logo paths and antApexGlow gradient unchanged | As v1 |
 
 Copy: every line is from the English site (`antelum-website/site/index.html`, `lang="en"`): "Nobody trusts the numbers.", "Sound familiar?", "The work is done before the day starts.", "Less copying between apps.", "More time for your clients.", "3 steps. We handle all of them.", "Connect your apps", "Bring it together", "Put it to work", "Keep your tools. We connect them.", "If it holds data, we connect it.", "One place, the same numbers for everyone.", "Your data comes together on one platform, cleaned and organized.", "Better decisions, less repeat work.", "Clear answers", "live reports", "AI assistants", "From scattered data to work that runs itself.", "Let your data do the work.", "Before the light". The promise is unchanged. Third-party app names are left out.
+
+## v4, English (N-0007)
+
+Composition `v4/index.html`, render `renders/antelum-intro-v4-en.mp4`, brief, script and sources in `v4/`. Full credits, licences and loudness numbers: `v4/CREDITS.md`.
+
+Music: 'Cobalt' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au (edited: trimmed, faded, levelled). Three effects and the 80 BPM pulse are original synthesis. Master measured at -14.0 LUFS integrated, -1.2 dBTP.

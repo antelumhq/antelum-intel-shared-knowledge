@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-02T17:49:02.203Z",
+  "updatedAt": "2026-10-02T18:28:40.138Z",
   "items": [
     {
       "category": "3D objects",
@@ -4363,6 +4363,144 @@
       "status": "Reusable",
       "sha256": "e4a67cc45bad305594352216894352161dba184ed25efb15a4870a17c2988407",
       "id": "asset-mur9bz3v"
+    },
+    {
+      "key": "antelum-v4-diagram-build",
+      "name": "Antelum v4 diagram build (apps, platform, outputs)",
+      "category": "Infographics",
+      "description": "From intro v4 shots 4 to 6: six app tiles connect by orthogonal 12 px rounded lines into one data platform, one action-to-sky segment travels each line once, three values become one, the platform feeds four outputs. Paper ground, charter colours, every icon labelled. Illustrative figures are marked on screen. Seek-safe: window.renderAt(t).",
+      "image": "assets/components/antelum-v4-diagram-build/poster.png",
+      "html": "assets/components/antelum-v4-diagram-build/index.html",
+      "tags": [
+        "antelum",
+        "brand",
+        "diagram",
+        "infographic",
+        "16:9",
+        "paper"
+      ],
+      "shareable": true,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "428275dfbec202aad2ecb9f7edb690a1924701f6fad58bbbfdfe2831125bb856",
+      "id": "asset-muraqx9a"
+    },
+    {
+      "key": "antelum-sfx-air-swell",
+      "name": "Antelum SFX: air swell (1.2 s)",
+      "category": "Sound effects",
+      "description": "Band-passed noise 300 Hz to 2 kHz, slow rise and fall, low cut at 40 Hz. Used once, as the connectors draw (intro v4, 17.6 s). Original synthesis: assets/components/antelum-restrained-sfx/make-sfx.mjs.",
+      "audio": "assets/components/antelum-restrained-sfx/sfx-1-air-swell.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "restrained",
+        "original"
+      ],
+      "shareable": true,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "fc8b9bba861e0b961ba2e11d95d887c41323de47163a05753426ada8eb38c74c",
+      "id": "asset-muraqxcz"
+    },
+    {
+      "key": "antelum-sfx-low-tone",
+      "name": "Antelum SFX: low tone, D3 (1.7 s)",
+      "category": "Sound effects",
+      "description": "One low sine tone with a 200 ms attack and 1.5 s decay, no click. Marks the numbers agreeing (intro v4, 26.0 s). Original synthesis.",
+      "audio": "assets/components/antelum-restrained-sfx/sfx-2-low-tone.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "restrained",
+        "original"
+      ],
+      "shareable": true,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "ec4ed8c38863ce025f5380bf399141fb7045d762e515e7dc5489217a74bb829a",
+      "id": "asset-muraqxgq"
+    },
+    {
+      "key": "antelum-sfx-sub-swell",
+      "name": "Antelum SFX: sub swell, D2 (2.6 s)",
+      "category": "Sound effects",
+      "description": "A low sub swell that rises over 2.1 s and releases in 0.5 s, for the light rising under the logo (intro v4, 60.6 s). Original synthesis.",
+      "audio": "assets/components/antelum-restrained-sfx/sfx-3-sub-swell.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "restrained",
+        "original"
+      ],
+      "shareable": true,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "43a5b86e2f8b386630b2253c222cb2f022510e82c226b39ba90a4c20e2368bc4",
+      "id": "asset-muraqxko"
+    },
+    {
+      "key": "antelum-sfx-pulse-hit",
+      "name": "Antelum SFX: unpitched pulse hit (120 ms)",
+      "category": "Sound effects",
+      "description": "A muted thump (sine near 60 Hz, fast decay) with a low-passed noise tick under 800 Hz. Repeat at 80 BPM, 14 LU under the bed; it cannot clash with any key. Used in intro v4 shots 4 to 8. Original synthesis.",
+      "audio": "assets/components/antelum-restrained-sfx/pulse-hit.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "pulse",
+        "restrained",
+        "original"
+      ],
+      "shareable": true,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "954c1092e93aa7dc42afcc1c529436133ebc215661432f7a1bdfe927ceba8452",
+      "id": "asset-muraqxp2"
+    },
+    {
+      "key": "antelum-intro-bed-v4",
+      "name": "Antelum ambient bed v4 (66.5 s, fallback)",
+      "category": "Music",
+      "description": "Restrained synthesised bed for the v4 intro: detuned saw pads through a 1.2 kHz low-pass, sine sub, long reverb, chords on the cuts, no melody, no plucks. The fallback if no composed track fits; tools/mix.mjs --music fallback uses it. make-bed.mjs, no samples, original work.",
+      "audio": "assets/components/antelum-intro-bed-v4/antelum-v4-ambient-bed.mp3",
+      "tags": [
+        "antelum",
+        "brand",
+        "music",
+        "ambient",
+        "original",
+        "fallback"
+      ],
+      "shareable": true,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "6036a499e159da372d9d48ea85eadad8a98ca34bcc61f4749650ffbe1777bb0b",
+      "id": "asset-muraqxt5"
+    },
+    {
+      "key": "antelum-cobalt-no-piano",
+      "name": "Cobalt (No Piano mix) by Scott Buckley, 3:51",
+      "category": "Music",
+      "description": "Ambient synths and atmospheric strings, no drums, no melody. CC BY 4.0: credit line exactly 'Cobalt' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au (say edited when cut or mixed). Licence https://creativecommons.org/licenses/by/4.0/. Used in intro v4 from 2:37 (the last 66.5 s, so the track's own resolve lands under the logo).",
+      "audio": "assets/components/antelum-cobalt-no-piano/sb_cobalt_nopiano.mp3",
+      "tags": [
+        "antelum",
+        "music",
+        "ambient",
+        "cc-by",
+        "credit-required",
+        "scott-buckley"
+      ],
+      "shareable": true,
+      "status": "Reusable with credit",
+      "links": [],
+      "sha256": "8d677042511e655a775feef2e35af062c5bc158594d873722586b950598d4706",
+      "id": "asset-muraqxxm"
     }
   ]
 }

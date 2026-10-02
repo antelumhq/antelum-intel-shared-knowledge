@@ -1,0 +1,327 @@
+{
+ "id": "antelum-intro-v4",
+ "title": "Antelum intro v4 (English), 66.5 s, 16:9",
+ "aspect": "16:9",
+ "request": "Logline: a one-minute brand film where every picture shows something true: the apps a company runs, one platform, then answers, reports and warnings.\nAudience: owners and managers of small and mid-size companies.\nLength and format: 66.5 s, 16:9, 11 shots, English, text and music only.\nTone: calm and exact.\nStyle: charter colours only; four two-colour gradients, each in one place; one motion idea per shot; hard cuts; no blur, grain or glass.\nMusic: a restrained ambient bed (Scott Buckley, Cobalt, No Piano mix), an 80 BPM unpitched pulse in shots 4 to 8, three soft effects, master at -14 LUFS.\nCopy: every line from the English site.",
+ "briefBullets": [
+  {
+   "label": "Goal",
+   "text": "Answer the owner feedback: calm, true, charter-exact, corporate sound."
+  },
+  {
+   "label": "Colour",
+   "text": "Ink to navy on dark shots, flat paper on shots 4 to 9, symbol gradients on the last shot only."
+  },
+  {
+   "label": "Motion",
+   "text": "One idea per shot, 300 ms reveals, hard cuts, nothing drifts."
+  },
+  {
+   "label": "Reading time",
+   "text": "Every text block holds 1 s plus 1 s per 3 words."
+  },
+  {
+   "label": "Sound",
+   "text": "Human-composed bed, three soft effects, no game sounds."
+  }
+ ],
+ "shots": [
+  {
+   "id": "hook",
+   "title": "The hook",
+   "image": "v4-01.png",
+   "length": 5,
+   "t": 3,
+   "caption": "Nobody trusts the numbers.",
+   "animate": "Three cards show one figure, revenue this month, reported three ways by three apps. The headline reveals at 0.6 s and everything else stays still.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Three navy cards: 46,900 from Accounting, 51,300 from CRM, 48,200 from ERP. Tag Illustrative."
+    },
+    {
+     "label": "Moves",
+     "text": "Only the headline reveal (300 ms, 8 px)."
+    },
+    {
+     "label": "Timing",
+     "text": "Hold 4.10 s, needs 2.33 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Bed fades in over 1 s. No effect."
+    }
+   ]
+  },
+  {
+   "id": "apps",
+   "title": "Apps that do not talk",
+   "image": "v4-02.png",
+   "length": 5.5,
+   "t": 3.5,
+   "caption": "Most companies run on many apps that don't talk to each other.",
+   "animate": "Six app tiles with no line between them. The right two thirds stay empty on purpose.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Accounting, CRM, ERP, Documents, Mail, Machines and sensors."
+    },
+    {
+     "label": "Moves",
+     "text": "Tiles enter one by one, 60 ms apart."
+    },
+    {
+     "label": "Timing",
+     "text": "Hold 5.08 s, needs 5.00 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Bed only."
+    }
+   ]
+  },
+  {
+   "id": "promise",
+   "title": "The promise",
+   "image": "v4-03.png",
+   "length": 6.5,
+   "t": 3.5,
+   "caption": "Before the light. The work is done before the day starts.",
+   "animate": "The promise alone on an empty frame.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Eyebrow Before the light, two-line headline at 96 px."
+    },
+    {
+     "label": "Moves",
+     "text": "Text reveal only, lines rise through a mask."
+    },
+    {
+     "label": "Timing",
+     "text": "Hold 5.86 s, needs 4.67 s."
+    },
+    {
+     "label": "Sound",
+     "text": "The first harmonic lift lands on the cut."
+    }
+   ]
+  },
+  {
+   "id": "connect",
+   "title": "Step 1, connect your apps",
+   "image": "v4-04.png",
+   "length": 6,
+   "t": 2.2,
+   "caption": "Connect your apps. Keep your tools. We connect them.",
+   "animate": "Hard cut to paper. Each app gets its own line into one data platform; one small action-to-sky segment travels along each line once.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "The six tiles at the same places as shot 2, plus the Data platform block."
+    },
+    {
+     "label": "Moves",
+     "text": "Six connectors draw (900 ms each), then one travelling segment per line."
+    },
+    {
+     "label": "Timing",
+     "text": "Text hold 5.58 s, needs 4.00 s; still frame after the last motion 3.20 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Pulse starts on the cut. One soft air swell at 17.6 s."
+    }
+   ]
+  },
+  {
+   "id": "together",
+   "title": "Step 2, bring it together",
+   "image": "v4-05.png",
+   "length": 6.75,
+   "t": 4.5,
+   "caption": "Bring it together. One place, the same numbers for everyone.",
+   "animate": "The three numbers from the hook enter the platform and become one.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Three chips in the platform, then one card: Revenue this month, 48,200. Tag Illustrative."
+    },
+    {
+     "label": "Moves",
+     "text": "The chips move to one place and become one card (700 ms)."
+    },
+    {
+     "label": "Timing",
+     "text": "Text hold 6.33 s, needs 4.33 s; still frame after the resolve 3.75 s."
+    },
+    {
+     "label": "Sound",
+     "text": "One low tone as the value settles at 26.0 s."
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "title": "Step 3, put it to work",
+   "image": "v4-06.png",
+   "length": 6.75,
+   "t": 4.25,
+   "caption": "Put it to work. Better decisions, less repeat work.",
+   "animate": "The whole flow on one frame: apps, platform, outputs. Lines run one way only.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Four output cards: Clear answers, Live reports, Early warnings, AI assistants."
+    },
+    {
+     "label": "Moves",
+     "text": "Four connectors draw, each card enters as its line arrives."
+    },
+    {
+     "label": "Timing",
+     "text": "Headline hold 6.33 s; output labels hold 5.16 s, needs 3.67 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Pulse continues."
+    }
+   ]
+  },
+  {
+   "id": "answers",
+   "title": "Answers with the source",
+   "image": "v4-07.png",
+   "length": 6.75,
+   "t": 4.5,
+   "caption": "Ask questions in plain words and get answers from your own data, with the source.",
+   "animate": "A chat panel with placeholder bars instead of invented questions. The source chip names Accounting.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Question bubble, answer bubble, source chip. Tag Illustrative."
+    },
+    {
+     "label": "Moves",
+     "text": "The source chip enters last, at 37.4 s."
+    },
+    {
+     "label": "Timing",
+     "text": "Hold 6.33 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Pulse continues."
+    }
+   ]
+  },
+  {
+   "id": "workflow",
+   "title": "Workflows on schedule",
+   "image": "v4-08.png",
+   "length": 6.0,
+   "t": 3.75,
+   "caption": "Workflows. Describe it. It runs on schedule.",
+   "animate": "The site's own example: Monthly growth review, monthly on the 1st, Active, with Edit, Pause and Remove.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "One workflow card on the right."
+    },
+    {
+     "label": "Moves",
+     "text": "A beam hairline fills along the card bottom once (1.2 s)."
+    },
+    {
+     "label": "Timing",
+     "text": "Headline hold 5.58 s; card hold 6.00 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Pulse continues and stops on the cut."
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "title": "What you can count on",
+   "image": "v4-09.png",
+   "length": 5.75,
+   "t": 3.75,
+   "caption": "The quote holds. You own it. Results you can check. Secure from day one.",
+   "animate": "The four promises from the site, word for word, no logos and no numbers.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Four rows with an icon and a label."
+    },
+    {
+     "label": "Moves",
+     "text": "Rows enter top to bottom, 120 ms apart."
+    },
+    {
+     "label": "Timing",
+     "text": "Last row holds 5.09 s; every row meets its own rule."
+    },
+    {
+     "label": "Sound",
+     "text": "Bed alone, a little fuller."
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "title": "Call to action",
+   "image": "v4-10.png",
+   "length": 5.5,
+   "t": 3,
+   "caption": "Free data check. 45 minutes, free, no commitment. Plan a first conversation.",
+   "animate": "The lowest-risk first step and the primary call to action, as worded on the site.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Headline, one line, one button on ink."
+    },
+    {
+     "label": "Moves",
+     "text": "One text reveal, nothing else. The button does not animate."
+    },
+    {
+     "label": "Timing",
+     "text": "Hold 5.20 s, needs 5.00 s."
+    },
+    {
+     "label": "Sound",
+     "text": "The track starts its final resolve."
+    }
+   ]
+  },
+  {
+   "id": "logo",
+   "title": "Logo",
+   "image": "v4-11.png",
+   "length": 6.0,
+   "t": 4.5,
+   "caption": "Before the light. antelum.com",
+   "animate": "The reversed symbol. The arch reveals left to right, then the apex's own glow rises from the arch. No round glow.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Symbol, Before the light, antelum.com."
+    },
+    {
+     "label": "Moves",
+     "text": "Arch mask 900 ms, glow rise 1200 ms, then the text."
+    },
+    {
+     "label": "Timing",
+     "text": "Hold 3.18 s, needs 2.33 s; the last frame stays to the end."
+    },
+    {
+     "label": "Sound",
+     "text": "One low sub swell under the arch; the track resolves and fades out."
+    }
+   ]
+  }
+ ]
+}

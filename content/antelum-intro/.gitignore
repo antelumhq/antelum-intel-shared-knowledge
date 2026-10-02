@@ -1,3 +1,5 @@
 snapshots/
 node_modules/
 .hyperframes/
+v4/renders/*.log
+v4/assets/audio/antelum-v4-ambient-bed.wav

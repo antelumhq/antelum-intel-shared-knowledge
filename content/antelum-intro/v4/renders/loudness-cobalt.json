@@ -1,0 +1,47 @@
+{
+  "measured": {
+    "I": -14,
+    "LRA": 4.5,
+    "TP": -1.2
+  },
+  "firstPass": {
+    "input_i": -17.97,
+    "input_tp": -2.59,
+    "input_lra": 4.9
+  },
+  "loudnormTP": -1.2,
+  "sections": {
+    "shots 1-2 (0-10.5 s)": -13.1,
+    "shot 3 (10.5-17 s)": -11.8,
+    "shots 4-8 (17-49.25 s)": -15.1,
+    "shots 9-10 (49.25-60.5 s)": -13.6,
+    "shot 11 (60.5-66.5 s)": -13.5
+  },
+  "music": {
+    "file": "v4\\music\\sb_cobalt_nopiano.mp3",
+    "start": 157,
+    "gainDb": 4.5
+  },
+  "levels": {
+    "bedLUFS": -17,
+    "pulseRelLU": -14,
+    "sfx": [
+      {
+        "f": "sfx-1-air-swell.wav",
+        "t": 17.6,
+        "relLU": -10
+      },
+      {
+        "f": "sfx-2-low-tone.wav",
+        "t": 26,
+        "relLU": -6
+      },
+      {
+        "f": "sfx-3-sub-swell.wav",
+        "t": 60.6,
+        "relLU": -3
+      }
+    ]
+  },
+  "out": "C:\\antelumhq\\antelum-intel-shared-knowledge\\content\\antelum-intro\\renders\\antelum-intro-v4-en.mp4"
+}

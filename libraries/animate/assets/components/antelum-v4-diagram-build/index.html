@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><title>Antelum v4 diagram build</title>
+<script src="assets/gsap.min.js"></script><script src="assets/icons.js"></script>
+<style>
+@font-face{font-family:"Outfit";src:url("assets/fonts/outfit.woff2") format("woff2");font-weight:100 900;font-style:normal}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal}
+:root{--ink:#021529;--navy:#0B2D4F;--action:#006BC7;--sky:#6FC3F7;--beam:#0C91F6;--paper:#F7F7F7;--slate:#4A5B70;--wash:#EEF4FA;--line:#D9DEE5;--mute:#A9C2DA;--hair:#45627E;--green:#176B4B}
+html,body{margin:0;background:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--ink);font-family:"IBM Plex Sans",sans-serif;color:#fff}
+.clip{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+/* G1: ink to navy, top to bottom, static, full frame (dark shots only). Paper shots are flat. */
+.dark{background:linear-gradient(180deg,#021529 0%,#0B2D4F 100%);color:#fff}
+.paper{background:#F7F7F7;color:var(--ink)}
+.abs{position:absolute}
+.nw{white-space:nowrap}
+/* type */
+.k{position:absolute;font-family:"IBM Plex Sans",sans-serif;font-weight:600;font-size:22px;line-height:28px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.dark .k{color:var(--sky)} .paper .k{color:var(--action)}
+.hd{position:absolute;font-family:"Outfit",sans-serif;font-weight:500;line-height:1.14;white-space:nowrap}
+.dark .hd{color:#fff} .paper .hd{color:var(--ink)}
+.tag{position:absolute;right:120px;bottom:120px;font-family:"IBM Plex Sans",sans-serif;font-weight:400;font-size:22px;line-height:28px}
+.dark .tag{color:var(--mute)} .paper .tag{color:var(--slate)}
+svg.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.dark svg.ic{color:var(--sky)} .paper svg.ic{color:var(--action)}
+/* shot 1 cards */
+.vcard{position:absolute;top:520px;width:440px;height:260px;box-sizing:border-box;background:var(--navy);border:1px solid var(--hair);border-radius:12px}
+.vcard .lb{position:absolute;left:32px;top:30px;font-size:26px;line-height:32px;color:var(--mute)}
+.vcard .vl{position:absolute;left:32px;top:82px;font-family:"Outfit",sans-serif;font-weight:500;font-size:64px;line-height:76px;color:#fff}
+.vcard .src{position:absolute;left:32px;top:198px;display:flex;align-items:center;gap:12px;font-weight:500;font-size:24px;line-height:30px;color:var(--mute)}
+/* diagram tiles, platform, outputs (fixed layout, shots 2, 4, 5, 6) */
+.tile{position:absolute;width:220px;height:150px;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:#fff}
+.dark .tile{background:var(--navy);border-color:var(--hair)}
+.tile .ic{position:absolute;left:20px;top:20px}
+.tile .tl{position:absolute;left:20px;right:16px;bottom:18px;font-weight:500;font-size:24px;line-height:28px;color:var(--ink)}
+.dark .tile .tl{color:#fff}
+.plat{position:absolute;left:820px;top:500px;width:280px;height:300px;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:#fff}
+.plat .ic{position:absolute;left:24px;top:24px;width:32px;height:32px}
+.plat .pl{position:absolute;left:24px;top:68px;font-weight:500;font-size:26px;line-height:32px;color:var(--ink)}
+.chip{position:absolute;left:22px;width:234px;height:44px;box-sizing:border-box;border-radius:8px;background:var(--wash);color:var(--ink);font-family:"Outfit",sans-serif;font-weight:500;font-size:32px;line-height:36px}
+.chip .v{position:absolute;left:16px;bottom:4px}
+.chip .rl{position:absolute;left:16px;top:12px;font-family:"IBM Plex Sans",sans-serif;font-weight:400;font-size:22px;line-height:26px;color:var(--slate);opacity:0}
+.out{position:absolute;left:1340px;width:440px;height:120px;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;gap:20px;padding:0 32px}
+.out .ic{width:32px;height:32px}
+.out .ol{font-weight:500;font-size:26px;line-height:32px;color:var(--ink)}
+svg.conn{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+/* shot 7 chat */
+.panel{position:absolute;left:1100px;top:290px;width:680px;height:500px;box-sizing:border-box;background:#fff;border:1px solid var(--line);border-radius:12px}
+.bub{position:absolute;box-sizing:border-box;border-radius:16px}
+.bar{position:absolute;height:12px;border-radius:6px;background:var(--line)}
+.schip{position:absolute;display:flex;align-items:center;gap:10px;height:44px;box-sizing:border-box;padding:0 16px;border:1px solid #718398;border-radius:8px;background:#fff;font-weight:500;font-size:22px;line-height:28px;color:var(--ink)}
+/* shot 8 workflow card */
+.wf{position:absolute;left:1000px;top:360px;width:780px;height:370px;box-sizing:border-box;background:#fff;border:1px solid var(--line);border-radius:12px;padding:32px}
+.wf .tt{font-family:"Outfit",sans-serif;font-weight:500;font-size:32px;line-height:40px;color:var(--ink)}
+.wf .sc{position:absolute;left:32px;top:100px;display:flex;align-items:center;gap:10px;height:40px;box-sizing:border-box;padding:0 14px;border-radius:8px;background:var(--wash);font-weight:500;font-size:22px;color:var(--ink)}
+.wf .st{position:absolute;left:32px;top:170px;display:flex;align-items:center;gap:10px;font-weight:500;font-size:22px;color:var(--green)}
+.wf .st i{width:10px;height:10px;border-radius:5px;background:var(--green);display:block}
+.wf .ac{position:absolute;left:32px;top:238px;display:flex;gap:32px;font-weight:500;font-size:22px;color:var(--action)}
+.wf .hl{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}
+.wf .hf{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--beam)}
+/* shot 9 rows */
+.row{position:absolute;left:480px;width:960px;height:118px;box-sizing:border-box;display:flex;align-items:center;gap:28px}
+.row+.row{border-top:1px solid var(--line)}
+.row .ic{width:32px;height:32px}
+.row .rt{font-family:"Outfit",sans-serif;font-weight:500;font-size:44px;line-height:52px;color:var(--ink)}
+/* shot 10 */
+.btn{display:inline-block;background:var(--action);color:#fff;font-weight:500;font-size:28px;line-height:36px;padding:20px 40px;border-radius:8px}
+/* black fade-in, the only fade in the film */
+#fadeb{background:#000;opacity:1}
+</style></head><body>
+<!-- Antelum v4 diagram build: six apps connect into one data platform, three values become one, the platform feeds four outputs.
+     Paper ground, charter colours, one G2 (action to sky) travelling segment per input line, orthogonal 12 px rounded lines, one idea per beat.
+     Lifted from intro v4 shots 4 to 6. Pure function of time: window.renderAt(t). Illustrative figures are marked on screen. -->
+<div id="root" data-composition-id="antelum-v4-diagram-build" data-start="0" data-width="1920" data-height="1080" data-duration="9">
+  <section id="d" class="clip paper" data-start="0" data-duration="9"></section>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const q = (s, r) => (r || document).querySelector(s);
+  const qa = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const ic = n => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + window.ICONS[n] + '</svg>';
+  /* the charter easing, cubic-bezier(.2,.7,.2,1), as a seekable function */
+  function bez(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const X = t => ((ax * t + bx) * t + cx) * t, Y = t => ((ay * t + by) * t + cy) * t, dX = t => (3 * ax * t + 2 * bx) * t + cx;
+    return x => {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      let t = x; for (let i = 0; i < 8; i++) { const e = X(t) - x; if (Math.abs(e) < 1e-6) return Y(t); const d = dX(t); if (Math.abs(d) < 1e-6) break; t -= e / d; }
+      let lo = 0, hi = 1; t = x; for (let i = 0; i < 24; i++) { const e = X(t); if (Math.abs(e - x) < 1e-6) break; if (e < x) lo = t; else hi = t; t = (lo + hi) / 2; }
+      return Y(t);
+    };
+  }
+  const E = bez(0.2, 0.7, 0.2, 1), LIN = "none";
+  const R = 0.3;
+  const tl = gsap.timeline({ paused: true });
+
+  /* ---------- layout constants (script.md, fixed layout for the diagram) ---------- */
+  const TILES = [
+    { id: "acc", label: "Accounting", icon: "calculator", x: 140, y: 360 },
+    { id: "crm", label: "CRM", icon: "contact", x: 400, y: 360 },
+    { id: "erp", label: "ERP", icon: "package", x: 140, y: 560 },
+    { id: "doc", label: "Documents", icon: "file-text", x: 400, y: 560 },
+    { id: "mail", label: "Mail", icon: "mail", x: 140, y: 760 },
+    { id: "mach", label: "Machines and sensors", icon: "gauge", x: 400, y: 760 }
+  ];
+  /* orthogonal routes, one lane each, no crossings, nothing diagonal */
+  const IN_PATHS = [
+    [[360, 435], [374, 435], [374, 538], [820, 538]],   // Accounting
+    [[620, 435], [700, 435], [700, 517], [820, 517]],   // CRM
+    [[360, 635], [388, 635], [388, 719], [820, 719]],   // ERP
+    [[620, 635], [820, 635]],                           // Documents
+    [[360, 835], [374, 835], [374, 735], [820, 735]],   // Mail
+    [[620, 835], [700, 835], [700, 752], [820, 752]]    // Machines and sensors
+  ];
+  const OUTS = [
+    { label: "Clear answers", icon: "message-square", y: 360 },
+    { label: "Live reports", icon: "chart-column", y: 510 },
+    { label: "Early warnings", icon: "triangle-alert", y: 660 },
+    { label: "AI assistants", icon: "cpu", y: 810 }
+  ];
+  const OUT_PATHS = [
+    [[1100, 530], [1280, 530], [1280, 420], [1340, 420]],
+    [[1100, 590], [1240, 590], [1240, 570], [1340, 570]],
+    [[1100, 700], [1240, 700], [1240, 720], [1340, 720]],
+    [[1100, 760], [1280, 760], [1280, 870], [1340, 870]]
+  ];
+  /* polyline with 12 px rounded corners (radius clamps to half the shorter neighbouring segment) */
+  function rounded(pts, r) {
+    let d = "M" + pts[0][0] + " " + pts[0][1];
+    for (let i = 1; i < pts.length - 1; i++) {
+      const a = pts[i - 1], b = pts[i], c = pts[i + 1];
+      const l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]);
+      const rr = Math.min(r, l1 / 2, l2 / 2);
+      const p1 = [b[0] - (b[0] - a[0]) / l1 * rr, b[1] - (b[1] - a[1]) / l1 * rr];
+      const p2 = [b[0] + (c[0] - b[0]) / l2 * rr, b[1] + (c[1] - b[1]) / l2 * rr];
+      d += "L" + p1[0] + " " + p1[1] + "Q" + b[0] + " " + b[1] + " " + p2[0] + " " + p2[1];
+    }
+    const z = pts[pts.length - 1];
+    return d + "L" + z[0] + " " + z[1];
+  }
+  const tileHTML = (t, pre) => '<div class="tile" style="left:' + t.x + 'px;top:' + t.y + 'px" id="' + pre + '-' + t.id + '">' + ic(t.icon) + '<div class="tl">' + t.label + '</div></div>';
+  const tag = '<div class="tag">Illustrative</div>';
+  const lines = (a, b, c) => [a, b, c];
+
+
+  function diagram(pre, o) {
+    const chips = o.chips ? '<div data-layout-allow-overlap data-layout-allow-occlusion class="chip" id="' + pre + '-c0" style="top:130px;z-index:2"><div data-layout-allow-overlap data-layout-allow-occlusion class="v">€46,900</div></div>' +
+      '<div data-layout-allow-overlap data-layout-allow-occlusion class="chip" id="' + pre + '-c1" style="top:184px;z-index:1"><div data-layout-allow-overlap data-layout-allow-occlusion class="v">€51,300</div></div>' +
+      '<div data-layout-allow-overlap data-layout-allow-occlusion class="chip" id="' + pre + '-c2" style="top:238px;z-index:3"><div data-layout-allow-overlap data-layout-allow-occlusion class="v">€48,200</div></div>' : "";
+    const card = (o.card || o.chips) ? '<div data-layout-allow-overlap data-layout-allow-occlusion class="chip" id="' + pre + '-card" style="top:158px;height:96px;z-index:' + (o.chips ? 4 : 3) + '"><div data-layout-allow-overlap data-layout-allow-occlusion class="rl" style="opacity:1">Revenue this month</div><div data-layout-allow-overlap data-layout-allow-occlusion class="v" style="bottom:8px;font-size:40px;line-height:44px">€48,200</div></div>' : "";
+    const conn = IN_PATHS.map((p, i) => '<path id="' + pre + '-ci' + i + '" d="' + rounded(p, 12) + '" fill="none" stroke="#0C91F6" stroke-width="2"/>').join("") +
+      (o.outs ? OUT_PATHS.map((p, i) => '<path id="' + pre + '-co' + i + '" d="' + rounded(p, 12) + '" fill="none" stroke="#0C91F6" stroke-width="2"/>').join("") : "");
+    return '<svg class="conn" id="' + pre + '-svg">' + conn + (o.seg ? '<g id="' + pre + '-seg"></g>' : "") + '</svg>' +
+      TILES.map(t => tileHTML(t, pre)).join("") +
+      '<div class="plat" id="' + pre + '-plat">' + ic("layers") + '<div class="pl">Data platform</div>' + chips + card + '</div>' +
+      (o.outs ? OUTS.map((c, i) => '<div class="out" id="' + pre + '-o' + i + '" style="top:' + c.y + 'px">' + ic(c.icon) + '<div class="ol">' + c.label + '</div></div>').join("") : "");
+  }
+  const head = (pre, k, h) => '<div class="k" id="' + pre + '-k" style="left:140px;top:116px">' + k + '</div><div class="hd" id="' + pre + '-h" style="left:140px;top:158px;font-size:64px">' + h + '</div>';
+  q("#d").innerHTML = head("d", "Connect your apps", "Keep your tools. We connect them.") + diagram("d", { seg: true, chips: true, outs: true }) + tag;
+  const fadeUp = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: R, ease: E, immediateRender: true }, t);
+  fadeUp("#d-k", 0); fadeUp("#d-h", 0.12);
+  TILES.forEach((t, i) => fadeUp("#d-" + t.id, 0.1 + 0.06 * i));
+  const lens = [];
+  IN_PATHS.forEach((_, i) => { const p = q("#d-ci" + i), L = p.getTotalLength(); lens.push(L); p.setAttribute("stroke-dasharray", L);
+    tl.fromTo(p, { attr: { "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.9, ease: E, immediateRender: true }, 0.8 + 0.08 * i); });
+  const mix = (a, b, t) => { const h = s => [1, 3, 5].map(j => parseInt(s.substr(j, 2), 16)); const A = h(a), B = h(b); return "#" + A.map((v, j) => Math.round(v + (B[j] - v) * t).toString(16).padStart(2, "0")).join(""); };
+  IN_PATHS.forEach((_, i) => { const d = q("#d-ci" + i).getAttribute("d"), L = lens[i], g = document.createElementNS(NS, "g"); g.setAttribute("opacity", 0);
+    for (let k = 7; k >= 0; k--) { const s = document.createElementNS(NS, "path"); s.setAttribute("d", d); s.setAttribute("fill", "none"); s.setAttribute("stroke", mix("#006BC7", "#6FC3F7", 1 - k / 7));
+      s.setAttribute("stroke-width", 4); s.setAttribute("stroke-dasharray", "3 " + (L + 80)); s.setAttribute("stroke-dashoffset", 3 * (k + 1)); g.appendChild(s);
+      tl.fromTo(s, { attr: { "stroke-dashoffset": 3 * (k + 1) } }, { attr: { "stroke-dashoffset": -(L - 3 * (k + 1)) }, duration: 0.9, ease: "none", immediateRender: true }, 2.1); }
+    q("#d-seg").appendChild(g); tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none", immediateRender: true }, 2.1); tl.to(g, { opacity: 0, duration: 0.15, ease: "none" }, 2.85); });
+  fadeUp("#d-plat", 0.1);
+  tl.to("#d-c0", { y: 54, duration: 0.7, ease: E }, 3.6); tl.to("#d-c2", { y: -54, duration: 0.7, ease: E }, 3.6);
+  tl.fromTo("#d-card", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: E, immediateRender: true }, 4.0); tl.to("#d-c2", { opacity: 0, duration: 0.3, ease: E }, 4.0);
+  tl.set("#d-c0", { opacity: 0 }, 4.3); tl.set("#d-c1", { opacity: 0 }, 4.3);
+  OUT_PATHS.forEach((_, i) => { const p = q("#d-co" + i), L = p.getTotalLength(); p.setAttribute("stroke-dasharray", L);
+    tl.fromTo(p, { attr: { "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: E, immediateRender: true }, 5.2 + 0.08 * i);
+    tl.fromTo("#d-o" + i, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: R, ease: E, immediateRender: true }, 5.8 + 0.08 * i); });
+  window.__timelines = window.__timelines || {}; window.__timelines["antelum-v4-diagram-build"] = tl;
+  window.DURATION = 9; window.renderAt = t => { tl.time(t); }; window.ready = document.fonts.ready;
+})();
+</script></body></html>
