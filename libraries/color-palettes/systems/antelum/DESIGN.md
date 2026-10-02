@@ -250,6 +250,8 @@ Controls 8px, cards 12px, rules and grid cells 0px. Avoid excessive pills.
 ### Logo
 `antelum_logo_full_300.png` is the original and has an opaque background, so it sits only on a white or paper band. On navy, use `antelum-symbol-reconstructed-reversed.svg`. Keep a clear zone of 25% of the symbol height. Never stretch, outline, shadow or rotate it.
 
+The apex sits on the horizon with one thin, even gap that follows the arc; its feet never end on a flat line. The colour and reversed symbols carry a sky-blue gradient on the apex, clear at the top and 50% at the feet, as if the horizon lights it from below. This apex glow belongs to the logo only and is the single exception to "light stays at the edge": nothing else gets a glow. The mono symbol has no glow, and favicons keep the gap without it.
+
 ## Components
 
 ### Buttons
