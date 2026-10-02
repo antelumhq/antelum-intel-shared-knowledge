@@ -83,6 +83,14 @@ Carried-over tickets move to the next month with a note; they are never silently
 
 A project (a repository or a client engagement) may choose its own cadence: a two-week sprint for an intense build, monthly by default, or none for a slow-burning initiative. The cadence is set per project in the tracker configuration. The stages and the two gates never change.
 
+## Tools we use for content
+
+| Need | Tool | Rule |
+|---|---|---|
+| Generated images and video | **Higgsfield** (connected account, `higgsfield-generate`) | Check the credit balance and state the cost first; ask before any batch. The `generate` skill with the Google AI Studio key is the fallback. |
+| Carousels and social slides | **HTML in the charter, rendered to PNG locally** | Antelum sells services, so slides are typographic: ideas, numbers, steps. Free, exact to the brand, nothing leaves the machine. Higgsfield only for an image or a short video inside a slide. |
+| Product carousels for a client that sells products | **Render Studio** (`libraries/render-studio`) | Kept in the library for that case only; it sends brand material to Fal and OpenRouter. |
+
 ## Where things live
 
 - Tickets, stages, notes and history: the tracker (console, Sprint and Backlog tabs).

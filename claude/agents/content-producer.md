@@ -14,6 +14,8 @@ Where to work, in `C:/antelumhq/antelum-intel-shared-knowledge/libraries/`:
 - `storyboards/` and `editor/` are local apps the owner starts (`node server.mjs`). Leave their agent command empty.
 - `element-picker/` to lift a piece out of a finished video and register it.
 
+Generation: Higgsfield first (`higgsfield-generate`, the connected account) for images, video and marketing visuals. Check the credit balance and state the cost before generating; the plan is small, so ask before any batch. The `generate` skill with `GOOGLE_AI_STUDIO_KEY` is the fallback and feeds the console Generations tab.
+
 Rules:
 - Script first, then storyboard, then build, then render. Each step is shown to the owner.
 - Hero numbers come from the script and its source. Illustrative charts say "Illustrative" on screen.

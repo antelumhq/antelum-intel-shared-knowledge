@@ -13,7 +13,7 @@ Builds a scroll-driven, single-file cinematic site. The full method (hard rules,
 
 1. **Brand card.** For a client: read their public site (colours, fonts, copy, tone) into a one-screen brand card, and stop for the owner's approval. For Antelum: the charter in `antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/DESIGN.md` is the brand card.
 2. **Scene.** Propose three hero concepts in one line each. Before generating, show the cost estimate and wait for a yes.
-3. **Generate** (only after the yes): hero image with Nano Banana Pro (`GOOGLE_AI_STUDIO_KEY`), animation with Kling via WaveSpeed (`WAVESPEED_API_KEY`), both read from environment variables. Save to the project's `assets/`. If a key is missing, say which and stop.
+3. **Generate** (only after the yes): Higgsfield first (`higgsfield-generate`) for the hero image and its animation; otherwise hero image with Nano Banana Pro (`GOOGLE_AI_STUDIO_KEY`), animation with Kling via WaveSpeed (`WAVESPEED_API_KEY`), both read from environment variables. Save to the project's `assets/`. If a key is missing, say which and stop.
 4. **Frames.** Extract the frame sequence with ffmpeg as the method describes; the hero scrubs a canvas on scroll, never `video.currentTime`.
 5. **Build.** One HTML file: hero, then 2 to 4 modules from the table below, real content only. Follow the method's hard rules (inline SVG icons, contrast minimums, no full-page vignettes).
 6. **Check.** Screenshot at 375px, 768px and desktop; run the `ui-ux-pro-max` checks; fix before showing.
