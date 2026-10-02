@@ -118,3 +118,5 @@ explicit yes. A change of settings is direction, not approval - re-quote and wai
 - Keys live in `.env` and never reach a commit, a ticket or a wiki page.
 
 ## Lessons
+
+- 2026-10-02: a complex isometric subject made Codex draw 4 images in one call and pass the Studio 5-minute limit → keep subjects to one short sentence, ask for exactly one image with no redraws, and look in ~/.codex/generated_images before retrying (the images are usually there).
