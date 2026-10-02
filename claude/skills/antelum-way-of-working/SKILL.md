@@ -21,7 +21,8 @@ Work one stage at a time and write the result into the ticket as a note before m
 1. **Context.** Read what exists: the project repo, its `AGENTS.md` or `CLAUDE.md`, related tickets, the practice page, client facts. Ask the brain first (`brain_find`). Note: what exists, what is unknown, who decides.
 2. **Spec.** Note, in this order: Problem (the user's side), Solution, Out of scope, Acceptance criteria (three to seven, each checkable as true or false). If the spec is longer than a note, write `specs/<id>.md` in the project repo and link it. List your assumptions and stop: **the owner approves the spec.** Never approve your own.
 3. **Design.** Only if the ticket changes a look or a structure: the charter for visuals (`antelum-design`), a decision record for architecture (`practices/architecture/decision-record.md`). Otherwise note "Design: not needed".
-4. **Ready.** Size S, M or L. Larger than L: split into tickets that each finish and check on their own. Set the due date with the owner.
+   In the spec, name the **MVP**: the smallest version that works end to end and can be shown. Everything beyond it becomes separate Backlog tickets (later increments), never extra scope on this one.
+4. **Ready.** Size S (under a day), M (two or three days) or L (about a week). Larger than L: split into increments that each finish, work and check on their own. Set the due date with the owner. Leave Ready only when the definition of ready holds: problem and solution in a few sentences, criteria approved, MVP named, size and due date set, no open dependency.
 5. **In progress.** Check the limit first: at most three In progress in total, one per agent. Put the ticket id at the start of every commit subject (`Y-0005: ...`).
 6. **Review.** Hand to someone other than the worker: the owner or a checking agent. The reviewer marks each acceptance criterion pass or fail with evidence. Any fail sends the ticket back to In progress with a note. **The owner closes the review.**
 7. **Done.** Published where it belongs (ring, Knowledge tab, Micro Apps), pushed, and the ticket gets a closing note with the links.
@@ -33,6 +34,13 @@ Small tickets still pass every stage; a stage can be one line ("Spec: fix the ty
 - **Plan** (first working day): list the Backlog by epic and due date, propose the month's tickets and a one-line goal, and let the owner choose. Set `sprint` to the month label, for example `2026-10`.
 - **Weekly look** (Friday): report only what is late, blocked, or waiting in Review, with ticket ids.
 - **Month review** (last working day): done versus planned, carry-overs with reasons, one or two changes for next month. Publish to the ring as `antelum-month-<yyyy-mm>` and carry unfinished tickets forward with a note.
+
+## Increments
+
+- MVP first, then increments. Each increment works on its own, passes its own criteria and leaves the system usable.
+- Thin through every layer for one narrow case, rather than one layer for every case.
+- One kind of change per ticket: never a restyle with a rewrite, or a refactor with a feature.
+- Finish and review an increment before starting the next on the same piece. Aim for a finished increment every few days.
 
 ## Rules
 
