@@ -14,6 +14,7 @@ This skill writes proposals. It never changes Antelum's public offer, positionin
 - Reference page: `C:/antelumhq/antelum-website/docs/clients/skander-tlili/proposition/index.html`. Copy its structure and CSS, never its content.
 - Client folder: `C:/antelumhq/antelum-website/docs/clients/<client>/` holds `project-knowledge.md` (the facts), `client-notes.md` and an internal costing page. Create the folder for a new client.
 - Charter: `antelum-design` and the brand kit `DESIGN.md`.
+- Discovery: run `client-discovery` first. Its `discovery.md` gives the measured facts for "Le problème" and the peers and gaps behind "Ce que vous recevez".
 
 ## Structure
 

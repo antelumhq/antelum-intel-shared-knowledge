@@ -132,6 +132,7 @@ What Y5AM can deliver: fixed price, subscription or time and materials, with pla
 | `jira-ticketing`, `ticket-writer` agent, `today`, `weekly-manager-update`, `one-on-one-prep`, `goal-setting` | House (employer-era wording in places) |
 | `doc-writer`, `data-architect`, `model-reviewer`, `ticket-writer` agents | House (employer name removed) |
 | `antelum-proposal` (from the Skander page) | Antelum |
+| `client-discovery` (adapted from the community market-research flow): measured facts, peers, gaps before a proposal | Antelum |
 | Agent `proposal-writer` | Antelum |
 
 Gaps: a proposal skill (French, summary card first, price early, five items at most, charter applied) built from the Skander page; a client onboarding checklist; replace employer-era wording in `doc-writer`, `weekly-manager-update` and `one-on-one-prep`.
