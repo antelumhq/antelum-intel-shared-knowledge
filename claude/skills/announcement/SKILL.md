@@ -1,6 +1,6 @@
 ---
 name: announcement
-description: "Write a short announcement of data-platform changes (new gold tables, columns, schema changes, pipelines) with a per-table added/removed/changed diff and breaking-change flags. Triggers: \"write an announcement\", \"tell the team\", \"post to Teams\"."
+description: "Write a short announcement of data-platform changes (new gold tables, columns, schema changes, pipelines) with a per-table diff and breaking-change flags. Triggers: \"write an announcement\", \"tell the team\"."
 ---
 
 Updated: 2026-10-02

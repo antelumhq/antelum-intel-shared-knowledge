@@ -1,6 +1,6 @@
 ---
 name: goal-setting
-description: "Write objectives, development goals and review answers with a FAST frame and SMART evidence, for the owner or a client team. Triggers: \"objectives form\", \"set my goals\", \"development plan\", \"performance review\", \"1:1 prep\", \"year-end review\"."
+description: "Write objectives, development goals and review answers with a FAST frame and SMART evidence, for the owner or a client team. Triggers: \"set my goals\", \"development plan\", \"performance review\", \"year-end review\"."
 ---
 
 Updated: 2026-10-02
