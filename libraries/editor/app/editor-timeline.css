@@ -1,6 +1,6 @@
 /* RUBRIC Editor PROTOTYPE 2: the one timeline, one player (prototype-v2-timeline.js). Every class starts with st- so nothing clashes with the editor. */
-:root, html[data-theme="dark"] { --st-clip:#3a352c; --st-clipline:rgba(232,226,210,.3); --st-trim:#e5484d; --st-hatch:rgba(232,226,210,.08); }
-html[data-theme="light"] { --st-clip:#dcd6c6; --st-clipline:rgba(28,26,22,.35); --st-trim:#d4383d; --st-hatch:rgba(28,26,22,.08); }
+:root, html[data-theme="dark"] { --st-clip:#17395A; --st-clipline:rgba(255,255,255,.3); --st-trim:#e5484d; --st-hatch:rgba(255,255,255,.08); }
+html[data-theme="light"] { --st-clip:#D9DEE5; --st-clipline:rgba(2,21,41,.35); --st-trim:#d4383d; --st-hatch:rgba(2,21,41,.08); }
 
 /* the raw footage lives inside the main preview box, on top of the finished reel, and shows only in the 'raw' view */
 .vbox #stVideo { position: absolute; inset: 0; display: none; }
@@ -54,7 +54,7 @@ html[data-theme="light"] { --st-clip:#dcd6c6; --st-clipline:rgba(28,26,22,.35); 
 .st-tick span { position: absolute; left: 4px; top: 7px; font: 500 10.5px/1 'Outfit', sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .st-scene { position: absolute; top: 3px; bottom: 3px; border-radius: 3px; background: var(--card2); border-left: 2px solid var(--muted); overflow: hidden; white-space: nowrap; font: 500 10px/14px 'Outfit', sans-serif; color: var(--muted); padding-left: 4px; }
 .st-gap { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, var(--st-hatch) 0 6px, transparent 6px 12px); }
-.st-chip { position: absolute; top: 5px; height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 6px; background: rgba(255,107,26,.14); border: 1px dashed rgba(255,107,26,.6); color: var(--text); font: 500 11.5px/1 'Outfit', sans-serif; white-space: nowrap; overflow: hidden; }
+.st-chip { position: absolute; top: 5px; height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 6px; background: rgba(var(--accent-rgb),.14); border: 1px dashed rgba(var(--accent-rgb),.6); color: var(--text); font: 500 11.5px/1 'Outfit', sans-serif; white-space: nowrap; overflow: hidden; }
 .st-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
 .st-chip.dot { padding: 0; width: 20px; justify-content: center; background: transparent; }
 .st-clip { position: absolute; top: 6px; bottom: 6px; border-radius: 6px; background: var(--st-clip); border: 1.5px solid var(--st-clipline); }
@@ -69,7 +69,7 @@ html[data-theme="light"] { --st-clip:#dcd6c6; --st-clipline:rgba(28,26,22,.35); 
 .st-clip:hover .st-del, .st-clip.sel .st-del, .st-clip.del .st-del { opacity: 1; }
 .st-del:hover { background: var(--st-trim); border-color: var(--st-trim); }
 .st-clip.del .st-del:hover { background: var(--accent); border-color: var(--accent); }
-.st-rest { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, rgba(255,107,26,.55) 0 5px, rgba(255,107,26,.3) 5px 10px); pointer-events: none; border-radius: 5px; }
+.st-rest { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, rgba(var(--accent-rgb),.55) 0 5px, rgba(var(--accent-rgb),.3) 5px 10px); pointer-events: none; border-radius: 5px; }
 .st-orig { position: absolute; top: -6px; bottom: -6px; border-left: 2px dashed var(--muted); pointer-events: none; }
 .st-ghost { position: absolute; top: 6px; bottom: 6px; background: repeating-linear-gradient(135deg, rgba(229,72,77,.4) 0 5px, rgba(229,72,77,.15) 5px 10px); border: 1.5px dashed var(--st-trim); border-radius: 6px; pointer-events: none; }
 .st-handle { position: absolute; top: -6px; bottom: -6px; width: 14px; cursor: ew-resize; z-index: 5; touch-action: none; }
@@ -84,7 +84,7 @@ html[data-theme="light"] { --st-clip:#dcd6c6; --st-clipline:rgba(28,26,22,.35); 
 .st-word.tickw { background: var(--line); height: 6px; top: 15px; padding: 0; }
 .st-word.cut { background: transparent; color: var(--muted); text-decoration: line-through; opacity: .7; }
 .st-word.cut.tickw { background: var(--line); opacity: .5; }
-.st-word.back { background: rgba(255,107,26,.25); color: var(--text); text-decoration: none; opacity: 1; box-shadow: inset 0 0 0 1px var(--accent); }
+.st-word.back { background: rgba(var(--accent-rgb),.25); color: var(--text); text-decoration: none; opacity: 1; box-shadow: inset 0 0 0 1px var(--accent); }
 .st-word.gone { background: rgba(229,72,77,.18); text-decoration: line-through; color: var(--muted); }
 .st-word.now { background: var(--accent); color: #fff; }
 .st-word.hid { display: none; }
@@ -137,7 +137,7 @@ body.no-raw .st-only-raw { display: none !important; }
 .st-lb.on[data-act="solo"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .st-lb:disabled { opacity: .35; pointer-events: none; }
 .st-layer { cursor: crosshair; }
-.st-layer.sel { background: rgba(255,107,26,.08); }
+.st-layer.sel { background: rgba(var(--accent-rgb),.08); }
 .st-layer.off .st-wave { opacity: .3; }
 .st-layer .st-mk { top: 12px; }
 

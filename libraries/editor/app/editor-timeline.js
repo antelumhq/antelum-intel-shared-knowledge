@@ -231,7 +231,7 @@
     for (let x = 0; x < W; x++) {
       const t = Tx(x + .5), p = (L.peaks[Math.floor((t - T0) * L.peaksPerSec)] || 0) / 99, hh = Math.max(1, p * (H - 10));
       const kept = live.some(c => t >= c.s && t < c.e), was = inKeep(t, L.keeps);
-      g.globalAlpha = kept ? .8 : .35; g.fillStyle = kept && !was ? '#ff6b1a' : kept ? colKeep : colCut; g.fillRect(x, (H - hh) / 2, 1, hh);
+      g.globalAlpha = kept ? .8 : .35; g.fillStyle = kept && !was ? '#0C91F6' : kept ? colKeep : colCut; g.fillRect(x, (H - hh) / 2, 1, hh);
     }
     g.globalAlpha = 1;
   }
@@ -691,7 +691,7 @@
     (list || []).forEach(d => {
       const name = d.name || d.id;
       if (!mix[d.id]) mix[d.id] = { mute: false, solo: false };
-      const off = layerAudio ? '' : ' disabled title="Mute and Solo play the layers when the page comes from the RUBRIC Editor server (node server.mjs)"';
+      const off = layerAudio ? '' : ' disabled title="Mute and Solo play the layers when the page comes from the Y5AM Editor server (node server.mjs)"';
       const head = document.createElement('div'); head.className = 'st-h-layer st-lhead'; head.dataset.layer = d.id;
       head.title = 'Click to pick this lane: A (or + on the playhead) then comments on ' + name + '.';
       head.innerHTML = '<span class="st-lname">' + esc(name) + '</span><span class="st-lbtns">' +

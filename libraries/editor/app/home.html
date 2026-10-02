@@ -1,27 +1,36 @@
 <!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RUBRIC Editor (beta)</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23ff6b1a' stroke-width='3' stroke-linecap='round'%3E%3Crect x='6' y='10' width='36' height='28' rx='3'/%3E%3Cpath d='M20 18l10 6-10 6z'/%3E%3C/svg%3E">
+<title>Y5AM Editor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Crect width='240' height='150' fill='%23021529'/%3E%3Cpath fill='%23fff' d='M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z'/%3E%3Cpath fill='%230C91F6' d='M12 132Q120 62 228 132Q120 87 12 132Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Doto:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* RUBRIC Editor homepage: dark by default with a light toggle, Ink Well Soft cards. Cards = one size for every project (a
    vertical reel sits whole inside the same 16:9 frame as a landscape video); List = one row per project. */
 html { color-scheme:dark; }
 html[data-theme="light"] { color-scheme:light; }
 :root, html[data-theme="dark"] {
-  --bg:#131311; --card:#24221c; --inset:#1a1915; --text:#e8e2d2; --muted:#8d8775; --accent:#ff6b1a;
-  --line:rgba(232,226,210,.12); --shadow:#000; --cardline:#24221c; --ok:#3fae6a;
+  --bg:#021529; --card:#0B2D4F; --inset:#01101F; --text:#FFFFFF; --muted:#8FAAC6; --accent:#6FC3F7; --accent-rgb:111,195,247; --on-accent:#021529;
+  --line:rgba(255,255,255,.14); --shadow:#000; --cardline:#17395A; --ok:#3fae6a;
 }
 html[data-theme="light"] {
-  --bg:#f2efe8; --card:#faf8f2; --inset:#ebe7de; --text:#1c1a16; --muted:#6f6a5c; --accent:#ff6b1a;
-  --line:rgba(28,26,22,.14); --shadow:rgba(28,26,22,.9); --cardline:#1c1a16; --ok:#2f7d4f;
+  --bg:#F7F7F7; --card:#FFFFFF; --inset:#EEF4FA; --text:#021529; --muted:#5B6C80; --accent:#006BC7; --accent-rgb:0,107,199; --on-accent:#FFFFFF;
+  --line:rgba(2,21,41,.14); --shadow:rgba(2,21,41,.25); --cardline:#D9DEE5; --ok:#176B4B;
 }
+  /* Antelum symbol: apex and gradient start follow the theme (antelum-y0013-apps) */
+  :root { --ant-g0:#006BC7; }
+  html[data-theme="dark"] { --ant-g0:#0C91F6; }
+  .ant-apex { fill:#0B2D4F; }
+  html[data-theme="dark"] .ant-apex { fill:#FFFFFF; }
+  h1, h2, h3 { font-family:'Outfit', system-ui, sans-serif; }
 * { margin:0; padding:0; box-sizing:border-box; }
-::selection { background:#ff6b1a; color:#fff; }
-body { background:var(--bg); color:var(--text); font:400 15px/1.45 'Outfit',system-ui,sans-serif; transition:background .25s, color .25s; }
+.new-h { font-weight:500; font-size:22px; letter-spacing:-.5px; color:var(--text); margin-bottom:6px; }
+.new-btn { font:500 13px 'Outfit',sans-serif; background:var(--accent); color:var(--on-accent); border:0; border-radius:8px; padding:9px 14px; cursor:pointer; margin-top:6px; }
+.h-logo { width:56px; height:35px; flex:none; }
+::selection { background:var(--accent); color:var(--on-accent); }
+body { background:var(--bg); color:var(--text); font:400 15px/1.45 'IBM Plex Sans',system-ui,sans-serif; transition:background .25s, color .25s; }
 .wrap { padding:44px clamp(16px,3vw,44px) 80px; }
-.doto { font-family:'Doto',monospace; font-weight:900; color:var(--accent); margin:0 .18em; }
+.doto { font-family:'Outfit',sans-serif; font-weight:500; color:var(--accent); margin:0 .18em; }
 header { margin-bottom:22px; padding-right:170px; }
 h1 { font-weight:500; letter-spacing:-1.5px; font-size:clamp(34px,4.4vw,50px); line-height:1.05; display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; }
 .beta-chip { font:600 11px/1 'Outfit',sans-serif; letter-spacing:2.5px; color:var(--accent); border:2px solid var(--accent); border-radius:6px; padding:5px 7px 5px 9px; }
@@ -32,7 +41,7 @@ h1 { font-weight:500; letter-spacing:-1.5px; font-size:clamp(34px,4.4vw,50px); l
   padding:6px 13px; cursor:pointer; transition:transform .15s, box-shadow .15s; }
 .chip:hover { transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--shadow); }
 .chip:active { transform:translate(1px,1px); box-shadow:none; transition-duration:.06s; }
-.chip.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+.chip.on { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
 .chip .n { opacity:.7; margin-left:5px; font-weight:600; }
 .sep { flex:1; }
 .sort { color:var(--muted); font-size:13px; }
@@ -42,7 +51,7 @@ h1 { font-weight:500; letter-spacing:-1.5px; font-size:clamp(34px,4.4vw,50px); l
 .seg { display:flex; background:var(--card); border:2px solid var(--cardline); border-radius:8px; box-shadow:3px 3px 0 var(--shadow); overflow:hidden; }
 .seg button { font:500 13px 'Outfit',sans-serif; color:var(--muted); background:none; border:0; padding:0 12px; height:36px; cursor:pointer; display:flex; align-items:center; gap:7px; }
 .seg button svg { width:15px; height:15px; }
-.seg button.on { background:var(--accent); color:#fff; }
+.seg button.on { background:var(--accent); color:var(--on-accent); }
 #themeToggle { width:40px; height:40px; border:2px solid var(--cardline); background:var(--card); color:var(--text); border-radius:8px; cursor:pointer; font-size:18px; box-shadow:3px 3px 0 var(--shadow); }
 #themeToggle:active, .seg:active { box-shadow:1px 1px 0 var(--shadow); transform:translate(2px,2px); }
 .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:30px 26px; }
@@ -98,10 +107,10 @@ footer a { color:inherit; }
   </div>
   <button id="themeToggle" aria-label="Toggle dark / light mode">◐</button>
 </div>
-<header><h1>RUBRIC<span class="doto">Editor</span><span class="beta-chip" title="Beta release: it works, and it will change">BETA</span></h1><div class="stats" id="stats"></div></header>
+<header><h1><svg class="ant-symbol h-logo" viewBox="0 0 240 150"  aria-hidden="true"><defs><linearGradient id="antG2" x1="12" y1="0" x2="228" y2="0" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--ant-g0,#006BC7)"/><stop offset=".5" stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/></linearGradient></defs><path class="ant-apex" fill="#0B2D4F" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/><linearGradient id="antApexGlow" x1="0" y1="70" x2="0" y2="103" gradientUnits="userSpaceOnUse"><stop stop-color="#6FC3F7" stop-opacity="0"/><stop offset="1" stop-color="#6FC3F7" stop-opacity=".5"/></linearGradient><path fill="url(#antApexGlow)" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/><path fill="url(#antG2)" d="M12 132Q120 62 228 132Q120 87 12 132Z"/></svg>Y5AM<span class="doto">Editor</span><span class="beta-chip" title="Beta release: it works, and it will change">BETA</span></h1><div class="stats" id="stats"></div></header>
 <div class="bar" id="bar"></div>
 <div id="view"><p class="empty">Loading...</p></div>
-<footer>RUBRIC Editor (beta) by Jay E | <a href="https://www.skool.com/robonuggets" target="_blank" rel="noopener">RoboNuggets</a></footer>
+<footer>Y5AM Editor · Antelum</footer>
 </div>
 <script>
 const CONF = window.__RUBRIC_APP || {};
@@ -157,8 +166,13 @@ function row(p) {
     '<td class="muted">' + day(p.created) + '</td><td class="muted">' + ago(p.edited) + '</td>' +
     '<td><div class="work" style="padding:0">' + x.work + '</div></td></tr>';
 }
-const EMPTY = '<p class="empty">No projects yet. Make one from your own cut with <code>node tools/make-project.mjs path/to/spec.json</code> ' +
-  '(the README shows the spec), then refresh this page.</p>';
+const EMPTY = '<div class="empty"><h2 class="new-h">New project</h2><p>No projects yet. Make one from your own cut: in <code>libraries/editor</code> run ' +
+  '<code>node tools/make-project.mjs path/to/spec.json</code> (it needs ffmpeg; the README shows the spec), then refresh this page.</p>' +
+  '<button class="new-btn" id="copyCmd" type="button">Copy the command</button></div>';
+document.addEventListener('click', e => {
+  const b = e.target.closest('#copyCmd'); if (!b) return;
+  try { navigator.clipboard.writeText('node tools/make-project.mjs path/to/spec.json'); b.textContent = 'Copied'; } catch (_) { b.textContent = 'Copy failed'; }
+});
 function render() {
   const list = ITEMS.filter(x => matches(x, FILTER)).sort((a, b) => (b[SORT] || 0) - (a[SORT] || 0));
   const view = document.getElementById('view');

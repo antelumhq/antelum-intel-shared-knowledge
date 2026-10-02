@@ -27,7 +27,7 @@
   function showOffline(on, why) {
     if (on && !banner && document.body) {
       banner = document.createElement('div');
-      banner.textContent = why || "Can't reach the RUBRIC Editor server. Your changes are kept in this browser and save when it's back.";
+      banner.textContent = why || "Can't reach the Y5AM Editor server. Your changes are kept in this browser and save when it's back.";
       banner.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99999;background:#b3261e;color:#fff;font:500 13px/1.4 Outfit,system-ui,sans-serif;padding:8px 12px;border-radius:6px;max-width:420px';
       document.body.appendChild(banner);
     } else if (!on && banner) { banner.remove(); banner = null; }
@@ -54,7 +54,7 @@
       })
       .catch(function (e) {
         busy = false;
-        showOffline(true, e && e.message === 'token' ? 'The server refused the save: RUBRIC_TOKEN changed. Reload the page.'
+        showOffline(true, e && e.message === 'token' ? 'The server refused the save: the access token changed. Reload the page.'
           : e && e.message === 'size' ? "This project's saved work is over the 1 MB save limit. Your changes are kept in this browser." : null);
         clearTimeout(timer); timer = setTimeout(flush, 4000);
       });
