@@ -87,7 +87,8 @@ A project (a repository or a client engagement) may choose its own cadence: a tw
 
 | Need | Tool | Rule |
 |---|---|---|
-| Generated images and video | **Higgsfield** (connected account, `higgsfield-generate`) | Check the credit balance and state the cost first; ask before any batch. The `generate` skill with the Google AI Studio key is the fallback. |
+| Generated images | **Studio with Codex on the ChatGPT plan** (Y5AM Studio, Create panel) | Default while volume is small; one image per click (about 173k input tokens, mostly cached). Hugging Face free models are the next step when volume grows. |
+| Generated video and advanced effects | **Higgsfield** (connected account) | Check the credit balance and state the cost first; ask before any batch. |
 | Carousels and social slides | **HTML in the charter, rendered to PNG locally** | Antelum sells services, so slides are typographic: ideas, numbers, steps. Free, exact to the brand, nothing leaves the machine. Higgsfield only for an image or a short video inside a slide. |
 | Product carousels for a client that sells products | **Render Studio** (`libraries/render-studio`) | Kept in the library for that case only; it sends brand material to Fal and OpenRouter. |
 
