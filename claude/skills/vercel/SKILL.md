@@ -9,6 +9,8 @@ Updated: 2026-10-02
 
 A repeatable way to ship a local static site or toolkit to Vercel, so every URL is predictable and every deploy passes the same checks.
 
+**Scope.** Antelum and client websites deploy on Cloudflare (Workers static assets, `kits/client-site`), and the owner runs the deploy. Use this skill only for a throwaway public demo of a toolkit, and only when the owner asks for Vercel.
+
 ## The naming rule
 
 Pick one project-name convention and hold to it so URLs read the same every time:
@@ -70,8 +72,10 @@ Hard limits:
 - **Nothing containing company, source-system, customer, contract or metering data is ever deployed.**
   Not a table, not a screenshot, not a column name in a comment. Work artifacts live on the local
   ring, on the wiki, or in a repo - not on a public URL.
-- **Grep for secrets before every push**, as upstream says, and check `.vercel/project.json` so a
+- **Grep for secrets before every push**, and check `.vercel/project.json` so a
   new toolkit does not overwrite an old project.
 - Personal projects only, unless the user says otherwise in that specific case.
 
 Use the `y5am-` prefix for project names so the URLs read as one family.
+
+## Lessons

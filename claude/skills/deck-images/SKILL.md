@@ -110,3 +110,5 @@ the search still returns hits from the others. `download` without a prior
 `search` fails, because indices come from the cache. Wikimedia occasionally
 returns files above 20 MB — check the size before embedding one in a PPTX, since
 PowerPoint does not downscale on insert.
+
+## Lessons

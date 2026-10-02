@@ -61,3 +61,5 @@ Then tell the owner the three findings that matter most and the questions to ask
 - The brief is internal: it stays in the client folder, never on the ring or the public site.
 - Run `humanizer` then `stop-slop` on `discovery.md`.
 - Hand off to `antelum-proposal` only after the owner has read the brief and set the scope and price.
+
+## Lessons

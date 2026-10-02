@@ -48,6 +48,7 @@ What Y5AM can deliver: websites that work like apps, internal tools, integration
 | --- | --- |
 | `coding-rules`, `diagnosing-bugs`, built-in `code-review`, `security-review`, `simplify` | House |
 | `nextjs-on-cloudflare`, `workers-best-practices`, `vercel`, `sanity-best-practices` | Generic |
+| `client-site`: build a client website from `kits/client-site`, minimum viable product first, deploy on Cloudflare by the owner | Antelum |
 | `cinematic-sites` with `libraries/cinematic-sites` (30 modules, charter fit marked) and `libraries/image-cloud` (3D photo cloud) | Antelum |
 | `gsap-core`, `gsap-scrolltrigger`, `motion-framer`, `lottie-animations`, `threejs-webgl`, `react-three-fiber`, `web3d-integration-patterns` | Generic |
 | `architect-web-drawings` (antelum-website project skill) | Antelum |

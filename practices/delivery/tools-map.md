@@ -33,7 +33,7 @@ The right tool for each kind of work, and what it connects to: the skill that kn
 
 | Need | Tool | Skill | Agent | Method |
 |---|---|---|---|---|
-| A client website | `kits/client-site`, Cloudflare Workers | (client-site skill, batch 1) | [web-engineer](../../claude/agents/web-engineer.md) | [web stack decisions](../../kits/client-site/DECISIONS.md) |
+| A client website | `kits/client-site`, Cloudflare Workers | [client-site](../../claude/skills/client-site/SKILL.md) | [web-engineer](../../claude/agents/web-engineer.md) | [web stack decisions](../../kits/client-site/DECISIONS.md) |
 | A cinematic landing page | `libraries/cinematic-sites` | [cinematic-sites](../../claude/skills/cinematic-sites/SKILL.md) | [web-engineer](../../claude/agents/web-engineer.md) | none |
 | Check a page | Headless browser, Chrome DevTools and Playwright MCPs | ui-ux-pro-max, accessibility, core-web-vitals | [ui-ux-reviewer](../../claude/agents/ui-ux-reviewer.md) | [UI/UX checklist](../ui-ux/review-checklist.md) |
 | Cloud environments | Terraform, Wrangler, Cloudflare connectors | [terraform-style-guide](../../claude/skills/terraform-style-guide/SKILL.md) | [cloud-engineer](../../claude/agents/cloud-engineer.md) | [client environment runbook](../cloud/client-environment-runbook.md) |

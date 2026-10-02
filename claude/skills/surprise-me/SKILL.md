@@ -64,10 +64,12 @@ Use it on the personal board: experiments, side projects, anything where the poi
 impressed rather than on-brand.
 
 Two house rules that still bind:
-- **Never deploy.** Upstream says it and the house agrees - local files opened in a browser. What
+- **Never deploy.** Local files opened in a browser. What
   ships is a separate decision.
 - **Cost approval before any paid generation**, every batch.
 
 Its mandatory screenshot-critique loop is worth stealing generally: looking at the render before
 declaring it done has already caught a fully blank board in this project. Builds land on the
 personal ring.
+
+## Lessons

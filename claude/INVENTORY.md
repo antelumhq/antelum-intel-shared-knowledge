@@ -188,3 +188,5 @@ global `CLAUDE.md`. Every reply goes through `caveman`; every written deliverabl
 | `libraries/cinematic-sites`, skill `cinematic-sites` | MIT | Jay from RoboLabs |
 | `libraries/render-studio`, skill `render-studio` | CC BY 4.0 | RoboNuggets |
 | `libraries/image-cloud` | CC BY 4.0 | RoboNuggets |
+| skill `html` (four levels and practices) | see its LICENSE | Thariq Shihipar, Anthropic ("The Unreasonable Effectiveness of HTML") |
+| skills `tweak`, `generate`, `surprise-me`, `vercel` | see each LICENSE | RoboNuggets |

@@ -1,6 +1,6 @@
 ---
 name: antelum-design
-description: "Design any Antelum or client page from the local reference libraries: borrow layout and motion from 35 RoboNuggets sites, render in the Antelum charter or a client palette. Triggers: \"in Antelum style\", \"use a design ref\", \"pick a palette\"."
+description: "Design any Antelum or client page from the local reference libraries: borrow layout and motion from 35 reference sites, render in the Antelum charter or a client palette. Triggers: \"in Antelum style\", \"use a design ref\", \"pick a palette\"."
 ---
 
 Updated: 2026-10-02
@@ -58,4 +58,6 @@ Glows, text shadows, `backdrop-filter`, purple or lavender palettes, radial-grad
 3. Build on `antelum.css` tokens (or the client's `DESIGN.md` tokens). No hex values in component CSS.
 4. Run `C:/antelumhq/antelum-intel-shared-knowledge/practices/ui-ux/review-checklist.md`. At minimum check before showing: one horizon curve, only Outfit and Plex Sans, no beam-coloured text on light, no glow or blur, reduced motion works, no horizontal scroll at 390px, every placeholder labelled.
 5. Finished internal pages go to the ring folder with their sidecar JSON. Client-facing copy goes through `humanizer`.
-6. Credit "Patterns adapted from RoboNuggets Design Systems (CC BY 4.0)" on any page that borrows from the library.
+6. A published page that borrows from the design-systems library carries its CC BY 4.0 credit line (wording in `claude/INVENTORY.md` of the knowledge repo).
+
+## Lessons
