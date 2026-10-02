@@ -6,13 +6,29 @@ The method is Kanban with a monthly sprint around it. Kanban decides the order o
 
 Adapted from spec-driven development (Addy Osmani's gated phases, Matt Pocock's spec template) and from the data practice's ten steps with human gates.
 
+## Project, epic, ticket
+
+Work is grouped in three levels, and the kind of work is a separate field.
+
+| Level | What it is | Example |
+|---|---|---|
+| **Project** | A repository or a client engagement, with its own cadence. | Y5AM OS, Skills, Antelum content |
+| **Epic** | An outcome inside a project, made of about 3 to 12 tickets. It is done when the outcome is true, not when the tickets run out. | Console UX upgrade, Skill clean-up, Video production |
+| **Ticket** | One story with one problem, one assignee and its own acceptance criteria. | Command palette (Ctrl+K) with real actions |
+
+**Type** is the practice the work belongs to: Design, Web, Data, AI, Content, Cloud, Delivery or UI/UX. It decides who works the ticket and which charter applies. It is a field of its own, so an epic never has to be a practice and a ticket always shows both: "Epic, Type".
+
+- Name an epic for the outcome the owner wants ("Studio generation"), never for a practice ("Web") or a project ("Y5AM OS").
+- An epic with more than about 12 tickets is split into two outcomes; one with fewer than 3 is usually a ticket.
+- The tracker's Sprint view can group the month by epic, with done-of-total per epic; the Backlog filters by Epic and by Type. The epics and their order are set in the tracker configuration.
+
 ## The stages of a ticket
 
 Every ticket moves through the same stages, in order. A stage can be marked "not needed" for a small ticket, but it cannot be skipped silently.
 
 | Stage | What happens | Leaves the stage when |
 |---|---|---|
-| **Backlog** | The idea is written down in one line, with an epic (the practice) and a project. | It is picked for a month or is urgent. |
+| **Backlog** | The idea is written down in one line, with a project, an epic (the outcome it serves) and a type (the practice). | It is picked for a month or is urgent. |
 | **Context** | Whoever works the ticket loads what exists: the client facts, the repo, earlier decisions, related tickets, the practice page. Findings go in a ticket note. | The note says what exists, what is unknown, and who decides the unknowns. |
 | **Spec** | The problem from the user's side, the solution, what is out of scope, and **acceptance criteria**: three to seven checkable statements, each true or false. | **The owner approves the spec.** This is the first human gate. |
 | **Design** | Only when the ticket changes how something looks or is built: a sketch, a page section, a decision record. | The design meets the charter or the decision is recorded. Marked "not needed" otherwise. |

@@ -13,7 +13,8 @@ The method is `practices/delivery/way-of-working.md` in `C:/antelumhq/antelum-in
 
 - API: `http://localhost:5050/api/sprint/tasks`, header `x-rubric-token: $(cat C:/antelumhq/y5am-os/console/.rubric-token)`.
 - Create: POST without `_action`. Update: POST `{"_action":"update","id":"<id>","updates":{...}}`. Note: POST `{"_action":"add_note","id":"<id>","note":"...","by":"<you>"}`.
-- The `sprint-backlog` skill has the full field list. Epics are the practices; ids carry the epic's prefix letter.
+- The `sprint-backlog` skill has the full field list. Work is grouped Project, Epic, Ticket: the project is the repository or engagement, the epic is the outcome (3 to 12 tickets), the ticket is the story. The work type is its own field, `theme`, shown as **Type** (Design, Web, Data, AI, Content, Cloud, Delivery, UI/UX). Ids carry the Type's letter. Epics are listed in `console/tracker/config.json` under `epics`.
+- Set all three on every ticket: `project`, `epic` (an outcome, never a practice or a project name) and `theme` (the Type).
 - Show the owner the ticket list before creating more than two tickets.
 
 ## Moving a ticket
@@ -35,7 +36,7 @@ Small tickets still pass every stage; a stage can be one line ("Spec: fix the ty
 
 ## The month
 
-- **Plan** (first working day): list the Backlog by epic and due date, propose the month's tickets and a one-line goal, and let the owner choose. Set `sprint` to the month label, for example `2026-10`.
+- **Plan** (first working day): list the Backlog by project, epic and due date, propose the month's tickets and a one-line goal, and let the owner choose. Set `sprint` to the month label, for example `2026-10`.
 - **Weekly look** (Friday): report only what is late, blocked, or waiting in Review, with ticket ids.
 - **Month review** (last working day): done versus planned, carry-overs with reasons, one or two changes for next month. Publish to the ring as `antelum-month-<yyyy-mm>` and carry unfinished tickets forward with a note.
 
@@ -52,3 +53,5 @@ Small tickets still pass every stage; a stage can be one line ("Spec: fix the ty
 - Blocked is a note on the ticket, never a stage.
 - Never move a ticket backwards without a note saying why.
 - A project may set its own sprint length in the tracker config; the stages and gates never change.
+
+## Lessons
