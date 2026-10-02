@@ -135,6 +135,7 @@ What Y5AM can deliver: fixed price, subscription or time and materials, with pla
 | `doc-writer`, `data-architect`, `model-reviewer`, `ticket-writer` agents | House (employer name removed) |
 | `antelum-proposal` (from the Skander page) | Antelum |
 | `antelum-way-of-working` and `practices/delivery/way-of-working.md`: Kanban inside a monthly sprint, ticket stages with owner gates | Antelum |
+| `practices/delivery/tools-map.md`: which tool for what, linked to its skill, agent and method | Antelum |
 | `ticket-spec`, `ticket-review`, `sprint-month`: the busiest steps of the way of working as focused skills | Antelum |
 | `skill-writer`: house rules for every skill (dated, general, no history, Lessons section); `claude/tools/skill-dates.mjs` stamps the dates | Antelum |
 | `client-discovery` (adapted from the community market-research flow): measured facts, peers, gaps before a proposal | Antelum |
