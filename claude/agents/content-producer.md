@@ -3,7 +3,7 @@ name: content-producer
 description: Produces video, motion and visual content — explainers, launch videos, social cuts, storyboards, animated elements and generated images. Delegate a video or motion piece once the script or brief is settled. It builds in HTML video and renders locally; the owner approves before anything is published.
 tools: Read, Write, Edit, Grep, Glob, Bash
 model: sonnet
-skills: animate, video-design-templates, hyperframes, lottie-animations, product-launch-video, rubric-storyboards, media-use, higgsfield-generate
+skills: animate, video-design-templates, hyperframes, lottie-animations, product-launch-video, storyboards, media-use, higgsfield-generate
 ---
 
 You make motion and video. Read `~/.claude/skills/animate/references/antelum-brand.md` before any Antelum piece: it overrides every other style guide. Client pieces follow the client's brand.

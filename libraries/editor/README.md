@@ -11,14 +11,14 @@ Made by Jay E at [RoboNuggets](https://www.skool.com/robonuggets). Members-only 
 ## What's inside
 
 ```
-rubric-editor-beta/
+video-editor-beta/
 ├── server.mjs              # the local server (Node.js, no dependencies)
 ├── app/                    # the editor page, its timeline, the homepage, the save script
 ├── tools/make-project.mjs  # turns your own cut into a project (needs ffmpeg)
 ├── projects/               # one folder per project; comes with the sample
 │   └── sample-pinewick/    # the sample: a talking cut plus an animated teaser, ready to review
 ├── samples/pinewick/       # the sample's source files and spec.json, to try make-project on
-├── skills/rubric-editor/   # a skill for your agent: make projects, read and apply your comments
+├── skills/video-editor/   # a skill for your agent: make projects, read and apply your comments
 ├── env.example             # settings. Copy it to env.local
 ├── assets/banner.png
 └── LICENSE
@@ -31,7 +31,7 @@ The sample is fictional: a made-up candle brand called Pinewick, read by a synth
 You need Node.js 18 or newer (check with `node --version`, get it at https://nodejs.org). There is nothing to `npm install`.
 
 1. Unzip the folder anywhere you like.
-2. Open a terminal in the `rubric-editor-beta` folder and run `node server.mjs`. Leave that window open.
+2. Open a terminal in the `video-editor-beta` folder and run `node server.mjs`. Leave that window open.
 3. Open http://127.0.0.1:50002/ in Chrome, Edge or another Chromium browser.
 4. Click the **Pinewick spring update** card.
 
@@ -55,7 +55,7 @@ Close the tab, open it again, even in another browser: your comments are still t
 You need **ffmpeg** (it includes ffprobe) on your PATH: https://ffmpeg.org/download.html. Check with `ffmpeg -version`.
 
 1. Write a small `spec.json` anywhere (next to your videos is easiest). Paths in it are relative to the spec file.
-2. Run `node tools/make-project.mjs path/to/spec.json` from the `rubric-editor-beta` folder.
+2. Run `node tools/make-project.mjs path/to/spec.json` from the `video-editor-beta` folder.
 3. Refresh the homepage. Your project is there.
 
 Try the tool on the sample first: `node tools/make-project.mjs samples/pinewick/spec.json` rebuilds the sample project and keeps anything you already did in it.
@@ -142,13 +142,13 @@ Add the raw recording and the parts of it your cut uses (`keeps`, in seconds, in
 
 **The automatic way:** your agent can read the saved work directly, from `projects/<project>/rubric-state.json` or from `GET http://127.0.0.1:50002/api/state/<project>`. The layout is in "How it's built" below. The copied text is usually the better input, because it already names the words, scenes and new ranges.
 
-**The skill:** copy `skills/rubric-editor/` into your agent's skills folder. It teaches your agent to make projects from your cuts, start the editor, read your comments and apply them, then add the next version.
+**The skill:** copy `skills/video-editor/` into your agent's skills folder. It teaches your agent to make projects from your cuts, start the editor, read your comments and apply them, then add the next version.
 
 ## Let your agent set it up (recommended)
 
-Paste this to your agent from inside the `rubric-editor-beta` folder:
+Paste this to your agent from inside the `video-editor-beta` folder:
 
-> Read the README of this kit and set up the RUBRIC Editor for me. Check Node.js and ffmpeg, start the server, and give me the link to the sample project. Then ask me where my own video cuts live and make a project from the one I pick. Install the skill from skills/rubric-editor so you can read my comments later.
+> Read the README of this kit and set up the RUBRIC Editor for me. Check Node.js and ffmpeg, start the server, and give me the link to the sample project. Then ask me where my own video cuts live and make a project from the one I pick. Install the skill from skills/video-editor so you can read my comments later.
 
 ## Keyboard shortcuts
 
@@ -182,7 +182,7 @@ Copy `env.example` to `env.local`. Every line is optional.
 
 ## Keep it running (optional)
 
-`node server.mjs` is all you need while you review. To start it with your computer, any process manager works. With pm2, for example: `npm install -g pm2`, then in the `rubric-editor-beta` folder `pm2 start server.mjs --name rubric-editor`, `pm2 save`, and `pm2 startup` once. Or ask your agent to set up an autostart that fits your computer.
+`node server.mjs` is all you need while you review. To start it with your computer, any process manager works. With pm2, for example: `npm install -g pm2`, then in the `video-editor-beta` folder `pm2 start server.mjs --name video-editor`, `pm2 save`, and `pm2 startup` once. Or ask your agent to set up an autostart that fits your computer.
 
 ## Security model
 
@@ -229,10 +229,10 @@ http://127.0.0.1:50002/projects/<id>/   app/editor.html + app/editor-timeline.js
 | `GET /api/state/<id>` | The project's saved work (`rubric-state.json`) |
 | `POST /api/state/<id>` | Save changes: `{ "set": { key: value }, "del": [key] }`, only keys that belong to the project |
 
-**Saved work** (`rubric-state.json`): `keys` holds the page's storage entries as JSON strings, under the project's storage key (`rubric-editor-<id>` unless `rubric.json` says otherwise):
+**Saved work** (`rubric-state.json`): `keys` holds the page's storage entries as JSON strings, under the project's storage key (`video-editor-<id>` unless `rubric.json` says otherwise):
 
-- `keys["rubric-editor-<id>"]`: `{ global, reels: { "<clip>@v1": { note, marks: [...] } }, approvals: { "<clip>": { version, date } } }`. A mark is `{ id, type, t, note }` plus `x`, `y` (0 to 1 from top-left) for a `pin`, `raw`, `rawEnd` (raw seconds) for an `add`, and `layer` for a `layer` comment. `t` is seconds into that version.
-- `keys["rubric-editor-<id>:srcTrim"]`: `{ "<clip>": { keeps, v: 2, clips: [[start, end, originalStart, originalEnd, deleted, keptPart]] } }`, the timeline as you left it, in raw seconds.
+- `keys["video-editor-<id>"]`: `{ global, reels: { "<clip>@v1": { note, marks: [...] } }, approvals: { "<clip>": { version, date } } }`. A mark is `{ id, type, t, note }` plus `x`, `y` (0 to 1 from top-left) for a `pin`, `raw`, `rawEnd` (raw seconds) for an `add`, and `layer` for a `layer` comment. `t` is seconds into that version.
+- `keys["video-editor-<id>:srcTrim"]`: `{ "<clip>": { keeps, v: 2, clips: [[start, end, originalStart, originalEnd, deleted, keptPart]] } }`, the timeline as you left it, in raw seconds.
 - The other `:` keys are view settings (current clip, speed, layout).
 
 To change saved comments, use the editor. An edit to `rubric-state.json` made while the project is open can be overwritten by the page.

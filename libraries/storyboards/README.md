@@ -9,7 +9,7 @@ Version 0.1, a beta release. A members-only toolkit for the RoboNuggets communit
 ## What's inside
 
 ```
-rubric-storyboards/
+storyboards/
 ├── server.mjs         # the app: a small local server plus the page. Start it with node server.mjs
 ├── app.html           # the page (board, timeline, comments)
 ├── player.js          # plays a wireframe as a grey-box animatic
@@ -26,7 +26,7 @@ rubric-storyboards/
 ├── examples/
 │   └── sample-pitch/  # how the sample was made: frames.html, render.py, pitch.json, frames/
 ├── skills/
-│   └── rubric-storyboards/SKILL.md   # teaches your agent to read and act on your comments
+│   └── storyboards/SKILL.md   # teaches your agent to read and act on your comments
 └── assets/banner.png
 ```
 
@@ -36,7 +36,7 @@ You need Node.js 18 or newer (check with `node --version`, get it at https://nod
 
 1. Unzip the folder anywhere you like.
 2. Copy `env.example` to `env.local`. You can leave every line blank for now.
-3. Open a terminal in the `rubric-storyboards` folder and run `node server.mjs`. Leave that window open.
+3. Open a terminal in the `storyboards` folder and run `node server.mjs`. Leave that window open.
 4. Open http://127.0.0.1:5303/ in your browser. The sample pitch opens on its board.
 
 The terminal tells you on start whether your agent is connected. Not connected is fine: boards, comments and shot times all work without it.
@@ -47,7 +47,7 @@ If you are an agent setting this up for someone, do this in order:
 
 1. Check `node --version` is 18 or newer. If it isn't, tell them how to install Node.js and stop.
 2. Copy `env.example` to `env.local`. Change `PORT` only if 5303 is taken.
-3. Copy `skills/rubric-storyboards/` into your own skills folder, so you know how to read and act on their comments later.
+3. Copy `skills/storyboards/` into your own skills folder, so you know how to read and act on their comments later.
 4. Start the app with `node server.mjs` from this folder and keep it running. Open http://127.0.0.1:5303/ for them and check the sample pitch shows 4 stills.
 5. Ask whether they want the wireframe and final-video steps. If yes, fill in `AGENT_CMD` with the command that runs you once, headless (see "Connect your agent" below), set `AGENT_DRY_RUN=1`, restart the app and run `node agent.mjs check`. Show them the command and explain that each real run costs money on their plan or API account. Turn the dry run off only when they say go.
 6. Tell them in one line that it's running, and where their projects live (`projects/`).
@@ -71,7 +71,7 @@ Everything saves to disk straight away: comments in `projects/<id>/comments.json
 Two ways, pick either:
 
 - **Copy comments** (top right) puts every open comment on your clipboard: the overall notes first, then each shot's with its number, time, pin position and still. Paste it into your agent.
-- Or tell your agent the project's folder. `projects/<id>/comments.json` holds every comment, and `project.json` holds the shots. The skill in `skills/rubric-storyboards/` teaches your agent the format and how to mark a comment as applied when it's done.
+- Or tell your agent the project's folder. `projects/<id>/comments.json` holds every comment, and `project.json` holds the shots. The skill in `skills/storyboards/` teaches your agent the format and how to mark a comment as applied when it's done.
 
 ## Make your own pitch
 
@@ -150,7 +150,7 @@ Your agent can get a `generate_image` tool (GPT Image 2.5 on fal.ai) during a fi
 
 ## Keep it running (optional)
 
-`node server.mjs` is all you need, and it has to be running while you use the app. To start it with your computer, any process manager works. With pm2, for example: `npm install -g pm2`, then in this folder `pm2 start server.mjs --name rubric-storyboards`, then `pm2 save`, and `pm2 startup` once. Or ask your agent to set up an autostart that fits your computer.
+`node server.mjs` is all you need, and it has to be running while you use the app. To start it with your computer, any process manager works. With pm2, for example: `npm install -g pm2`, then in this folder `pm2 start server.mjs --name storyboards`, then `pm2 save`, and `pm2 startup` once. Or ask your agent to set up an autostart that fits your computer.
 
 ## Security model
 
@@ -162,7 +162,7 @@ Your agent can get a `generate_image` tool (GPT Image 2.5 on fal.ai) during a fi
 - Request bodies are capped at 1 MB (bigger ones get a 413 error).
 - It serves only its own page, `player.js`, and files inside a project's folder (`/p/<id>/...`). Project ids are checked, and a path that would leave the project's folder is refused. Every other address is a 404.
 - Text from projects and comments is escaped before it goes into the page.
-- It reads `env.local` and writes only inside `projects/` and a `rubric-storyboards` folder in your computer's temp folder, where agent runs work.
+- It reads `env.local` and writes only inside `projects/` and a `storyboards` folder in your computer's temp folder, where agent runs work.
 - The server makes no network calls of its own and has no tracking. The page loads the Outfit font from Google Fonts. The optional image tool calls fal.ai, and a final video your agent writes may load libraries from a CDN.
 - Your agent runs only when you press Make, Revise or Build, through the `AGENT_CMD` you set. The prompt goes in on standard input, never on the command line. Model and effort values come only from your own lists in `env.local` and a fixed list. Where the prompt goes next depends on your agent.
 - Export MP4 runs `export.py` with your Python only when you press Export.

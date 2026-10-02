@@ -1,13 +1,13 @@
 ---
-name: rubric-editor
-description: "Review a video cut in the local RUBRIC Editor: make a review project, read pinned comments, trims and approvals, apply them as the next version. Triggers: \"review my cut\", \"put this video in the editor\", \"apply my review notes\"."
+name: video-editor
+description: "Review a video cut in the local Y5AM Editor: make a review project, read pinned comments, trims and approvals, apply them as the next version. Triggers: \"review my cut\", \"put this video in the editor\", \"apply my review notes\"."
 ---
 
 Updated: 2026-10-02
 
 > **On this machine.** The app lives in `C:/antelumhq/antelum-intel-shared-knowledge/libraries/editor/` (members-only licence: own and client work, never share). Start it from there with `node server.mjs`; the owner starts it, not the agent. For any Antelum video, read `~/.claude/skills/animate/references/antelum-brand.md` first: Outfit and IBM Plex Sans, ink, navy and paper, blue accent only, one horizon, no glows. Client videos follow the client brand. Keep `AGENT_CMD` empty unless the owner turns it on.
 
-# RUBRIC Editor (beta)
+# Y5AM Editor (beta)
 
 The user reviews a video in the editor; you make the project and act on what they left. Their work is saved to disk, so you can always read it back.
 
@@ -36,9 +36,9 @@ The kit is the folder with `server.mjs` in it (the user unzipped it somewhere). 
 
 ## Read the comments
 
-Best input: the text from **Copy comments** (the user pastes it). It starts with `# RUBRIC Editor feedback` and already names the words, scenes and new ranges.
+Best input: the text from **Copy comments** (the user pastes it). It starts with `# Y5AM Editor feedback` and already names the words, scenes and new ranges.
 
-Without it, read `KIT/projects/<id>/rubric-state.json` (or `GET /api/state/<id>`). `keys["rubric-editor-<id>"]` is a JSON string: `reels["<clip>@v<n>"].marks` are the comments (`type` pin, add or layer; `t` seconds into that version; `x`, `y` from top-left for a pin; `raw`, `rawEnd` raw seconds for an add; `layer` for a layer comment; `note` is what the user wrote), `reels[...].note` is the clip's overall note, `global` is the note across all clips, and `approvals["<clip>"]` holds `{ version, date }` unless `off` is true. `keys["rubric-editor-<id>:srcTrim"]` holds the timeline trims in raw seconds. The storage key can differ: `KIT/projects/<id>/rubric.json` has it as `storeKey`.
+Without it, read `KIT/projects/<id>/rubric-state.json` (or `GET /api/state/<id>`). `keys["video-editor-<id>"]` is a JSON string: `reels["<clip>@v<n>"].marks` are the comments (`type` pin, add or layer; `t` seconds into that version; `x`, `y` from top-left for a pin; `raw`, `rawEnd` raw seconds for an add; `layer` for a layer comment; `note` is what the user wrote), `reels[...].note` is the clip's overall note, `global` is the note across all clips, and `approvals["<clip>"]` holds `{ version, date }` unless `off` is true. `keys["video-editor-<id>:srcTrim"]` holds the timeline trims in raw seconds. The storage key can differ: `KIT/projects/<id>/rubric.json` has it as `storeKey`.
 
 ## Apply the comments
 

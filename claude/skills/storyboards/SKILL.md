@@ -1,13 +1,13 @@
 ---
-name: rubric-storyboards
-description: "Plan a video as a storyboard in the local RUBRIC Storyboards app: stills, pinned comments, shot timing, a grey-box animatic, then the final video. Triggers: \"storyboard this video\", \"plan the video\", \"read my storyboard comments\"."
+name: storyboards
+description: "Plan a video as a storyboard in the local Y5AM Storyboards app: stills, pinned comments, shot timing, a grey-box animatic, then the final video. Triggers: \"storyboard this video\", \"plan the video\", \"read my storyboard comments\"."
 ---
 
 Updated: 2026-10-02
 
 > **On this machine.** The app lives in `C:/antelumhq/antelum-intel-shared-knowledge/libraries/storyboards/` (members-only licence: own and client work, never share). Start it from there with `node server.mjs`; the owner starts it, not the agent. For any Antelum video, read `~/.claude/skills/animate/references/antelum-brand.md` first: Outfit and IBM Plex Sans, ink, navy and paper, blue accent only, one horizon, no glows. Client videos follow the client brand. Keep `AGENT_CMD` empty unless the owner turns it on.
 
-# RUBRIC Storyboards (beta)
+# Y5AM Storyboards (beta)
 
 A local app (`node server.mjs`, default http://127.0.0.1:5303/) that shows a video as a board of stills, one per shot. The user clicks a still to pin a comment, writes overall notes about the whole video, and drags shot times on the timeline. Everything lives on disk, so you can read it directly.
 

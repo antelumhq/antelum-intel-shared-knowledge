@@ -119,7 +119,7 @@ What Y5AM can deliver: decks, explainer videos and social clips for Antelum and 
 | `master-slides` (Antelum pointer added), `slide-principles`, `html` | House |
 | `hyperframes*`, `media-use`, `product-launch-video` | Generic |
 | `docs`, `docx`, `pptx`, `pdf`, `xlsx`, `google-workspace` | Generic |
-| `rubric-storyboards`, `rubric-editor` (`libraries/storyboards`, `libraries/editor`) | Members-only, internal |
+| `storyboards`, `video-editor` (`libraries/storyboards`, `libraries/editor`) | Members-only, internal |
 | Agent `content-producer` | Antelum |
 | `render-studio` (`libraries/render-studio`): Instagram carousels for Antelum's own marketing; needs FAL_KEY and OPENROUTER_API_KEY | Antelum |
 
