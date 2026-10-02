@@ -571,7 +571,7 @@ Catalog blocks (mostly-static UI) compress smaller than custom motion scenes (pa
 
 ## Design defaults
 
-Use [reel visual direction](../references/reel-production.md) as the source of truth. The default is warm paper with the getrubric.app wave at 30% opacity, ink text, restrained orange emphasis, Outfit subtitles and Copernicus Bold titles. Editorial text is centred and limited to subtitles plus occasional titles without adjacent decorative icons. There are no default watermarks, eyebrow labels or extra accent colours.
+Use [reel visual direction](../references/reel-production.md) as the source of truth. The default is warm paper with the dot-matrix wave at 30% opacity, ink text, restrained orange emphasis, Outfit subtitles and Copernicus Bold titles. Editorial text is centred and limited to subtitles plus occasional titles without adjacent decorative icons. There are no default watermarks, eyebrow labels or extra accent colours.
 
 Use a neutral presenter placeholder in a rounded glowing plate until real footage is supplied. Do not substitute a saved photograph. Preserve real mobile resource captures in rounded browser mockups; use smooth screenshot movement when live recordings jitter. Explicit style references override the palette and visual treatment, not the need for readable copy, genuine sources and verifiable output.
 

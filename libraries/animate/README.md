@@ -9,7 +9,7 @@ Make organised HyperFrames videos (HTML to MP4) with your AI coding agent: prese
 | Folder | What it is |
 |---|---|
 | `skills/animate/` | The skill: workflow, rules, references, templates, blocks and scripts |
-| `library/` | RUBRIC Elements. `index.html` to browse, `assets.json` as the catalog, `register-asset.mjs` and `build.mjs` to add your own, `motion-studio.html` for the 14 motion recipes with code |
+| `library/` | The Antelum elements: a local library of motion elements for HyperFrames videos. `index.html` to browse, `assets.json` as the catalog, `register-asset.mjs` and `build.mjs` to add your own, `motion-studio.html` for the 14 motion recipes with code |
 | `assets/` | Everything the library previews: 3D objects, patterns, components, icons, sound effects, fonts, vendor scripts |
 | `examples/` | Three finished renders so you know what good looks like |
 | `QUICKSTART.md` | First render in about ten minutes |
@@ -38,7 +38,7 @@ One workflow with one differences table in `skills/animate/SKILL.md`. Opening, s
 
 ## Generating media
 
-- Video (Broll, clips): use the `/generate` skill from the RoboNuggets community, https://www.skool.com/robonuggets
+- Video (Broll, clips): use the `higgsfield-generate` skill (state the credit cost first and import every result into Studio)
 - Images: your agent's native image generation. If your agent runs on a GPT model (Codex, ChatGPT), that is ChatGPT's native image generation.
 
 ## License

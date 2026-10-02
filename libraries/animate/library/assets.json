@@ -1054,7 +1054,7 @@
     {
       "category": "Infographics",
       "name": "Globe / agent network",
-      "description": "A 2D SVG globe diagram with six distinct ROBO agent sprites and moving routed signals. This is not a real 3D object.",
+      "description": "A 2D SVG globe diagram with six distinct agent sprites and moving routed signals. This is not a real 3D object.",
       "status": "Reusable",
       "pattern": "globe",
       "patternConfig": {
@@ -2365,14 +2365,14 @@
       "key": "robo-bg-swell",
       "category": "Backgrounds",
       "name": "SWELL",
-      "description": "Animated dot matrix from the ROBO background library.",
+      "description": "Animated dot matrix from the Animate library.",
       "status": "Reusable",
       "demo": "dots",
       "backgroundKind": "swell",
       "backgroundEnginePath": "assets/items/075-robo-backgrounds.js",
       "tags": [
         "dot matrix",
-        "robo",
+        "antelum",
         "animated",
         "swell"
       ],
@@ -2383,14 +2383,14 @@
       "key": "robo-bg-tide",
       "category": "Backgrounds",
       "name": "TIDE",
-      "description": "Animated dot matrix from the ROBO background library.",
+      "description": "Animated dot matrix from the Animate library.",
       "status": "Reusable",
       "demo": "dots",
       "backgroundKind": "tide",
       "backgroundEnginePath": "assets/items/075-robo-backgrounds.js",
       "tags": [
         "dot matrix",
-        "robo",
+        "antelum",
         "animated",
         "tide"
       ],
@@ -2401,14 +2401,14 @@
       "key": "robo-bg-gateway",
       "category": "Backgrounds",
       "name": "GATEWAY",
-      "description": "Animated dot matrix from the ROBO background library.",
+      "description": "Animated dot matrix from the Animate library.",
       "status": "Reusable",
       "demo": "dots",
       "backgroundKind": "gateway",
       "backgroundEnginePath": "assets/items/075-robo-backgrounds.js",
       "tags": [
         "dot matrix",
-        "robo",
+        "antelum",
         "animated",
         "gateway"
       ],
@@ -2862,7 +2862,7 @@
     },
     {
       "key": "rubric-site-wave",
-      "name": "RUBRIC wave",
+      "name": "Dot-matrix wave",
       "category": "Backgrounds",
       "image": "assets/items/109-rubric-wave.png",
       "backgroundKind": "rubric",
@@ -2870,13 +2870,13 @@
       "shareable": true,
       "tags": [
         "wave",
-        "getrubric.app",
+        "paper wave",
         "30 percent opacity",
         "dot matrix"
       ],
       "provenance": {
-        "source": "https://getrubric.app",
-        "function": "bgFn / rubricBgFn",
+        "source": "Wave function from the original library, reused under its licence",
+        "function": "wave background function",
         "effectiveOpacity": 0.3
       },
       "links": [

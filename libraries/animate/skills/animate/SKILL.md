@@ -1,9 +1,13 @@
 ---
 name: animate
-description: Build HyperFrames (HTML to MP4) videos with the Animate workflow - presenter reels in 9:16 or 16:9, motion graphics, real 3D, editable infographics and the eight-reel wall - from the RUBRIC Elements library, registering every new element back into it. Use when the user says "animate", "/animate", "hyperframes", "html to mp4", "render this", "motion graphics for [recording]", "storyboard a video", "cut this footage", "make a reel", "landscape version", "vertical version", "create an element", "register this asset", or asks what reusable elements exist. Also fires for generation routing inside a video job (which tool makes the images or the video).
+description: "Build HyperFrames (HTML to MP4) videos from the Antelum elements library: reels, motion graphics, 3D, infographics; register new elements back. Triggers: \"/animate\", \"make a reel\", \"motion graphics\", \"register this asset\"."
 ---
 
+Updated: 2026-10-02
+
 # Animate
+
+> **On this machine.** The pack root is `C:/antelumhq/antelum-intel-shared-knowledge/libraries/animate/`. Every `library/`, `assets/` and `skills/animate/scripts/` path below is relative to that root, so run the commands from there. **For any Antelum video, read [references/antelum-brand.md](references/antelum-brand.md) first**; it overrides the palette, type and logo choices in the other references.
 
 Build organised HyperFrames videos from reusable elements, and leave the library richer than you found it. One principle: every scene is a pure function of scene-local time, so previews, scrubs and renders agree.
 
@@ -26,7 +30,7 @@ Read only the file for the job in hand.
 3. **Scene-local time drives everything** (the renderer seeks, so anything that accumulates state or uses timers, random values or the clock drifts between preview and render). `renderAt(t)` and GSAP timelines only.
 4. **Links, never tabs** (the user decides when a browser opens). Validate headless, return paths, URLs or screenshots.
 5. **One folder per video, one common folder for shared masters** (portable projects, no duplicate media). Scaffold with `scripts/prepare-video-folders.mjs`.
-6. **Generation routing.** For generated video (Broll, clips): use the `/generate` skill from the RoboNuggets community (https://www.skool.com/robonuggets), which owns model choice, cost and logging. For generated images: use your agent's native image generation; if your agent runs on a GPT model (Codex, ChatGPT), that is ChatGPT's native image generation. Never present a generated concept as a real screenshot.
+6. **Generation routing.** Generated video (Broll, clips): use `higgsfield-generate`, state the credit balance and cost first, then import the result into Studio. Generated images: the Studio Create panel (one image per click; never batch without the owner's yes). Never present a generated concept as a real screenshot.
 
 ## Workflow
 
@@ -87,10 +91,16 @@ Recompose, never stretch. Build both aspect variants for any reusable element.
 ## Where things live in this package
 
 - `skills/animate/` is this skill. Copy it into your agent's skills folder.
-- `library/index.html` is the RUBRIC Elements library. `node library/register-asset.mjs entry.json` adds an entry and rebuilds the page; `node library/build.mjs` rebuilds on its own. `library/motion-studio.html` holds the 14 motion recipes with copyable code.
+- `library/index.html` is the Animate library of Antelum elements, a local catalogue of motion elements for HyperFrames videos. `node library/register-asset.mjs entry.json` adds an entry and rebuilds the page; `node library/build.mjs` rebuilds on its own. `library/motion-studio.html` holds the 14 motion recipes with copyable code.
 - `assets/` holds the library's portable files. Put new element folders under `assets/components/<name>/` so the package stays portable.
 - Keep one folder per video project; scaffold it with `node skills/animate/scripts/prepare-video-folders.mjs <folder>`.
 
 ## Refining this skill
 
-Absorb approved outcomes into the template or reference that owns them instead of adding competing rules. Check changes against `references/evals.md`. Log significant decisions in the video masterclass project context. Run the skill-creator-plus validator and confirm linked paths resolve before packaging.
+Absorb approved outcomes into the template or reference that owns them instead of adding competing rules. Check changes against `references/evals.md`. Record what a job taught as a dated line under Lessons. Run the skill-creator-plus validator and confirm linked paths resolve before packaging.
+
+## Lessons
+
+- 2026-10-02: a logo glow built as a radial blob looked pasted on and broke the charter -> use the logo apex's own gradient as the glow; no separate blob.
+- 2026-10-02: a slow opening lost the viewer before the message landed -> put the hook in the first second.
+- 2026-10-02: beats shorter than 2 seconds read as flicker and beats over 3 seconds drag -> cut on beats of 2 to 3 seconds.

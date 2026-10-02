@@ -10,7 +10,7 @@ Read this before any Antelum video. Where it disagrees with `reel-production.md`
 
 ## Palette
 
-This replaces the ROBO palette.
+This replaces the default palette.
 
 | Role | Value | Notes |
 |---|---|---|

@@ -85,7 +85,7 @@ emphasis, URL pill bottom, brand watermark.
 164s · 1920×1080 · 9 sub-compositions stitched in `index.html`, audio on track 9
 
 **What it is:** End-to-end course-promo template. Was originally built for the
-RoboNuggets Agentic AI Foundations curriculum tour (6 modules + intro globe +
+Example curriculum tour (6 modules + intro globe +
 title + closing). Demonstrates the **multi-beat module pattern**  -  same shape
 slide repeated N times with different content and accent colour, parameterised
 by a Python generator.
