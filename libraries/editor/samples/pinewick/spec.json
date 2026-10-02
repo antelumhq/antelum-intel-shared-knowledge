@@ -1,0 +1,62 @@
+{
+  "id": "sample-pinewick",
+  "title": "Pinewick spring update",
+  "kicker": "sample",
+  "clips": [
+    {
+      "id": "01-spring-update",
+      "title": "Spring update (talking cut)",
+      "raw": "raw-recording.mp4",
+      "rawWords": "raw-words.json",
+      "keeps": [[1.08, 3.45], [14.45, 17.35], [18.55, 21.6], [24.75, 27.35], [31.45, 34.35], [36.75, 39.1], [40.45, 43.55]],
+      "removed": [
+        { "from": 0.0, "to": 1.08, "why": "silence before the first line" },
+        { "from": 3.45, "to": 6.1, "why": "long pause" },
+        { "from": 6.1, "to": 12.2, "why": "retake: flubbed line" },
+        { "from": 12.2, "to": 14.45, "why": "long pause" },
+        { "from": 17.35, "to": 18.55, "why": "long pause" },
+        { "from": 21.6, "to": 24.75, "why": "long pause" },
+        { "from": 27.35, "to": 28.95, "why": "long pause" },
+        { "from": 28.95, "to": 29.75, "why": "filler word: um" },
+        { "from": 29.75, "to": 31.45, "why": "long pause" },
+        { "from": 34.35, "to": 36.75, "why": "long pause" },
+        { "from": 39.1, "to": 40.45, "why": "long pause" },
+        { "from": 43.55, "to": 45.929, "why": "silence after the last line" }
+      ],
+      "video": "spring-update-cut.mp4",
+      "note": "first cut"
+    },
+    {
+      "id": "02-launch-teaser",
+      "title": "Launch teaser (animation)",
+      "scenes": [
+        { "s": 0, "e": 3, "visual": "graphic", "title": "Wordmark" },
+        { "s": 3, "e": 6.5, "visual": "graphic", "title": "Three candles" },
+        { "s": 6.5, "e": 9.5, "visual": "graphic", "title": "50 h burn time" },
+        { "s": 9.5, "e": 12, "visual": "graphic", "title": "Free shipping" }
+      ],
+      "versions": [
+        {
+          "video": "teaser-v1.mp4",
+          "note": "first mix",
+          "layers": [
+            { "name": "Music", "file": "teaser-v1-music.wav" },
+            { "name": "SFX", "file": "teaser-v1-sfx.wav" }
+          ]
+        },
+        {
+          "video": "teaser-v2.mp4",
+          "note": "brighter music, chime on the call to action",
+          "layers": [
+            { "name": "Music", "file": "teaser-v2-music.wav" },
+            { "name": "SFX", "file": "teaser-v2-sfx.wav" }
+          ],
+          "fixes": [
+            { "t": 0, "label": "New music bed: brighter and faster" },
+            { "t": 9.6, "label": "Chime moved onto the call to action" }
+          ]
+        }
+      ]
+    }
+  ]
+}

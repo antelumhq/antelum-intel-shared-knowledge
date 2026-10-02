@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antelum deck template</title>
+<!--
+  Antelum deck template. Copy this file, replace every [bracketed] placeholder.
+  Charter: antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/DESIGN.md
+  Keys: Right/Down/Space/PageDown next, Left/Up/PageUp previous, Home, End. Deep link: file.html#5 (or file.html?slide=5 for a single-slide view)
+  Slides are 1920x1080 and scale to the window. Print to PDF: landscape, margins none, background graphics on.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#021529; --navy:#0B2D4F; --slate:#4A5B70; --paper:#F7F7F7; --white:#FFFFFF;
+  --wash:#EEF4FA; --line:#D9DEE5; --control:#718398;
+  --action:#006BC7; --beam:#0C91F6; --sky:#6FC3F7;
+  --muted-dark:#A9C2DA; --line-dark:#45627E;
+  --display:'Outfit',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --s:1;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;font-family:var(--body);font-size:30px;line-height:1.5;color:var(--ink);-webkit-font-smoothing:antialiased}
+.slide{height:100vh;height:100dvh;width:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;position:relative}
+.slide.light{background:var(--paper);color:var(--ink)}
+.slide.dark{background:var(--ink);color:#fff}
+.frame{width:1920px;height:1080px;position:absolute;left:50%;top:50%;margin:-540px 0 0 -960px;transform:scale(var(--s));transform-origin:center center;padding:96px 134px 120px}
+
+/* type */
+h1,h2,h3,p{margin:0}
+.eyebrow{font:600 22px/1.4 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--action)}
+.dark .eyebrow{color:var(--sky)}
+.display{font:500 108px/1.05 var(--display);letter-spacing:-.035em;max-width:15ch}
+.title{font:500 64px/1.12 var(--display);letter-spacing:-.025em;max-width:22ch}
+.statement{font:400 104px/1.12 var(--display);letter-spacing:-.03em;max-width:17ch}
+.lead{font:400 34px/1.5 var(--body);color:var(--slate);max-width:30em}
+.dark .lead{color:var(--muted-dark)}
+.card-title{font:500 40px/1.2 var(--display);letter-spacing:-.02em}
+
+/* furniture */
+.brandmark{position:absolute;left:134px;bottom:48px;display:flex;align-items:center;gap:14px;font:500 26px/1 var(--display);letter-spacing:-.01em}
+.brandmark svg{width:54px;height:34px}
+.pageno{position:absolute;right:134px;bottom:48px;font:500 22px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--slate)}
+
+/* horizon: one curve per slide, at the lower edge */
+.horizon{position:absolute;left:0;bottom:0;width:100%;height:420px;pointer-events:none}
+.horizon path{fill:none;stroke:url(#horizon-grad);stroke-width:2.5}
+
+/* cover */
+.cover .frame{display:flex;flex-direction:column;justify-content:center}
+.cover .sym{width:190px;height:119px;margin-bottom:56px}
+.cover .sub{margin-top:36px}
+.cover .meta{position:absolute;left:134px;top:96px;font:600 22px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted-dark)}
+
+/* agenda */
+.agenda-list{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--line)}
+.agenda-list li{display:grid;grid-template-columns:120px 1fr;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line);font:500 46px/1.2 var(--display);letter-spacing:-.02em}
+.agenda-list .n{font:600 28px/1 var(--body);color:var(--action);font-variant-numeric:tabular-nums}
+
+/* divider */
+.divider .frame{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:200px}
+.divider .num{font:500 220px/1 var(--display);letter-spacing:-.05em;color:var(--sky);margin-bottom:24px}
+.divider .title{font-size:96px;max-width:14ch}
+
+/* statement */
+.statement-slide .frame{display:flex;flex-direction:column;justify-content:center}
+.statement-slide .eyebrow{margin-bottom:40px}
+.statement-slide .statement b{font-weight:500;color:var(--action)}
+
+/* two column */
+.two .frame{display:grid;grid-template-columns:5fr 6fr;gap:96px;align-items:center}
+.two .title{margin:20px 0 32px;font-size:60px}
+.diagram{width:100%;height:auto;display:block}
+.diagram .box{fill:var(--white);stroke:var(--ink);stroke-width:2}
+.diagram .box.key{stroke:var(--action);stroke-width:3}
+.diagram .arrow{stroke:var(--control);stroke-width:2;fill:none}
+.diagram .arrowhead{fill:var(--control)}
+.diagram text{font-family:var(--body)}
+.diagram .lbl{font-weight:500;font-size:30px;fill:var(--ink)}
+.diagram .sub{font-size:24px;fill:var(--slate)}
+.diagram .cap{font-weight:600;font-size:20px;letter-spacing:.16em;fill:var(--action)}
+
+/* three points */
+.three .frame{display:flex;flex-direction:column}
+.three .title{margin:20px 0 64px;font-size:64px;max-width:24ch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;height:400px;margin-top:8px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:44px 40px}
+.card .n{font:600 22px/1 var(--body);letter-spacing:.16em;color:var(--action);margin-bottom:28px;font-variant-numeric:tabular-nums}
+.card .card-title{margin-bottom:20px}
+.card p:not(.n){font:400 28px/1.5 var(--body);color:var(--slate)}
+
+/* process */
+.process .frame{display:flex;flex-direction:column}
+.process .title{margin:20px 0 48px;font-size:60px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:130px 480px 1fr;gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line)}
+.row .n{font:500 64px/1 var(--display);color:var(--action);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.row .card-title{font-size:38px}
+.row p{font-size:28px;color:var(--slate)}
+
+/* chart */
+.chart .frame{display:grid;grid-template-columns:5fr 8fr;gap:80px;align-items:center}
+.chart .title{margin:20px 0 28px;font-size:58px}
+.chart-wrap{position:relative;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:36px 36px 28px}
+.badge{position:absolute;right:28px;top:24px;font:600 20px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--slate);border:1px solid var(--control);border-radius:8px;padding:10px 14px}
+.chart-wrap svg{display:block;width:100%;height:auto}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .axis{stroke:var(--control);stroke-width:1.5}
+.chart .series{fill:none;stroke:var(--beam);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.chart .ref{fill:none;stroke:var(--control);stroke-width:3;stroke-dasharray:10 10}
+.chart .dot{fill:var(--white);stroke:var(--beam);stroke-width:4}
+.chart-wrap text{font-family:var(--body);font-size:22px;fill:var(--slate)}
+.chart-wrap text.end{font-weight:600;fill:var(--action)}
+
+/* proof */
+.proof .frame{display:grid;grid-template-columns:6fr 7fr;gap:96px;align-items:center}
+.proof .title{margin:20px 0 32px;font-size:68px}
+.evidence{display:grid;gap:24px}
+.ev{background:var(--white);border:1px dashed var(--control);border-radius:12px;padding:32px 36px;display:grid;gap:6px}
+.ev .k{font:600 20px/1.4 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+.ev .v{font:500 48px/1.15 var(--display);letter-spacing:-.02em}
+.ev .src{font-size:24px;color:var(--slate)}
+.note{margin-top:28px;font-size:24px;color:var(--slate)}
+
+/* closing */
+.closing .frame{display:flex;flex-direction:column;justify-content:center}
+.closing .sym{width:170px;height:106px;margin-bottom:48px}
+.closing .display{font-size:96px;max-width:16ch}
+.contact{margin-top:48px;display:grid;gap:8px;font:400 32px/1.4 var(--body);color:var(--muted-dark)}
+.contact b{font-weight:500;color:#fff}
+.contact .link{color:var(--sky);text-decoration:underline;text-underline-offset:.2em}
+
+/* UI */
+.ui{position:fixed;right:20px;bottom:16px;z-index:5;display:flex;gap:10px;align-items:center;font:500 14px/1 var(--body);color:var(--muted-dark);background:rgba(2,21,41,.85);border:1px solid var(--line-dark);border-radius:8px;padding:8px 12px}
+.ui button{font:inherit;color:#fff;background:transparent;border:1px solid var(--line-dark);border-radius:8px;min-width:32px;height:32px;cursor:pointer}
+.ui button:hover{border-color:var(--sky)}
+.ui button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.ui output{font-variant-numeric:tabular-nums;min-width:48px;text-align:center}
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--beam);width:0;z-index:5}
+
+/* entrance: resting state is fully visible, the animation only enhances */
+.slide.active .frame>*:not(.horizon):not(.brandmark):not(.pageno):not(.meta){animation:rise .7s var(--ease) both}
+.slide.active .frame>*:nth-child(2){animation-delay:.08s}
+.slide.active .frame>*:nth-child(3){animation-delay:.16s}
+.slide.active .frame>*:nth-child(4){animation-delay:.24s}
+.horizon path{stroke-dasharray:1;stroke-dashoffset:0}
+.slide.active .horizon path{animation:draw 1.6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* single-slide view: file.html?slide=5 (used for screenshots) */
+html.single{scroll-snap-type:none}
+html.single .slide{display:none}
+html.single .slide.active{display:block}
+
+/* print: one slide per 1920x1080 page */
+@page{size:1920px 1080px;margin:0}
+@media print{
+  html{scroll-snap-type:none;background:none}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slide{height:1080px;width:1920px;break-after:page;page-break-after:always;display:block}
+  .frame{transform:none;position:relative;left:0;top:0;margin:0}
+  .ui,.progress{display:none}
+  *{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- shared SVG definitions (hidden) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="beamgrad" x1="12" y1="0" x2="228" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/>
+    </linearGradient>
+    <linearGradient id="beamgrad-light" x1="12" y1="0" x2="228" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#006BC7"/><stop offset=".5" stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/>
+    </linearGradient>
+    <linearGradient id="horizon-grad" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#006BC7" stop-opacity="0"/><stop offset=".35" stop-color="#0C91F6"/><stop offset=".7" stop-color="#6FC3F7"/><stop offset="1" stop-color="#6FC3F7" stop-opacity="0"/>
+    </linearGradient>
+    <symbol id="sym-reversed" viewBox="0 0 240 150">
+      <path fill="#FFFFFF" d="M120 16 174 103 151 100 120 58 89 100 66 103Z"/>
+      <path fill="url(#beamgrad)" d="M12 132Q120 62 228 132Q120 87 12 132Z"/>
+    </symbol>
+    <symbol id="sym-light" viewBox="0 0 240 150">
+      <path fill="#0B2D4F" d="M120 16 174 103 151 100 120 58 89 100 66 103Z"/>
+      <path fill="url(#beamgrad-light)" d="M12 132Q120 62 228 132Q120 87 12 132Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<main id="deck">
+
+<!-- 1 COVER -->
+<section class="slide dark cover" data-title="Cover" aria-label="Cover">
+  <div class="frame">
+    <p class="meta">[Client or event name] &middot; [Date]</p>
+    <svg class="sym" aria-hidden="true"><use href="#sym-reversed"/></svg>
+    <h1 class="display">[Deck title: one clear promise]</h1>
+    <p class="lead sub">[Subtitle: who it is for and what they decide]</p>
+    <svg class="horizon" viewBox="0 0 1920 420" aria-hidden="true"><path pathLength="1" d="M-120 460Q960 40 2040 460"/></svg>
+  </div>
+</section>
+
+<!-- 2 AGENDA -->
+<section class="slide light" data-title="Agenda" aria-label="Agenda">
+  <div class="frame">
+    <p class="eyebrow">Agenda</p>
+    <h2 class="title" style="margin-top:20px">[Three decisions we will reach today]</h2>
+    <ol class="agenda-list">
+      <li><span class="n">01</span><span>[First topic]</span></li>
+      <li><span class="n">02</span><span>[Second topic]</span></li>
+      <li><span class="n">03</span><span>[Third topic and next step]</span></li>
+    </ol>
+    <div class="brandmark"><svg aria-hidden="true"><use href="#sym-light"/></svg>Antelum</div><div class="pageno">2</div>
+  </div>
+</section>
+
+<!-- 3 SECTION DIVIDER -->
+<section class="slide dark divider" data-title="Section divider" aria-label="Section divider">
+  <div class="frame">
+    <p class="num" aria-hidden="true">01</p>
+    <h2 class="title">[Section title]</h2>
+    <p class="lead" style="margin-top:24px">[One sentence on what this section answers]</p>
+  </div>
+</section>
+
+<!-- 4 STATEMENT -->
+<section class="slide light statement-slide" data-title="Statement" aria-label="Statement">
+  <div class="frame">
+    <p class="eyebrow">[Context label]</p>
+    <h2 class="statement">[One big line that carries the slide, with <b>one accent phrase</b>]</h2>
+    <div class="brandmark"><svg aria-hidden="true"><use href="#sym-light"/></svg>Antelum</div><div class="pageno">4</div>
+  </div>
+</section>
+
+<!-- 5 TWO COLUMN: TEXT + DIAGRAM -->
+<section class="slide light two" data-title="Text and diagram" aria-label="Text and diagram">
+  <div class="frame">
+    <div>
+      <p class="eyebrow">[Label]</p>
+      <h2 class="title">[Claim in a full sentence about how the parts connect]</h2>
+      <p class="lead">[Two short lines of support. Name the one box that matters most.]</p>
+    </div>
+    <svg class="diagram" viewBox="0 0 760 640" role="img" aria-label="Diagram placeholder: three stacked boxes, source, model and decision, joined by arrows">
+      <rect class="box" x="60" y="20" width="640" height="150" rx="12"/>
+      <text class="cap" x="96" y="66">STEP 1</text>
+      <text class="lbl" x="96" y="112">[Source]</text>
+      <text class="sub" x="96" y="148">[What goes in]</text>
+      <path class="arrow" d="M380 170V240"/><path class="arrowhead" d="M368 236H392L380 258Z"/>
+      <rect class="box key" x="60" y="260" width="640" height="150" rx="12"/>
+      <text class="cap" x="96" y="306">STEP 2</text>
+      <text class="lbl" x="96" y="352">[Model or method]</text>
+      <text class="sub" x="96" y="388">[What happens here]</text>
+      <path class="arrow" d="M380 410V480"/><path class="arrowhead" d="M368 476H392L380 498Z"/>
+      <rect class="box" x="60" y="500" width="640" height="130" rx="12"/>
+      <text class="cap" x="96" y="546">STEP 3</text>
+      <text class="lbl" x="96" y="592">[Decision or output]</text>
+    </svg>
+    <div class="brandmark"><svg aria-hidden="true"><use href="#sym-light"/></svg>Antelum</div><div class="pageno">5</div>
+  </div>
+</section>
+
+<!-- 6 THREE KEY POINTS -->
+<section class="slide light three" data-title="Three key points" aria-label="Three key points">
+  <div class="frame">
+    <p class="eyebrow">[Label]</p>
+    <h2 class="title">[Takeaway sentence that the three points prove]</h2>
+    <div class="cards">
+      <article class="card"><p class="n">01</p><h3 class="card-title">[Point one]</h3><p>[One sentence of evidence or consequence.]</p></article>
+      <article class="card"><p class="n">02</p><h3 class="card-title">[Point two]</h3><p>[One sentence of evidence or consequence.]</p></article>
+      <article class="card"><p class="n">03</p><h3 class="card-title">[Point three]</h3><p>[One sentence of evidence or consequence.]</p></article>
+    </div>
+    <div class="brandmark"><svg aria-hidden="true"><use href="#sym-light"/></svg>Antelum</div><div class="pageno">6</div>
+  </div>
+</section>
+
+<!-- 7 PROCESS / TIMELINE -->
+<section class="slide light process" data-title="Process" aria-label="Process">
+  <div class="frame">
+    <p class="eyebrow">[Label]</p>
+    <h2 class="title">[Takeaway: how the work moves from first step to result]</h2>
+    <div class="rows">
+      <div class="row"><span class="n">1</span><h3 class="card-title">[Step name]</h3><p>[What happens and who owns it] &middot; [Timing]</p></div>
+      <div class="row"><span class="n">2</span><h3 class="card-title">[Step name]</h3><p>[What happens and who owns it] &middot; [Timing]</p></div>
+      <div class="row"><span class="n">3</span><h3 class="card-title">[Step name]</h3><p>[What happens and who owns it] &middot; [Timing]</p></div>
+      <div class="row"><span class="n">4</span><h3 class="card-title">[Step name]</h3><p>[What happens and who owns it] &middot; [Timing]</p></div>
+    </div>
+    <div class="brandmark"><svg aria-hidden="true"><use href="#sym-light"/></svg>Antelum</div><div class="pageno">7</div>
+  </div>
+</section>
+
+<!-- 8 DATA CHART (illustrative) -->
+<section class="slide light chart" data-title="Chart" aria-label="Chart">
+  <div class="frame">
+    <div>
+      <p class="eyebrow">[Label]</p>
+      <h2 class="title">[Takeaway: what the line shows, as a claim]</h2>
+      <p class="lead">[Source, period and how the metric is defined. Replace the sample line with real data.]</p>
+    </div>
+    <div class="chart-wrap">
+      <span class="badge">Illustrative</span>
+      <svg viewBox="0 0 900 560" role="img" aria-label="Illustrative line chart: a metric rising over time against a dashed reference line">
+        <g class="grid">
+          <line x1="90" y1="70" x2="860" y2="70"/><line x1="90" y1="170" x2="860" y2="170"/>
+          <line x1="90" y1="270" x2="860" y2="270"/><line x1="90" y1="370" x2="860" y2="370"/>
+        </g>
+        <line class="axis" x1="90" y1="470" x2="860" y2="470"/>
+        <line class="axis" x1="90" y1="40" x2="90" y2="470"/>
+        <path class="ref" d="M90 360L860 330"/>
+        <path class="series" d="M90 410C170 400 220 380 290 350S410 300 480 280S620 190 700 150S800 100 860 90"/>
+        <circle class="dot" cx="860" cy="90" r="9"/>
+        <text x="90" y="520">[Period start]</text>
+        <text x="860" y="520" text-anchor="end">[Period end]</text>
+        <text x="90" y="24">[Metric, unit]</text>
+        <text x="830" y="62" text-anchor="end" class="end">[Series label]</text>
+        <text x="850" y="318" text-anchor="end">[Reference]</text>
+      </svg>
+    </div>
+    <div class="brandmark"><svg aria-hidden="true"><use href="#sym-light"/></svg>Antelum</div><div class="pageno">8</div>
+  </div>
+</section>
+
+<!-- 9 PROOF (placeholders only, no invented clients or metrics) -->
+<section class="slide light proof" data-title="Proof" aria-label="Proof">
+  <div class="frame">
+    <div>
+      <p class="eyebrow">Proof</p>
+      <h2 class="title">[Result a reader can verify, stated as a claim]</h2>
+      <p class="lead">[Name the source for each item. Use only figures and clients you can cite.]</p>
+      <p class="note">Placeholder slide. Replace each dashed card with a real, sourced item or delete it.</p>
+    </div>
+    <div class="evidence">
+      <div class="ev"><span class="k">[Measure label]</span><span class="v">[Value]</span><span class="src">[Source, owner and date]</span></div>
+      <div class="ev"><span class="k">[Measure label]</span><span class="v">[Value]</span><span class="src">[Source, owner and date]</span></div>
+      <div class="ev"><span class="k">[Measure label]</span><span class="v">[Value]</span><span class="src">[Source, owner and date]</span></div>
+    </div>
+    <div class="brandmark"><svg aria-hidden="true"><use href="#sym-light"/></svg>Antelum</div><div class="pageno">9</div>
+  </div>
+</section>
+
+<!-- 10 CLOSING -->
+<section class="slide dark closing" data-title="Closing" aria-label="Closing and contact">
+  <div class="frame">
+    <svg class="sym" aria-hidden="true"><use href="#sym-reversed"/></svg>
+    <h2 class="display">[Closing line: the next step you ask for]</h2>
+    <div class="contact">
+      <span><b>[Contact name]</b> &middot; [Role]</span>
+      <span>[email@antelum.com]</span>
+      <span class="link">antelum.com</span>
+    </div>
+    <svg class="horizon" viewBox="0 0 1920 300" aria-hidden="true" style="height:300px"><path pathLength="1" d="M-120 340Q960 40 2040 340"/></svg>
+  </div>
+</section>
+
+</main>
+
+<nav class="ui" aria-label="Slide navigation">
+  <button id="prev" aria-label="Previous slide">&larr;</button>
+  <output id="count" aria-live="polite">1 / 10</output>
+  <button id="next" aria-label="Next slide">&rarr;</button>
+</nav>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var root=document.documentElement;
+  var count=document.getElementById('count'), bar=document.getElementById('progress');
+  var current=0;
+
+  function fit(){
+    root.style.setProperty('--s',Math.min(window.innerWidth/1920,window.innerHeight/1080));
+  }
+  function go(i,instant){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    slides[i].scrollIntoView({behavior:instant?'instant':'smooth',block:'start'});
+  }
+  function setCurrent(i){
+    current=i;
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    count.textContent=(i+1)+' / '+slides.length;
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.6)setCurrent(slides.indexOf(e.target))});
+  },{threshold:[.6]});
+  slides.forEach(function(s){io.observe(s)});
+
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();go(current+1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();go(current-1)}
+    else if(k==='Home'){e.preventDefault();go(0)}
+    else if(k==='End'){e.preventDefault();go(slides.length-1)}
+  });
+  document.getElementById('prev').onclick=function(){go(current-1)};
+  document.getElementById('next').onclick=function(){go(current+1)};
+  window.addEventListener('resize',function(){fit();go(current,true)});
+  window.addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n)go(n-1,true)});
+
+  fit();
+  var q=/[?&]slide=(\d+)/.exec(location.search);
+  if(q){root.classList.add('single');setCurrent(Math.min(parseInt(q[1],10),slides.length)-1);return}
+  var start=parseInt(location.hash.slice(1),10);
+  if(start>1)go(start-1,true);
+  setCurrent(start>1?Math.min(start,slides.length)-1:0);
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-09-15T05:51:36.251Z",
+  "updatedAt": "2026-10-02T11:34:01.616Z",
   "items": [
     {
       "category": "3D objects",
@@ -4074,6 +4074,64 @@
           "path": "assets/browser/placeholder.svg"
         }
       ]
+    },
+    {
+      "key": "antelum-title-card-v1",
+      "name": "Antelum title card",
+      "category": "Layouts",
+      "description": "Ink title card: horizon curve draws left to right, reversed symbol fades in, title and subtitle rise 8px. Knobs: title, subtitle, duration.",
+      "image": "assets/components/antelum-title-card/poster.png",
+      "html": "assets/components/antelum-title-card/index.html",
+      "element": "AntelumTitleCard",
+      "elementPath": "assets/components/antelum-title-card/element.js",
+      "config": {
+        "title": "Before the light",
+        "subtitle": "A short line that says what this is about",
+        "duration": 4,
+        "holdMotion": 0.35
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "title-card",
+        "editable",
+        "16:9",
+        "9:16"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "b303e2e3ef7abc1565ab2016f10f95eef018aff34b2c86ebc1f09c6ff955fd0a",
+      "id": "asset-muqvxpdy"
+    },
+    {
+      "key": "antelum-outro-v1",
+      "name": "Antelum outro",
+      "category": "Layouts",
+      "description": "Ink outro: symbol and Antelum text, the line Before the light in sky, url, horizon at the lower edge. Knobs: line, url, duration.",
+      "image": "assets/components/antelum-outro/poster.png",
+      "html": "assets/components/antelum-outro/index.html",
+      "element": "AntelumOutro",
+      "elementPath": "assets/components/antelum-outro/element.js",
+      "config": {
+        "line": "Before the light",
+        "url": "antelum.com",
+        "duration": 4,
+        "holdMotion": 0.35
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "outro",
+        "editable",
+        "16:9",
+        "9:16"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "ef0f3663a8d5903338891c976c780943c0665a96e7dd0445e0c169d6cc8fc6a3",
+      "id": "asset-muqvxpjk"
     }
   ]
 }

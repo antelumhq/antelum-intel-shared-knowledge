@@ -1,0 +1,10 @@
+{
+ "title": "Pinewick spring update",
+ "kicker": "sample",
+ "orientation": "landscape",
+ "created": "2026-09-29T05:19:12.439Z",
+ "built": "2026-09-29T05:19:12.440Z",
+ "spec": "samples/pinewick/spec.json",
+ "storeKey": "rubric-editor-sample-pinewick",
+ "ns": "rubric-editor-sample-pinewick"
+}

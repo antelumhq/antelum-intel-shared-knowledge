@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Antelum outro (element preview)</title>
+<!-- Preview harness. Scrub, switch aspect, edit knobs. Poster mode: index.html?bare=1&t=4&aspect=wide|portrait renders one frame at the full design size. -->
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #021529; color: #fff; font: 14px 'IBM Plex Sans', system-ui, sans-serif; }
+  .harness { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; padding: 20px; min-height: 100vh; box-sizing: border-box; }
+  .stage-wrap { display: grid; place-items: center; }
+  .stage { position: relative; width: min(100%, 960px); aspect-ratio: 16 / 9; background: #021529; overflow: hidden; outline: 1px solid #45627E; }
+  body[data-aspect="portrait"] .stage { width: min(100%, 405px); aspect-ratio: 9 / 16; }
+  .panel { display: grid; gap: 12px; align-content: start; font-size: 13px; }
+  .panel label { display: grid; gap: 4px; color: #A9C2DA; }
+  .panel input[type=text] { font: inherit; color: #fff; background: #0B2D4F; border: 1px solid #45627E; border-radius: 8px; padding: 8px 10px; }
+  .panel input[type=range] { width: 100%; accent-color: #6FC3F7; }
+  .row { display: flex; gap: 6px; }
+  button { font: inherit; color: #fff; background: transparent; border: 1px solid #45627E; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  button[aria-pressed=true] { border-color: #6FC3F7; }
+  code { color: #A9C2DA; }
+  body.bare { background: #021529; }
+  body.bare .harness { display: block; padding: 0; min-height: 0; }
+  body.bare .panel { display: none; }
+  body.bare .stage-wrap { display: block; }
+  body.bare .stage { width: 100vw; height: 100vh; aspect-ratio: auto; outline: 0; }
+</style>
+</head>
+<body data-aspect="wide">
+<script src="element.js"></script>
+<script>
+const NAME = 'AntelumOutro';
+const params = new URLSearchParams(location.search);
+const bare = params.get('bare') === '1';
+if (bare) { document.body.classList.add('bare'); document.body.dataset.aspect = params.get('aspect') === 'portrait' ? 'portrait' : 'wide'; }
+
+const stage = document.createElement('div'); stage.className = 'stage';
+const wrap = document.createElement('div'); wrap.className = 'stage-wrap'; wrap.append(stage);
+const panel = document.createElement('div'); panel.className = 'panel';
+const D = window[NAME].defaults;
+panel.innerHTML = `
+  <div class="row"><button data-aspect="wide" aria-pressed="true">16:9</button><button data-aspect="portrait" aria-pressed="false">9:16</button></div>
+  <label>Scrub t = <span id="t">0.00</span> s<input id="scrub" type="range" min="0" max="${D.duration + 1}" step="0.033" value="0"></label>
+  <div class="row"><button id="play">Play</button><button id="reset">Reset</button></div>
+  <label>line <input type="text" id="k-line" value="${D.line}"></label>
+  <label>url text <input type="text" id="k-url" value="${D.url}"></label>
+  <label>duration (s) <input id="k-duration" type="range" min="1" max="10" step="0.5" value="${D.duration}"></label>
+  <label>holdMotion <input id="k-holdMotion" type="range" min="0" max="1" step="0.05" value="${D.holdMotion}"></label>
+  <p><code>Seekable: scrub backwards and frames repeat exactly. Switch aspect: layout recomposes.</code></p>`;
+const root = document.createElement('div'); root.className = 'harness'; root.append(wrap, panel); document.body.append(root);
+
+let player, t = bare ? Number(params.get('t') || 0) : 0, playing = false, last = 0, frame = 0, cfg = {};
+const end = () => (cfg.duration || D.duration);
+const $ = s => panel.querySelector(s);
+async function mount() {
+  player?.dispose();
+  player = await window[NAME].create({ container: stage, width: stage.clientWidth, height: stage.clientHeight, aspect: document.body.dataset.aspect, config: cfg });
+  player.renderAt(t);
+}
+function show() { $('#scrub').value = t; $('#t').textContent = t.toFixed(2); player.renderAt(t); }
+function tick(now) {
+  if (!playing) return;
+  t = Math.min(end(), t + (now - last) / 1000); last = now; show();
+  if (t >= end()) { playing = false; $('#play').textContent = 'Play'; return; }
+  frame = requestAnimationFrame(tick);
+}
+$('#scrub').oninput = e => { t = Number(e.target.value); show(); };
+$('#play').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play'; if (playing) { if (t >= end()) t = 0; last = performance.now(); frame = requestAnimationFrame(tick); } else cancelAnimationFrame(frame); };
+$('#reset').onclick = () => { playing = false; cancelAnimationFrame(frame); t = 0; $('#play').textContent = 'Play'; show(); };
+panel.querySelectorAll('input[id^=k-]').forEach(i => i.oninput = () => { const k = i.id.slice(2); cfg[k] = i.type === 'range' ? Number(i.value) : i.value; player.setConfig({ [k]: cfg[k] }); if (k === 'duration') $('#scrub').max = cfg.duration + 1; show(); });
+panel.querySelectorAll('[data-aspect]').forEach(b => b.onclick = () => { document.body.dataset.aspect = b.dataset.aspect; panel.querySelectorAll('[data-aspect]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); player.resize(stage.clientWidth, stage.clientHeight); player.renderAt(t); });
+window.addEventListener('resize', () => { player?.resize(stage.clientWidth, stage.clientHeight); player?.renderAt(t); });
+mount();
+window.__ready = mount;
+</script>
+</body>
+</html>
