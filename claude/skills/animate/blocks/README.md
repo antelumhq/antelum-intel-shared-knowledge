@@ -64,7 +64,7 @@ CTA buttons appear.
 
 6s · 1920×1080 · single composition
 
-**What it is:** RoboLabs-style closing card. Animated asterisk reveal (4
+**What it is:** Closing card. Animated asterisk reveal (4
 strokes draw in), big "Join the *community*." headline with green/orange em
 emphasis, URL pill bottom, brand watermark.
 
@@ -73,7 +73,7 @@ emphasis, URL pill bottom, brand watermark.
 **Customise:**
 - Headline copy + accent word.
 - URL pill text.
-- Brand watermark (currently ROBO LABS).
+- Brand watermark (currently ANTELUM).
 - Accent colour: `#ff6b1a` orange or `#518C16` green.
 
 **Required assets:** none.

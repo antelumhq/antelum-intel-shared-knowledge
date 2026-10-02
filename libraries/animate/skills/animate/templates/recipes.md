@@ -9,7 +9,7 @@
 - 7 · Pulsing-glow ring around a logo
 - 8 · Corner notes (status / counter / brand pill)
 - 9 · D3 wireframe globe with halftone dots
-- 10 · Pixel-art agent icons (RoboLabs sidebar style)
+- 10 · Pixel-art agent icons (Antelum sidebar style)
 - 11 · Python module-generator pattern (N similar slides)
 
 # Hyperframes Recipes  -  copy-paste patterns from the kit
@@ -285,7 +285,7 @@ Glass pill chrome at canvas corners. Used as a recurring brand voice across comp
 ```
 
 ```html
-<!-- Required: ROBOLABS pill bottom-left (every composition) -->
+<!-- Required: ANTELUM pill bottom-left (every composition) -->
 <div class="deco-pill bl clip" data-start="0.3" data-duration="29.6" data-track-index="7">
   <span class="hex" style="background:#ff6b1a;"></span>
   <span><b>ROBO</b><span style="font-weight:300;color:rgba(255,255,255,0.6)">LABS</span></span>
@@ -345,7 +345,7 @@ globe "floats" on whatever is behind it. Black-keyed.
 
 ---
 
-## 10 · Pixel-art agent icons (RoboLabs sidebar style)
+## 10 · Pixel-art agent icons (Antelum sidebar style)
 
 ```js
 const AGENTS = [

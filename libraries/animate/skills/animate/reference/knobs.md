@@ -48,7 +48,7 @@ trimmed to what's actually present in the current composition.
 | Position | `x, y` per card | absolute within super-grid |
 | Size | `w, h` per card | mix sizes for visual rhythm |
 | Kind | `kind` string | chart · counter · code · stat · bars · gradient · logo (extend the registry to add new kinds) |
-| Hue | `hue` HSL angle | RoboLabs palette: 17 (orange) · 36 (amber) · 168 (teal) · 188 (cyan) · 258 (violet) · 324 (pink) |
+| Hue | `hue` HSL angle | Antelum palette: 17 (orange) · 36 (amber) · 168 (teal) · 188 (cyan) · 258 (violet) · 324 (pink) |
 | Label | `label` string | what gets shown on the card chrome |
 
 ### Per-card data (counter / stat)
@@ -65,7 +65,7 @@ trimmed to what's actually present in the current composition.
 
 | Knob | Where | Default | Notes |
 |---|---|---|---|
-| Global accent | `ACCENT` const + `--accent` | `#ff6b1a` (RoboLabs orange) | also used in chart/bar stroke + logo gradient |
+| Global accent | `ACCENT` const + `--accent` | `#ff6b1a` (Antelum orange) | also used in chart/bar stroke + logo gradient |
 | Card background | `.card` CSS gradient | `#131313 → #0a0a0a` | lighten/darken to shift contrast |
 | Border color | `.card` border CSS | `rgba(255,255,255,0.07)` | thicker = more chrome |
 | Stage background | body / stage CSS | `#050505` | pure `#000` = darker · `#0a0a0a` = lifted |
@@ -76,7 +76,7 @@ trimmed to what's actually present in the current composition.
 
 | Knob | Where | Default | Notes |
 |---|---|---|---|
-| Font family | `font-family` on each text class | system fallback | swap to Outfit / JetBrains Mono / Instrument Serif (the RoboLabs stack) for brand match |
+| Font family | `font-family` on each text class | system fallback | swap to Outfit / JetBrains Mono / Instrument Serif (the Antelum stack) for brand match |
 | Counter size | `.counter-num` font-size | 56px | scales linearly with card width |
 | Stat size | `.stat-num` font-size | 48px | |
 | Label size | `.label` font-size | 12px | uppercase, tracking 0.04em |
