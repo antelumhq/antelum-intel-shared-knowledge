@@ -22,6 +22,7 @@ The right tool for each kind of work, and what it connects to: the skill that kn
 | Need | Tool | Skill | Agent | Method |
 |---|---|---|---|---|
 | Any Antelum visual | Brand kit `DESIGN.md`, `libraries/design-systems`, `libraries/color-palettes` | [antelum-design](../../claude/skills/antelum-design/SKILL.md) | [brand-designer](../../claude/agents/brand-designer.md) | [UI/UX checklist](../ui-ux/review-checklist.md) |
+| Icons | Lucide in `libraries/icons` (Antelum set of 46, 1.5px stroke; full set of 2,122) | [antelum-design](../../claude/skills/antelum-design/SKILL.md) | [brand-designer](../../claude/agents/brand-designer.md) | none |
 | Decks | `kits/antelum-deck`, master slides | [master-slides](../../claude/skills/master-slides/SKILL.md), [slide-principles](../../claude/skills/slide-principles/SKILL.md) | [brand-designer](../../claude/agents/brand-designer.md) | none |
 | Carousels and social slides | HTML in the charter, rendered to PNG locally | (skill to come) | [brand-designer](../../claude/agents/brand-designer.md) | [way of working](way-of-working.md) |
 | Generated images | **Y5AM Studio: Codex with the ChatGPT plan** (Hugging Face free models when volume grows) | [generate](../../claude/skills/generate/SKILL.md) | [content-producer](../../claude/agents/content-producer.md) | [way of working](way-of-working.md) |

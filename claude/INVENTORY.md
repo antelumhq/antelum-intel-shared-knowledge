@@ -196,3 +196,4 @@ global `CLAUDE.md`. Every reply goes through `caveman`; every written deliverabl
 
 
 Retired skills live in `claude/skills/_retired/` (installed copies in `~/.claude/skills-retired/`): `one-on-one-prep` (no manager since Antelum).
+| `libraries/icons` (Lucide 1.50.0) | ISC | Lucide Icons and Contributors |

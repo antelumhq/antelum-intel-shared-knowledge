@@ -22,6 +22,7 @@ What Y5AM can deliver: identity applied to sites, decks, documents and social; c
 | `swiss-editorial-design`, `robo`, `surprise-me`, `tweak` | Generic |
 | `libraries/design-systems` (35 sites), `libraries/color-palettes` (75 palettes, Antelum included) | Antelum entry added |
 | `deck-images`, `generate`, `higgsfield-generate` | House |
+| `libraries/icons`: Lucide icons, Antelum set and rules | Antelum |
 | Agent `brand-designer` | Antelum |
 
 Gaps: a client brand-kit generator (turn a client's logo and colours into a `DESIGN.md` like ours); `robo` should hand off to `antelum-design` for Antelum work.

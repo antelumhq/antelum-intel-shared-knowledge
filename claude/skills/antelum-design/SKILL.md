@@ -60,4 +60,8 @@ Glows, text shadows, `backdrop-filter`, purple or lavender palettes, radial-grad
 5. Finished internal pages go to the ring folder with their sidecar JSON. Client-facing copy goes through `humanizer`.
 6. A published page that borrows from the design-systems library carries its CC BY 4.0 credit line (wording in `claude/INVENTORY.md` of the knowledge repo).
 
+## Icons
+
+Use Lucide from `libraries/icons/` in the knowledge repo: the Antelum set (`antelum/<name>.svg`, meanings in `antelum-set.json`) first, the full `lucide/` set only when the meaning is not in it. Outline, 1.5px stroke, 16/20/24 px, action blue on light, sky on dark, slate for secondary; an icon supports a label, never replaces it. Rules and search: `libraries/icons/preview.html`.
+
 ## Lessons

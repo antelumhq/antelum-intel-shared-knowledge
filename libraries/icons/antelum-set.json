@@ -1,0 +1,186 @@
+[
+  {
+    "meaning": "Practice: design",
+    "icon": "palette"
+  },
+  {
+    "meaning": "Practice: UI and UX",
+    "icon": "layout-dashboard"
+  },
+  {
+    "meaning": "Practice: web",
+    "icon": "globe"
+  },
+  {
+    "meaning": "Practice: data",
+    "icon": "database"
+  },
+  {
+    "meaning": "Practice: cloud",
+    "icon": "cloud"
+  },
+  {
+    "meaning": "Practice: architecture",
+    "icon": "blocks"
+  },
+  {
+    "meaning": "Practice: AI",
+    "icon": "cpu"
+  },
+  {
+    "meaning": "Practice: content",
+    "icon": "clapperboard"
+  },
+  {
+    "meaning": "Practice: delivery",
+    "icon": "package-check"
+  },
+  {
+    "meaning": "Next / continue",
+    "icon": "arrow-right"
+  },
+  {
+    "meaning": "Open outside",
+    "icon": "arrow-up-right"
+  },
+  {
+    "meaning": "External link",
+    "icon": "external-link"
+  },
+  {
+    "meaning": "Done / included",
+    "icon": "check"
+  },
+  {
+    "meaning": "Close / not included",
+    "icon": "x"
+  },
+  {
+    "meaning": "Add",
+    "icon": "plus"
+  },
+  {
+    "meaning": "Search",
+    "icon": "search"
+  },
+  {
+    "meaning": "Email",
+    "icon": "mail"
+  },
+  {
+    "meaning": "Phone",
+    "icon": "phone"
+  },
+  {
+    "meaning": "Calendar / booking",
+    "icon": "calendar"
+  },
+  {
+    "meaning": "Location",
+    "icon": "map-pin"
+  },
+  {
+    "meaning": "Time / duration",
+    "icon": "clock"
+  },
+  {
+    "meaning": "Download",
+    "icon": "download"
+  },
+  {
+    "meaning": "Copy",
+    "icon": "copy"
+  },
+  {
+    "meaning": "Menu",
+    "icon": "menu"
+  },
+  {
+    "meaning": "Expand",
+    "icon": "chevron-down"
+  },
+  {
+    "meaning": "Forward",
+    "icon": "chevron-right"
+  },
+  {
+    "meaning": "Information",
+    "icon": "info"
+  },
+  {
+    "meaning": "Warning",
+    "icon": "triangle-alert"
+  },
+  {
+    "meaning": "Success",
+    "icon": "circle-check"
+  },
+  {
+    "meaning": "Private / secure",
+    "icon": "lock"
+  },
+  {
+    "meaning": "Trust / compliance",
+    "icon": "shield-check"
+  },
+  {
+    "meaning": "Team",
+    "icon": "users"
+  },
+  {
+    "meaning": "Person",
+    "icon": "user"
+  },
+  {
+    "meaning": "Message",
+    "icon": "message-square"
+  },
+  {
+    "meaning": "Document",
+    "icon": "file-text"
+  },
+  {
+    "meaning": "Report / chart",
+    "icon": "chart-column"
+  },
+  {
+    "meaning": "Growth",
+    "icon": "trending-up"
+  },
+  {
+    "meaning": "Layers / platform",
+    "icon": "layers"
+  },
+  {
+    "meaning": "Workflow",
+    "icon": "workflow"
+  },
+  {
+    "meaning": "Version / branch",
+    "icon": "git-branch"
+  },
+  {
+    "meaning": "Server",
+    "icon": "server"
+  },
+  {
+    "meaning": "Code",
+    "icon": "code"
+  },
+  {
+    "meaning": "Settings",
+    "icon": "settings"
+  },
+  {
+    "meaning": "Link",
+    "icon": "link"
+  },
+  {
+    "meaning": "Price / quote",
+    "icon": "receipt"
+  },
+  {
+    "meaning": "Language",
+    "icon": "languages"
+  }
+]
