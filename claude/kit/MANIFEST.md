@@ -37,7 +37,7 @@ Renamed: `umax-check` → `source-check`; `steward-review-message` + `translator
 
 Generalised in place (company names, ids and people removed, method kept): `entity-docs`,
 `entity-tickets`, `jira-ticketing`, `announcement`, `prepare-docs-for-external-review`,
-`weekly-manager-update`, `today`, `entity-status`, `y5am-refresh`, `data-model-review`,
+`weekly-client-update`, `today`, `entity-status`, `y5am-refresh`, `data-model-review`,
 `goal-setting`, `coding-rules`, and the "House adaptations" section of every adopted
 third-party skill (`align`, `burst`, `calibrate`, `coordinate`, `devil`, `diagnosing-bugs`,
 `doc-review`, `documentation`, `domain-modeling`, `excalidraw`, `generate`, `grill-me`,

@@ -1,5 +1,5 @@
 ---
-name: weekly-manager-update
+name: weekly-client-update
 description: "Write the weekly status email to a client engagement's sponsor from the board snapshot, git log and memory. Triggers: \"weekly update\", \"update for the sponsor\", \"Wednesday email\", \"status email\"."
 ---
 

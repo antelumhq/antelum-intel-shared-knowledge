@@ -157,8 +157,7 @@ maps it, linked skills included.
 | Skill | What it does | Source |
 | --- | --- | --- |
 | `goal-setting` | Write yearly objectives, development goals and review answers using a FAST frame with SMART evidence. | claude-kit copy |
-| `one-on-one-prep` | Prepare the fortnightly 1:1 with the manager: gather progress from tracker, entity board, git and analytics, map to the year objectives,... | claude-kit copy |
-| `weekly-manager-update` | Write the weekly progress email to the manager (Wednesday to Wednesday) from tracker snapshot, git log and memory, in house format. | claude-kit copy |
+| `weekly-client-update` | Write the weekly status email to a client engagement's sponsor from the tracker, git log and memory. | house |
 
 ## Subagents (8)
 
@@ -194,3 +193,6 @@ global `CLAUDE.md`. Every reply goes through `caveman`; every written deliverabl
 | skill `e2e-medallion-architecture` | see source repo | Microsoft skills-for-fabric kit |
 | skill `jira-ticketing` (density rule) | see source repo | the caveman technique (juliusbrussee/caveman) |
 | skills `documentation`, `entity-docs` (scan-friendly reading rules) | see source repo | i-have-adhd (ayghri/i-have-adhd) |
+
+
+Retired skills live in `claude/skills/_retired/` (installed copies in `~/.claude/skills-retired/`): `one-on-one-prep` (no manager since Antelum).
