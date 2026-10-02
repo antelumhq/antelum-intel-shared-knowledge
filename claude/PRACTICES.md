@@ -135,7 +135,7 @@ Each one ends verified and committed before the next starts.
 2. Delivery: `antelum-proposal` skill from the Skander page, and remove employer-era wording from the agents. *(done)*
 3. Web: stack decision record plus a client-site starter wired to `DESIGN.md`. *(done: `kits/client-site/`)*
 4. Data: stack-neutral way of working and the small-company platform blueprint. *(done: `practices/data/`)*
-5. UI and UX: the Antelum review checklist shared by the design skills.
+5. UI and UX: the Antelum review checklist shared by the design skills. *(done: `practices/ui-ux/review-checklist.md`)*
 6. Content: Antelum title card and outro in the animate library; Antelum deck template.
 7. Cloud: client environment runbook and the first provider skill.
 8. Architecture: decision record template and diagram style.

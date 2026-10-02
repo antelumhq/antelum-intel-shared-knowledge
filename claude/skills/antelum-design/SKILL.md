@@ -54,6 +54,6 @@ Glows, text shadows, `backdrop-filter`, purple or lavender palettes, radial-grad
 1. Name the job (Antelum or client) and the page type.
 2. Pick sections from the pattern board; open a reference only for a pattern the board lacks, and read the cited class or function rather than the whole file.
 3. Build on `antelum.css` tokens (or the client's `DESIGN.md` tokens). No hex values in component CSS.
-4. Check before showing: one horizon curve, only Outfit and Plex Sans, no beam-coloured text on light, no glow or blur, reduced motion works, no horizontal scroll at 390px, every placeholder labelled.
+4. Run `C:/antelumhq/antelum-intel-shared-knowledge/practices/ui-ux/review-checklist.md`. At minimum check before showing: one horizon curve, only Outfit and Plex Sans, no beam-coloured text on light, no glow or blur, reduced motion works, no horizontal scroll at 390px, every placeholder labelled.
 5. Finished internal pages go to the ring folder with their sidecar JSON. Client-facing copy goes through `humanizer`.
 6. Credit "Patterns adapted from RoboNuggets Design Systems (CC BY 4.0)" on any page that borrows from the library.
