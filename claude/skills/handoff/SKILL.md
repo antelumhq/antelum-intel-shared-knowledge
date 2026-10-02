@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up.
+description: "Compact the current conversation into a handoff document a fresh agent can continue from: pointers plus unrecorded state. Triggers: \"/handoff\", \"write a handoff\", \"hand this over\"."
 argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---
@@ -20,4 +20,6 @@ If the user passed arguments, treat them as a description of what the next sessi
 ## House adaptations
 
 - Save to the session scratchpad directory. Redaction is mandatory (tokens, connection strings, personal data).
-- The handoff references tickets/docs by key and path — per the house rule, context travels in artifacts, so a good handoff is mostly pointers plus the not-yet-recorded state.
+- Reference tickets and docs by id and path: context travels in artifacts, so a good handoff is mostly pointers plus the not-yet-recorded state.
+
+## Lessons

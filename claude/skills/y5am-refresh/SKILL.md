@@ -29,8 +29,8 @@ skills are junctions recorded in `~/.agents/.skill-lock.json` and update with `n
 `stop-slop` is a clone at `C:/Workspaces/stop-slop`, pulled by the session-start hook.
 
 Compare `~/.claude/skills/` and `~/.claude/agents/` with `C:/antelumhq/antelum-intel-shared-knowledge/claude/INVENTORY.md`. If they
-differ, regenerate the inventory and say what was added or removed. Check the console's skill
-tree (`:5050/api/skill-tree`) shows every installed skill.
+differ, regenerate the inventory and say what was added or removed. Check the console's Skill trees
+tab shows every installed skill.
 
 Skills load at session start, so a change only takes effect next session. Say that plainly
 rather than implying it is live.
@@ -41,7 +41,9 @@ rather than implying it is live.
   with both accounts listed. A `needsSetup` answer means the Google token expired: rerun
   `node tools/google-calendar.js auth` (see `OAUTH.md`).
 - **Stats and the tracker** — Antelum does not run on Jira, so `work.stats.json` stays absent and
-  the Jira and Today widgets stay in the library. Do not invent numbers to fill them.
+  the Jira and Today widgets stay in the library. Do not invent numbers to fill them. The tracker
+  is the console's Sprint and Backlog tabs (`:5050`); its needs-you strip and badge read it live,
+  so they need no refresh.
 - **The ring** needs nothing: it is a live folder scan. Check that Antelum pages sit in
   `artifacts/work/`, fun projects in `artifacts/personal/`, and that every page whose local
   assets are missing carries a `link` to its published artifact.
@@ -82,8 +84,8 @@ This is the part that keeps the map true. Look for things that exist but are not
 Report each as: what it is, the evidence, and the one-line change that would represent it. Then
 stop and let the user pick.
 
-**Also report what disappeared.** A mount that no longer resolves, a link that 404s, a skill that
-vanished from the install target. Absence is a finding.
+**Also report what is gone.** A mount that does not resolve, a link that 404s, a skill missing
+from the install target. Absence is a finding.
 
 ## 5 · Capture the knowledge
 
@@ -125,5 +127,7 @@ refreshes can be compared.
 ## House notes
 
 - Written deliverable: full professional prose.
-- The engineer approves every structural change. This skill syncs, reads, and proposes.
+- The owner approves every structural change. This skill syncs, reads, and proposes.
 - Never invent a routine, a link or a memory to make a section look populated.
+
+## Lessons

@@ -68,8 +68,8 @@ Ordered by what the measurement usually shows, not by how easy they are to say.
    thing. This is nearly always the largest single factor. `/clear` between unrelated tasks;
    `/compact` when one task has accumulated dead ends. Look at the most expensive sessions in the
    report — if the top one ran for days, that is the finding.
-2. **Model.** Fable 5 is $10/$50 per MTok against Opus 5's $5/$25 — twice the price per token. If
-   it is a large share of spend, ask whether the work needed it.
+2. **Model.** The top model tier costs a multiple of the next per token. If it is a large share
+   of spend in the report's per-model table, ask whether the work needed it.
 3. **Burst shape**, when the 5-hour limit is the one being hit. Six agents launched together land
    in one window. Staggering them, or running them sequentially, costs nothing in total and
    everything in whether they finish.
@@ -91,3 +91,5 @@ Ordered by what the measurement usually shows, not by how easy they are to say.
   plan fits and stop — do not manufacture savings. Recommending an upgrade the numbers do not
   support is worse than saying nothing.
 - **Never present list-price dollars as money charged.**
+
+## Lessons

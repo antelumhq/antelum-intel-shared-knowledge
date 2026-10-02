@@ -63,69 +63,7 @@ For each finding, identify WHERE the fix belongs:
 
 ### Step 3: Present Suggestions
 
-**Output format — use this exact structure (Markdown, not plain text):**
-
-Open with a bolded header: **Session calibration — N suggestions:**
-
-Then for each suggestion, use this template:
-
-```
-**[number]. [TARGET CATEGORY]: [filename] — [bolded short summary of the change]**
-[One full sentence explaining the specific change to make.]
-*Why:* [Brief reason — the pattern that triggered this.]
-```
-
-Example output:
-
-```
-**Session calibration — 3 suggestions:**
-
-**1. SKILL: title-writing — Add upfront signal on thumbnail generations**
-State which style you're pulling from at the top of every thumbnail gen response.
-*Why:* I freelanced thumb gens without naming the style. You caught me with "what skill did u use?"
-
-**2. MEMORY — Save "Interactive Review HTML pattern"**
-Add a reference note documenting the comments-textarea + tri-state checkbox + clipboard export pattern.
-*Why:* Pattern emerged twice this session and worked both times. Worth lifting from one-off to reusable.
-
-**3. CLAUDE.md — Add a rule under Red Lines**
-Append a one-line rule about not suggesting handoffs to other agents.
-*Why:* You corrected me when I suggested handing work off.
-```
-
-**Format rules:**
-- Each suggestion's summary line (after the target) must be **bolded** — that's the scannable headline
-- Use horizontal rule `---` after the last suggestion, then the "Which to apply?" prompt
-- Close with: `Which to apply? \`all\` / \`do 1, 3\` / \`skip 2\` etc.`
-
-**Language rule (MANDATORY — default for every calibrate output):**
-
-Write every suggestion in **plain 3rd-grade English**. Short sentences. Simple words. One idea per sentence. Talk like a normal person, not a tech essay.
-
-- ✅ "The skill says use Tool X. That is wrong. Change it to Tool Y."
-- ❌ "Update Step 7 to point to Tool Y as the canonical provider, replacing the deprecated Tool X reference."
-
-- ✅ "User asked for this today. They want to type and delete freely. Worth saving so the next session does it from the start."
-- ❌ "Encode this preference as a reference memory so future sessions inherit the editable-textarea behavior by default."
-
-This rule applies to the `[bolded short summary]`, the `[one full sentence]` explanation, AND the `*Why:*` line. No jargon. No "encode", "canonical", "deprecated", "leverage", "surface", "propagate". Use "save", "right", "old", "use", "show", "spread" instead. If a 3rd-grader couldn't read the suggestion out loud and roughly get it, rewrite it.
-
-**Why this rule exists:** Calibrate is a fast-scan tool — the user reads the list, picks `do 1, 3`, moves on. Dense tech-writing forces them to translate before they can decide. Plain English makes the call instant.
-
-Rules for suggestions:
-- **Max 7 suggestions.** If you find more, prioritize by impact (repeated corrections > one-offs).
-- **Be specific.** Not "improve writing quality" but "add rule: no sentences over 20 words in posts."
-- **Only suggest changes the data supports.** Don't pad with generic improvements.
-- **If nothing meaningful to update, say so.** "Clean session — nothing to calibrate" is a valid output.
-- **Project context capture (auto-included).** If the session has a project attached via `coordinate` or `onboard` — i.e. you've read or written to a `context.md` or `session-log.md` this session — automatically include a final suggestion:
-  ```
-  N. PROJECT: {ID} — Append a session-log entry to {project-folder}/session-log.md
-  capturing the important bits of this session (key decisions, files created/edited,
-  open questions, what's next).
-  Brief why: Project has coordination structure; this session's work should land in
-  the project log so the next session picks up cleanly.
-  ```
-  This applies whether the project was loaded via `/onboard` at session start, or `coordinate` was invoked mid-session, or any session-log/context edits happened. If multiple projects were touched, suggest one entry per project. Skip only if no project files were read or written this session.
+Write a numbered list, one suggestion per `[TARGET CATEGORY]: [file] - [bolded summary]`, a one-sentence change and a `*Why:*` line, in plain 3rd-grade English, at most 7 items. Close with `Which to apply? all / do 1, 3 / skip 2`. The exact template, an example, the language rule and the suggestion rules (including the auto project-log item) are in [references/format.md](references/format.md): read it first.
 
 ### Step 4: Apply
 
@@ -134,7 +72,7 @@ Wait for the user to respond with which numbers to apply (e.g. "do 1 and 3", "al
 Then:
 1. Make the changes to the target files
 2. Confirm each change with the file path and a one-line summary
-3. If updating a skill, re-read it after editing to verify it's coherent
+3. If updating a skill, follow `skill-writer`
 4. If updating memory, follow your memory system rules (write file + update index)
 
 ### Step 5: Done
@@ -148,21 +86,12 @@ No follow-up needed. Changes are live for the next time the skill/rule is invoke
 - Temporary fixes for one-off situations
 - Changes to other agents' files unless this agent has write access
 
----
+## Writing to memory and skills
 
-## House adaptations
+This skill writes to memory and to `CLAUDE.md`, so the house standards govern what it produces:
 
-This one writes to memory and to `CLAUDE.md`, so the house memory standard governs what it
-produces:
+- **Memory**: one file per fact in `~/.claude/projects/<project>/memory/`, with frontmatter, a one-line description, and for `feedback` and `project` types a **Why:** and a **How to apply:** line. Update `MEMORY.md` in the same turn: a memory with no index line is invisible. Record the rejected option beside a decision. Delete memories that turn out to be wrong.
+- **Skills**: a skill change follows `skill-writer`: a Lessons line, the `Updated:` bump, and the copy into the knowledge repo.
+- The suggestions are proposals: the owner picks which apply.
 
-- **One file per fact** in `~/.claude/projects/<project>/memory/`, with frontmatter, a one-line
-  description, and for `feedback` and `project` types a **Why:** and a **How to apply:** line.
-  Update `MEMORY.md` in the same turn - a memory with no index line is invisible.
-- **Record the rejected option** alongside a decision. Six months on, that is the part nobody can
-  reconstruct.
-- **Delete memories that turn out to be wrong** rather than letting them pile up.
-- A change to a skill must also be recorded in the skills-management page in the agentic
-  way-of-working repo: source, what was adapted, why.
-
-Its plain-English rule for the suggestion list is right and stays. The suggestions themselves are
-proposals - the engineer picks which apply, as always.
+## Lessons

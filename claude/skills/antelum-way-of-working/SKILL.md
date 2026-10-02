@@ -16,6 +16,9 @@ The method is `practices/delivery/way-of-working.md` in `C:/antelumhq/antelum-in
 - The `sprint-backlog` skill has the full field list. Work is grouped Project, Epic, Ticket: the project is the repository or engagement, the epic is the outcome (3 to 12 tickets), the ticket is the story. The work type is its own field, `theme`, shown as **Type** (Design, Web, Data, AI, Content, Cloud, Delivery, UI/UX). Ids carry the Type's letter. Epics are listed in `console/tracker/config.json` under `epics`.
 - Set all three on every ticket: `project`, `epic` (an outcome, never a practice or a project name) and `theme` (the Type).
 - Show the owner the ticket list before creating more than two tickets.
+- **The tracker refuses what is not written.** A move into Ready, In Progress, Review or Done, and a ticket created in one of them, returns 422 with the list of what is missing, until the context, the spec (problem, solution, MVP, out of scope), three to seven acceptance criteria with text, a design note or a design marked not needed, a size and a due date are all written. Fix the missing fields; never work around the refusal.
+- **Delete archives.** Delete only when the owner asks. A deleted ticket is archived, not lost: hidden from Sprint and Backlog, shown under the Archived filter, and restorable.
+- **Needs you.** The console's needs-you strip and its badge list the tickets in Spec or Review, the tickets due within three days or late, and the routines due within 24 hours. A ticket that waits on the owner should be in Spec or Review with a due date, so it shows there.
 
 ## Moving a ticket
 
@@ -37,7 +40,7 @@ Small tickets still pass every stage; a stage can be one line ("Spec: fix the ty
 ## The month
 
 - **Plan** (first working day): list the Backlog by project, epic and due date, propose the month's tickets and a one-line goal, and let the owner choose. Set `sprint` to the month label, for example `2026-10`.
-- **Weekly look** (Friday): report only what is late, blocked, or waiting in Review, with ticket ids.
+- **Weekly look** (Friday): report only what is late, blocked, or waiting in Spec or Review, with ticket ids.
 - **Month review** (last working day): done versus planned, carry-overs with reasons, one or two changes for next month. Publish to the ring as `antelum-month-<yyyy-mm>` and carry unfinished tickets forward with a note.
 
 ## Increments

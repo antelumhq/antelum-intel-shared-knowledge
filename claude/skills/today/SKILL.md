@@ -1,80 +1,49 @@
 ---
 name: today
-description: "Work out what to do today from the live tracker board (continue, pick up, stuck, finished-but-open) and refresh the TODAY widget. Triggers: \"what should I do today\", \"what is in flight\", \"what is blocked\", \"today\", \"refresh today\"."
+description: "Work out what to do today from the live board (continue, pick up, stuck, blocked, finished-but-open) and refresh the TODAY widget. Triggers: \"what should I do today\", \"what is in flight\", \"what is blocked\", \"today\", \"refresh today\"."
 ---
 
 Updated: 2026-10-02
 
 # Today
 
-Answers the question the board is opened with, in the order the answers are cheapest to act on.
+Answers the question the board is opened with, in the order the answers are cheapest to act on. Two sources feed it: the Antelum tracker (default) and, only where the owner has set it up, a Jira project.
 
-Run `node tools/today.js` from `C:/antelumhq/y5am-os`. It walks the issue graph, writes
-`snapshots/today.json`, and prints a summary. The board's TODAY widget reads that snapshot —
-nothing polls, so the widget is only as current as the last run or the last press of RE-EVALUATE.
+## The order, and why
 
-## What it works out, and why in this order
+1. **Continue**: everything already In progress, freshest first. Half-done work is the cheapest work in the day because the context is still loaded.
+2. **Waiting on the owner**: tickets in Spec (to approve) and Review (to close). The owner holds both gates, so these block everyone else.
+3. **Pick up**: unstarted work whose parent is already moving, because the thinking is done.
+4. **Stuck**: In progress and untouched for seven days or more. Nothing marks it, so it is the most useful list. Finish it or move it back so the board stops lying.
+5. **Blocked**: a ticket with a note saying what it waits for and from whom. Someone else's move.
+6. **Close these**: parents whose children are all finished but which are still open.
 
-1. **Continue** — everything already In progress, freshest first. Half-done work is the cheapest
-   work in the day because the context is still loaded.
-2. **Pick up** — unstarted subtasks whose *story* is already moving. Every other unstarted subtask
-   is equally valid work and cheaper to ignore; these are the ones where the thinking is done.
-3. **Stuck** — In progress and untouched for seven days or more. Not blocked in the tracker's sense, and
-   the more useful of the two, because nothing anywhere marks it.
-4. **Blocked** — Waiting for third party, On hold (or the tracker's equivalents). Someone else's move.
-5. **Close these** — stories whose subtasks are all finished but which are still open. A minute
-   each, and they are what makes the board lie about where things stand.
+The headline picks one thing, in that same order. A widget that lists categories and recommends nothing has moved the decision rather than made it.
 
-The headline picks one thing, in that same order of cost. A widget that lists five categories and
-recommends nothing has moved the decision rather than made it.
+## Antelum tracker (default)
 
-## Scope
+Read `GET http://localhost:5050/api/sprint/tasks` with the header `x-rubric-token` from `C:/antelumhq/y5am-os/console/.rubric-token` (never print it). Group by `status` and `updated`; group by `epic` when the owner asks what an outcome still needs. The console's needs-you strip (header of every tab) and its badge already list tickets in Spec or Review, tickets due within three days or late, and routines due within 24 hours. Take those as given and add the Continue, Stuck and Close lists.
 
-The platform epics named in the project's notes (for example the data model, the foundation build and platform control epics) and issues assigned to the user. `parentEpic` rather than `Epic Link`,
-because only `parentEpic` reaches subtasks.
+If the console is down, say so and wait; do not start it.
 
-Note that `parentEpic in (...)` also returns the epics themselves. They are groupings, never rows;
-filter them out or they arrive as stories inside their own group.
+## Jira source (only when configured)
 
-## When it runs
-
-Only twice: when the board starts, and when asked. Working it out is two tracker queries over the
-whole issue graph, which is far too much for a widget poll answering a question that changes when
-*you* move a ticket. The RE-EVALUATE button on the widget posts to `/api/today/refresh`; this skill
-does the same thing from the deck.
+`node tools/today.js` from `C:/antelumhq/y5am-os` walks the Jira issue graph, writes `snapshots/today.json` and prints a summary. It needs `JIRA_URL`, `JIRA_USERNAME` and `JIRA_API_TOKEN` in the environment, set by the owner; without them it answers `needsSetup`. `JIRA_EPICS` (comma-separated epic keys) narrows the scope. Epics are groupings, never rows: filter them out of the story list. The board's TODAY widget reads the snapshot, so it is only as current as the last run or the last press of RE-EVALUATE (`POST /api/today/refresh`).
 
 ## Adding judgement
 
-The deterministic answer is the floor, not the ceiling. When run as a skill rather than as a
-script, also consider what the graph cannot see:
+The deterministic answer is the floor. Also consider what the lists cannot see:
 
-- **Today's calendar.** Four hours of meetings changes which item is realistic. `/api/calendar`
-  has it.
-- **The mail that needs an answer.** `node C:/antelumhq/y5am-os/tools/mail-triage.js` prints the inbox and
-  the rubric it should be judged against. **You do the ranking** — the tool fetches and formats,
-  it does not decide. Read `snapshots/mail-triage.json` first; re-fetch only if it is missing or
-  hours old.
+- **Today's calendar.** Four hours of meetings changes which item is realistic. `GET :50000/api/calendar` has it.
+- **Mail that needs an answer.** Read `GET :50000/api/mail-triage` (the hourly mail-sync task writes `snapshots/mail-triage.json`). Nearly every message is machine-delivered, but only some are machine-written: a build result or an "assigned to you" notice needs nothing, while "replied to a comment" or "mentioned you" is a colleague's words in a machine envelope and ranks on what they said. Anything ranked `now` outranks a ticket.
+- **What is blocking a person**, not a ticket: a review someone owes, an answer waited on.
+- **Stalled or abandoned.** The two need opposite actions: finish it, or move it back.
 
-  The whole judgement is one distinction: nearly every message is machine-*delivered*, but only
-  some are machine-*written*. A build result or an "assigned <KEY> to you" is a machine event
-  and needs nothing — the board already shows that work. A "replied to a comment" or "mentioned
-  you" is a colleague's words in a machine envelope, and ranks on what they actually said.
+Say which of these changed the recommendation. If none did, say the deterministic answer stands.
 
-  Record what you decided so the board widget has it:
-  `node tools/mail-triage.js rank < verdicts.json`, where the file is
-  `{"messages":[{"n":0,"band":"now","why":"..."}]}`.
+## Rules
 
-  Anything ranked `now` outranks a ticket — a colleague blocked on an answer costs the team more
-  than a subtask costs you. Say which message, and what it asks.
-- **What is actually blocking a person**, not a ticket — a review someone owes, an answer waited on.
-- **Whether the stalled item is stalled or abandoned.** Seven days In progress usually means one of
-  two things and they need opposite actions: finish it, or move it back and stop it lying.
+- This skill reads. It never moves a ticket as a side effect of reporting on it.
+- If a source is unreachable, say so and leave the last snapshot alone: a stale answer with a timestamp beats an empty widget.
 
-Say which of these changed the recommendation. If none did, say the deterministic answer stands
-rather than restating it in different words.
-
-## House rules
-
-- Never move a ticket as a side effect of reporting on it. This reads; the Active board writes.
-- If the tracker is unreachable, say so and leave the last snapshot alone — a stale answer with a
-  timestamp is more useful than an empty widget.
+## Lessons

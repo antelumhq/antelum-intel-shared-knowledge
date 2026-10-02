@@ -19,19 +19,19 @@ Companion to the `coordinate` skill. Where `coordinate` creates and tracks the p
 
 ## Setup
 
-Same root workspace as `coordinate` — projects live at `{WORKSPACE}/{ID}-{short-desc}/`. Replace `{WORKSPACE}` mentally with your actual root path.
+Same root workspace as `coordinate` — projects live at `{WORKSPACE}/{ID}-{short-desc}/`. Use the root path set in `coordinate`.
 
 ## Step 1 — Find the project
 
 **Resolution order:**
 
-1. If the user gave an ID (matches `^[A-Z]-\d{4}$` or whatever convention you use), Glob `{WORKSPACE}/{ID}-*/**` and take the parent folder.
+1. If the user gave an ID (for example `Y-0005`, or the `coordinate` convention), Glob `{WORKSPACE}/{ID}-*/**` and take the parent folder.
 2. Otherwise, list directories in `{WORKSPACE}` and match by keyword (case-insensitive) against folder names.
    - **Use shell, not Glob, to list folders.** Glob returns *files*, so `*keyword*` only matches files whose names contain the keyword — it misses folders whose names contain it but whose files don't. The bare `*` Glob also truncates on busy folders and silently drops folders.
    - Command: `ls -d {WORKSPACE}/*/ 2>/dev/null` (or PowerShell `Get-ChildItem -Directory`). Then filter folder names client-side for each keyword from the user's request.
    - Match logic: split the phrase into significant words (drop stopwords like "project", "on", "the"), require at least one to appear in the folder name. Score by number of matching words.
 3. If multiple folders match, list the top candidates with their match scores and ask which.
-4. If you have a task list elsewhere, look up the name there to find the ID, then re-check Step 1. If still nothing, say so and offer to invoke coordinate to create the project.
+4. Look the name up in the tracker to find the id, then re-check Step 1. If still nothing, say so and offer to invoke coordinate to create the project.
 
 **Sanity check before saying "not found":** if your search returned zero hits but the topic feels like it should exist, re-list the directory directly and eyeball it. A truncated Glob result is a silent failure mode — don't trust an empty result without verifying the dir was actually fully enumerated.
 
@@ -80,18 +80,11 @@ Once intent is clear, proceed. If the project has full `coordinate` structure, a
 - Never start the work in the same message as the brief. Brief → questions → wait.
 - If the project folder doesn't exist, don't silently create it — surface it and offer `coordinate`.
 
----
+## Where it applies
 
-## House adaptations
+- **Personal projects**: the project workspace described by `coordinate`, with `context.md` and `session-log.md`.
+- **Antelum work**: the tracker holds the state. Read the ticket (`GET :5050/api/sprint/tasks`, header `x-rubric-token`), its notes, the project's `AGENTS.md` and the practice page. A `context.md` in another tree would be a second copy of the truth.
 
-The project-workspace half of `coordinate`, and it inherits the same boundary: **personal projects
-only.** Picking up team work means reading the Jira story, the entity pages and the project memory
-index, not a `context.md` in some other tree.
+What carries everywhere: **brief, then ask, then wait.** Never start the work in the same message as the brief. And verify a directory was fully listed before reporting that something does not exist.
 
-What does transfer, and is worth using everywhere: **brief, then ask, then wait.** Never start the
-work in the same message as the brief. That is the house operating model stated in different words
-- the agent writes, the human decides what gets written.
-
-Its warning about trusting an empty search result is a real gotcha and applies well beyond this
-skill. Verify the directory was actually enumerated before reporting that something does not
-exist.
+## Lessons

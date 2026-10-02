@@ -18,7 +18,7 @@ When the user types `/quick [anything]` or `quick [anything]`.
 
 ## Mode 1 - ADHD default (no number) (DEFAULT)
 
-Principles from github.com/ayghri/i-have-adhd. Answer like this:
+Answer like this:
 
 1. **Lead with the answer or next action.** First line = the thing to do or know.
 2. **Number multi-step tasks.** One bounded action per line.
@@ -61,17 +61,10 @@ Output:
 4. **Cut one meeting** - Pick the weakest weekly meeting and skip it.
 5. **End early** - Stop work 10 minutes sooner and write tomorrow's list.
 
----
+## Relation to `caveman`
 
-## House adaptations
+This is chat compression and sits beside `caveman`, the default for replies. Use `caveman` for a normal working reply and `/quick` when the answer is a lookup or a short list and the numbered shape helps.
 
-This is chat compression, and it sits beside `caveman`, which is the house default for replies.
-Use whichever fits: `caveman` for a normal working reply, `/quick` when the answer is a lookup or
-a short list and the numbered ADHD shape helps.
+Deliverables are exempt: tickets, pages, commit messages, PR descriptions, code, code comments and any file written to disk stay in full professional prose. `/quick` never shapes a written deliverable. Its "confirm before destructive actions" override is the house rule too: the agent writes, the owner runs.
 
-The house line holds in both: **deliverables are exempt.** Jira tickets, Confluence pages, commit
-messages, PR descriptions, code, code comments and any file written to disk stay in full
-professional prose. `/quick` never shapes a written deliverable.
-
-Its "confirm before destructive actions" override is the house rule too - the agent writes, the
-engineer runs.
+## Lessons

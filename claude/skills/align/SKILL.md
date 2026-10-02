@@ -104,18 +104,12 @@ Aligning on blog post about agent skills.
 
 User answers, you restate in 1-2 lines, then draft.
 
----
-
-## House adaptations
+## Related skills
 
 A light, single-round clarifier. It does not replace the delivery loop.
 
-`bmad-loop` wins for substantial work - anything needing a plan before code, spanning more than
-three files or two systems, or touching an entity. Its Clarify phase exists precisely so ground
-truth gets verified rather than assumed, and `/align` asking five questions is not the same thing.
+- `bmad-loop` for substantial work: anything needing a plan before code, spanning more than three files or two systems. Its Clarify phase verifies ground truth instead of assuming it.
+- `grill-me` or `grilling` when the plan itself needs stress-testing rather than clarifying.
+- `/align` when the task is small and direction needs locking in one round.
 
-Use `/align` when the task is small and you just want direction locked in one round. Use
-`bmad-loop` when the work is real. Use `grill-me` or `grilling` when the plan itself needs
-stress-testing rather than clarifying.
-
-Its rule that the skill never fires on its own initiative is the right one - keep it.
+## Lessons

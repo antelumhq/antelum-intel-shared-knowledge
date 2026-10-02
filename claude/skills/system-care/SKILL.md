@@ -11,7 +11,7 @@ Zero-token maintenance: a plain PowerShell script on Windows Task Scheduler, not
 
 ## The pieces
 
-- Script: `system-care.ps1` (in this skill folder - move it wherever you keep utility scripts)
+- Script: `system-care.ps1` (in this skill folder)
 - Schedule: Task Scheduler task **"System Care"**, daily **7:00am**, current user
 - Log: `log.md` next to the script (one dated entry per run)
 
@@ -79,27 +79,18 @@ Audit reports and recommends. It deletes or kills only after the user picks.
 
 Change behavior by editing `system-care.ps1` directly - the scheduled task just points at the file, no re-registration needed. Keep the safety rails: kill by evidence (command-line flags, orphan status), never by process name alone, and never orphaned node (process managers daemonize, so their processes look orphaned by design).
 
----
-
-## House adaptations
-
-Installed as `system-care`, not `clean-up`. The house already has a `cleanup` skill and two
-names one hyphen apart would be a coin toss every time. The upstream `name:` field is the only
-line changed.
-
-The two are a pair, and they do different jobs:
+## Pair with `cleanup`
 
 | Skill | What it is | When |
 | --- | --- | --- |
 | `system-care` (this one) | A plain PowerShell script on Task Scheduler. Zero tokens. Kills headless browsers, webdriver leftovers, orphaned runtimes, clears temp older than 7 days, logs a health report. | Daily, unattended. |
 | `cleanup` | An agent pass over workspace debris: scratchpads, one-off scripts, dumps, orphaned virtualenvs, `__pycache__`. Reports first, deletes only what is named. | When the disk or a workspace has drifted. |
 
-Run `system-care` for machine hygiene and `cleanup` for judgement. Findings from `cleanup` that
-recur should become rules inside `system-care.ps1`, which is exactly what upstream's audit mode
-already says.
+Run `system-care` for machine hygiene and `cleanup` for judgement. Findings from `cleanup` that recur become rules inside `system-care.ps1`.
 
-House rules that override on any overlap:
-- Never kill or delete inside a git working tree, `~/.claude/projects/*/memory/`, `~/.claude/skills/`,
-  session transcripts, a OneDrive-synced work folder, or `C:/antelumhq/y5am-os/artifacts/`.
-- The engineer runs the final check. Report what was killed and freed; do not silently widen the
-  kill rules.
+## Rules
+
+- Never kill or delete inside a git working tree, `~/.claude/projects/*/memory/`, `~/.claude/skills/`, session transcripts, a OneDrive-synced work folder, or `C:/antelumhq/y5am-os/artifacts/`.
+- The owner runs the final check. Report what was killed and freed; widen the kill rules only with the owner's go.
+
+## Lessons

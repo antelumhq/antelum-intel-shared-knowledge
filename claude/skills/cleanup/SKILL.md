@@ -113,3 +113,5 @@ Sizes in MB or GB, never bytes. Sort every table biggest first.
 - A locked file is normal, not an error worth escalating. Skip it and note it.
 - Never use a wildcard delete at a root. Enumerate, then delete the enumerated paths.
 - Keep the report in plain professional prose. It is a written deliverable.
+
+## Lessons

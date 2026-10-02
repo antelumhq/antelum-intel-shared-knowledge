@@ -1,6 +1,6 @@
 ---
 name: "consolidate-memory"
-description: "Reflective pass over your memory files — merge duplicates, fix stale facts, prune the index."
+description: "Reflective pass over the memory files: merge duplicates, fix stale facts, prune the index. Triggers: \"consolidate memory\", \"clean up memory\", \"tidy the memory index\"."
 ---
 
 Updated: 2026-10-02
@@ -35,3 +35,5 @@ Update `MEMORY.md` so it stays under 200 lines and ~25KB. One line per entry, un
 - Add anything newly important
 
 Finish with a short summary: how many files you touched and what changed.
+
+## Lessons
