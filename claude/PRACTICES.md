@@ -19,13 +19,14 @@ What Y5AM can deliver: identity applied to sites, decks, documents and social; c
 | --- | --- |
 | Brand kit, `DESIGN.md`, pattern board (`antelum-website/antelum-graphic-identity-kit/`) | Antelum |
 | `antelum-design` | Antelum |
-| `swiss-editorial-design`, `robo`, `surprise-me`, `tweak` | Generic |
+| `swiss-editorial-design`, `surprise-me`, `tweak` | Generic |
+| `antelum-infographic` | Antelum |
 | `libraries/design-systems` (35 sites), `libraries/color-palettes` (75 palettes, Antelum included) | Antelum entry added |
 | `deck-images`, `generate`, `higgsfield-generate` | House |
 | `libraries/icons`: Lucide icons, Antelum set and rules | Antelum |
 | Agent `brand-designer` | Antelum |
 
-Gaps: a client brand-kit generator (turn a client's logo and colours into a `DESIGN.md` like ours); `robo` should hand off to `antelum-design` for Antelum work.
+Gaps: a client brand-kit generator (turn a client's logo and colours into a `DESIGN.md` like ours).
 
 ## 2. UI and UX
 

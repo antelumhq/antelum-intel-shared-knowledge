@@ -12,9 +12,9 @@ The personal board of Y5AM OS (`localhost:50000?mode=personal`) has its own arti
 
 ## Skills for this side
 
-`robo` is the visual house style here — dot-matrix halftone, its own brand book, a component
-gallery, and a router pointing at the right reference per job. It is **personal only**;
-the brand skill of the client or company the deliverable is for owns anything that company's audience sees.
+`antelum-infographic` is the visual style for static infographics and dot-matrix numerals,
+in the Antelum charter, with a router pointing at the right reference per job. The brand skill
+of the client or company the deliverable is for owns anything that company's audience sees.
 
 Also personal by rule: `surprise-me` (it overrides house style on purpose), `coordinate` and
 `onboard` (project workspaces — team work is coordinated in Jira, not in a `context.md`), and

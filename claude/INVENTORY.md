@@ -53,7 +53,7 @@ maps it, linked skills included.
 | `nextjs-on-cloudflare` | Build, migrate, and deploy Next.js apps on Cloudflare Workers with vinext. | `npx skills` ← cloudflare/skills |
 | `product-launch-video` | Turn a product or marketing URL, script or brief into a launch/promo video: SaaS promos, feature reveals, demos, site tours. | claude-kit copy |
 | `react-three-fiber` | Build declarative 3D scenes with React Three Fiber (R3F) - a React renderer for Three.js. | `npx skills` ← freshtechbro/claudedesignskills |
-| `robo` | ROBO design style: static infographic visuals, dot-matrix art, Outfit + Doto type, white/black/orange palette. | claude-kit copy |
+| `antelum-infographic` | Static infographics, dot-matrix numerals and textures, slides, course pages, app shells and cards in the Antelum charter. | house, Antelum; adapted from a CC BY 4.0 kit, changes made |
 | `sanity-best-practices` | Sanity development best practices for schema design, GROQ queries, TypeGen, Visual Editing, images, Portable Text, Studio structure, loca... | `npx skills` ← sanity-io/agent-toolkit |
 | `seo-audit` | When the user wants to audit, review, or diagnose SEO issues on their site. | `npx skills` ← coreyhaines31/marketingskills |
 | `slide-principles` | Apply 15 research-backed principles (message, attention, memory, cognitive load, data storytelling) when building or critiquing slides an... | claude-kit copy |
@@ -189,6 +189,7 @@ global `CLAUDE.md`. Every reply goes through `caveman`; every written deliverabl
 | `libraries/image-cloud` | CC BY 4.0 | RoboNuggets |
 | skill `html` (four levels and practices) | see its LICENSE | Thariq Shihipar, Anthropic ("The Unreasonable Effectiveness of HTML") |
 | skills `tweak`, `generate`, `surprise-me`, `vercel` | see each LICENSE | RoboNuggets |
+| skill `antelum-infographic` (patterns, rewritten to the Antelum charter) | CC BY 4.0, `LICENSE` in the skill | RoboNuggets |
 | skill `bmad-loop` (the loop and its principles) | see source repo | BMAD, Breakthrough Method for Agile AI Driven Development (bmad-code-org/bmad-method) |
 | skill `e2e-medallion-architecture` | see source repo | Microsoft skills-for-fabric kit |
 | skill `jira-ticketing` (density rule) | see source repo | the caveman technique (juliusbrussee/caveman) |

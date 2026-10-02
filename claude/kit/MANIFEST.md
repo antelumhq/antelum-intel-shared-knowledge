@@ -42,7 +42,7 @@ Generalised in place (company names, ids and people removed, method kept): `enti
 third-party skill (`align`, `burst`, `calibrate`, `coordinate`, `devil`, `diagnosing-bugs`,
 `doc-review`, `documentation`, `domain-modeling`, `excalidraw`, `generate`, `grill-me`,
 `grill-with-docs`, `grilling`, `handoff`, `html`, `master-slides`, `onboard`, `quick`,
-`research`, `robo`, `search-connectors`, `skill-audit`, `slide-principles`, `surprise-me`,
+`research`, `search-connectors`, `skill-audit`, `slide-principles`, `surprise-me`,
 `system-care`, `to-questionnaire`, `tweak`, `vercel`, `wait-what`, `writing-for-agents`).
 
 Not copied: `prepare-docs-for-external-review/scripts/` (2.8 MB of employer Confluence dumps
