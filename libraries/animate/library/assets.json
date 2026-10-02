@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-02T18:28:40.138Z",
+  "updatedAt": "2026-10-02T18:56:43.781Z",
   "items": [
     {
       "category": "3D objects",
@@ -4501,6 +4501,268 @@
       "links": [],
       "sha256": "8d677042511e655a775feef2e35af062c5bc158594d873722586b950598d4706",
       "id": "asset-muraqxxm"
+    },
+    {
+      "key": "antelum-inspired-macleod",
+      "name": "Inspired by Kevin MacLeod, 4:46, 120 BPM",
+      "category": "Music",
+      "description": "Upbeat, bright corporate track: four-on-the-floor kick, guitar and synths, C major, 120.00 BPM (beat grid at 0.026 + 0.5 k s, downbeats every 2 s, final hit at 272.03 s). CC BY 4.0, verified on https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600022. Credit exactly: \"Inspired\" Kevin MacLeod (incompetech.com) / Licensed under Creative Commons: By Attribution 4.0 License / http://creativecommons.org/licenses/by/4.0/ (add Edited for this film when cut). Used in intro v5 (track 204 to 236 s and 268 to 276.5 s).",
+      "audio": "assets/components/antelum-inspired-macleod/kevin-macleod-inspired.mp3",
+      "tags": [
+        "antelum",
+        "music",
+        "upbeat",
+        "corporate",
+        "120bpm",
+        "cc-by",
+        "credit-required",
+        "kevin-macleod"
+      ],
+      "shareable": true,
+      "status": "Reusable with credit",
+      "links": [],
+      "sha256": "40b1af74145cedac77814d060155ad4658e04efa14d1b649decedc98fbb25f69",
+      "id": "asset-murbqz9w"
+    },
+    {
+      "key": "antelum-sfx-v5-tick",
+      "name": "Antelum SFX v5: UI tick (C major pentatonic, 6 pitches)",
+      "category": "Sound effects",
+      "description": "Soft UI tick for a tile, card, chip or row appearing; tick-0 to tick-5 climb C6 D6 E6 G6 A6 C7 for staggered items. Synthesised locally (original, no licence question); tuned to C major, 120 BPM. Set and generator: assets/components/antelum-upbeat-sfx/ (make-sfx.mjs, sfx.json with each hit offset). Used in intro v5.",
+      "audio": "assets/components/antelum-upbeat-sfx/tick-2.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "upbeat",
+        "original",
+        "v5"
+      ],
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "sha256": "5d2e179903eff53d87876540c939a94eb992ef6bbf5c7c4e309041858712a305",
+      "id": "asset-murbqzeh"
+    },
+    {
+      "key": "antelum-sfx-v5-accent",
+      "name": "Antelum SFX v5: accent",
+      "category": "Sound effects",
+      "description": "Soft high tink for a key word lighting up on a downbeat. Synthesised locally (original, no licence question); tuned to C major, 120 BPM. Set and generator: assets/components/antelum-upbeat-sfx/ (make-sfx.mjs, sfx.json with each hit offset). Used in intro v5.",
+      "audio": "assets/components/antelum-upbeat-sfx/accent.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "upbeat",
+        "original",
+        "v5"
+      ],
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "sha256": "c873dabcabd330a81afa23e0bec804f2a8d0726292e0e6b3d331dda3988c6f40",
+      "id": "asset-murbqzkc"
+    },
+    {
+      "key": "antelum-sfx-v5-riser",
+      "name": "Antelum SFX v5: rising swoosh (2 s; riser-2 is 1 s)",
+      "category": "Sound effects",
+      "description": "Rising swoosh into the logo, ending exactly on the hit. Synthesised locally (original, no licence question); tuned to C major, 120 BPM. Set and generator: assets/components/antelum-upbeat-sfx/ (make-sfx.mjs, sfx.json with each hit offset). Used in intro v5.",
+      "audio": "assets/components/antelum-upbeat-sfx/riser-4.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "upbeat",
+        "original",
+        "v5"
+      ],
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "sha256": "729dc7bb032efd8746efcb48c63245d6d2bd99a9b9f191145b064d2ea276e4b7",
+      "id": "asset-murbqzpm"
+    },
+    {
+      "key": "antelum-sfx-v5-hit",
+      "name": "Antelum SFX v5: logo hit",
+      "category": "Sound effects",
+      "description": "Clean low thump with a C major bloom, for the logo landing on the final downbeat. Synthesised locally (original, no licence question); tuned to C major, 120 BPM. Set and generator: assets/components/antelum-upbeat-sfx/ (make-sfx.mjs, sfx.json with each hit offset). Used in intro v5.",
+      "audio": "assets/components/antelum-upbeat-sfx/hit.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "upbeat",
+        "original",
+        "v5"
+      ],
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "sha256": "a6d6f85817328e400f3d2a4a0530f35ef7a1ff2e1f0532db7d28f1496e348f3c",
+      "id": "asset-murbqzu3"
+    },
+    {
+      "key": "antelum-sfx-v5-word",
+      "name": "Antelum SFX v5: word tap (4 pitches)",
+      "category": "Sound effects",
+      "description": "Quiet rounded tap for each word of a word-by-word headline. Synthesised locally (original, no licence question); tuned to C major, 120 BPM. Set and generator: assets/components/antelum-upbeat-sfx/ (make-sfx.mjs, sfx.json with each hit offset). Used in intro v5.",
+      "audio": "assets/components/antelum-upbeat-sfx/word-1.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "upbeat",
+        "original",
+        "v5"
+      ],
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "sha256": "ea6664c0642e0c5667d9a054d1972ccbcfe34d9e2d9507499cdd5c735bad7d74",
+      "id": "asset-murbqzzy"
+    },
+    {
+      "key": "antelum-sfx-v5-rise",
+      "name": "Antelum SFX v5: line rise",
+      "category": "Sound effects",
+      "description": "Short airy lift for a line rising into place. Synthesised locally (original, no licence question); tuned to C major, 120 BPM. Set and generator: assets/components/antelum-upbeat-sfx/ (make-sfx.mjs, sfx.json with each hit offset). Used in intro v5.",
+      "audio": "assets/components/antelum-upbeat-sfx/rise.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "upbeat",
+        "original",
+        "v5"
+      ],
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "sha256": "6838f87b30999209425b89c36b072c71134122a518ab3a5d799a34269d270e86",
+      "id": "asset-murbr05w"
+    },
+    {
+      "key": "antelum-sfx-v5-pop",
+      "name": "Antelum SFX v5: soft pop",
+      "category": "Sound effects",
+      "description": "Bubble pop, 700 to 260 Hz, for a block or a button arriving. Synthesised locally (original, no licence question); tuned to C major, 120 BPM. Set and generator: assets/components/antelum-upbeat-sfx/ (make-sfx.mjs, sfx.json with each hit offset). Used in intro v5.",
+      "audio": "assets/components/antelum-upbeat-sfx/pop.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "upbeat",
+        "original",
+        "v5"
+      ],
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "sha256": "d4e512e73a8c0a4614792c694693fceec626063fc2dbf4b011b5aa8e6bd65d9f",
+      "id": "asset-murbr0c1"
+    },
+    {
+      "key": "antelum-sfx-v5-whoosh",
+      "name": "Antelum SFX v5: gentle whoosh",
+      "category": "Sound effects",
+      "description": "Band-passed air sweep for a cut; peak at 0.30 s goes on the cut frame. Synthesised locally (original, no licence question); tuned to C major, 120 BPM. Set and generator: assets/components/antelum-upbeat-sfx/ (make-sfx.mjs, sfx.json with each hit offset). Used in intro v5.",
+      "audio": "assets/components/antelum-upbeat-sfx/whoosh.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "upbeat",
+        "original",
+        "v5"
+      ],
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "sha256": "53db20a053ff5bc6a51adb98c27b5396713e671749cbf60a6ae1406dced86783",
+      "id": "asset-murbr0hk"
+    },
+    {
+      "key": "antelum-sfx-v5-shimmer",
+      "name": "Antelum SFX v5: data shimmer (1 s)",
+      "category": "Sound effects",
+      "description": "Connector draw: C7 E7 G7 partials and air pulsing in sixteenths at 120 BPM, 2 beats. Synthesised locally (original, no licence question); tuned to C major, 120 BPM. Set and generator: assets/components/antelum-upbeat-sfx/ (make-sfx.mjs, sfx.json with each hit offset). Used in intro v5.",
+      "audio": "assets/components/antelum-upbeat-sfx/shimmer.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "upbeat",
+        "original",
+        "v5"
+      ],
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "sha256": "1ffdeca1f15eebfd66e3b67a51006be21bd11a68008063ea9a7f36d180c7fd74",
+      "id": "asset-murbr0nb"
+    },
+    {
+      "key": "antelum-sfx-v5-blip",
+      "name": "Antelum SFX v5: arrival blip (4 pitches)",
+      "category": "Sound effects",
+      "description": "Soft blip when data arrives at the platform or an output, on the beat. Synthesised locally (original, no licence question); tuned to C major, 120 BPM. Set and generator: assets/components/antelum-upbeat-sfx/ (make-sfx.mjs, sfx.json with each hit offset). Used in intro v5.",
+      "audio": "assets/components/antelum-upbeat-sfx/blip-0.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "upbeat",
+        "original",
+        "v5"
+      ],
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "sha256": "dfbe780ef5366d6bf2a2579dcd393c00e65880a24286df3ca9e58943d9f43fcc",
+      "id": "asset-murbr0st"
+    },
+    {
+      "key": "antelum-sfx-v5-move",
+      "name": "Antelum SFX v5: merge swell (1 s)",
+      "category": "Sound effects",
+      "description": "Soft swell rising to its end, for items moving together; the end is the landing. Synthesised locally (original, no licence question); tuned to C major, 120 BPM. Set and generator: assets/components/antelum-upbeat-sfx/ (make-sfx.mjs, sfx.json with each hit offset). Used in intro v5.",
+      "audio": "assets/components/antelum-upbeat-sfx/move.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "upbeat",
+        "original",
+        "v5"
+      ],
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "sha256": "28f4e5bff3380ee25bbe18eac08bd411d14d4efe24edddfbc0fd3100a301eeb1",
+      "id": "asset-murbr0xc"
+    },
+    {
+      "key": "antelum-sfx-v5-confirm",
+      "name": "Antelum SFX v5: confirm",
+      "category": "Sound effects",
+      "description": "Two-note C major confirm on a soft thump: the numbers agree. Synthesised locally (original, no licence question); tuned to C major, 120 BPM. Set and generator: assets/components/antelum-upbeat-sfx/ (make-sfx.mjs, sfx.json with each hit offset). Used in intro v5.",
+      "audio": "assets/components/antelum-upbeat-sfx/confirm.wav",
+      "tags": [
+        "antelum",
+        "brand",
+        "sfx",
+        "upbeat",
+        "original",
+        "v5"
+      ],
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "sha256": "20df58b6d52501498edf0bac912403ea1fa14452bc27a036f5068675812af13d",
+      "id": "asset-murbr11h"
     }
   ]
 }

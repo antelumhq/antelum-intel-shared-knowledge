@@ -1,0 +1,146 @@
+{
+ "tick-0": {
+  "file": "tick-0.wav",
+  "anchor": 0,
+  "length": 0.46,
+  "note": "UI tick C6: an element appears"
+ },
+ "tick-1": {
+  "file": "tick-1.wav",
+  "anchor": 0,
+  "length": 0.46,
+  "note": "UI tick D6: an element appears"
+ },
+ "tick-2": {
+  "file": "tick-2.wav",
+  "anchor": 0,
+  "length": 0.46,
+  "note": "UI tick E6: an element appears"
+ },
+ "tick-3": {
+  "file": "tick-3.wav",
+  "anchor": 0,
+  "length": 0.46,
+  "note": "UI tick G6: an element appears"
+ },
+ "tick-4": {
+  "file": "tick-4.wav",
+  "anchor": 0,
+  "length": 0.46,
+  "note": "UI tick A6: an element appears"
+ },
+ "tick-5": {
+  "file": "tick-5.wav",
+  "anchor": 0,
+  "length": 0.46,
+  "note": "UI tick C7: an element appears"
+ },
+ "word-0": {
+  "file": "word-0.wav",
+  "anchor": 0,
+  "length": 0.34,
+  "note": "word tap: a word or a line enters"
+ },
+ "word-1": {
+  "file": "word-1.wav",
+  "anchor": 0,
+  "length": 0.34,
+  "note": "word tap: a word or a line enters"
+ },
+ "word-2": {
+  "file": "word-2.wav",
+  "anchor": 0,
+  "length": 0.34,
+  "note": "word tap: a word or a line enters"
+ },
+ "word-3": {
+  "file": "word-3.wav",
+  "anchor": 0,
+  "length": 0.34,
+  "note": "word tap: a word or a line enters"
+ },
+ "pop": {
+  "file": "pop.wav",
+  "anchor": 0,
+  "length": 0.44,
+  "note": "soft pop: a block or the button arrives"
+ },
+ "whoosh": {
+  "file": "whoosh.wav",
+  "anchor": 0.3,
+  "length": 0.6,
+  "note": "gentle whoosh: a cut (peak on the cut frame)"
+ },
+ "rise": {
+  "file": "rise.wav",
+  "anchor": 0,
+  "length": 0.47,
+  "note": "soft lift: a line rises into place"
+ },
+ "move": {
+  "file": "move.wav",
+  "anchor": 1,
+  "length": 1.2,
+  "note": "soft swell: the three figures move together (ends on the landing)"
+ },
+ "shimmer": {
+  "file": "shimmer.wav",
+  "anchor": 0,
+  "length": 1.4,
+  "note": "data shimmer: connectors draw (sixteenth pulse at 120 BPM)"
+ },
+ "blip-0": {
+  "file": "blip-0.wav",
+  "anchor": 0.004,
+  "length": 0.53,
+  "note": "arrival blip G5: data arrives"
+ },
+ "blip-1": {
+  "file": "blip-1.wav",
+  "anchor": 0.004,
+  "length": 0.53,
+  "note": "arrival blip A5: data arrives"
+ },
+ "blip-2": {
+  "file": "blip-2.wav",
+  "anchor": 0.004,
+  "length": 0.53,
+  "note": "arrival blip C6: data arrives"
+ },
+ "blip-3": {
+  "file": "blip-3.wav",
+  "anchor": 0.004,
+  "length": 0.53,
+  "note": "arrival blip D6: data arrives"
+ },
+ "accent": {
+  "file": "accent.wav",
+  "anchor": 0.003,
+  "length": 0.85,
+  "note": "accent: a key word lights up"
+ },
+ "confirm": {
+  "file": "confirm.wav",
+  "anchor": 0,
+  "length": 1.2,
+  "note": "confirm: the three figures become one"
+ },
+ "riser-2": {
+  "file": "riser-2.wav",
+  "anchor": 1,
+  "length": 1.3,
+  "note": "rising swoosh into the logo (2 beats, ends on the hit)"
+ },
+ "riser-4": {
+  "file": "riser-4.wav",
+  "anchor": 2,
+  "length": 2.3,
+  "note": "rising swoosh into the logo (4 beats, ends on the hit)"
+ },
+ "hit": {
+  "file": "hit.wav",
+  "anchor": 0,
+  "length": 4,
+  "note": "clean hit: the logo lands on the final downbeat"
+ }
+}

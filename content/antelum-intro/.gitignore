@@ -3,3 +3,6 @@ node_modules/
 .hyperframes/
 v4/renders/*.log
 v4/assets/audio/antelum-v4-ambient-bed.wav
+v5/renders/*.log
+v5/renders/*-silent.mp4
+v5/renders/.*hf-transaction*

@@ -1,0 +1,307 @@
+{
+ "measured": {
+  "I": -14,
+  "LRA": 2.1,
+  "TP": -1
+ },
+ "firstPass": {
+  "input_i": -18.51,
+  "input_tp": -4.47,
+  "input_lra": 6.7,
+  "normalization_type": "dynamic"
+ },
+ "loudnormTP": -2.4,
+ "cut": "15s",
+ "duration": 15,
+ "music": {
+  "file": "music\\kevin-macleod-inspired.mp3",
+  "segments": [
+   {
+    "from": 0,
+    "to": 8,
+    "track": 212.026
+   },
+   {
+    "from": 8,
+    "to": 15,
+    "track": 268.026
+   }
+  ],
+  "bedLUFS": -18,
+  "gainDb": -5.2,
+  "duckDb": 3
+ },
+ "sfxBusRelLU": -11,
+ "shots": [
+  {
+   "scene": "hook",
+   "from": 0,
+   "to": 4,
+   "I": -13.1
+  },
+  {
+   "scene": "numbers",
+   "from": 4,
+   "to": 8,
+   "I": -13.8
+  },
+  {
+   "scene": "cta",
+   "from": 8,
+   "to": 11,
+   "I": -14.4
+  },
+  {
+   "scene": "logo",
+   "from": 11,
+   "to": 15,
+   "I": -15.6
+  }
+ ],
+ "sfx": [
+  {
+   "cue": "hook/card0",
+   "sound": "tick-0",
+   "beat": 0,
+   "frame": 0,
+   "t": 0,
+   "gainDb": -21,
+   "duck": false
+  },
+  {
+   "cue": "hook/card1",
+   "sound": "tick-2",
+   "beat": 0.5,
+   "frame": 8,
+   "t": 0.267,
+   "gainDb": -21,
+   "duck": false
+  },
+  {
+   "cue": "hook/card2",
+   "sound": "tick-4",
+   "beat": 1,
+   "frame": 15,
+   "t": 0.5,
+   "gainDb": -21,
+   "duck": false
+  },
+  {
+   "cue": "hook/h-w0",
+   "sound": "word-0",
+   "beat": 2,
+   "frame": 30,
+   "t": 1,
+   "gainDb": -27,
+   "duck": false
+  },
+  {
+   "cue": "hook/h-w1",
+   "sound": "word-1",
+   "beat": 2.5,
+   "frame": 38,
+   "t": 1.267,
+   "gainDb": -27,
+   "duck": false
+  },
+  {
+   "cue": "hook/h-w2",
+   "sound": "word-2",
+   "beat": 3,
+   "frame": 45,
+   "t": 1.5,
+   "gainDb": -27,
+   "duck": false
+  },
+  {
+   "cue": "hook/h-w3",
+   "sound": "word-3",
+   "beat": 3.5,
+   "frame": 53,
+   "t": 1.767,
+   "gainDb": -27,
+   "duck": false
+  },
+  {
+   "cue": "hook/h-w3",
+   "sound": "accent",
+   "beat": 4,
+   "frame": 60,
+   "t": 2,
+   "gainDb": -24,
+   "duck": false
+  },
+  {
+   "cue": "numbers/cut",
+   "sound": "whoosh",
+   "beat": 8,
+   "frame": 120,
+   "t": 4,
+   "gainDb": -21,
+   "duck": true
+  },
+  {
+   "cue": "numbers/c0",
+   "sound": "tick-1",
+   "beat": 8,
+   "frame": 120,
+   "t": 4,
+   "gainDb": -21,
+   "duck": false
+  },
+  {
+   "cue": "numbers/c1",
+   "sound": "tick-2",
+   "beat": 8.25,
+   "frame": 124,
+   "t": 4.133,
+   "gainDb": -21,
+   "duck": false
+  },
+  {
+   "cue": "numbers/c2",
+   "sound": "tick-3",
+   "beat": 8.5,
+   "frame": 128,
+   "t": 4.267,
+   "gainDb": -21,
+   "duck": false
+  },
+  {
+   "cue": "numbers/p1",
+   "sound": "word-0",
+   "beat": 8.5,
+   "frame": 128,
+   "t": 4.267,
+   "gainDb": -27,
+   "duck": false
+  },
+  {
+   "cue": "numbers/p2",
+   "sound": "word-2",
+   "beat": 9.5,
+   "frame": 143,
+   "t": 4.767,
+   "gainDb": -27,
+   "duck": false
+  },
+  {
+   "cue": "numbers/merge",
+   "sound": "move",
+   "beat": 12,
+   "frame": 180,
+   "t": 6,
+   "gainDb": -21,
+   "duck": false
+  },
+  {
+   "cue": "numbers/card",
+   "sound": "confirm",
+   "beat": 12,
+   "frame": 180,
+   "t": 6,
+   "gainDb": -14,
+   "duck": true
+  },
+  {
+   "cue": "cta/cut",
+   "sound": "whoosh",
+   "beat": 16,
+   "frame": 240,
+   "t": 8,
+   "gainDb": -21,
+   "duck": true
+  },
+  {
+   "cue": "cta/h",
+   "sound": "word-0",
+   "beat": 16,
+   "frame": 240,
+   "t": 8,
+   "gainDb": -27,
+   "duck": false
+  },
+  {
+   "cue": "cta/btn",
+   "sound": "pop",
+   "beat": 17,
+   "frame": 255,
+   "t": 8.5,
+   "gainDb": -19,
+   "duck": false
+  },
+  {
+   "cue": "cta/url",
+   "sound": "word-3",
+   "beat": 18,
+   "frame": 270,
+   "t": 9,
+   "gainDb": -27,
+   "duck": false
+  },
+  {
+   "cue": "cta/h-w0",
+   "sound": "accent",
+   "beat": 20,
+   "frame": 300,
+   "t": 10,
+   "gainDb": -24,
+   "duck": false
+  },
+  {
+   "cue": "logo/riser",
+   "sound": "riser-2",
+   "beat": 24,
+   "frame": 360,
+   "t": 12,
+   "gainDb": -15,
+   "duck": false
+  },
+  {
+   "cue": "logo/glow",
+   "sound": "hit",
+   "beat": 24,
+   "frame": 360,
+   "t": 12,
+   "gainDb": -8,
+   "duck": true
+  },
+  {
+   "cue": "logo/t1",
+   "sound": "word-1",
+   "beat": 24.5,
+   "frame": 368,
+   "t": 12.267,
+   "gainDb": -27,
+   "duck": false
+  },
+  {
+   "cue": "logo/t2",
+   "sound": "word-3",
+   "beat": 25.5,
+   "frame": 383,
+   "t": 12.767,
+   "gainDb": -27,
+   "duck": false
+  }
+ ],
+ "levelsPeakOverBedDb": {
+  "tick": -1.5,
+  "word": -4.7,
+  "accent": -7.7,
+  "whoosh": 1.7,
+  "move": 5.1,
+  "confirm": 5.1,
+  "pop": -1.9,
+  "riser": 11.2,
+  "hit": 11.2
+ },
+ "splices": [
+  {
+   "at": 8,
+   "maxStep": 0.0042,
+   "typicalMaxStep": 0.0164
+  }
+ ],
+ "out": "C:\\antelumhq\\antelum-intel-shared-knowledge\\content\\antelum-intro\\renders\\antelum-intro-v5-15s.mp4"
+}

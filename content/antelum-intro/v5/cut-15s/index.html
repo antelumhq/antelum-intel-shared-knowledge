@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Antelum intro v5 (English), 15 s cut, 15 s</title>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/icons.js"></script>
+<script src="assets/beats.js"></script>
+<script src="assets/cues.js"></script>
+<style>
+@font-face{font-family:"Outfit";src:url("assets/fonts/outfit.woff2") format("woff2");font-weight:100 900;font-style:normal}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal}
+:root{--ink:#021529;--navy:#0B2D4F;--action:#006BC7;--sky:#6FC3F7;--beam:#0C91F6;--paper:#F7F7F7;--slate:#4A5B70;--wash:#EEF4FA;--line:#D9DEE5;--mute:#A9C2DA;--hair:#45627E}
+html,body{margin:0;background:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--ink);font-family:"IBM Plex Sans",sans-serif;color:#fff}
+.clip{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+/* G1: ink to navy, top to bottom, static, full frame (ink shots). Paper shots are flat. */
+.ink{background:linear-gradient(180deg,#021529 0%,#0B2D4F 100%);color:#fff}
+.paper{background:#F7F7F7;color:var(--ink)}
+.abs{position:absolute}
+.w{display:inline-block}
+.hd{position:absolute;font-family:"Outfit",sans-serif;font-weight:500;line-height:1.14;white-space:nowrap}
+.ink .hd{color:#fff} .paper .hd{color:var(--ink)}
+.tag{position:absolute;right:120px;bottom:120px;font-family:"IBM Plex Sans",sans-serif;font-weight:400;font-size:22px;line-height:28px}
+.ink .tag{color:var(--mute)} .paper .tag{color:var(--slate)}
+svg.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ink svg.ic{color:var(--sky)} .paper svg.ic{color:var(--action)}
+.vcard{position:absolute;top:500px;width:440px;height:260px;box-sizing:border-box;background:var(--navy);border:1px solid var(--hair);border-radius:12px}
+.vcard .lb{position:absolute;left:32px;top:30px;font-size:26px;line-height:32px;color:var(--mute)}
+.vcard .vl{position:absolute;left:32px;top:82px;font-family:"Outfit",sans-serif;font-weight:500;font-size:64px;line-height:76px;color:#fff}
+.vcard .src{position:absolute;left:32px;top:198px;display:flex;align-items:center;gap:12px;font-weight:500;font-size:24px;line-height:30px;color:var(--mute)}
+.tile{position:absolute;width:220px;height:150px;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:#fff}
+.tile .ic{position:absolute;left:20px;top:20px}
+.tile .tl{position:absolute;left:20px;right:16px;bottom:18px;font-weight:500;font-size:24px;line-height:28px;color:var(--ink)}
+.plat{position:absolute;left:820px;top:500px;width:280px;height:300px;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:#fff}
+.plat .ic{position:absolute;left:24px;top:24px;width:32px;height:32px}
+.plat .pl{position:absolute;left:24px;top:68px;font-weight:500;font-size:26px;line-height:32px;color:var(--ink)}
+.chip{position:absolute;left:22px;width:234px;height:44px;box-sizing:border-box;border-radius:8px;background:var(--wash);color:var(--ink);font-family:"Outfit",sans-serif;font-weight:500;font-size:32px;line-height:36px}
+.chip .v{position:absolute;left:16px;bottom:4px}
+.chip .rl{position:absolute;left:16px;top:12px;font-family:"IBM Plex Sans",sans-serif;font-weight:400;font-size:22px;line-height:26px;color:var(--slate)}
+.out{position:absolute;left:1340px;width:440px;height:120px;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;gap:20px;padding:0 32px}
+.out .ic{width:32px;height:32px}
+.out .ol{font-weight:500;font-size:26px;line-height:32px;color:var(--ink)}
+svg.conn{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.row{position:absolute;left:480px;width:960px;height:118px;box-sizing:border-box;display:flex;align-items:center;gap:28px}
+.row+.row{border-top:1px solid var(--hair)}
+.row .ic{width:32px;height:32px}
+.row .rt{font-family:"Outfit",sans-serif;font-weight:500;font-size:44px;line-height:52px;color:#fff}
+.btn{display:inline-block;background:var(--action);color:#fff;font-weight:500;font-size:28px;line-height:36px;padding:20px 40px;border-radius:8px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="antelum-intro-v5-15s" data-start="0" data-width="1920" data-height="1080" data-duration="15">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <!-- G3 beam to sky and G4 apex glow: the symbol's own gradients, unchanged -->
+    <linearGradient id="antBeam" x1="12" y1="0" x2="228" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/></linearGradient>
+    <linearGradient id="antApexGlow" x1="0" y1="70" x2="0" y2="103" gradientUnits="userSpaceOnUse"><stop stop-color="#6FC3F7" stop-opacity="0"/><stop offset="1" stop-color="#6FC3F7" stop-opacity=".5"/></linearGradient>
+  </defs></svg>
+  <section id="hook" class="clip ink" data-start="0" data-duration="4"></section>
+  <section id="numbers" class="clip paper" data-start="4" data-duration="4"></section>
+  <section id="cta" class="clip ink" data-start="8" data-duration="3"></section>
+  <section id="logo" class="clip ink" data-start="11" data-duration="4"></section>
+</div>
+
+<script>
+(function () {
+  const CUT = "15s";
+  const NS = "http://www.w3.org/2000/svg";
+  const q = (s, r) => (r || document).querySelector(s);
+  const qa = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const ic = n => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + window.ICONS[n] + '</svg>';
+  const BM = window.BEATS, P = window.CUES.build(CUT), T = window.CUES.TEXT;
+  const at = b => BM.t(b);                         /* film seconds, on the frame grid */
+  const dur = c => Math.max(1 / BM.FPS, at(c.land) - at(c.start));
+  /* seekable cubic-bezier: SNAP (.16,1,.3,1) for entrances, the charter's (.2,.7,.2,1) with a quicker tail */
+  function bez(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const X = t => ((ax * t + bx) * t + cx) * t, Y = t => ((ay * t + by) * t + cy) * t;
+    return x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x; for (let i = 0; i < 40; i++) { const e = X(t); if (Math.abs(e - x) < 1e-7) break; if (e < x) lo = t; else hi = t; t = (lo + hi) / 2; } return Y(t); };
+  }
+  const SNAP = bez(0.16, 1, 0.3, 1), INOUT = bez(0.65, 0, 0.35, 1), INTO = bez(0.5, 0, 0.9, 0.6), LIN = "none";
+  const COLOR = { sky: "#6FC3F7", action: "#006BC7" };
+  const tl = gsap.timeline({ paused: true });
+
+  /* ---------- fixed diagram layout (as v4) ---------- */
+  const TILES = [
+    { label: T.tiles[0], icon: "calculator", x: 140, y: 360 }, { label: T.tiles[1], icon: "contact", x: 400, y: 360 },
+    { label: T.tiles[2], icon: "package", x: 140, y: 560 }, { label: T.tiles[3], icon: "file-text", x: 400, y: 560 },
+    { label: T.tiles[4], icon: "mail", x: 140, y: 760 }, { label: T.tiles[5], icon: "gauge", x: 400, y: 760 }
+  ];
+  const IN_PATHS = [
+    [[360, 435], [374, 435], [374, 538], [820, 538]], [[620, 435], [700, 435], [700, 517], [820, 517]],
+    [[360, 635], [388, 635], [388, 719], [820, 719]], [[620, 635], [820, 635]],
+    [[360, 835], [374, 835], [374, 735], [820, 735]], [[620, 835], [700, 835], [700, 752], [820, 752]]
+  ];
+  const OUTS = [{ icon: "message-square", y: 360 }, { icon: "chart-column", y: 510 }, { icon: "triangle-alert", y: 660 }, { icon: "cpu", y: 810 }];
+  const OUT_PATHS = [
+    [[1100, 530], [1280, 530], [1280, 420], [1340, 420]], [[1100, 590], [1240, 590], [1240, 570], [1340, 570]],
+    [[1100, 700], [1240, 700], [1240, 720], [1340, 720]], [[1100, 760], [1280, 760], [1280, 870], [1340, 870]]
+  ];
+  function rounded(pts, r) {
+    let d = "M" + pts[0][0] + " " + pts[0][1];
+    for (let i = 1; i < pts.length - 1; i++) {
+      const a = pts[i - 1], b = pts[i], c = pts[i + 1];
+      const l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]), rr = Math.min(r, l1 / 2, l2 / 2);
+      d += "L" + (b[0] - (b[0] - a[0]) / l1 * rr) + " " + (b[1] - (b[1] - a[1]) / l1 * rr) + "Q" + b[0] + " " + b[1] + " " + (b[0] + (c[0] - b[0]) / l2 * rr) + " " + (b[1] + (c[1] - b[1]) / l2 * rr);
+    }
+    const z = pts[pts.length - 1]; return d + "L" + z[0] + " " + z[1];
+  }
+  const tag = '<div class="tag">Illustrative</div>';
+  /* words as spans, so each one can enter on its own eighth; `emph` wraps a run of words that changes colour on a downbeat */
+  function wordSpans(pre, text, emph, emphId) {
+    const w = text.split(" "), e = emph ? emph.split(" ") : [], start = e.length ? w.findIndex((_, i) => w.slice(i, i + e.length).join(" ") === emph) : -1;
+    let h = "";
+    w.forEach((x, i) => {
+      if (i === start && emphId) h += '<span id="' + emphId + '">';
+      h += '<span class="w" id="' + pre + '-w' + i + '">' + x + '</span>' + (i < w.length - 1 && !(emphId && i === start + e.length - 1) ? " " : "");
+      if (emphId && i === start + e.length - 1) h += '</span>' + (i < w.length - 1 ? " " : "");
+    });
+    return h;
+  }
+  function diagram(pre, o) {
+    const chip = (id, v, top, z) => '<div data-layout-allow-overlap data-layout-allow-occlusion class="chip" id="' + pre + '-' + id + '" style="top:' + top + 'px;z-index:' + z + '"><div data-layout-allow-overlap data-layout-allow-occlusion class="v">' + v + '</div></div>';
+    const chips = o.chips ? chip("c0", "€46,900", 130, 2) + chip("c1", "€51,300", 184, 1) + chip("c2", "€48,200", 238, 3) : "";
+    const card = (o.card || o.chips) ? '<div data-layout-allow-overlap data-layout-allow-occlusion class="chip" id="' + pre + '-card" style="top:158px;height:96px;z-index:4"><div data-layout-allow-overlap data-layout-allow-occlusion class="rl">Revenue this month</div><div data-layout-allow-overlap data-layout-allow-occlusion class="v" style="bottom:8px;font-size:40px;line-height:44px">€48,200</div></div>' : "";
+    const conn = IN_PATHS.map((p, i) => '<path id="' + pre + '-ci' + i + '" d="' + rounded(p, 12) + '" fill="none" stroke="#0C91F6" stroke-width="2"/>').join("") +
+      (o.outs ? OUT_PATHS.map((p, i) => '<path id="' + pre + '-co' + i + '" d="' + rounded(p, 12) + '" fill="none" stroke="#0C91F6" stroke-width="2"/>').join("") : "");
+    return '<svg class="conn" id="' + pre + '-svg">' + conn + '<g id="' + pre + '-seg"></g></svg>' +
+      TILES.map((t, i) => '<div class="tile" id="' + pre + '-t' + i + '" style="left:' + t.x + 'px;top:' + t.y + 'px">' + ic(t.icon) + '<div class="tl">' + t.label + '</div></div>').join("") +
+      '<div class="plat" id="' + pre + '-plat">' + ic("layers") + '<div class="pl">Data platform</div>' + chips + card + '</div>' +
+      (o.outs ? OUTS.map((c, i) => '<div class="out" id="' + pre + '-o' + i + '" style="top:' + c.y + 'px">' + ic(c.icon) + '<div class="ol">' + T.outs[i] + '</div></div>').join("") : "");
+  }
+  const H64 = (pre, inner) => '<div class="hd" id="' + pre + '-head" style="left:140px;top:150px;font-size:64px">' + inner + '</div>';
+
+  /* ---------- scenes ---------- */
+  const BUILD = {
+    hook: el => {
+      const VC = [{ v: "€46,900", icon: "calculator", n: "Accounting" }, { v: "€51,300", icon: "contact", n: "CRM" }, { v: "€48,200", icon: "package", n: "ERP" }];
+      el.innerHTML = '<div class="hd" style="left:0;width:1920px;top:196px;text-align:center;font-size:88px">' + wordSpans("hook-h", T.hook.h) + '</div>' +
+        VC.map((c, i) => '<div class="vcard" id="hook-card' + i + '" style="left:' + (240 + i * 500) + 'px"><div class="lb">Revenue this month</div><div class="vl">' + c.v + '</div><div class="src">' + ic(c.icon) + c.n + '</div></div>').join("") + tag;
+    },
+    connect: el => { el.innerHTML = H64("connect", wordSpans("connect-l1", T.connect.l1) + " " + wordSpans("connect-l2", T.connect.l2)) + diagram("connect", {}); },
+    numbers: el => {
+      const head = CUT === "15s"
+        ? '<span class="w" id="numbers-p1">' + T.numbers.p1 + '</span> <span class="w" id="numbers-p2"><span id="numbers-emph">' + T.numbers.emph + '</span>' + T.numbers.p2.slice(T.numbers.emph.length) + '</span>'
+        : wordSpans("numbers-h", T.numbers.h, T.numbers.emph, "numbers-emph");
+      el.innerHTML = H64("numbers", head) + diagram("numbers", { chips: true }) + tag;
+    },
+    work: el => { el.innerHTML = H64("work", wordSpans("work-h", T.work.h, T.work.emph, "work-emph")) + diagram("work", { card: true, outs: true }) + tag; },
+    promise: el => {
+      el.innerHTML = '<div class="hd" style="left:0;width:1920px;text-align:center;top:400px;font-size:96px"><div id="promise-l1">' + T.promise.l1 + '</div><div id="promise-l2">' + T.promise.l2 + '</div></div>';
+    },
+    proof: el => {
+      const icons = ["receipt", "package-check", "chart-column", "shield-check"];
+      el.innerHTML = T.proof.rows.map((t, i) => '<div class="row" id="proof-r' + i + '" style="top:' + (304 + i * 118) + 'px">' + ic(icons[i]) + '<div class="rt">' + t + '</div></div>').join("");
+    },
+    cta: el => {
+      el.innerHTML = '<div class="abs" style="left:0;width:1920px;top:' + (CUT === "15s" ? 380 : 340) + 'px;text-align:center">' +
+        '<div style="font-family:Outfit,sans-serif;font-weight:500;font-size:72px;line-height:84px;color:#fff">' + (CUT === "15s" ? '<span class="w" id="cta-h"><span id="cta-h-w0">Free</span> data check</span>' : wordSpans("cta-h", T.cta.h)) + '</div>' +
+        (CUT === "15s" ? "" : '<div id="cta-meta" style="margin-top:24px;font-weight:400;font-size:36px;line-height:46px;color:#A9C2DA">' + T.cta.meta + '</div>') +
+        '<div style="margin-top:48px"><span class="btn" id="cta-btn">' + T.cta.btn + '</span></div>' +
+        '<div id="cta-url" style="margin-top:36px;font-weight:400;font-size:32px;line-height:40px;color:#fff">' + T.cta.url + '</div></div>';
+    },
+    logo: el => {
+      el.innerHTML = '<svg viewBox="0 0 240 150" class="abs" style="left:780px;top:270px;width:360px;height:225px;overflow:visible" aria-label="Antelum symbol">' +
+        '<defs><clipPath id="clipGlow"><rect id="clipGlowR" x="0" y="103" width="240" height="0"/></clipPath><clipPath id="clipArch"><rect id="clipArchR" x="0" y="40" width="0" height="120"/></clipPath></defs>' +
+        '<path fill="#FFFFFF" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/>' +
+        '<g clip-path="url(#clipGlow)"><path fill="url(#antApexGlow)" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/></g>' +
+        '<g clip-path="url(#clipArch)"><path fill="url(#antBeam)" d="M12 132Q120 62 228 132Q120 87 12 132Z"/></g></svg>' +
+        '<div id="logo-t1" class="abs" style="left:0;width:1920px;text-align:center;top:568px;font-family:Outfit,sans-serif;font-weight:400;font-size:40px;line-height:48px;color:#fff">' + T.logo.t1 + '</div>' +
+        '<div id="logo-t2" class="abs" style="left:0;width:1920px;text-align:center;top:636px;font-family:\'IBM Plex Sans\',sans-serif;font-weight:400;font-size:28px;line-height:36px;color:#A9C2DA">' + T.logo.t2 + '</div>';
+    }
+  };
+  P.shots.forEach(s => BUILD[s.scene](q("#" + s.scene)));
+
+  /* static state: connectors already drawn in the shots that continue the diagram */
+  const pathLen = {};
+  qa("svg.conn path").forEach(p => { pathLen[p.id] = p.getTotalLength(); });
+  const DRAWN = { connect: false, numbers: true, work: true };
+  Object.keys(DRAWN).forEach(sc => qa("#" + sc + "-svg path[id*='-ci']").forEach(p => { if (!DRAWN[sc]) { p.setAttribute("stroke-dasharray", pathLen[p.id]); p.setAttribute("stroke-dashoffset", pathLen[p.id]); } }));
+
+  /* G2 travelling segment: action to sky along a connector, tail action, head sky, 24 px from 8 short dashes */
+  const mix = (a, b, k) => { const h = s => [1, 3, 5].map(j => parseInt(s.substr(j, 2), 16)); const A = h(a), Bc = h(b); return "#" + A.map((v, j) => Math.round(v + (Bc[j] - v) * k).toString(16).padStart(2, "0")).join(""); };
+  function segment(scene, ids, t0, d) {
+    const g0 = q("#" + scene + "-seg");
+    ids.forEach(id => {
+      const src = q("#" + id), path = src.getAttribute("d"), L = pathLen[id], g = document.createElementNS(NS, "g");
+      g.setAttribute("opacity", 0); g0.appendChild(g);
+      for (let k = 7; k >= 0; k--) {
+        const s = document.createElementNS(NS, "path");
+        s.setAttribute("d", path); s.setAttribute("fill", "none"); s.setAttribute("stroke", mix("#006BC7", "#6FC3F7", 1 - k / 7));
+        s.setAttribute("stroke-width", 4); s.setAttribute("stroke-dasharray", "3 " + (L + 80)); s.setAttribute("stroke-dashoffset", 3 * (k + 1));
+        g.appendChild(s);
+        tl.fromTo(s, { attr: { "stroke-dashoffset": 3 * (k + 1) } }, { attr: { "stroke-dashoffset": -(L - 3 * (k + 1)) }, duration: d, ease: LIN, immediateRender: true }, t0);
+      }
+      tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: Math.min(0.1, d / 4), ease: LIN, immediateRender: true }, t0);
+      tl.to(g, { opacity: 0, duration: Math.min(0.1, d / 4), ease: LIN }, t0 + d - Math.min(0.1, d / 4));
+    });
+  }
+
+  /* ====================== timeline: every tween from the cue list ====================== */
+  P.cues.forEach(c => {
+    const t0 = at(c.start), d = dur(c);
+    switch (c.kind) {
+      case "pop": tl.fromTo(c.sel, { opacity: 0, y: 16, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: d, ease: SNAP, immediateRender: true }, t0); break;
+      case "word": tl.fromTo(c.sel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: d, ease: SNAP, immediateRender: true }, t0); break;
+      case "line": tl.fromTo(c.sel, { clipPath: "inset(100% 0% 0% 0%)", y: 14 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: d, ease: SNAP, immediateRender: true }, t0); break;
+      case "row": tl.fromTo(c.sel, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: d, ease: SNAP, immediateRender: true }, t0); break;
+      case "emph": tl.to(c.sel, { color: COLOR[c.color], duration: d, ease: SNAP }, t0); break;
+      case "highlight": tl.fromTo(c.sel.replace("-hl", ""), { boxShadow: "0 0 0 0px rgba(12,145,246,0)" }, { boxShadow: "0 0 0 2px rgba(12,145,246,1)", duration: d, ease: SNAP, immediateRender: true }, t0); break;
+      case "draw": {
+        const ids = Object.keys(pathLen).filter(id => id.startsWith(c.sel.slice(1)));
+        ids.forEach(id => { const p = q("#" + id), L = pathLen[id]; p.setAttribute("stroke-dasharray", L);
+          tl.fromTo(p, { attr: { "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: d, ease: INOUT, immediateRender: true }, t0); });
+        break;
+      }
+      case "segment": segment(c.scene, Object.keys(pathLen).filter(id => id.startsWith(c.scene + (c.paths === "in" ? "-ci" : "-co"))), t0, d); break;
+      case "merge":
+        tl.to("#numbers-c0", { y: 54, duration: d, ease: INOUT }, t0);
+        tl.to("#numbers-c2", { y: -54, duration: d, ease: INOUT }, t0);
+        break;
+      case "swap":
+        tl.fromTo("#numbers-card", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: d, ease: SNAP, immediateRender: true }, t0);
+        tl.set(["#numbers-c0", "#numbers-c1", "#numbers-c2"], { opacity: 0 }, t0);
+        break;
+      case "arch": tl.fromTo("#clipArchR", { attr: { width: 0 } }, { attr: { width: 240 }, duration: d, ease: INOUT, immediateRender: true }, t0); break;
+      case "glow": tl.fromTo("#clipGlowR", { attr: { y: 103, height: 0 } }, { attr: { y: 10, height: 93 }, duration: d, ease: INTO, immediateRender: true }, t0); break;
+      case "cut": break; /* sound only: the cut itself is the hard cut of the clip */
+    }
+  });
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["antelum-intro-v5-15s"] = tl;
+  window.DURATION = P.duration;
+  window.renderAt = t => { tl.time(t); };
+  window.ready = document.fonts.ready;
+})();
+</script>
+</body>
+</html>
