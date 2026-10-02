@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "note": "Path values are route patterns from console/routes.json. A step whose path has a parameter runs on whichever page the reader opens; the step's action says what to open. target is the value of a data-tour attribute.",
+  "tours": [
+    {
+      "id": "first-look",
+      "title": "First look",
+      "minutes": 5,
+      "steps": [
+        { "path": "/", "target": "rail", "title": "The rail", "body": "The rail moves you between areas. At phone width it folds into the menu button. Everything in the OS is one click from here." },
+        { "path": "/", "target": "focus-line", "title": "Your morning page", "body": "Home names the one thing to continue and what waits for you. Each summary shows at most five items and links to the page that owns the full list." },
+        { "path": "/tickets", "target": "ticket-board", "title": "Tickets", "body": "Every piece of work is a ticket that moves from Backlog to Done. Filter by status, epic, project or assignee.", "action": "Open Tickets in the rail." },
+        { "path": "/studio", "target": "studio-grid", "title": "Studio", "body": "Every image and video you generate is kept here with its prompt and model. Star the good ones.", "action": "Open Studio in the rail." },
+        { "path": "/videos", "target": "project-grid", "title": "Videos", "body": "Video projects live here. Open one to review its versions, comment and approve.", "action": "Open Videos in the rail." },
+        { "path": "/ring", "target": "ring-list", "title": "The ring", "body": "The ring holds every page the agents have built. Filter by kind to find a design page, a report or a guide.", "action": "Open Ring in the rail." },
+        { "path": "/docs", "target": "docs-tree", "title": "Docs", "body": "The knowledge repo by folder. Read how Antelum works, the practices and the decisions.", "action": "Open Docs in the rail." },
+        { "path": "/library", "target": "library-sections", "title": "Library", "body": "Design systems, palettes, motion, brand and icons to reuse. Check here before designing anything new.", "action": "Open Library in the rail." },
+        { "path": "/agents", "target": "agent-grid", "title": "Agents", "body": "The lead and the specialists, each with the ticket it is on. Open an agent to see its skills.", "action": "Open Agents in the rail." },
+        { "path": "/routines", "target": "routine-week", "title": "Routines", "body": "Scheduled work as a week grid. Use it to check that the machine ran.", "action": "Open Routines in the rail." },
+        { "path": "/calendar", "target": "calendar-week", "title": "Calendar", "body": "Two weeks of events and ticket due dates in one grid.", "action": "Open Calendar in the rail." }
+      ]
+    },
+    {
+      "id": "morning-check",
+      "title": "Morning check",
+      "minutes": 3,
+      "steps": [
+        { "path": "/", "target": "focus-line", "title": "Today's focus", "body": "The focus line is the one thing to do first. Read it before anything else." },
+        { "path": "/", "target": "continue-ticket", "title": "Continue where you stopped", "body": "This card opens the ticket you were last working. One click starts work." },
+        { "path": "/", "target": "needs-you", "title": "What waits for you", "body": "Specs to approve and reviews to close show here. These are the gates only you can open." },
+        { "path": "/", "target": "mail-summary", "title": "Mail by urgency", "body": "Triage ranks mail so you read the urgent items first. The page links out to Gmail." },
+        { "path": "/", "target": "routines-summary", "title": "Did the machine run", "body": "The latest routine runs show here. Open Routines for the full week." },
+        { "path": "/", "target": "sprint-counts", "title": "How the sprint goes", "body": "The sprint counts show how many tickets sit in each stage. Open Progress for the detail.", "action": "Select a count to open its list." },
+        { "path": "/", "target": "events-summary", "title": "Next events", "body": "The next three events and due dates. Open Calendar for the grid." }
+      ]
+    },
+    {
+      "id": "review-and-close",
+      "title": "Review and close a ticket",
+      "minutes": 4,
+      "steps": [
+        { "path": "/tickets", "target": "review-column", "title": "The review queue", "body": "Tickets in Review wait for a check. Pick one.", "action": "Open a ticket from the Review column." },
+        { "path": "/tickets/:id", "target": "ticket-header", "title": "One ticket", "body": "The header shows status, assignee, epic and due date. Tabs below hold the spec, the criteria and the notes." },
+        { "path": "/tickets/:id", "target": "acceptance-tab", "title": "Acceptance criteria", "body": "Each criterion is true or false. Open the tab to read the results.", "action": "Open the Acceptance tab." },
+        { "path": "/tickets/:id", "target": "acceptance-list", "title": "Result and evidence", "body": "Every criterion has a result and the evidence behind it. A fail needs a note saying what failed." },
+        { "path": "/tickets/:id", "target": "open-in-list", "title": "Open the design", "body": "The Open in list leads to the ticket's design page in the ring and to related objects.", "action": "Open the design page." },
+        { "path": "/ring/:slug", "target": "ring-frame", "title": "The built page", "body": "The page appears in a frame. Check it against the criteria, then return with the browser's back button." },
+        { "path": "/tickets/:id", "target": "move-to-done", "title": "Close it", "body": "If every criterion passes, move the ticket to Done. This is the owner gate: agents cannot do it. Otherwise send it back with a note." }
+      ]
+    },
+    {
+      "id": "video-from-image",
+      "title": "Make a video from a Studio image",
+      "minutes": 4,
+      "steps": [
+        { "path": "/studio", "target": "studio-grid", "title": "Pick an image", "body": "Choose the image the video should start from.", "action": "Open an image." },
+        { "path": "/studio/:id", "target": "prompt-panel", "title": "The image page", "body": "The image page shows its prompt, model and versions. The prompt tells you what the video can build on." },
+        { "path": "/studio/:id", "target": "make-video-button", "title": "Make a video", "body": "This opens the create form with the image as the reference.", "action": "Select Make a video from this image." },
+        { "path": "/studio/create", "target": "model-select", "title": "Choose a video model", "body": "Pick the video model. The form lists what each model costs." },
+        { "path": "/studio/create", "target": "generate-button", "title": "Generate", "body": "Select Generate. A paid provider asks you to confirm the cost before anything runs.", "action": "Confirm the provider and cost." },
+        { "path": "/studio/:id", "target": "add-to-project", "title": "The result", "body": "When the toast says done, open it. The new video has its own page. Add it to a video project.", "action": "Select Add to a video project." },
+        { "path": "/videos/:project/:version", "target": "version-player", "title": "Review the cut", "body": "The version page plays the cut. Comment, trim and approve here." }
+      ]
+    },
+    {
+      "id": "find-anything",
+      "title": "Find anything",
+      "minutes": 3,
+      "steps": [
+        { "path": "/", "target": "command-bar", "title": "The command bar", "body": "The command bar is on every screen. Click it, or press Ctrl K (Cmd K on a Mac), or press the slash key.", "action": "Press Ctrl K." },
+        { "path": "/", "target": "palette-input", "title": "Type what you want", "body": "Type a ticket id, a doc name, a skill or a page name. Results update as you type." },
+        { "path": "/", "target": "palette-results", "title": "Pick a result", "body": "Move with the arrow keys and press Enter. Esc closes the palette." },
+        { "path": "/search", "target": "search-groups", "title": "Search page", "body": "The search page shows results in groups: tickets, docs, ring, media and skills. Each group shows five." },
+        { "path": "/search", "target": "see-all", "title": "See all", "body": "See all opens the page that owns that group, with your query kept.", "action": "Select See all on a group." },
+        { "path": "/brain", "target": "graph-search", "title": "The brain", "body": "The brain shows how documents, tickets and ring pages link to each other. Search a name to focus its node." }
+      ]
+    },
+    {
+      "id": "run-and-watch-agents",
+      "title": "Run and watch agents",
+      "minutes": 4,
+      "steps": [
+        { "path": "/agents", "target": "agent-grid", "title": "The team", "body": "The lead and the specialists, each shown with the ticket it is on or Idle." },
+        { "path": "/agents", "target": "agent-status", "title": "Who holds what", "body": "The chip names the ticket an agent is working. Select it to open that ticket.", "action": "Open an agent." },
+        { "path": "/agents/:id", "target": "agent-skills", "title": "Its skills", "body": "Each agent lists the skills it can use. Open one to read what it does." },
+        { "path": "/agents/:id", "target": "agent-tickets", "title": "Its tickets", "body": "Tickets assigned to this agent, by stage. Use this to see what waits on it." },
+        { "path": "/skills", "target": "skill-list", "title": "All skills", "body": "Every skill, grouped by agent. Search by name or by what you want done." },
+        { "path": "/skills/:name", "target": "run-skill", "title": "Run a skill", "body": "Read the skill, then run it. The run is headless and its result appears on the ticket or in the ring.", "action": "Open a skill." },
+        { "path": "/tickets", "target": "filter-bar", "title": "Filter by assignee", "body": "On Tickets, filter by assignee to see everything one agent holds." }
+      ]
+    },
+    {
+      "id": "routines-and-calendar",
+      "title": "Routines and calendar",
+      "minutes": 3,
+      "steps": [
+        { "path": "/routines", "target": "routine-week", "title": "The week grid", "body": "Each block is a routine at its scheduled time." },
+        { "path": "/routines", "target": "routine-list", "title": "The list", "body": "The same routines as a list, with schedule and status.", "action": "Open a routine." },
+        { "path": "/routines/:id", "target": "run-history", "title": "Run history", "body": "The last runs of this routine, with times and results." },
+        { "path": "/routines/:id", "target": "run-now", "title": "Run it now", "body": "Run a routine out of schedule, or pause it. Running starts real work, so check what it does first." },
+        { "path": "/calendar", "target": "calendar-week", "title": "The calendar", "body": "Two weeks of events and ticket due dates." },
+        { "path": "/calendar", "target": "range-toggle", "title": "Change the range", "body": "Switch the range or refresh to read the latest events." }
+      ]
+    }
+  ]
+}
