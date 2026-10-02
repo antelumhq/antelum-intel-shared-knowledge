@@ -11,7 +11,7 @@ Generate images and videos via AI model APIs. One command, routed to the cheapes
 
 ## Which tool first
 
-Antelum's default for generated images and video is **Higgsfield** (the connected account, `higgsfield-generate`): check its credit balance and state the cost first. This skill is the fallback, using the model APIs below with the owner's keys, and it feeds the Y5AM Generations tab.
+Images: the Y5AM Studio Create panel with Codex on the owner's ChatGPT plan (about 173k input tokens per image, one per click). Video and advanced effects: **Higgsfield** (`higgsfield-generate`), cost stated first. Hugging Face free models (FLUX, Qwen-Image) once volume grows. This skill is the API fallback with the owner's keys.
 
 ## Structure
 
