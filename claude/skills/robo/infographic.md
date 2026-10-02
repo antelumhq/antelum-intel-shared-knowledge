@@ -9,8 +9,8 @@ A standalone visual that packs one idea into a screenshot. Not a deck (that's `s
 
 ## Hard rules (the stuff that bites)
 
-1. **Icons = pixel sprites, NEVER line-art.** Every archetype/concept icon is a pixel grid rendered as crisp SVG rects (see renderer below). Do NOT use stroked line-art SVG scenes for the icons. Line-art scenes are a separate /robo language for "visualize a concrete scene" jobs - they are not the infographic icon style. (Locked 2026-06-29 after a build wrongly used line-art; the pixel icon svg rule must hold.)
-2. **Default to a normal, scrollable page** you screenshot yourself. Only build a fixed square (viewport-locked, everything must fit) when asked for "square" / "so I can screenshot it as one image". A square that tries to fit 5+ rows + header + footer clips the footer every time - avoid unless asked. (Locked 2026-06-29: default to a normal html page to screenshot.)
+1. **Icons = pixel sprites, NEVER line-art.** Every archetype/concept icon is a pixel grid rendered as crisp SVG rects (see renderer below). Do NOT use stroked line-art SVG scenes for the icons. Line-art scenes are a separate /robo language for "visualize a concrete scene" jobs - they are not the infographic icon style.
+2. **Default to a normal, scrollable page** you screenshot yourself. Only build a fixed square (viewport-locked, everything must fit) when asked for "square" / "so I can screenshot it as one image". A square that tries to fit 5+ rows + header + footer clips the footer every time - avoid unless asked.
 3. **Use the agent sprites, vary them, A1 is the orange lead.** One sprite per item/card (A2, A3, A4, A5, A6 in cream), with A1 in orange in the header and/or a full lineup. Don't use A1 for everything.
 4. **Hex nugget = the brand mark.** Drop the halftone hex nugget (the default mark, code in SKILL.md) top-right or in the footer.
 5. **Dot-matrix texture on the background** - a faint dot grid so it reads as /robo (CSS stand-in below, or the canvas halftone for the hero).

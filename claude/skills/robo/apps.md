@@ -2,7 +2,7 @@
 
 Robo style applied to apps, tools, dashboards, and any interactive web UI. The **baseline** (palette, type, dot-matrix, cards, pixel icons, canvas gotchas) in `SKILL.md` applies here too - this file adds the app-only rules. When you want "/robo app", a "robo tool", or a tool/dashboard in robo style, build with the baseline + everything below.
 
-## Dark / light mode toggle - DEFAULT (locked 2026-06-16)
+## Dark / light mode toggle - DEFAULT
 
 **Every robo application ships with a dark/light mode toggle button by default.** The user always gets to choose. Don't wait to be asked - build it in from the start.
 

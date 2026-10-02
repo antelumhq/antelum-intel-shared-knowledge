@@ -33,7 +33,7 @@ Hierarchy names: top level = **Volumes** (numbered 1, 2, 3…), the cards inside
 - **Every module gets BOTH, and each is UNIQUE across the page:**
   - a **simple pixel-emoji icon** that *relates to the module* (monitor, lock, gear, cloud, plug, target, trophy, money bag…). Keep them simple - pixel-emoji, not busy line art. Authored as 12×12 `#/.` grids → `<rect>`s.
   - a **structured halftone dot pattern** top-right, from clean families (rings / rays / grid / spiral / squares / arcs), generated per-module so no two repeat.
-- **Card color flips by theme (locked 2026-06-16):**
+- **Card color flips by theme:**
   - Light mode: `--card-bg: #f4f2f1` + ink text (`--card-ink:#1c1a16`).
   - Dark mode: `--card-bg: #282828` + cream text (`--card-ink:#e8e2d2`).
 - **Default the page to DARK mode** (localStorage choice still wins).
@@ -50,7 +50,7 @@ Two generators (HTML is generated - edit the script, not the HTML):
 
 Steps: point/copy a config, swap the section + card data, run the script, then deploy: copy the built HTML to `index.html` (plus any image) into your deploy folder, then ship it with your host's deploy command.
 
-## Gotchas (learned 2026-06-17)
+## Gotchas
 
 - **Theme default vs saved choice.** Each page remembers light/dark in a localStorage key (e.g. `course-theme`) plus a `|| 'light'`/`'dark'` fallback. People who visited before keep their saved choice - it wins over the default. To force a new default for everyone, change the KEY name (e.g. bump `course-theme-v1` to `course-theme-v2`). Just flipping the fallback word is not enough for returning visitors.
 - **Don't read the file you deploy over.** If the builder parses a live page to get its content, do NOT save the new page over that same file - the next build then reads the new file, finds nothing, and ships a blank page. Keep an untouched copy of the source (e.g. `index-old-live.html`) and parse from that.

@@ -5,7 +5,7 @@ description: "Review a video cut in the local Y5AM Editor: make a review project
 
 Updated: 2026-10-02
 
-> **On this machine.** The app lives in `C:/antelumhq/antelum-intel-shared-knowledge/libraries/editor/` (members-only licence: own and client work, never share). Start it from there with `node server.mjs`; the owner starts it, not the agent. For any Antelum video, read `~/.claude/skills/animate/references/antelum-brand.md` first: Outfit and IBM Plex Sans, ink, navy and paper, blue accent only, one horizon, no glows. Client videos follow the client brand. Keep `AGENT_CMD` empty unless the owner turns it on.
+> **On this machine.** The app lives in `C:/antelumhq/antelum-intel-shared-knowledge/libraries/editor/` (members-only licence: own and client work only; never share the app). Start it from there with `node server.mjs`; the owner starts it, not the agent. For any Antelum video, read `~/.claude/skills/animate/references/antelum-brand.md` first: Outfit and IBM Plex Sans, ink, navy and paper, blue accent only, one horizon, no glows. Client videos follow the client brand. Keep `AGENT_CMD` empty unless the owner turns it on.
 
 # Y5AM Editor (beta)
 
@@ -18,7 +18,7 @@ The kit is the folder with `server.mjs` in it (the user unzipped it somewhere). 
 ## Rules
 
 1. **Never edit `rubric-state.json`.** It holds the user's comments and trims. The page can overwrite outside edits, and a bad edit loses their work. Read it, never write it.
-2. **Keep ids stable.** Comments attach to `"<clip id>@v<n>"` and trims to the clip id. Change a clip's `id` and its saved work no longer shows. New work means a new version, not a new clip.
+2. **Keep ids stable.** Comments attach to `"<clip id>@v<n>"` and trims to the clip id. Changing a clip's `id` hides its saved work. New work means a new version, not a new clip.
 3. **An APPROVED clip stays as it is** unless a line in the feedback asks for a change.
 4. **Give the user the link** (`http://127.0.0.1:<port>/projects/<id>/`) instead of opening a browser for them, unless they ask you to open it.
 
@@ -62,3 +62,5 @@ If a comment is unclear, ask the user one question instead of guessing.
 3. Run make-project again. The new version opens first; the old comments stay on the old version.
 4. Optional: mark the pin and layer comments you applied in `KIT/projects/<id>/resolutions.js`, so they show "Applied in V2" and drop out of the next export: `window.RESOLVED = { "<clip>@v1": [{ "type": "pin", "t": 7.5, "x": 0.62, "y": 0.42, "in": "v2", "how": "names now 40 px" }] };`. Copy `t`, `x`, `y` from the saved mark; a layer comment uses `"type": "layer"`, its `t` and `"layer": "<layer id>"`.
 5. Tell the user what changed, one line per comment you applied, and give them the link again.
+
+## Lessons

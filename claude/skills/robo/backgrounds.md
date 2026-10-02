@@ -8,7 +8,7 @@ They follow the /robo Motion Extension rules (grid fixed, time drives dot radius
 text on top so you can see each as a real background. Scroll / arrow keys to step through. Lift the
 function + the engine straight out of this file.
 
-Built 2026-06-29. The original FLOW wave came from a course-page hero;
+The original FLOW wave came from a course-page hero;
 this library generalises it into named, swappable backgrounds.
 
 ## The 11 backgrounds

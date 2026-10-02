@@ -7,18 +7,13 @@ Updated: 2026-10-02
 
 # Excalidraw Diagrams
 
-## Trigger Phrases
-- "/excalidraw [what to draw]"
-- "draw this in excalidraw" / "excalidraw diagram"
-- "whiteboard diagram", "hand-drawn diagram", "sketch this"
-
 ## The landing pad - the DEFAULT for every build
 
 **Build the scene locally, register it on the landing pad, open the pad. That is the whole flow.** The user clicks Copy there and pastes onto whatever canvas they are working on.
 
 **Why it is the default, not just an option:** opening or dragging a `.excalidraw` file REPLACES the whole scene, so it destroys whatever is already on the board. Pasting adds. The pad is the path that neither destroys nor strands - and it accumulates a reusable library instead of scattering one-off files.
 
-The `landing-pad/` folder (shipped with this resource) holds the whole system:
+The landing pad lives in `C:/antelumhq/y5am-os/toolkits/excalidraw/extracted/excalidraw/landing-pad/` and holds the whole system:
 
 | File | Does |
 |---|---|
@@ -64,10 +59,10 @@ Body copy takes literal `\n` - standalone excalidraw text does not wrap on its o
 Then register and open:
 
 ```bash
-cd landing-pad && node add-build.js "<path to scene>.excalidraw" <slug> "<Title>" "<one-line note>" [project]
+cd C:/antelumhq/y5am-os/toolkits/excalidraw/extracted/excalidraw/landing-pad && node add-build.js "<path to scene>.excalidraw" <slug> "<Title>" "<one-line note>" [project]
 ```
 
-Open `landing-pad/index.html` in a browser. Same slug overwrites, so iterating never duplicates.
+Open that folder's `index.html` in a browser. Same slug overwrites, so iterating never duplicates.
 
 ### Real images inside scenes
 
@@ -101,14 +96,12 @@ Excalidraw palette - strokes: `#1e1e1e` (default black), `#e03131` red, `#2f9e44
 ## Resources
 - [references/excalidraw-format.md](references/excalidraw-format.md) - .excalidraw JSON schema + working element templates
 
----
-
-## House adaptations
+## Where diagrams go
 
 Excalidraw is for whiteboard-style explainers, workshop visuals and anything meant to look
-hand-drawn. It does not become the default diagram tool.
+hand-drawn. It is not the default diagram tool.
 
-`formatting.md` still owns diagrams in documentation, and it wins:
+The `documentation` skill owns diagrams in documentation, and it wins:
 - **Mermaid is the default** for architecture, lineage and process diagrams in MkDocs, ADO wiki
   and repo Markdown.
 - **Relationships use `classDiagram` only** - min-max at both line ends, directional arrow along
@@ -119,3 +112,5 @@ hand-drawn. It does not become the default diagram tool.
 
 Use Excalidraw when the point is to look sketched and human - a session visual, a concept
 explainer, a slide graphic. Use Mermaid when the point is to be precise and diffable.
+
+## Lessons

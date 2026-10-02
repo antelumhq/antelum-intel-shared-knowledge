@@ -1,6 +1,6 @@
 ---
 name: cinematic-sites
-description: "Build a cinematic single-page site from a brand: brand card, generated 3D hero scene animated into a scroll-driven frame sequence, 2-4 cinematic modules. Antelum charter or the client's brand. Triggers: \"cinematic site\", \"make this site cinematic\"."
+description: "Build a cinematic single-page site from a brand: brand card, 3D hero scene animated into a scroll-driven frame sequence, 2-4 modules. Antelum charter or client brand. Triggers: \"cinematic site\", \"make this site cinematic\"."
 ---
 
 Updated: 2026-10-02

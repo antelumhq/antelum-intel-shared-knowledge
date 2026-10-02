@@ -5,7 +5,7 @@ description: "Make 5-second 1080p motion videos as web pages in one of ten style
 
 Updated: 2026-10-02
 
-> **Antelum use.** For Antelum videos, pick 04 Line Art, 02 Isometric 2.5D, 06 Shape Morph or 03 Flat Vector, and recolour with the charter in `animate/references/antelum-brand.md` (Outfit + IBM Plex Sans, ink/navy/paper, blue accent only, one horizon). Do not use 10 Aurora Glassmorphism, 05 3D Render balloons, 09 Collage or 11 Bauhaus for Antelum: they break the charter. Licence: RoboNuggets members only, never publish the templates themselves. To lift one element out of a template for reuse, use the Element Picker in `C:/antelumhq/antelum-intel-shared-knowledge/libraries/element-picker/`.
+> **Antelum use.** For Antelum videos, pick 04 Line Art, 02 Isometric 2.5D, 06 Shape Morph or 03 Flat Vector, and recolour with the charter in `animate/references/antelum-brand.md` (Outfit + IBM Plex Sans, ink/navy/paper, blue accent only, one horizon). Do not use 10 Aurora Glassmorphism, 05 3D Render balloons, 09 Collage or 11 Bauhaus for Antelum: they break the charter. Licence: members-only content; never publish the templates themselves. To lift one element out of a template for reuse, use the Element Picker in `C:/antelumhq/antelum-intel-shared-knowledge/libraries/element-picker/`.
 
 # Video Design Templates
 
@@ -13,9 +13,9 @@ Ten styles, each a finished 5 second, 1920x1080, 30 fps animation built as one w
 
 ## When to use it
 
-- The member asks for a motion graphic, title card, intro, sting or short explainer in a specific look.
-- The member shows a look they like and you need a proven starting point.
-- The member wants "the same look, my topic".
+- The requester asks for a motion graphic, title card, intro, sting or short explainer in a specific look.
+- The requester shows a look they like and you need a proven starting point.
+- The requester wants "the same look, my topic".
 
 ## The ten styles
 
@@ -36,14 +36,14 @@ Open `index.html` (the library, beside this file) to watch all ten, or read a st
 
 ## How to build a video in a style
 
-1. **Pick a style.** Match the mood and the subject to the table above. When two fit, show the member both previews (`templates/<folder>/preview.mp4`) and let them choose.
-2. **Copy, never edit.** Copy `templates/<folder>/` into the member's project. The kit's own templates stay as they are, so the next video starts clean.
+1. **Pick a style.** Match the mood and the subject to the table above. When two fit, show the requester both previews (`templates/<folder>/preview.mp4`) and let them choose.
+2. **Copy, never edit.** Copy `templates/<folder>/` into the requester's project. The kit's own templates stay as they are, so the next video starts clean.
 3. **Read before you write.** Read the copy's `DESIGN.md`, then its `index.html`. The page contract is small:
    - `window.DURATION` - the clip length in seconds
    - `window.renderAt(t)` - draws the exact frame for time `t`, as a function of `t` only
    - `window.ready` - optional promise that resolves when fonts and images are loaded
 4. **Change the content, keep the craft.**
-   - Replace the on-screen words with the member's topic. The samples are about a model release, so every headline, tag and caption changes. Keep the word lengths close so the layout holds.
+   - Replace the on-screen words with the requester's topic. The samples are about a model release, so every headline, tag and caption changes. Keep the word lengths close so the layout holds.
    - Change colors in the palette values at the top of the page's script (the palette is listed in `DESIGN.md`). Keep the contrast.
    - Keep the timing and easing. Change the story beats only where the topic needs it.
    - Fonts sit in `assets/` or `fonts/` beside the page. Add a font the same way. Never load one from the network, because a render must work offline.
@@ -56,10 +56,11 @@ Open `index.html` (the library, beside this file) to watch all ten, or read a st
 - `renderAt(t)` must draw the same pixels for the same `t`, in any order. No real-time clock, no random numbers without a seed, no state that only builds up as time runs forward.
 - Do not add network requests (fonts, scripts, images). Everything the page needs sits in its folder.
 - A longer clip changes `DURATION` and needs the pacing checked again: a 5 second rhythm stretched to 15 seconds feels slow.
-- Credit: the ten looks come from Vincent Wei's motion style showcase (https://x.com/VincentWei93/status/2104957548797604116). These are new remakes, not his clips.
 
 ## Files
 
 - `index.html`, `data/styles.js` - the library page
-- `templates/<folder>/index.html` - the animation page; `DESIGN.md` - the style spec; `NOTES.md` - how it was built; `preview.mp4`, `poster.jpg` - the finished clip and its thumbnail; `assets/` or `fonts/` - what the page needs
+- `templates/<folder>/index.html` - the animation page; `DESIGN.md` - the style spec; `NOTES.md` - the build notes; `preview.mp4`, `poster.jpg` - the finished clip and its thumbnail; `assets/` or `fonts/` - what the page needs
 - `tools/record.py` - the recorder
+
+## Lessons

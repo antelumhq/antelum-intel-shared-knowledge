@@ -30,7 +30,7 @@ Then just ask for slides. The skill runs every slide through the 5 jobs below.
 **Want it animated?** Ask for motion ("animate this", "make an interactive page") and the skill
 switches on an optional build guide: **CSS** for entrances and idle loops, **React + Framer Motion**
 for interactive, drag-and-state animations. It only kicks in when you ask - see the *Animate the
-slides* section in [`SKILL.md`](SKILL.md).
+slides* section in [`references/motion.md`](references/motion.md).
 
 ## The 5 jobs every slide must do
 
@@ -67,7 +67,7 @@ slides* section in [`SKILL.md`](SKILL.md).
 14. Start with gray
 15. One chart, one point
 
-Full rules, the reason each one works, and how to apply it are in [`SKILL.md`](SKILL.md).
+Full rules, the reason each one works, and how to apply it are in [`references/principles.md`](references/principles.md).
 
 ## Where it comes from
 

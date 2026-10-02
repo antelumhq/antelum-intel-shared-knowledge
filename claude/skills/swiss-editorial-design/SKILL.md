@@ -1,15 +1,13 @@
 ---
 name: swiss-editorial-design
-description: "Build pages, decks and PDFs in rigorous Swiss/International Typographic Style: modular grid, baseline rhythm, grotesque type, one accent, layout verified mathematically. Triggers: \"Swiss design\", \"editorial layout\", \"grid system\", \"magazine style\"."
+description: "Build pages, decks and PDFs in Swiss/International Typographic Style: modular grid, baseline rhythm, grotesque type, one accent, layout verified by script. Triggers: \"Swiss design\", \"editorial layout\", \"grid system\", \"magazine style\"."
 ---
 
 Updated: 2026-10-02
 
 # Swiss Editorial Design — grid-true, verified, across media
 
-This skill encodes the International Typographic Style (Josef Müller-Brockmann, Zurich school) as an *engineering discipline*, not a mood board. The output medium varies — web page, slide deck, PDF — but the system is the same: one set of grid tokens, every element placed on a column line, every vertical measure a multiple of the baseline, and a verification pass that measures the result.
-
-Inspired by the Hyperagent team's public Müller-Brockmann grid skill; rebuilt here to work across three media and to verify without requiring a browser.
+This skill encodes the International Typographic Style (the Zurich school) as an *engineering discipline*, not a mood board. The output medium varies — web page, slide deck, PDF — but the system is the same: one set of grid tokens, every element placed on a column line, every vertical measure a multiple of the baseline, and a verification pass that measures the result.
 
 ## The discipline (applies to every medium)
 
@@ -50,3 +48,5 @@ A grid you can't measure is decoration. Every medium here has a machine-checkabl
 - **Unitless line-height on display type (web):** pushes the box off the baseline. Use px multiples of the baseline.
 - **Font fallback lies (all media):** in sandboxes, a `Helvetica` stack silently falls back to another font with different metrics. Embed or install the real font (Liberation Sans is a safe metric-compatible stand-in for Helvetica) before trusting any rendered measurement.
 - **Slide grids by eye (pptx):** PowerPoint positions are in EMU; compute column positions from the tokens and place shapes numerically. Never drag-guess coordinates.
+
+## Lessons
