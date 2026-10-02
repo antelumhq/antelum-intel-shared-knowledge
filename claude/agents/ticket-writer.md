@@ -1,6 +1,6 @@
 ---
 name: ticket-writer
-description: Writes and updates Jira in the house hierarchy — Epic, Story with Current/Desired/Acceptance, Subtask with Proposed/Implemented Solution. Delegate to it the whole ticket set for an entity or a change, or a batch of updates once the work is decided. It records decisions; it does not make them.
+description: Writes and updates a client's Jira in the house hierarchy — Epic, Story with Current/Desired/Acceptance, Subtask with Proposed/Implemented Solution. Delegate to it the whole ticket set for an entity or a change, or a batch of updates once the work is decided. It records decisions; it does not make them.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
