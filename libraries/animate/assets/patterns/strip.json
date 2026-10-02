@@ -1,0 +1,17 @@
+{
+  "title": "Tool category strip",
+  "items": [
+    {
+      "label": "Model",
+      "icon": "model"
+    },
+    {
+      "label": "Tools",
+      "icon": "tools"
+    },
+    {
+      "label": "Memory",
+      "icon": "memory"
+    }
+  ]
+}

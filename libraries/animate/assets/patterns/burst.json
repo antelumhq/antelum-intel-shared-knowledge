@@ -1,0 +1,20 @@
+{
+  "title": "Generated image burst",
+  "items": [
+    {
+      "label": "Concept one",
+      "icon": "design",
+      "image": ""
+    },
+    {
+      "label": "Concept two",
+      "icon": "camera",
+      "image": ""
+    },
+    {
+      "label": "Concept three",
+      "icon": "article",
+      "image": ""
+    }
+  ]
+}

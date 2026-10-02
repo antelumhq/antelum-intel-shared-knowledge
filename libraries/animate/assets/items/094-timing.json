@@ -1,0 +1,13 @@
+{
+  "name": "Answers cluster by topic",
+  "duration": 6,
+  "fps": 15,
+  "width": 1920,
+  "height": 1080,
+  "sourceScene": {
+    "start": 4,
+    "end": 10
+  },
+  "preview": "092-preview.mp4",
+  "artwork": "093-answer-clusters.svg"
+}

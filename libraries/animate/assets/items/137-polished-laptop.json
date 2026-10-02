@@ -1,0 +1,16 @@
+{
+  "duration": 3,
+  "fps": 15,
+  "events": [
+    {
+      "time": 0,
+      "action": "Fade in over 0.1 seconds. Rotate one full Y turn over 0.5 seconds with no blur."
+    },
+    {
+      "time": 0.5,
+      "action": "Drift slowly by at most 15 degrees until 3 seconds."
+    }
+  ],
+  "preview": "136-polished-laptop.mp4",
+  "artwork": null
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Listen, Say, Recall",
+  "duration": 5.6,
+  "fps": 15,
+  "width": 1920,
+  "height": 1080,
+  "sourceScene": {
+    "start": 3,
+    "end": 8.6
+  },
+  "preview": "076-preview.mp4",
+  "artwork": "077-learning-routine.svg"
+}

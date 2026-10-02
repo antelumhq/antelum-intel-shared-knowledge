@@ -1,0 +1,52 @@
+{
+  "name": "Personal video sound preset",
+  "exclusive": true,
+  "otherLibrarySoundsRetained": true,
+  "gainConvention": "Linear gains apply once to the stated gainReference. Soft click gain is relative to the already processed v7 cue; use its complete processingFilter, never substitute a raw-WAV gain.",
+  "sounds": [
+    {
+      "slug": "click_003",
+      "name": "Soft click",
+      "file": "click_003.wav",
+      "use": "Cut between scenes",
+      "gain": 0.8,
+      "gainDb": -1.938200260161128,
+      "gainNote": "20 percent quieter than the actual processed v7 beat click. Attenuate after the unchanged limiter.",
+      "gainReference": "v7 cue after source gain 2 and limiter 0.8",
+      "sourceGain": 2,
+      "limiterLimit": 0.8,
+      "postLimiterGain": 0.8,
+      "processingFilter": "volume=2,alimiter=limit=0.8:attack=1:release=20:level=false:latency=true,volume=0.8"
+    },
+    {
+      "slug": "confirmation_001",
+      "name": "Confirmation chime",
+      "file": "confirmation_001.wav",
+      "use": "Power-up, checkmark or success",
+      "gain": 0.3,
+      "gainDb": -10.4576
+    },
+    {
+      "slug": "glass_001",
+      "name": "Glass tick",
+      "file": "glass_001.wav",
+      "use": "Every Comment \"KEYWORD\" outro, aligned to the spoken keyword",
+      "gain": 1
+    },
+    {
+      "slug": "switch_001",
+      "name": "Switch toggle",
+      "file": "switch_001.wav",
+      "use": "Hero text title entrance",
+      "gain": 1
+    }
+  ],
+  "music": {
+    "source": "your-music-bed.mp3",
+    "gain": 0.1955,
+    "previousGain": 0.23,
+    "relativeChange": 0.85,
+    "gainReference": "Original your-music-bed.mp3. Apply 0.1955 once to the raw source, or 0.85 once to a verified previous 0.23 stem, never both.",
+    "constant": true
+  }
+}

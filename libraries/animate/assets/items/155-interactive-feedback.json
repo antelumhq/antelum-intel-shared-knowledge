@@ -1,0 +1,40 @@
+{
+  "duration": 4,
+  "fps": 15,
+  "events": [
+    {
+      "time": 0,
+      "action": "Reveal centered wireframe and Idea label."
+    },
+    {
+      "time": 0.6,
+      "action": "Move canvas to left over 0.4 seconds with eased motion blur."
+    },
+    {
+      "time": 0.8,
+      "action": "Reveal pastel artwork."
+    },
+    {
+      "time": 1.25,
+      "action": "Slide in prototype screen."
+    },
+    {
+      "time": 1.4,
+      "action": "Draw interactive connection."
+    },
+    {
+      "time": 1.8,
+      "action": "Cursor clicks prototype control."
+    },
+    {
+      "time": 2.45,
+      "action": "Feedback bubble enters."
+    },
+    {
+      "time": 3.15,
+      "action": "Show confirmation."
+    }
+  ],
+  "preview": "153-interactive-feedback.mp4",
+  "artwork": "154-interactive-feedback.svg"
+}

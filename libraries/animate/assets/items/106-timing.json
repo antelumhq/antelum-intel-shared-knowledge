@@ -1,0 +1,13 @@
+{
+  "name": "Huly deliverable convergence",
+  "duration": 4,
+  "fps": 15,
+  "width": 1920,
+  "height": 1080,
+  "sourceScene": {
+    "start": 9,
+    "end": 13
+  },
+  "preview": "104-preview.mp4",
+  "artwork": "105-convergence.svg"
+}

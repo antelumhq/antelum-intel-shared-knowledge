@@ -1,0 +1,38 @@
+{
+  "title": "Orbital ecosystem",
+  "output": "Tools",
+  "items": [
+    {
+      "label": "Model",
+      "icon": "model"
+    },
+    {
+      "label": "Code",
+      "icon": "code"
+    },
+    {
+      "label": "Cloud",
+      "icon": "cloud"
+    },
+    {
+      "label": "Search",
+      "icon": "search"
+    },
+    {
+      "label": "Memory",
+      "icon": "memory"
+    },
+    {
+      "label": "Chat",
+      "icon": "message"
+    },
+    {
+      "label": "Design",
+      "icon": "design"
+    },
+    {
+      "label": "Build",
+      "icon": "tools"
+    }
+  ]
+}

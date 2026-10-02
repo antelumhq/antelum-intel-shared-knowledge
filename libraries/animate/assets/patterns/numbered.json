@@ -1,0 +1,19 @@
+{
+  "title": "Numbered-input convergence",
+  "output": "Installer",
+  "outputIcon": "code",
+  "items": [
+    {
+      "label": "Draft",
+      "icon": "article"
+    },
+    {
+      "label": "Theme",
+      "icon": "design"
+    },
+    {
+      "label": "Logic",
+      "icon": "code"
+    }
+  ]
+}

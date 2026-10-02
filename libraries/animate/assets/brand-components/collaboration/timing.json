@@ -1,0 +1,55 @@
+{
+  "variant": "collaboration",
+  "duration": 4,
+  "parts": [
+    {
+      "name": "orbits",
+      "start": 0.65,
+      "duration": 0.4,
+      "z": -90
+    },
+    {
+      "name": "message",
+      "start": 0,
+      "duration": 0.4,
+      "z": 0
+    },
+    {
+      "name": "reply",
+      "start": 0.25,
+      "duration": 0.4,
+      "z": 85
+    },
+    {
+      "name": "attachment",
+      "start": 0.45,
+      "duration": 0.4,
+      "z": 30
+    },
+    {
+      "name": "author",
+      "start": 0.1,
+      "duration": 0.4,
+      "z": 125
+    },
+    {
+      "name": "teammate",
+      "start": 0.52,
+      "duration": 0.4,
+      "z": 155
+    },
+    {
+      "name": "colleague",
+      "start": 0.7,
+      "duration": 0.4,
+      "z": 110
+    }
+  ],
+  "continuousMotion": {
+    "panPx": 9,
+    "tiltDegrees": 1.5,
+    "enabled": true,
+    "strength": 1
+  },
+  "realMeshGeometry": false
+}

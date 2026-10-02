@@ -1,0 +1,17 @@
+# Antelum — work
+
+Everything Antelum: the company site, client projects, and Y5AM OS as Antelum's internal OS.
+Ask the brain first with the `brain_find` tool, then open the hit (`brain_read`, capped).
+
+| What | Where | Start with |
+| --- | --- | --- |
+| Antelum website (EN/FR/NL, Cloudflare Worker) | `C:/antelumhq/antelum-website` | `README.md`, then `CLAUDE.md` for anything visual |
+| Brand kit | `C:/antelumhq/antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/` | `ASSET-MAP.md`, `DESIGN.md`, `antelum-patterns.html` |
+| Design and video libraries (35 sites, 75 palettes, animate; CC BY 4.0) | `C:/antelumhq/antelum-intel-shared-knowledge/libraries/` | skill `antelum-design` |
+| Client records (private, never served) | `C:/antelumhq/antelum-website/docs/clients/<client>/` | `project-knowledge.md` |
+| New-machine setup | `C:/antelumhq/antelum-website/docs/setup/README.md` | |
+| LAI Massage Studio (client, own brand) | `C:/antelumhq/clients/lai-studio` | its `CLAUDE.md`, `README.md`, `TODO.md` |
+| Y5AM OS (internal OS) | `C:/antelumhq/y5am-os` | `AGENTS.md`; router `Y5AM.md` |
+
+Rules that apply everywhere here: anonymous commits (`antelum.contributor1`), every repo
+private, public copy plain and jargon-free, no prices or names on public pages.

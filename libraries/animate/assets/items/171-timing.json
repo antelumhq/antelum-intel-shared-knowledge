@@ -1,0 +1,45 @@
+{
+  "variant": "workspace",
+  "duration": 4,
+  "parts": [
+    {
+      "name": "wires",
+      "start": 0.65,
+      "duration": 0.4,
+      "z": -80
+    },
+    {
+      "name": "tasks",
+      "start": 0,
+      "duration": 0.4,
+      "z": 10
+    },
+    {
+      "name": "documents",
+      "start": 0.18,
+      "duration": 0.4,
+      "z": 30
+    },
+    {
+      "name": "chat",
+      "start": 0.36,
+      "duration": 0.4,
+      "z": 55
+    },
+    {
+      "name": "app",
+      "start": 0.62,
+      "duration": 0.4,
+      "z": 110
+    }
+  ],
+  "continuousMotion": {
+    "panPx": 9,
+    "tiltDegrees": 1.5,
+    "enabled": true,
+    "strength": 1
+  },
+  "realMeshGeometry": false,
+  "preview": "170-preview.mp4",
+  "artwork": null
+}

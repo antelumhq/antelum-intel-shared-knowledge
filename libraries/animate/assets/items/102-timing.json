@@ -1,0 +1,13 @@
+{
+  "name": "Huly task workflow",
+  "duration": 6,
+  "fps": 15,
+  "width": 1920,
+  "height": 1080,
+  "sourceScene": {
+    "start": 3,
+    "end": 9
+  },
+  "preview": "100-preview.mp4",
+  "artwork": "101-workflow.svg"
+}

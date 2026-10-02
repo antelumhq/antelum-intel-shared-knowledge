@@ -1,0 +1,14 @@
+{
+  "name": "rubric-app-chat-3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild source.js --bundle --format=iife --global-name=AppChat3D --outfile=app-chat-3d.bundle.js"
+  },
+  "dependencies": {
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

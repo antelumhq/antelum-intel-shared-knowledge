@@ -1,0 +1,5 @@
+{
+  "PEXELS_API_KEY": "<get one free at https://www.pexels.com/api/ - no card>",
+  "UNSPLASH_ACCESS_KEY": "<get one free at https://unsplash.com/developers - no card>",
+  "GEMINI_API_KEY": "<get one free at https://aistudio.google.com/apikey - no card>"
+}

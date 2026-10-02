@@ -1,0 +1,33 @@
+{
+  "duration": 5,
+  "fps": 15,
+  "independentLayers": 4,
+  "entranceDuration": 0.4,
+  "cameraPush": 0.024,
+  "layers": [
+    {
+      "id": "sky",
+      "speedX": 5,
+      "speedY": -1
+    },
+    {
+      "id": "mountains",
+      "speedX": 13,
+      "speedY": 1
+    },
+    {
+      "id": "cabin",
+      "speedX": 27,
+      "speedY": 3
+    },
+    {
+      "id": "foliage",
+      "speedX": 55,
+      "speedY": 8
+    }
+  ],
+  "source": "parallax.js",
+  "editable": true,
+  "preview": "164-preview.mp4",
+  "artwork": null
+}

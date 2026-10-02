@@ -1,0 +1,15 @@
+{
+  "output": "c0781_huly-progress.png",
+  "outputPath": "c0781_huly-progress.png",
+  "model": "gpt-image-2",
+  "prompt": "Generate one high-end flat software editorial illustration on a genuine transparent alpha background: one unified dark task board beside a clean calendar block, one large electric iris completion check and a single coral notification dot. Crisp flat graphic productivity motif, large visual forms. Huly design system: graphite #111111 and #303236 surfaces, iris #5683da and ember coral #ff8964 as the only chromatic accents, fine #95979e and white icon lines. Elegant minimal vector-like design, pill shapes and modest rounded corners, subtle luminous edges. NO 3D render, no photography, no text, no letters, no numbers, no logo, no fake writing, no background or floor, no framing box around whole composition. Wide landscape composition, generous transparent padding, each silhouette crisp. Professional software explainer artwork.",
+  "refs": [],
+  "params": {
+    "provider": "OpenAI native image generation",
+    "transparent": true,
+    "billingUSD": null
+  },
+  "ticket": "project",
+  "scriptPath": "register-current-native.mjs",
+  "generatedAt": "2026-09-12T12:11:29.209Z"
+}

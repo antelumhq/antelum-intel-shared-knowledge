@@ -1,0 +1,28 @@
+{
+  "duration": 4,
+  "fps": 15,
+  "events": [
+    {
+      "time": 0,
+      "action": "Reveal outlined canvas and Create label."
+    },
+    {
+      "time": 0.85,
+      "action": "Move canvas to Edit over 0.4 seconds with eased motion blur."
+    },
+    {
+      "time": 1.15,
+      "action": "Fill illustration and reveal crop handles."
+    },
+    {
+      "time": 2.15,
+      "action": "Move canvas to Share over 0.4 seconds with eased motion blur."
+    },
+    {
+      "time": 2.55,
+      "action": "Reveal share arrow."
+    }
+  ],
+  "preview": "132-creative-workflow.mp4",
+  "artwork": "133-creative-workflow.svg"
+}

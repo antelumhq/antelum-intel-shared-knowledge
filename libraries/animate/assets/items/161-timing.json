@@ -1,0 +1,34 @@
+{
+  "duration": 4,
+  "parts": [
+    {
+      "name": "task",
+      "start": 0,
+      "end": 0.4,
+      "z": -40
+    },
+    {
+      "name": "calendar",
+      "start": 0.18,
+      "end": 0.58,
+      "z": 35
+    },
+    {
+      "name": "check",
+      "start": 0.4,
+      "end": 0.8,
+      "z": 140
+    },
+    {
+      "name": "bell",
+      "start": 0.58,
+      "end": 0.98,
+      "z": 170
+    }
+  ],
+  "transition": "expo.inOut, 0.4 seconds, moving blur only",
+  "editableGeometry": "SVG geometry in CSS perspective planes",
+  "realMeshGeometry": false,
+  "preview": "160-preview.mp4",
+  "artwork": null
+}

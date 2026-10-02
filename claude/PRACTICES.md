@@ -1,0 +1,142 @@
+# Antelum practice map
+
+Internal page. Antelum's public positioning ("Data and AI consultancy", the offer and copy on antelum.com) is decided and does not change here. Behind it, Y5AM OS should be able to deliver anything a project needs, from the brand and the interface down to the pipelines and the cloud underneath. This page maps each practice to the skills, agents and libraries that serve it, says how far each one has been adapted to the Antelum way of working, and names the gaps. It is the backlog for adapting the estate, one practice at a time.
+
+**Y5AM OS runs every practice.** It is where the work happens, whichever practice it belongs to: the board (`:50000`) shows what is in flight and holds every finished page on the ring; the brain (`:5210`) answers where anything lives across repos, skills and memory; the console (`:5050`) holds the agent team, crons, sprints and micro apps. This repository is also where the estate is kept: house skills, agents, routers and memory under `claude/`, design and video libraries under `libraries/`. A practice is not set up until its skills are here, its output lands on the ring and the brain can find it.
+
+**Adaptation levels**
+- **Antelum**: rewritten or extended for how Antelum delivers (charter, voice, client rules, our stack).
+- **House**: follows the shared way of working, but nothing Antelum-specific yet.
+- **Generic**: installed as published. Useful, not yet ours.
+
+Rules that hold across every practice: client pages are French, short and plain; no invented metrics, testimonials or client names; every Antelum repository is private and commits as `antelum.contributor1`; finished pages go on the Y5AM ring; prose goes through `humanizer` then `stop-slop`.
+
+## 1. Brand and visual design
+
+What Y5AM can deliver: identity applied to sites, decks, documents and social; client brands built or tidied.
+
+| Asset | Level |
+| --- | --- |
+| Brand kit, `DESIGN.md`, pattern board (`antelum-website/antelum-graphic-identity-kit/`) | Antelum |
+| `antelum-design` | Antelum |
+| `swiss-editorial-design`, `robo`, `surprise-me`, `tweak` | Generic |
+| `libraries/design-systems` (35 sites), `libraries/color-palettes` (75 palettes, Antelum included) | Antelum entry added |
+| `deck-images`, `generate`, `higgsfield-generate` | House |
+
+Gaps: a client brand-kit generator (turn a client's logo and colours into a `DESIGN.md` like ours); `robo` should hand off to `antelum-design` for Antelum work.
+
+## 2. UI and UX
+
+What Y5AM can deliver: interface design, design systems, accessibility, usability reviews.
+
+| Asset | Level |
+| --- | --- |
+| `ui-ux-pro-max`, `frontend-design`, `modern-web-design`, `animated-component-libraries` | Generic |
+| `accessibility`, `core-web-vitals`, `seo-audit` | Generic |
+| `figma-use` (Figma MCP connected) | Generic |
+| Element Picker (Vault j11) | Not yet downloaded |
+
+Gaps: an Antelum UX review checklist (charter, WCAG 2.2 AA, French copy, reduced motion) that `accessibility` and `ui-ux-pro-max` both point to; a Figma file of the Antelum tokens.
+
+## 3. Web and software engineering
+
+What Y5AM can deliver: websites that work like apps, internal tools, integrations, the client-facing face of a data platform.
+
+| Asset | Level |
+| --- | --- |
+| `coding-rules`, `diagnosing-bugs`, built-in `code-review`, `security-review`, `simplify` | House |
+| `nextjs-on-cloudflare`, `workers-best-practices`, `vercel`, `sanity-best-practices` | Generic |
+| `gsap-core`, `gsap-scrolltrigger`, `motion-framer`, `lottie-animations`, `threejs-webgl`, `react-three-fiber`, `web3d-integration-patterns` | Generic |
+| `architect-web-drawings` (antelum-website project skill) | Antelum |
+| `code-verifier` agent | House |
+
+Gaps: an Antelum web stack decision record (Cloudflare Workers, static generation, Sanity or not, when Next.js); a project starter that ships a new client site with the charter or the client's `DESIGN.md` already wired; testing guidance (we have none).
+
+## 4. Data engineering
+
+What Y5AM can deliver: the data platform, the engine behind everything: ingestion, medallion layers, quality, the semantic layer.
+
+| Asset | Level |
+| --- | --- |
+| `coding-rules` (PySpark section), `spark-engineer`, `e2e-medallion-architecture`, `fabric-lakehouse` | House / Generic |
+| `entity-docs`, `entity-tickets`, `entity-status`, `source-check`, `announcement` | House (generalised from the previous employer) |
+| Agents `data-engineer`, `data-architect`, `model-reviewer`, `source-verifier`, `entity-reporter` | House |
+
+Gaps: the method is Fabric-centred; Antelum clients may run on Postgres, BigQuery, Snowflake or plain files. Next: a stack-neutral version of the ten-step way of working, and a small-company data platform blueprint (the "Keep your tools. We connect them." offer).
+
+## 5. Cloud and infrastructure
+
+What Y5AM can deliver: hosting, environments, cost-sane cloud for small and mid-sized companies.
+
+| Asset | Level |
+| --- | --- |
+| `terraform-skill`, `terraform-module-library`, `terraform-style-guide` | Generic / House |
+| Cloudflare connectors (Workers, D1, R2, KV, builds, observability) | Generic |
+| `workers-best-practices` | Generic |
+
+Gaps: no Azure, AWS or GCP skill; no cost review, backup or security baseline checklist. Next: a "client environment" runbook (accounts, access, secrets, backups) and one cloud skill for whichever provider the first client uses.
+
+## 6. Architecture
+
+What Y5AM can deliver: solution and data architecture, the decisions written down so the client owns them.
+
+| Asset | Level |
+| --- | --- |
+| `domain-modeling`, `data-model-review`, `bmad-loop`, `excalidraw` | House |
+| `challenge-me`, `devil`, `grilling` | House |
+| `data-architect` agent | House |
+
+Gaps: an Antelum architecture decision record template and a one-page architecture diagram style in the charter (navy, action blue, readable labels).
+
+## 7. AI and agents
+
+What Y5AM can deliver: AI chat and automation (the hands), agents tied to real tasks and tested on the client's own data.
+
+| Asset | Level |
+| --- | --- |
+| Built-in `claude-api`, `workflow-authoring`, `skill-creator`, `writing-for-agents` | Generic / House |
+| Y5AM OS itself (board, brain, console) | House, being re-branded |
+| Model Router, Jev (community, n65 / n74) | Not yet downloaded |
+
+Gaps: a client-safe agent pattern (scoped access, logging, "no training on your data" wording) that matches the data-handling band on the pattern board.
+
+## 8. Content, video and presentations
+
+What Y5AM can deliver: decks, explainer videos and social clips for Antelum and for clients.
+
+| Asset | Level |
+| --- | --- |
+| `animate` with `references/antelum-brand.md` | Antelum |
+| `video-design-templates` with its Antelum style shortlist | Antelum |
+| `master-slides` (Antelum pointer added), `slide-principles`, `html` | House |
+| `hyperframes*`, `media-use`, `product-launch-video` | Generic |
+| `docs`, `docx`, `pptx`, `pdf`, `xlsx`, `google-workspace` | Generic |
+
+Gaps: an Antelum title card and logo outro registered in the animate library; one Antelum deck template built with `master-slides`.
+
+## 9. Delivery and client work
+
+What Y5AM can deliver: fixed price, subscription or time and materials, with plain documents the client keeps.
+
+| Asset | Level |
+| --- | --- |
+| `documentation`, `doc-review`, `prepare-docs-for-external-review`, `reviewer-briefing`, `reviewer-messages` | House |
+| `jira-ticketing`, `ticket-writer` agent, `today`, `weekly-manager-update`, `one-on-one-prep`, `goal-setting` | House (employer-era wording in places) |
+| `doc-writer`, `data-architect`, `model-reviewer`, `ticket-writer` agents | House (employer name removed) |
+| `antelum-proposal` (from the Skander page) | Antelum |
+
+Gaps: a proposal skill (French, summary card first, price early, five items at most, charter applied) built from the Skander page; a client onboarding checklist; replace employer-era wording in `doc-writer`, `weekly-manager-update` and `one-on-one-prep`.
+
+## Increments
+
+Each one ends verified and committed before the next starts.
+
+1. This map. *(done)*
+2. Delivery: `antelum-proposal` skill from the Skander page, and remove employer-era wording from the agents. *(done)*
+3. Web: stack decision record plus a client-site starter wired to `DESIGN.md`.
+4. Data: stack-neutral way of working and the small-company platform blueprint.
+5. UI and UX: the Antelum review checklist shared by the design skills.
+6. Content: Antelum title card and outro in the animate library; Antelum deck template.
+7. Cloud: client environment runbook and the first provider skill.
+8. Architecture: decision record template and diagram style.
+9. AI: client-safe agent pattern.

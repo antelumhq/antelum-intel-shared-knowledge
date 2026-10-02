@@ -1,0 +1,13 @@
+{
+  "name": "Notes become groups",
+  "duration": 5.5,
+  "fps": 15,
+  "width": 1920,
+  "height": 1080,
+  "sourceScene": {
+    "start": 3,
+    "end": 8.5
+  },
+  "preview": "084-preview.mp4",
+  "artwork": "085-notes-to-groups.svg"
+}

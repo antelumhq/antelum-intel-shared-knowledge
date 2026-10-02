@@ -1,0 +1,23 @@
+{
+  "title": "Many-to-one collection",
+  "output": "Brief",
+  "outputIcon": "article",
+  "items": [
+    {
+      "label": "Posts",
+      "icon": "message"
+    },
+    {
+      "label": "Images",
+      "icon": "camera"
+    },
+    {
+      "label": "Articles",
+      "icon": "article"
+    },
+    {
+      "label": "Audio",
+      "icon": "audio"
+    }
+  ]
+}

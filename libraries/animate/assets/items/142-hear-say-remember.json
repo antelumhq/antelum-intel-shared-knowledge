@@ -1,0 +1,38 @@
+{
+  "duration": 5,
+  "width": 1920,
+  "height": 1080,
+  "fps": 15,
+  "sourceSceneStart": 3,
+  "reveals": [
+    {
+      "element": "hear",
+      "start": 0.2,
+      "duration": 0.4
+    },
+    {
+      "element": "say",
+      "start": 1.35,
+      "duration": 0.4
+    },
+    {
+      "element": "remember",
+      "start": 2.5,
+      "duration": 0.4
+    },
+    {
+      "element": "answer-card",
+      "start": 3.3,
+      "duration": 0.45
+    },
+    {
+      "element": "success",
+      "start": 4,
+      "duration": 0.4
+    }
+  ],
+  "source": "index.html",
+  "seekFunction": "reviewRenderAt(3 + localSeconds)",
+  "preview": "140-hear-say-remember.mp4",
+  "artwork": "141-hear-say-remember.svg"
+}

@@ -1,0 +1,14 @@
+# Credentials never live here
+.env
+.env.*
+*credential*
+*.secret
+*token*.json
+*.pem
+*.key
+
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,24 @@
+{
+  "title": "Globe / agent network",
+  "output": "Agent network",
+  "items": [
+    {
+      "icon": "robo"
+    },
+    {
+      "icon": "devo"
+    },
+    {
+      "icon": "eddo"
+    },
+    {
+      "icon": "bizo"
+    },
+    {
+      "icon": "como"
+    },
+    {
+      "icon": "asto"
+    }
+  ]
+}

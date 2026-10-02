@@ -1,0 +1,13 @@
+{
+  "name": "A coherent plan",
+  "duration": 3.5,
+  "fps": 15,
+  "width": 1920,
+  "height": 1080,
+  "sourceScene": {
+    "start": 8.5,
+    "end": 12
+  },
+  "preview": "088-preview.mp4",
+  "artwork": "089-coherent-plan.svg"
+}

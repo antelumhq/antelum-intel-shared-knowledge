@@ -1,0 +1,13 @@
+{
+  "name": "Evidence becomes an insight",
+  "duration": 5,
+  "fps": 15,
+  "width": 1920,
+  "height": 1080,
+  "sourceScene": {
+    "start": 10,
+    "end": 15
+  },
+  "preview": "096-preview.mp4",
+  "artwork": "097-insight-resolution.svg"
+}

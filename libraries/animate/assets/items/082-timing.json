@@ -1,0 +1,13 @@
+{
+  "name": "Opposite Waves to Quiet",
+  "duration": 5.800000000000001,
+  "fps": 15,
+  "width": 1920,
+  "height": 1080,
+  "sourceScene": {
+    "start": 3,
+    "end": 8.8
+  },
+  "preview": "080-preview.mp4",
+  "artwork": "081-wave-cancellation.svg"
+}

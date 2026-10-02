@@ -1,0 +1,8 @@
+(function(){
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x===0||x===1?x:x<.5?2**(20*x-10)/2:(2-2**(-20*x+10))/2};
+const defaults={duration:5,cameraPush:.024,overscan:1.13,layers:[{id:'sky',speedX:5,speedY:-1,entryX:-2300,entryY:0,delay:0},{id:'mountains',speedX:13,speedY:1,entryX:2300,entryY:0,delay:.035},{id:'cabin',speedX:27,speedY:3,entryX:-2300,entryY:0,delay:.07},{id:'foliage',speedX:55,speedY:8,entryX:0,entryY:1300,delay:.105}]};
+function create(container,options={}){const config={...defaults,...options,layers:options.layers||defaults.layers};container.style.cssText+=';position:absolute;inset:0;overflow:hidden;background:#e8a685';const images=config.layers.map(c=>{const img=new Image();img.src=(options.baseUrl||'layers/')+c.id+'.png';img.alt=c.id+' depth layer';img.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 55%;will-change:transform';container.append(img);return img});
+function renderAt(raw){const t=Math.min(config.duration,Math.max(0,raw)),u=t/config.duration,scale=config.overscan+config.cameraPush*u;images.forEach((img,i)=>{const c=config.layers[i],p=clamp((t-c.delay)/.4),v=ease(p),x=c.entryX*(1-v)-c.speedX*(t-config.duration/2),y=c.entryY*(1-v)-c.speedY*t;img.style.transform=`translate(${x}px,${y}px) scale(${scale})`;img.style.filter=`blur(${20*Math.sin(Math.PI*p)}px)`;});return {time:t,scale,layers:config.layers.map(c=>({id:c.id,x:-c.speedX*(t-config.duration/2),y:-c.speedY*t}))}}
+return {config,renderAt,ready:Promise.all(images.map(i=>i.decode())),dispose(){images.forEach(i=>i.remove())}};}
+window.ParallaxLandscape={create,defaults};
+})();
