@@ -1,6 +1,6 @@
 ---
 name: prepare-docs-for-external-review
-description: "Prepare one entity's docs, explorer and code for external review by stewards, translators and analysts: check page claims against code, fix wiki/diagrams/comments, then hand to reviewer-messages. Triggers: \"prepare the review\", \"ready for review\"."
+description: "Prepare one entity's docs, explorer and code for external review by stewards, translators and analysts: check claims against code, fix wiki, diagrams, comments, then reviewer-messages. Triggers: \"prepare the review\", \"ready for review\"."
 ---
 
 Updated: 2026-10-02
@@ -17,7 +17,7 @@ URL shape. The message is written afterwards with `reviewer-messages` (data stew
 analysts). It orchestrates two others; load them, do not restate them:
 - `doc-review` — the three passes (truth, redundancy, usability).
 - `coding-rules` — for any code the review touches.
-Standing rules: the review-rules memory (numbered review rules), docs carry no numbers, say what it is,
+Standing rules: the `review-rules-for-reader-pages` memory (numbered review rules), docs carry no numbers, say what it is,
 mermaid NBSP padding, the explorer is the model. The house style skills win.
 
 ## Pre-review checklist (every page a reviewer opens)
@@ -54,8 +54,8 @@ the wiki; the repo entity report keeps those.
 
 List the wiki pages under the model tree (pages the entity owns, its children, and every bridge,
 reference and lookup its tables key into). A shared entity already reviewed (an address entity with
-customer) gets the same checks, lighter. Find the review story in the tracker
-(`summary ~ "E<n> - REVIEW 1"`). Say the scope back in one line before editing.
+customer) gets the same checks, lighter. Find the entity's review story in the project's tracker
+(for Jira, `summary ~ "E<n> - REVIEW 1"`). Say the scope back in one line before editing.
 
 **Before any page: is the model itself current?** Reviews run incrementally, and every review round can
 set a rule that applies to the entities reviewed before it. Read the latest comments on *every* review
@@ -66,14 +66,9 @@ meet it is reworked in code first; reviewing pages that describe a superseded mo
 reviewers' time. New rules from the comments go into that rule set, and into the review-rules memory,
 in the same pass.
 
-## Decision sources — read before any model change
+## Decision sources
 
-The team's decisions are on the modelling-choices meeting pages in the wiki. **The results are in the
-footer comments**, not the page body. Read all of them, plus the review story comments and the entity
-pages' comments, before planning. Cite the decision each change follows, and re-check the finished work
-against every one before reporting done. A review thread that says "on the agenda for the architecture
-meeting" is answered on these pages. A meeting decision outranks a session decision; a conflict goes to
-the owner with both sources quoted. Keep a digest of the decisions in memory.
+Read the client's decision record before any model change, comments included, and cite the decision each change follows: [data-model-review](../data-model-review/references/rename-and-decisions.md).
 
 ## 1. Mechanical checks (minutes)
 
@@ -114,12 +109,12 @@ The mechanical checks pass on pages that are wrong. Prove each claim instead:
    `npx -y -p @mermaid-js/mermaid-cli mmdc -i x.mmd -o x.png -b white -s 4`, look at the PNG, and
    upload it as a new version of the same attachment, so the image element keeps its id and width.
 3. **Code comments and docstrings** that state the same false fact: story branch
-   `feature/<TICKET>-…`, linter, the no-JVM test loop, commit, push, open the PR (changelog format),
+   `feature/<TICKET>-…`, linter, the no-JVM test loop, commit, push, open the PR (a short list of what changed),
    then regenerate the explorer with its sync tool and confirm its `--check` passes.
 4. **Repo twins** in the docs repo: same facts as the wiki; entity reports keep status and increment
    log. Docs commit to `main`.
 
-Delegation that worked: one `code-verifier` (Sonnet) for the code verdict from the start; one
+Delegation: one `code-verifier` (Sonnet) for the code verdict from the start; one
 `doc-writer` (Sonnet) for the bridge, reference and lookup pages with the verified truth set written
 into its brief; one `doc-writer` for the repo twins. Do the entity page and anything truth-critical in
 the main session. Never two agents on the same files.
@@ -140,17 +135,6 @@ Read each agent's report and spot-check its diffs before relying on it.
 
 ## Quality Checks pages
 
-- **Entity:** one page "<Entity> - Quality Checks" at the same level as "<Entity> - Quality Issues"
-  (a child of the entity page). Docs twin: `entities/<E#>_<Entity>_quality_checks.md`.
-- **Bridge:** one page "Bridge - <Name> - Quality Checks" at the same level as the bridge's other pages
-  (a child of the bridge page). Docs twin: `bridges/<name>/<Name>_quality_checks.md`.
-- **References and lookups:** no page of their own; their checks go in a section on their own page.
-- Production reference pages, addressed to no reviewer (no "What we need from you"). Plain words for a
-  governance reader: what is checked, columns, what is measured, why it matters, severity (Fail / Warn).
-  Group by table, then the checks on the source data in Silver. The explorer is the way to the data in
-  the platform; the page does not repeat that link.
-- Generate, never hand-write: a generator in the docs repo reads the declared rules from the code repo and
-  publishes. Add a spec there; the script refuses to publish while a declared rule has no description.
-- Link it: a line under "What is checked on every load" on the entity page (or the bridge's table
-  reference), the docs nav, and a quality-page pointer in the model metadata so the explorer panel
-  links it; then run the explorer sync.
+Each entity and bridge has a generated Quality Checks page, linked from its table reference and the explorer panel. Structure, naming and generation rules: [entity-docs](../entity-docs/references/quality-checks-pages.md).
+
+## Lessons

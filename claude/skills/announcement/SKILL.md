@@ -1,13 +1,13 @@
 ---
 name: announcement
-description: "Write short data-team announcements about gold/silver layer changes: new tables, columns, schema changes, pipelines. Per-table Added/Removed/Changed diff, flags breaking changes. Triggers: \"write an announcement\", \"tell the team\", \"post to Teams\"."
+description: "Write a short announcement of data-platform changes (new gold tables, columns, schema changes, pipelines) with a per-table added/removed/changed diff and breaking-change flags. Triggers: \"write an announcement\", \"tell the team\", \"post to Teams\"."
 ---
 
 Updated: 2026-10-02
 
 # Announcement — house style
 
-Write a short announcement for the **data team** (data engineers, analysts, scientists) about something that changed in the data platform — new gold tables, added columns, a reworked model, a pipeline. You are **a data engineer talking to other data people**, not marketing and not a manager. The reader wants to know: *what's new, how do I use it, and will it break anything I already built.*
+Write a short announcement for the client's **data team** (data engineers, analysts, scientists) about something that changed in the data platform: new gold tables, added columns, a reworked model, a pipeline. You are **a data engineer talking to other data people**, not marketing and not a manager. The reader wants to know: *what's new, how do I use it, and will it break anything I already built.*
 
 ## The overriding principle — the reader is going to query this
 
@@ -72,40 +72,40 @@ Precision rules for this table:
 Before sending, ask: *"is there anything here that makes an existing query return wrong results without erroring?"* Those are:
 - a **changed** column (renamed meaning, new type, new value set),
 - a **removed** column a report might use,
-- a **grain change** (a dim that used to be 1 row/entity now has history → SCD2 fan-out),
+- a **grain change** (a dim that was one row per entity now has history → SCD2 fan-out),
 - a **non-additive** new measure (per-unit price, per-currency amount).
 
 Every one of these gets a ⚠️ line. If there are none, say "Everything's additive / a new table — nothing existing changes" so the reader knows you checked.
 
 ## Reference example — the voice and shape to match
 
-> 📢 **Gold layer update — you can now see who sold each contract, and at what price**
+> 📢 **Gold layer update: you can now see who sold each order, and at what price**
 >
-> In `<gold_lakehouse>.gold` (DEV), refreshed daily via `<refresh_pipeline>`.
+> In `<gold_lakehouse>.gold` (dev), refreshed daily via `<refresh_pipeline>`.
 >
 > 🆕 **New tables**
 > | Table | Join key | Gives you |
 > |---|---|---|
-> | `dim_salesperson` | `salesperson_id` ← `bridge_agreement_responsible` | internal seller name |
-> | `dim_agent` | `agent_id` ← `dim_contract_history.intermediary_agent_id` | external agent name |
-> | `bridge_agreement_responsible` | `agreement_id` | contract → internal seller (with validity) |
-> | `bridge_contract_price_component` | `agreement_id` + `price_component_id` | agreed `price` per component |
+> | `dim_salesperson` | `salesperson_id` ← `bridge_order_responsible` | internal seller name |
+> | `dim_agent` | `agent_id` ← `dim_order_history.intermediary_agent_id` | external agent name |
+> | `bridge_order_responsible` | `order_id` | order → internal seller (with validity) |
+> | `bridge_order_price_component` | `order_id` + `price_component_id` | agreed `price` per component |
 >
 > ✏️ **Changed tables**
 > | Table | Columns added | Columns removed | Columns changed |
 > |---|---|---|---|
-> | `dim_contract_history` | `sales_channel` (DIRECT/INDIRECT); `intermediary_agent_id` → `dim_agent` | — | — |
-> | `dim_price_components` | `component_unit_recid` → `ref_unit`; `price_component_type_id` | ~30 old substring-derived attrs (e.g. `is_taxable`) | ⚠️ `component_category` — now the real source type (`GRID_COSTS`…) instead of the old `Energy`/`Other` guesses |
+> | `dim_order_history` | `sales_channel` (DIRECT/INDIRECT); `intermediary_agent_id` → `dim_agent` | — | — |
+> | `dim_price_components` | `component_unit_recid` → `ref_unit`; `price_component_type_id` | ~30 old substring-derived attrs (e.g. `is_taxable`) | ⚠️ `component_category` — now the real source type (`SHIPPING_COSTS`…) instead of the old `Goods`/`Other` guesses |
 >
-> **How to read it:** start from `dim_contract_history` (`is_current = 1`), read `sales_channel` → DIRECT means the internal seller is in `bridge_agreement_responsible` → `dim_salesperson`; INDIRECT means partner in `dim_vendor` + agent in `dim_agent`.
+> **How to read it:** start from `dim_order_history` (`is_current = 1`), read `sales_channel` → DIRECT means the internal seller is in `bridge_order_responsible` → `dim_salesperson`; INDIRECT means partner in `dim_vendor` + agent in `dim_agent`.
 >
 > ⚠️ **Watch out**
 > - `dim_price_components.component_category` changed meaning — if a report grouped on it, update it. Only change that can silently break something.
-> - Adding price? Never SUM/AVG `price` across components without grouping by `price_unit` — kWh, day, m³ aren't additive.
+> - Adding price? Never SUM/AVG `price` across components without grouping by `price_unit` — kg, litre and box aren't additive.
 >
 > Full query guide in the thread 👇 — happy to walk anyone through it.
 
-Note: the partner *company* FK was already on `dim_contract_history`, so it is **not** in the "added" cell — only the genuinely new `intermediary_agent_id` and `sales_channel` are. That distinction is the whole point of the diff table.
+Note: the partner *company* FK was already on `dim_order_history`, so it is **not** in the "added" cell — only the genuinely new `intermediary_agent_id` and `sales_channel` are. That distinction is the whole point of the diff table.
 
 ## Workflow
 
@@ -113,11 +113,13 @@ Note: the partner *company* FK was already on `dim_contract_history`, so it is *
 2. **Compute the honest delta** for each changed table: added (that matter) / removed / changed-meaning. Separate "new column" from "new join target for an existing column".
 3. **Find the breaking changes** using the discipline above.
 4. **Draft in the structure**, drop empty sections, keep it phone-length.
-5. **Show the draft, confirm, then it's ready to paste** into Teams/Slack. Offer to also drop the full query guide + caveats into the wiki (via the `documentation` skill) and link it.
+5. **Show the draft, confirm, then it's ready to paste** into the client's chat (Teams or Slack). Offer to also drop the full query guide + caveats into the client's wiki or repo markdown (via the `documentation` skill) and link it.
 
 ## Tips
 
-- Channel matters: Teams/Slack → this tight format. Wiki → pair it with the `documentation` skill for the full query guide, and link back.
-- If the change is big enough to warrant a Jira write-up too, the `jira-ticketing` skill covers that — the announcement is the human summary, the ticket is the record.
-- Coverage numbers land well with data people ("~65% of DIRECT have a named seller — rest is legacy") — include them when they set expectations, skip them when they're just noise.
+- Channel matters: chat → this tight format. Wiki → pair it with the `documentation` skill for the full query guide, and link back.
+- If the change is big enough to warrant a ticket too, `jira-ticketing` covers a client's Jira (Antelum's own tracker is `sprint-backlog`). The announcement is the human summary, the ticket is the record.
+- Coverage numbers land well with data people ("~65% of DIRECT have a named seller, the rest is legacy") — include them when they set expectations, skip them when they're just noise.
 - One announcement = one coherent change. If two unrelated things shipped, two announcements.
+
+## Lessons

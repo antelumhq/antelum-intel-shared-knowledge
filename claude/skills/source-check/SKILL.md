@@ -1,20 +1,20 @@
 ---
 name: source-check
-description: "Verify against a source system: population counts, grain/duplicate checks, option-set labels, live production cross-checks. Triggers: \"check in the source\", \"verify against the source\", \"count in the source\", \"what does this value mean\"."
+description: "Verify against a source system: population counts, grain and duplicate checks, option-set labels, live cross-checks. Triggers: \"check in the source\", \"verify against the source\", \"count in the source\", \"what does this value mean\"."
 ---
 
 Updated: 2026-10-02
 
 # Source check — verify data, meanings and live state
 
-Read-only verification against the source system. Scope is **the operational source only** — the legacy
-virtualization layer is out of scope. Pick the channel per question, and for anything load-bearing confirm
+Read-only verification against the client's source system. Scope is **the operational source only**: any legacy
+virtualization layer between the source and the platform is out of scope. Pick the channel per question, and for anything load-bearing confirm
 in two channels (mirror + live) — when they disagree, the delta itself is a finding.
 
 Connection values (endpoint host, database, environment URL, tenant filters) live in the project's
 `AGENTS.md` or the platform router, never in this skill. Below, `<sql_endpoint>`, `<database>` and
-`<env_url>` stand for them. Examples use a Dataverse-style CRM plus ERP mirror; adapt the specifics to
-the source at hand.
+`<env_url>` stand for them. Examples use a Dataverse-style CRM plus a mirrored ERP; adapt the specifics to
+the client's source.
 
 ## Channel 1 — Mirrored SQL endpoint (bulk data truth)
 
@@ -35,8 +35,8 @@ sqlcmd -S "<sql_endpoint>" -d "<database>" -G -W \
 - **Deletes**: a mirror's delete flag may only work from its enablement onward, so it under-reports
   earlier deletes. Filter the flag in loads, and for exact live numbers use channel 2.
 - Missing table? Check whether a wider full export of the source sits beside the mirror (check-only). If
-  the table is there, the source administrator adds it to the mirror and it is registered in the table
-  register on the wiki. Do not load from the full export by default; if a deliberate exception exists,
+  the table is there, the source administrator adds it to the mirror and it is registered in the client's table
+  register. Do not load from the full export by default; if a deliberate exception exists,
   state the export's batch lag wherever such a table feeds a report.
 - **The endpoint can trail the underlying files by hours, in either direction.** Refresh the endpoint's
   metadata before citing a count, or quote `MAX(<modified_timestamp>)` beside the number.
@@ -85,7 +85,7 @@ administrator. Retry occasionally; until then channels 1–3 cover the need.
 
 ## Rules
 
-- **Read-only, always.** Never POST/PATCH/DELETE against any source endpoint.
+- **Read-only, always.** Never POST/PATCH/DELETE against any source endpoint. Use the read-only identity the client granted for this work (the examples show `az login`; a client may require a service principal instead).
 - Findings go into the entity report (steps 1–2 tables or open items) with the count and date —
   evidence, not opinion. The count stays in the report's verification output; shared pages state what
   always holds in words.
@@ -98,3 +98,5 @@ When a value looks wrong in a way that could be how it was entered in the source
 an email stored as a name), ask the source's functional administrators before tracing it through Bronze,
 Silver and Gold. They can check it in the source in minutes; the page then records the finding and
 where its fix belongs, not the trace.
+
+## Lessons

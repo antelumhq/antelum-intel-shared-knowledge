@@ -1,9 +1,11 @@
 ---
 name: doc-review
-description: "Strict review of a document before publishing or after writing: Confluence page, README, entity report, design doc, PR description. Use when asked if a doc is ready, too long, repetitive or out of date; tightens and approves docs."
+description: "Strict three-pass review of a doc before publishing: wiki page, README, entity report, design doc, PR description. Use when asked if a doc is ready, too long, repetitive or out of date. Triggers: \"review this doc\", \"is this ready\"."
 ---
 
 Updated: 2026-10-02
+
+# Doc review
 
 Documentation fails in four ways: it says something untrue, it says the same thing twice, it says
 what the reader already knows, or it explains itself instead of its subject. This review finds all
@@ -78,11 +80,11 @@ Keep, and spend words on:
 - **One name per thing**, matching the code, the tickets and the other pages.
 - **No build provenance.** A status line, the branch or environment something was built in, the PR
   or commit that delivered it, "replaces X", "dropped from DEV", "first run" or "nightly refresh"
-  notes describe the delivery, not the thing. Cut them; they live in Jira, the PR and the entity
-  report's increment log.
+  notes describe the delivery, not the thing. Cut them; they live in the tracker, the PR and the
+  project's change log.
 - **No working notes.** A line that tells a maintainer or an agent something (which repo file the page
-  mirrors, where the evidence or the increment log is, what was seen and not acted on, a reminder or an
-  instruction) is not for the reader. Cut it; it belongs in memory, Jira or the increment log.
+  mirrors, where the evidence or the change log is, what was seen and not acted on, a reminder or an
+  instruction) is not for the reader. Cut it; it belongs in memory, the tracker or the change log.
 - **No internal ids the reader cannot look up.** A decision id ("D-07") or a rule number ("rule 7")
   sends the reader nowhere. Where it matters, explain it in one sentence or link it with readable
   text to the register that records it; otherwise cut it.
@@ -98,9 +100,9 @@ Keep, and spend words on:
   system, which layer, and who writes a column: an operational system, its mirror, and the ingestion
   that copies it are three different things, and a column written by the ingestion is not a column
   of the source.
-- **Present tense, describing what is.** A reference page is not a changelog. No "previously", no
+- **Present tense, describing what is.** A reference page is not a change log. No "formerly", no
   "we changed", no "correction:", no dates, no dated incident story: keep the lesson as a rule and
-  drop the story. The one place a date belongs is the increment log of an entity report in the repo
+  drop the story. The one place a date belongs is the change log of an entity report in the repo
   docs, which tracks the workflow and carries no numbers.
 
 ## Output
@@ -133,16 +135,8 @@ paragraph you just deleted.
 Say what was cut and why. A reviewer who silently deletes a section leaves the author unable to tell
 a considered removal from an accident.
 
-## House adaptations
+## Related rules
 
-- Destination decides the format. Confluence does not render Mermaid: export to PNG, attach, embed.
-  MkDocs and Azure DevOps Wiki render fences natively.
-- Depth matches position in the tree. A page at the top of a space is read by people outside the
-  build and carries almost no jargon; detail belongs on child pages.
-- Reference pages describe what is true now. Reviews, decision records and increment history are
-  their own artifacts.
-- Shared pages carry no measured numbers: repo docs, the docs site, the model explorer, Confluence,
-  and the YAML descriptions that become column comments in Fabric. The verification that produced a
-  number is where the number lives.
-- Apply `humanizer` after this review, not before: it removes AI-writing patterns, and this pass
-  decides what the document contains.
+Apply the `documentation` rules while reviewing (depth by position in the tree, destination decides the format, no measured numbers on any shared surface). Apply `humanizer` after this review, not before: it removes AI-writing patterns, and this pass decides what the document contains.
+
+## Lessons

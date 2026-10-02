@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.
+description: "Build and sharpen a project's domain model: challenge terms, write the CONTEXT.md glossary, record ADRs. Triggers: \"domain model\", \"CONTEXT.md\", \"write an ADR\", \"sharpen the terminology\"."
 ---
 
 Updated: 2026-10-02
@@ -75,8 +75,10 @@ Only offer to create an ADR when all three are true:
 
 If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
 
-## House adaptations
+## Conventions
 
-- `CONTEXT.md` is a **glossary only** and complements (never replaces) the repo's `.claude/CLAUDE.md` + `.github/copilot-instructions.md` pair — see the repo-AI-config convention.
-- ADRs follow the house `documentation` skill format (*Context → Options considered → Decision → Consequences*) and its destination rules (repo markdown, ADO wiki, or Confluence with Mermaid rendered to PNG). Keep terminology identical with Jira tickets.
-- Domain terms for entity work come from the business translator / data steward gates — record the agreed term, flag the open ones.
+- `CONTEXT.md` is a **glossary only**. It complements (never replaces) the repo's AI-config files (`CLAUDE.md`, `AGENTS.md`).
+- ADRs follow the `documentation` skill format (*Context, Options considered, Decision, Consequences*) and its destination rules (repo markdown, or the client's wiki with Mermaid rendered to PNG where the wiki needs it). Keep terminology identical with the project's tracker tickets.
+- Domain terms for entity work come from the client's business owners and data steward: record the agreed term, flag the open ones.
+
+## Lessons

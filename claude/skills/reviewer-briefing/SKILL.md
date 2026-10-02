@@ -1,6 +1,6 @@
 ---
 name: reviewer-briefing
-description: "Briefing for the presenter before a steward or business review: business concepts, Gold tables by grain and key, data changes, decisions to ask, docs walkthrough. Triggers: \"reviewer briefing\", \"brief me\", \"prepare for the steward review\"."
+description: "Briefing for the presenter before a steward or business review: business concepts, Gold tables by grain and key, changes, decisions to ask, walkthrough. Triggers: \"reviewer briefing\", \"brief me\", \"prepare for the steward review\"."
 ---
 
 Updated: 2026-10-02
@@ -27,28 +27,29 @@ is one row, and what is wrong with it" for every table, in business words.
 Every number comes from a query run for this briefing, with its date on the page. Never reuse a
 number from an older page or from memory.
 
-1. **The tables** — the explorer sync tool in the shared-code repo exposes a code-truth function: every
-   Gold table with its columns, primary keys and quality rules. The per-table sidecars in the docs
+1. **The tables** — the project's explorer sync tool (or the declarations in the shared-code repo) gives the
+   code truth: every Gold table with its columns, primary keys and quality rules. The per-table sidecars in the docs
    repo hold the grain sentence and the risk notes. Table descriptions come from the entity's
    Gold config.
 2. **Live row counts** — the Gold SQL endpoint (`<gold_lakehouse>`, `<gold_schema>`),
    with `sqlcmd --authentication-method ActiveDirectoryAzCli`. The server name is in the
    lakehouse's `sqlEndpointProperties.connectionString`. If a count or a column looks wrong,
    refresh the endpoint metadata first: it can lag by hours.
-3. **Quality today** — the quality-logging lakehouse, table `quality.quality_metric`. Take
+3. **Quality today** — the project's quality-log table (for example `quality.quality_metric` in the
+   quality-logging lakehouse). Take
    the **latest run per table** (the `run_id` of each `table_full_name`'s newest row), then the
    rules with `is_valid = 0`. Do not take the latest row per rule: a renamed column or a retired
    table leaves an old failing row behind that looks current. Severity is lowercase (`fail`,
    `warn`). Drop tables that no longer exist.
-4. **Business words** — the `## Glossary` sections of the docs repo
-   (the entity reference pages, the column-governance page and the landing-zone sources page). Use them as the base and simplify.
+4. **Business words** — the `## Glossary` sections of the docs repo (entity reference pages, the
+   column-governance page, the sources page). Use them as the base and simplify.
 5. **Known issues** — the `risk` field of each sidecar, the "Open items from the mapping" section of
    each entity report, and the Quality Issues pages on the wiki.
-6. **Decisions waiting** — the delivery epic in the tracker: the Review 1 stories carry the reviewers' findings as
+6. **Decisions waiting** — the delivery epic in the project's tracker: the review stories carry the reviewers' findings as
    **comments on the story**; the sub-tasks are empty. Human-gate tickets (sensitive fields, lookup
    wording, grain ratification) and how long each has waited.
 7. **What changed** — since the previous briefing's `created` date: `git log` on the shared-code
-   `development` branch and the docs repo `main`, tracker resolutions under the delivery epic, and new rows in
+   `development` branch and the docs repo `main`, tracker resolutions under the delivery epic (the client's tracker, or `sprint-backlog` for Antelum's), and new rows in
    each entity report's `## Increment log`.
 
 ## Check before you write it down
@@ -62,8 +63,7 @@ number from an older page or from memory.
 
 1. **The five things to hold in your head** — the whole briefing in five sentences.
 2. **One picture** — source system → Bronze → Silver → Gold → reports, one line each.
-3. **The business in plain words** — grouped (customer, agreement, connection and market, meter,
-   product and price, billing and invoice), then the model words (grain, dimension, fact, version,
+3. **The business in plain words** — grouped by business area (for example customer, contract, product and price, billing and invoice), then the model words (grain, dimension, fact, version,
    today table, bridge, reference, lookup, key names). Mark a term **new** when it was not in the
    previous briefing.
 4. **The tables** — one small table per entity: table, each row is, unique by, rows, what you find.
@@ -91,3 +91,5 @@ Kept in the project's notes, not here: the wiki architecture page, the model exp
 
 This skill reads and writes the ring only. It creates no ticket and publishes nothing to
 the wiki.
+
+## Lessons

@@ -1,22 +1,21 @@
 ---
 name: bmad-loop
-description: "Delivery loop for big data-platform work: Clarify, Plan, Build & verify, Learn & adjust (BMAD). Use before building, planning a backlog, or re-grounding drifted work. Triggers: \"plan this out\", \"where are we\", \"before we build\", \"bmad\"."
+description: "Delivery loop for big data-platform work: Clarify, Plan, Build and verify, Learn and adjust (BMAD style). Use before building or re-grounding drifted work. Triggers: \"plan this out\", \"where are we\", \"before we build\", \"bmad\"."
 ---
 
 Updated: 2026-10-02
 
 # The delivery loop
 
-Adapted from [BMAD](https://github.com/bmad-code-org/bmad-method) — *Breakthrough Method for Agile AI Driven
-Development*. The problem it names is one we hit constantly: **coding assistants encode unstated assumptions
-into the work**, and those assumptions get re-explained (or silently re-invented) in every new session.
+A delivery loop in the BMAD style (*Breakthrough Method for Agile AI Driven Development*). The problem it
+solves: **coding assistants encode unstated assumptions into the work**, and those assumptions get
+re-explained (or silently re-invented) in every new session.
 
 The fix is not more prompting. It is making decisions **explicit** and **preserving them as reusable context**,
 so the next session inherits them instead of re-deriving them differently.
 
-> **Scope note.** The public BMAD docs describe the loop and the philosophy; they do not publish agent
-> personas, "sharding", or a story-file schema. This skill therefore adapts the **stated principles** to our
-> data-platform work. Do not claim BMAD prescribes specifics beyond what is written here.
+> **Scope note.** BMAD's public docs describe the loop and the philosophy only. Do not claim BMAD prescribes
+> agent personas, "sharding" or a story-file schema; everything specific is written on this page.
 
 ---
 
@@ -51,7 +50,7 @@ Say which phase you are in when it is ambiguous. "We are still in Clarify" is a 
 ### 1. Evidence over recollection
 
 Verify against the live system, the actual file, the real schema. Never plan from what a document *says* is
-true — documents drift, and ours have.
+true, because documents drift.
 
 If you assert a fact, you should be able to name where you checked it. "The docs say 44 tables" is not the
 same claim as "the lakehouse has 44 tables".
@@ -73,7 +72,7 @@ the part nobody can reconstruct.
 
 ### 3. Context travels with the work
 
-A unit of work should carry everything needed to do it — not a pointer to a conversation. For us that means the
+A unit of work should carry everything needed to do it — not a pointer to a conversation. For delivery work that means the
 ticket holds: the approach, the design decisions, the technical gotchas found while investigating, and what a
 rebuilder would get wrong.
 
@@ -106,27 +105,7 @@ thing does what it should.
 
 ## Applying it to data-platform work
 
-The vocabulary maps onto what we actually build:
-
-| Loop concept | Here |
-| --- | --- |
-| Brief / specification | The target model spec — what to build and why it is shaped that way |
-| Architecture | The layer design and the modelling principles |
-| Story | **One business entity** — customer, contract, connection. It has an owner, a definition, a grain, a clear done |
-| Task | **One physical object** — a table, a view, a bridge, a set of references |
-| Verification | Reconciliation against the live system, not a successful run |
-
-### Cutting the work
-
-- **Group by what shares a source, a notebook or a decision.** Objects built from the same join belong in one unit; splitting them means doing the analysis twice.
-- **Split where there is asymmetry** — dependency, consumer demand, source readiness or effort. An entity is a unit of *definition*, not of *delivery*.
-- **Never split a definition across two units.** Two tickets both claiming to define "customer" is worse than one that takes two sprints.
-
-### Sequencing
-
-- Order by **what unblocks the most**, not by what is most interesting.
-- **Pull decision-waits to the front.** Anything needing a business answer, a sign-off or third-party access is on the critical path regardless of its size, because tooling does not compress it.
-- Name the **choke point** explicitly. Every plan has one.
+A story is one business entity (owner, definition, grain, clear done); a task is one physical object (a table, a view, a bridge); verification is reconciliation against the live system, not a successful run. Cut work by what shares a source, a notebook or a decision, never split a definition across two units, and order by what unblocks the most with decision-waits pulled to the front. The full mapping, cutting and sequencing rules are in [references/data-platform-work.md](references/data-platform-work.md).
 
 ---
 
@@ -152,5 +131,7 @@ The vocabulary maps onto what we actually build:
 5. **Build one piece and verify it**, then report what was checked and how.
 6. **Feed findings back** — into the plan, the decisions, and the units not yet started. A finding that only lands in chat is lost.
 
-Pairs with `documentation` for the write-up and `jira-ticketing` for the units of work; keep terminology
-identical across all three.
+Pairs with `documentation` for the write-up and the project's tracker for the units of work (a client's Jira via
+`jira-ticketing`, Antelum's own work via `sprint-backlog`); keep terminology identical across all three.
+
+## Lessons

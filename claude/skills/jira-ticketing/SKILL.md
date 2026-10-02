@@ -1,13 +1,15 @@
 ---
 name: jira-ticketing
-description: "Create and document Jira tickets (Epic, Story, Subtask, Task) in the house style for data-platform work via the `jira` MCP. Triggers: \"open a ticket\", \"log a story\", \"create an epic\", \"add a subtask\"."
+description: "Create tickets (Epic, Story, Subtask, Task) in house style in a client's Jira via the `jira` MCP; Antelum's own work uses `sprint-backlog`. Triggers: \"open a ticket\", \"log a story\", \"create an epic\", \"add a subtask\"."
 ---
 
 Updated: 2026-10-02
 
-# Jira ticketing — house style
+# Jira ticketing for a client's Jira
 
-Create well-structured Jira issues in the team's Jira project that match the team's convention and the house writing voice. This skill covers choosing the right level, gathering the right fields, writing in the correct style, and creating + linking the issue via the `jira` MCP tools.
+Create well-structured issues in **a client's Jira project** that match the client's convention and the house writing voice. This skill covers choosing the right level, gathering the right fields, writing in the correct style, and creating and linking the issue via the `jira` MCP tools.
+
+**Antelum's own work does not go to Jira.** Tickets for Antelum projects live in the Antelum tracker: use `sprint-backlog`. For a client on Azure DevOps, keep the section templates below and create the work item with the `azure-devops` MCP.
 
 ## When to use which level
 
@@ -20,7 +22,7 @@ Choose Epic → Story → Subtask for substantial work; a standalone Task only w
 
 ## Brevity & density — the overriding principle
 
-Borrowed from the [caveman](https://github.com/juliusbrussee/caveman) technique — *"why use many token when few token do trick"* — adapted for professional tickets. The goal is **maximum understanding per word**, not caveman grammar. A reviewer should grasp everything with nothing extra to skim.
+The goal is **maximum understanding per word**, not caveman grammar. A reviewer should grasp everything with nothing extra to skim.
 
 - **Cut every word that carries no information.** No pleasantries, hedging, restating the obvious, or padding ("in order to" → "to", "it should be noted that" → delete). If a sentence still reads when a word is removed, remove it.
 - **Bullets first, prose only when needed.** Default to tight bullet lists. Use a paragraph only for the intro framing or when a point genuinely needs connected reasoning.
@@ -31,7 +33,7 @@ Borrowed from the [caveman](https://github.com/juliusbrussee/caveman) technique 
 
 ## Writing voice — non-negotiable
 
-These rules reflect how the team documents. Follow them exactly:
+These rules set the house voice. Follow them exactly:
 
 1. **Start directly with the problem or the project.** Open with the situation and intent — e.g. *"We want to migrate BI reporting dependencies from the legacy layer to the data platform so that…"* or *"Project X depends on legacy views, which makes lineage hard to trace…"*.
 2. **Never use user-story "As a …" framing.** Do **not** write *"As a DE/DA/DS I want…"*. Talk about the problem/goal, not a persona.
@@ -103,16 +105,18 @@ Note the direct opening, the plain-language phasing, concrete deliverable bullet
 ## Workflow
 
 1. **Clarify the level.** If the user didn't say, infer from scope and confirm briefly (Epic vs Story vs Subtask vs Task).
-2. **Gather the fields** for that level. Ask only for what's missing — don't re-ask for things already given or inferable from the conversation/codebase. Use the team's configured project key unless told otherwise.
+2. **Gather the fields** for that level. Ask only for what's missing — don't re-ask for things already given or inferable from the conversation/codebase. Use the client's project key; ask once if it is not known.
 3. **Draft in the voice above** — bullet-driven, dense, every word earning its place (see *Brevity & density*) — then show the draft to the user for a quick confirm before creating (unless they said to just create it). Before sending, re-read and delete any word or bullet that adds no information.
 4. **Create via the `jira` MCP:**
    - `jira_create_issue` with the project key, the chosen `issue_type` ("Epic" | "Story" | "Subtask" | "Task"), `summary`, and the Markdown `description`.
    - For a **Story under an Epic**, link it with `jira_link_to_epic` (or set the parent), and for a **Subtask** set the parent Story via the `parent` field / `additional_fields`.
-   - Use a clear, scannable `summary` consistent with the team's style (e.g. prefix Epics with a workstream tag when relevant).
+   - Use a clear, scannable `summary` consistent with the client's style (for example prefix Epics with a workstream tag when relevant).
 5. **Report back** the created key(s) and URL(s). Offer to fill the *Implemented Solution* later once the platform work is done, and to attach the platform/repo links then.
 
 ## Tips
 
-- The `jira` MCP server may also cover the wiki — if the user wants a longer design doc, offer to create a wiki page and link it from the ticket's References.
+- The `jira` MCP server may also cover the client's wiki. If a longer design doc is wanted, offer to create a wiki page (see `documentation`) and link it from the ticket's References.
 - When the work produces platform artifacts, gather their links (notebook, pipeline, lakehouse, semantic model) and put them in the Implemented Solution — this is required, not optional.
 - Keep summaries and descriptions free of AI-assistant phrasing; write as the engineer doing the work.
+
+## Lessons

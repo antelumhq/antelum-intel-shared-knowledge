@@ -1,13 +1,13 @@
 ---
 name: entity-status
-description: "Report where every data-model entity stands against the ten-step way of working and the tracker board, and refresh the Y5AM OS feed. Triggers: \"entity status\", \"where are we\", \"entity progress\", \"what's in flight\", \"refresh the board\"."
+description: "Report where each data-model entity stands against the ten-step way of working and the project's tracker; refresh the Y5AM OS feed. Triggers: \"entity status\", \"where are we\", \"entity progress\", \"what's in flight\", \"refresh the board\"."
 ---
 
 Updated: 2026-10-02
 
 # Entity status
 
-One page that answers "where are we" for the enterprise data model: every entity on the roadmap, the
+One page that answers "where are we" for the project's data model: every entity on the roadmap, the
 ten-step way of working, and what the tracker actually says today.
 
 Run it with no arguments for the whole picture. Run it with an entity (`E3`, `contract`) for
@@ -17,14 +17,14 @@ that one in depth.
 
 1. **The delivery plan** — the entity delivery plan page in the docs repo. This is the entity list,
    the wave order, the tracker Story key per entity and the Sub-task set. Treat it as the spine, not as status.
-2. **The tracker** — the live state. The delivery epic holds one Story per entity. Read the Story and
+2. **The project's tracker** — the live state (the client's Jira or Azure DevOps, or the Antelum
+   tracker via `sprint-backlog`). The delivery epic holds one Story per entity. Read the Story and
    its Sub-tasks for real status and assignee. Prefer the tracker's MCP server; if it is not
-   connected, fall back to the REST route with the `JIRA_*` environment variables.
+   connected, fall back to its REST API with credentials from environment variables the owner set.
 3. **The way-of-working page** — the plan page in the docs repo. The ten steps and which of them
    are human gates.
 4. **The build itself** — for an entity claimed done, confirm the Gold tables exist and are
-   refreshing rather than trusting the ticket. `/source-check` and the `sqldw-consumption-cli`
-   skill cover the verification.
+   refreshing rather than trusting the ticket. `source-check` covers the verification.
 
 **Three build states, the same three the model explorer draws.** A Gold table is *live in the platform*
 (green) when a DEV run has written it and it refreshes; *in the engine, awaiting its first DEV run*
@@ -99,3 +99,5 @@ Then register the HTML report on the work ring per the ring rule in `CLAUDE.md`.
 - If the tracker cannot be reached, produce the report from the plan and the platform, and state
   plainly at the top that live ticket status is missing. A partial report is useful; a
   report that silently omits its gaps is not.
+
+## Lessons
