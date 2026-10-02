@@ -1,0 +1,11 @@
+{
+  "lang": "fr",
+  "slides": [
+    { "type": "cover", "eyebrow": "Méthode Antelum", "title": "Votre site, une étape à la fois", "subtitle": "Comment Antelum construit le site d'une petite entreprise, par petits pas que vous voyez." },
+    { "type": "number", "figure": "5", "label": "étapes, de la première conversation aux pages en ligne", "source": "Source : la méthode de travail Antelum" },
+    { "type": "point", "n": "1–2", "icon": "file-text", "title": "On écoute, puis on écrit", "lines": ["Une conversation pour comprendre votre activité et vos clients.", "Une page de spécifications que vous relisez avant que la construction commence."] },
+    { "type": "point", "n": "3", "icon": "globe", "title": "Une première page en ligne", "lines": ["Une vraie page, publiée tôt, que vous pouvez ouvrir sur votre téléphone."] },
+    { "type": "point", "n": "4–5", "icon": "layers", "title": "On relit, puis on ajoute", "lines": ["Vos retours d'abord, les pages suivantes ensuite.", "Chaque ajout reste petit et visible."] },
+    { "type": "closing", "line": "Un site qui grandit avec votre activité.", "cta": "Parlons de votre site", "contact": "antelum.com" }
+  ]
+}

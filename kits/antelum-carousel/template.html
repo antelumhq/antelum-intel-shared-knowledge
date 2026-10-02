@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antelum carousel template</title>
+<!--
+  Antelum carousel template. Slides are 1080x1350 (4:5).
+  Charter: antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/DESIGN.md
+  ?content=<file.json>  content file (served over http; render.mjs does this). Without it, the inline default below is used.
+  ?slide=n              show slide n alone at full size (used for rendering). Without it, all slides stack for review.
+  Slide types: cover, point, number, closing. Fields are listed in README.md.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#021529; --navy:#0B2D4F; --slate:#4A5B70; --paper:#F7F7F7; --white:#FFFFFF;
+  --wash:#EEF4FA; --line:#D9DEE5; --action:#006BC7; --beam:#0C91F6; --sky:#6FC3F7;
+  --muted-dark:#A9C2DA; --line-dark:#45627E;
+  --display:'Outfit',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--ink)}
+body{font-family:var(--body);font-size:34px;line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}
+#deck{display:flex;flex-direction:column;gap:40px;align-items:center;padding:40px 0}
+.single #deck{gap:0;padding:0;display:block}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;padding:96px;flex:none}
+.slide.paper{background:var(--paper);color:var(--ink)}
+.slide.ink{background:var(--ink);color:var(--white)}
+.slide.navy{background:var(--navy);color:var(--white)}
+
+/* type: body and labels are 28px or more */
+.eyebrow{font:600 28px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--action)}
+.ink .eyebrow,.navy .eyebrow{color:var(--sky)}
+.display{font:500 112px/1.04 var(--display);letter-spacing:-.035em}
+.title{font:500 78px/1.08 var(--display);letter-spacing:-.025em}
+.lead{font:400 38px/1.4 var(--body);color:var(--muted-dark)}
+.text{font:400 36px/1.45 var(--body);color:var(--ink)}
+.small{font:400 28px/1.4 var(--body)}
+.pageno{position:absolute;right:96px;bottom:96px;font:500 28px/1 var(--body);font-variant-numeric:tabular-nums}
+.paper .pageno{color:var(--slate)}
+.ink .pageno,.navy .pageno{color:var(--muted-dark)}
+.symbol{display:block}
+.symbol svg{display:block;width:100%;height:auto}
+
+/* cover */
+.cover .symbol{width:120px}
+.cover .body{position:absolute;left:96px;right:96px;top:300px}
+.cover .display{margin-top:32px;max-width:9.5em}
+.cover .lead{margin-top:48px;max-width:20em}
+.horizon{position:absolute;left:0;bottom:0;width:100%;height:420px;pointer-events:none}
+.cover .pageno{display:none}
+
+/* point */
+.point .num{font:500 220px/1 var(--display);letter-spacing:-.04em;color:var(--action);font-variant-numeric:tabular-nums}
+.point .icon{position:absolute;right:96px;top:112px;width:96px;height:96px;color:var(--action)}
+.point .icon svg{width:100%;height:100%;display:block}
+.point .rule{height:2px;background:var(--line);margin:48px 0 56px}
+.point .title{max-width:11em}
+.point .lines{margin-top:48px;display:flex;flex-direction:column;gap:28px;max-width:21em}
+
+/* number */
+.number .fig{position:absolute;left:96px;right:96px;top:230px;font:500 480px/1 var(--display);letter-spacing:-.05em;color:var(--sky);font-variant-numeric:tabular-nums}
+.number .fig.long{font-size:300px;top:300px}
+.number .label{position:absolute;left:96px;right:96px;top:760px;font:500 64px/1.12 var(--display);letter-spacing:-.02em;max-width:14em}
+.number .rule{position:absolute;left:96px;right:96px;bottom:200px;height:2px;background:var(--line-dark)}
+.number .source{position:absolute;left:96px;right:200px;bottom:96px;color:var(--muted-dark)}
+
+/* closing */
+.closing .symbol{width:200px}
+.closing .body{position:absolute;left:96px;right:96px;top:520px}
+.closing .title{font-size:92px;max-width:10em}
+.closing .cta{margin-top:56px;font:500 44px/1.3 var(--display);color:var(--sky)}
+.closing .contact{margin-top:20px;color:var(--muted-dark)}
+.closing .pageno{display:none}
+</style>
+</head>
+<body>
+<main id="deck" aria-live="polite"></main>
+<script>
+/* Official symbol from antelum-brand-kit (reconstructed, reversed: sits on ink or navy). */
+const SYMBOL_REVERSED='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" role="img" aria-label="Antelum"><defs><linearGradient id="b" x1="12" y1="0" x2="228" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/></linearGradient><linearGradient id="antApexGlow" x1="0" y1="70" x2="0" y2="103" gradientUnits="userSpaceOnUse"><stop stop-color="#6FC3F7" stop-opacity="0"/><stop offset="1" stop-color="#6FC3F7" stop-opacity=".5"/></linearGradient></defs><path fill="#FFFFFF" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/><path fill="url(#antApexGlow)" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/><path fill="url(#b)" d="M12 132Q120 62 228 132Q120 87 12 132Z"/></svg>';
+/* One horizon curve, same path as horizon-transparent.svg, used on the cover only. */
+const HORIZON='<svg class="horizon" viewBox="0 0 1600 600" preserveAspectRatio="none" fill="none" aria-hidden="true"><defs><linearGradient id="arc" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#0C91F6" stop-opacity="0"/><stop offset=".28" stop-color="#0C91F6"/><stop offset=".65" stop-color="#6FC3F7"/><stop offset="1" stop-color="#6FC3F7" stop-opacity="0"/></linearGradient></defs><path d="M-80 595Q800 -60 1680 595" stroke="url(#arc)" stroke-width="3"/></svg>';
+
+const DEFAULT_CONTENT={
+  slides:[
+    {type:'cover',eyebrow:'Exemple',title:'Titre de la série',subtitle:'Une phrase qui dit de quoi parle la série.'},
+    {type:'point',n:'1',title:'Un titre court',lines:['Une à trois lignes.'],icon:'search'},
+    {type:'number',figure:'5',label:'ce que le chiffre mesure',source:'Source : à citer'},
+    {type:'closing',line:'Une phrase de clôture.',cta:'Parlons-en',contact:'antelum.com'}
+  ]};
+
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const q=new URLSearchParams(location.search);
+const ICON_BASE=new URL('../../libraries/icons/antelum/',location.href).href;
+
+async function loadIcon(name){
+  if(!name||!/^[a-z0-9-]+$/.test(name)) return '';
+  try{const r=await fetch(ICON_BASE+name+'.svg');if(!r.ok) return '';
+    return (await r.text()).replace('<svg','<svg aria-hidden="true" focusable="false"');}catch{return '';}
+}
+
+async function slideHtml(s,i,total){
+  const no=String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+  const pn=`<div class="pageno" aria-hidden="true">${no}</div>`;
+  switch(s.type){
+    case 'cover':return `<section class="slide ink cover" data-type="cover">
+      <div class="symbol">${SYMBOL_REVERSED}</div>
+      <div class="body">${s.eyebrow?`<p class="eyebrow">${esc(s.eyebrow)}</p>`:''}
+        <h1 class="display">${esc(s.title)}</h1>${s.subtitle?`<p class="lead">${esc(s.subtitle)}</p>`:''}</div>
+      ${HORIZON}${pn}</section>`;
+    case 'point':{const icon=await loadIcon(s.icon);
+      return `<section class="slide paper point" data-type="point">
+      <div class="num">${esc(s.n)}</div>${icon?`<div class="icon">${icon}</div>`:''}
+      <div class="rule"></div>
+      <h2 class="title">${esc(s.title)}</h2>
+      <div class="lines">${(s.lines||[]).slice(0,3).map(l=>`<p class="text">${esc(l)}</p>`).join('')}</div>${pn}</section>`;}
+    case 'number':return `<section class="slide navy number" data-type="number">
+      <div class="fig${String(s.figure).length>3?' long':''}">${esc(s.figure)}</div>
+      <p class="label">${esc(s.label)}</p>
+      <div class="rule"></div><p class="small source">${esc(s.source)}</p>${pn}</section>`;
+    case 'closing':return `<section class="slide ink closing" data-type="closing">
+      <div class="symbol">${SYMBOL_REVERSED}</div>
+      <div class="body"><h2 class="title">${esc(s.line)}</h2>
+        ${s.cta?`<p class="cta">${esc(s.cta)}</p>`:''}${s.contact?`<p class="text contact">${esc(s.contact)}</p>`:''}</div>${pn}</section>`;
+    default:return `<section class="slide paper"><p class="text">Type inconnu : ${esc(s.type)}</p></section>`;
+  }
+}
+
+(async()=>{
+  let content=DEFAULT_CONTENT;
+  const f=q.get('content');
+  if(f){try{const r=await fetch(f);if(!r.ok) throw new Error(r.status);content=await r.json();}
+        catch(e){document.body.textContent='Content file not loaded ('+e.message+'). Serve this folder over http, see README.';return;}}
+  const all=content.slides||[];
+  const one=parseInt(q.get('slide'),10);
+  const list=one?[[all[one-1],one-1]]:all.map((s,i)=>[s,i]);
+  if(one) document.documentElement.classList.add('single'),document.body.classList.add('single');
+  document.documentElement.lang=content.lang||'fr';
+  const html=await Promise.all(list.map(([s,i])=>s?slideHtml(s,i,all.length):''));
+  document.getElementById('deck').innerHTML=html.join('');
+  await document.fonts.ready;
+  document.body.dataset.ready='1';
+})();
+</script>
+</body>
+</html>
