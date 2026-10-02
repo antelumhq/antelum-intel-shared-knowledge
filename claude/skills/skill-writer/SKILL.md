@@ -1,6 +1,6 @@
 ---
 name: skill-writer
-description: "House rules for writing and updating any skill: dated, general, straight to the point, no history, a Lessons section that grows when a mistake is learned. Use when creating, editing or reviewing a skill. Triggers: \"write a skill\", \"update the skill\"."
+description: "House rules for writing and updating any skill: dated, general, to the point, no history, a Lessons section that grows with each mistake. Use when creating, editing or reviewing a skill. Triggers: \"write a skill\", \"update the skill\"."
 ---
 
 Updated: 2026-10-02
@@ -22,7 +22,7 @@ Long material (templates, tables, examples) goes into `references/<name>.md` bes
 
 ## Writing rules
 
-- **Straight to the point.** Instructions only. No story of how the skill came about, no changelog, no "previously", no credits in the body. Licence credits live in `claude/INVENTORY.md`.
+- **Straight to the point.** Instructions only. No story of how the skill came about, no change log, no references to an earlier version, no credits in the body. Licence credits live in `claude/INVENTORY.md`.
 - **General, not personal.** Name roles, never people: "the owner", "the reviewer", "the client", "the assignee". No personal names, emails or client names inside a skill; paths and tools are fine.
 - **One job per skill.** If the description needs "and also", it is two skills. A broad skill may route to focused ones.
 - **Checkable.** Prefer "the page loads at 375px with no horizontal scroll" to "make it responsive".

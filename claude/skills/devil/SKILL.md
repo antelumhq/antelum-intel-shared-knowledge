@@ -118,3 +118,5 @@ query before asserting anything. For a document, `doc-review` is the strict pass
 
 Its rule against manufacturing problems to hit a number matters. Three real weaknesses reported as
 three beats five padded to look thorough.
+
+## Lessons

@@ -12,6 +12,7 @@ Brings one tracker ticket to Ready, following `practices/delivery/way-of-working
 ## 1. Context
 
 - Read the ticket and its notes. Ask the brain first (`brain_find`) for anything it names, then the project repo's `AGENTS.md` or `CLAUDE.md`, related tickets, the matching practice page, client facts if any.
+- Check the header: the epic names an outcome (not a practice or a project) and the Type (`theme`) is the practice that gives the id letter. Fix a ticket whose epic is a practice; the id never changes.
 - Write the `context` field: `exists` (what exists, with paths or links), `unknowns` (one per line), `decides` (who decides each unknown).
 - Stop when the unknowns are listed. Move the ticket to Spec.
 
@@ -46,3 +47,7 @@ Only when the ticket changes a look or a structure: a sketch in the charter (`an
 The tracker enforces the written part: a move into Ready, In Progress, Review or Done, and a ticket created in one of them, is refused with 422 and the list of what is missing until the context (what exists), the spec (problem, solution, MVP, out of scope), three to seven acceptance criteria with text, a design note or a design marked not needed, a size of S, M or L and a due date are all written. Fill those fields before the move.
 
 Tick `criteriaApproved` only after the owner approved the criteria; never tick a box to silence the warning. Move to Ready only when all five are ticked. The server still allows the move with a box unticked and returns a warning; treat it as a stop.
+
+## Lessons
+
+- 2026-10-02: tickets reached Ready with empty fields and the move failed with 422 → write context, spec, criteria, design, size and due before the move; the reply lists what is missing.

@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
+description: "Reference for writing any document an agent reads: skills, AGENTS.md, CLAUDE.md, pointers. Use when creating or editing a skill, AGENTS.md or CLAUDE.md, or when an instruction is vague. Triggers: \"write for agents\", \"tighten this skill\"."
 ---
 
 Updated: 2026-10-02
@@ -108,3 +108,5 @@ Under ~200 lines. The smells measured across 100 popular repos are all failures 
 **Cache** what the agent cannot find by looking: the toolchain fact that contradicts the obvious default, the reason behind a choice, the failure that has already bitten. Where a repo rule overrides a global one, say so and name the rule it overrides — an unreconciled pair is the conflicting-instructions smell, and the agent resolves it by guessing.
 
 Sources: [agents.md](https://agents.md/), [Claude Code memory docs](https://code.claude.com/docs/en/memory), [VS Code custom instructions](https://code.visualstudio.com/docs/copilot/customization/custom-instructions), [Configuration Smells in AGENTS.md Files](https://arxiv.org/abs/2606.15828).
+
+## Lessons

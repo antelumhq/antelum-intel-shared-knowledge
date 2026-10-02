@@ -27,3 +27,5 @@ The session is done when the frontier is empty: every branch of the design tree 
 
 - Facts the frontier needs about source-system or platform data go to the read-only verification channels (`source-check` skill / `source-verifier` agent), never to the user.
 - When the grilled decision is one a human gate owns (steps 3–4, 6, 10), the output is a `to-questionnaire` form for that role — the agent never answers a gate on their behalf.
+
+## Lessons

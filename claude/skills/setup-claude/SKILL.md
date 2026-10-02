@@ -1,6 +1,6 @@
 ---
 name: "setup-claude"
-description: "Guided setup — install role-matched plugins, connect your tools, try a skill."
+description: "Guided setup: pick the role, install matching plugins, connect tools, try a skill, set a writing voice. Use for \"set up Claude\", \"get me started\", \"which plugins should I use\"."
 ---
 
 Updated: 2026-10-02
@@ -97,3 +97,5 @@ If `setup-writing-style` is in your skills list and they don't have a voice prof
 - Keep each message short. Two or three sentences plus the widget, not a wall.
 - Never write text that presumes a tool result before the tool runs. Don't say "you already have…" or "you're connected to…" above a widget — call the tool first, then react to what came back below it. The widget shows the data; your sentence reacts to it.
 - The user trying a skill mid-flow is expected. Help with it, then return to where you left off. Don't let a skill invocation end the setup. This applies to Step 5 too: `setup-writing-style` is a long flow, and when it ends — however it ends — the user still needs the Step 6 wrap.
+
+## Lessons

@@ -53,3 +53,5 @@ Bad: listing every possible risk. One decisive objection beats five hedged ones.
   thing. Do not re-litigate.
 - **No hedging language.** "It's possible that perhaps" is not a challenge. Say the thing.
 - **Challenge the work, never the person.** The target is the plan, the estimate, the assumption.
+
+## Lessons

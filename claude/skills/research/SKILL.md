@@ -18,3 +18,5 @@ Its job:
 - For Microsoft products (Fabric, Power BI, Azure, Spark) the primary source is **Microsoft Learn — use the microsoft-learn MCP**, never memory.
 - Source-system data or semantics questions go through the `source-check` channels (mirrored SQL endpoint, live API, option-set metadata), read-only.
 - Findings files follow the `documentation` house style: dense, sourced, every claim cites where it was checked.
+
+## Lessons

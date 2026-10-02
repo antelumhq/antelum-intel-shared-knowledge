@@ -1,19 +1,19 @@
 ---
 name: antelum-proposal
-description: "Write an Antelum client proposal as a private French web page in the house format: En bref card, the problem with measured facts, price early, plan, what we need. Built from the Skander proposal. Triggers: \"proposition\", \"proposal for\", \"devis\"."
+description: "Write an Antelum client proposal as a private French web page in the house format: En bref card, the problem with measured facts, price early, plan, what we need. Triggers: \"proposition\", \"proposal for\", \"devis\"."
 ---
 
 Updated: 2026-10-02
 
 # Antelum proposal
 
-Turns a client brief into the proposal page Antelum sends: one private, unlinked web page in French, in the Antelum charter. The reference is the Skander Tlili proposal, which was accepted as the house format.
+Turns a client brief into the proposal page Antelum sends: one private, unlinked web page in French, in the Antelum charter. The reference is the accepted proposal kept in the website repo, which is the house format.
 
 This skill writes proposals. It never changes Antelum's public offer, positioning or website.
 
 ## Sources
 
-- Reference page: `C:/antelumhq/antelum-website/docs/clients/skander-tlili/proposition/index.html`. Copy its structure and CSS, never its content.
+- Reference page: the accepted proposal at `C:/antelumhq/antelum-website/docs/clients/*/proposition/index.html`; if several exist, use the one the owner names. Copy its structure and CSS, never its content.
 - Client folder: `C:/antelumhq/antelum-website/docs/clients/<client>/` holds `project-knowledge.md` (the facts), `client-notes.md` and an internal costing page. Create the folder for a new client.
 - Charter: `antelum-design` and the brand kit `DESIGN.md`.
 - Discovery: run `client-discovery` first. Its `discovery.md` gives the measured facts for "Le problème" and the peers and gaps behind "Ce que vous recevez".
@@ -51,3 +51,5 @@ The page always follows this order. Section titles are numbered.
 3. Build the page from the reference page's CSS and components, recoloured only through the Antelum tokens.
 4. Check: the En bref card fits the first screen on a phone, there's no horizontal scroll at 390px, every number has a source, and no list has more than five items.
 5. Put a copy on the Y5AM ring under `artifacts/work/` with its sidecar JSON. Deploy the client URL only when the owner asks.
+
+## Lessons

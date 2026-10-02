@@ -18,8 +18,9 @@ Given an app or service, find the best ways to hook into it. Quick pass, not an 
    - MCP: also check the list at github.com/modelcontextprotocol/servers and a web search for "<app> MCP server"
    - Try name variants before concluding nothing exists - a "no" needs harder checking than a "yes"
 4. **Keep the best 1-2 per category.** Health check each pick: last commit date, stars, archived or not. Skip anything dead (no commits in ~a year) unless it is the only option, then flag it.
-5. **Report inline** using the format below. No file output.
-6. **End with one rec + the install offer.** Stated flat, not as a question. If the user says go, install and verify it runs (version check or one harmless read command).
+5. **Client work.** Before proposing a community tool for client work, apply the test in `practices/ai/community-kit-review.md` (in `C:/antelumhq/antelum-intel-shared-knowledge`): no client material or prompt may leave the machine to a service the client did not approve.
+6. **Report inline** using the format below. No file output.
+7. **End with one rec + the install offer.** Stated flat, not as a question. If the user says go, install and verify it runs (version check or one harmless read command).
 
 ## Report format
 
@@ -61,3 +62,5 @@ House rules on top of upstream:
   waiting. Company tokens do not go into a community MCP server on a recommendation.
 - Report read-only first. Write access to a work system is a separate, explicit decision.
 - A connector that fails to connect is not a missing capability - say it failed to connect.
+
+## Lessons

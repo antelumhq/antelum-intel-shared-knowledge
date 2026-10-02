@@ -7,9 +7,7 @@ Updated: 2026-10-02
 
 # Skill audit
 
-A skill goes stale quietly. It keeps loading, keeps sounding authoritative, and keeps pointing
-at a path that was renamed three weeks ago. Nothing errors. You just get confident, wrong
-answers. This finds that before it costs an afternoon.
+A skill goes stale quietly. It keeps loading, keeps sounding authoritative, and keeps pointing at a path that moved. Nothing errors; the answers are confident and wrong. This finds that before it costs an afternoon.
 
 It is the counterpart to `cleanup`: that one clears what the machine leaves behind, this one
 clears what the *estate* leaves behind.
@@ -30,17 +28,15 @@ Work through these in order. Each finding needs evidence — a path, a version, 
 
 ### 1. Upstream drift
 
-The estate carries clones and marketplace installs that only move when someone pulls.
+Adopted skills only move when someone pulls.
 
 | Source | Where | How to check |
 | --- | --- | --- |
-| `microsoft/skills-for-fabric` | `C:/Workspaces/skills-for-fabric` | compare the local `package.json` version and last commit date against `origin/main` |
-| `mattpocock/skills` | `C:/Workspaces/mattpocock-skills` | same; note it symlinks into `~/.claude/skills`, so a pull changes installed behaviour immediately |
-| Anything installed via `npx skills add` | `~/.claude/skills/<name>` | check the source repo named in its own frontmatter or README |
+| Skills installed with `npx skills add` | `C:/antelumhq/antelum-intel-shared-knowledge/claude/skills/_third-party.lock.json` (source, `skillFolderHash`) | compare each hash with the upstream folder; `npx skills update` lists what moved |
+| Skills adopted by copy | `claude/INVENTORY.md`, rows marked "claude-kit copy" | compare with the source named in the row |
+| Any local clone of an upstream pack | the path named in the skill's House adaptations | compare the local version and last commit date against `origin/main` |
 
-Report the local version, the upstream version, the gap in days, and what changed — read the
-release notes or the commit subjects, do not just say "N commits behind". A pull is the user's
-call: some upstream changes conflict with a House adaptations section.
+Report the local version, the upstream version, the gap in days, and what changed: read the release notes or the commit subjects, never only "N commits behind". A pull is the owner's call: some upstream changes conflict with a House adaptations section.
 
 ### 2. Dead references
 
@@ -54,7 +50,7 @@ For every skill in `~/.claude/skills/`, check that what it names still exists:
 - **Tools and servers.** Skills that assume an MCP server, a CLI, or a port. Check the server is
   configured and the CLI is on PATH. Distinguish *not configured* from *failed to connect* — the
   second is not staleness.
-- **Commands and flags.** A documented command whose flag was renamed upstream.
+- **Commands and flags.** A documented command whose flag the upstream tool replaced.
 
 ### 3. Contradiction with memory
 
@@ -117,10 +113,10 @@ On approval, and only for what was named:
 
 1. **Upstream pulls** follow the house flow: `git pull`, re-copy the folder, then re-append the
    House adaptations section from the pack. Never let a pull silently drop a house section.
-2. **Edits to a house skill** are edits to the source of truth in the agentic way-of-working
-   repo first, then re-synced — not a local-only edit that the next sync overwrites.
-3. **Every change gets recorded** in `agent-config/skills-management.md`: source, what was
-   adapted, why. A change that is not written down there becomes next quarter's mystery.
+2. **Edits to a house skill** are made in both `~/.claude/skills/<name>` and
+   `C:/antelumhq/antelum-intel-shared-knowledge/claude/skills/<name>`, byte-identical, then committed in the knowledge repo.
+3. **Every adoption or adaptation gets recorded** in `claude/INVENTORY.md`: source, what was
+   adapted, why. A change that is not written down there is a mystery next quarter.
 4. Re-read each skill after editing and confirm it still reads coherently.
 
 ## House notes
@@ -133,3 +129,7 @@ On approval, and only for what was named:
 ## Dates
 
 Every owned skill starts with an `Updated: YYYY-MM-DD` line (rules in `skill-writer`). Report skills whose line is missing or older than their files: `node C:/antelumhq/antelum-intel-shared-knowledge/claude/tools/skill-dates.mjs` (add `--write` only when told to fix).
+
+## Lessons
+
+- 2026-10-02: the upstream table named clone paths that no longer exist → check the lock file and the inventory, not fixed clone paths.

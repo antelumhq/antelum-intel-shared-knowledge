@@ -107,3 +107,5 @@ Where it earns its place here: naming things, ticket titles, announcement openin
 palette and layout directions on the personal board. It is not for generating variations of a
 technical decision - that is `challenge-me` or `data-model-review`, which argue from evidence
 rather than spread.
+
+## Lessons
