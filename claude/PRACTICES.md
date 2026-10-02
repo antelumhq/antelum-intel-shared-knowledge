@@ -137,6 +137,6 @@ Each one ends verified and committed before the next starts.
 4. Data: stack-neutral way of working and the small-company platform blueprint. *(done: `practices/data/`)*
 5. UI and UX: the Antelum review checklist shared by the design skills. *(done: `practices/ui-ux/review-checklist.md`)*
 6. Content: Antelum title card and outro in the animate library; Antelum deck template.
-7. Cloud: client environment runbook and the first provider skill.
-8. Architecture: decision record template and diagram style.
-9. AI: client-safe agent pattern.
+7. Cloud: client environment runbook and the first provider skill. *(runbook done: `practices/cloud/`; provider page waits for the first client)*
+8. Architecture: decision record template and diagram style. *(done: `practices/architecture/`)*
+9. AI: client-safe agent pattern. *(done: `practices/ai/`)*
