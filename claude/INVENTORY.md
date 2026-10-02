@@ -18,12 +18,14 @@ There is no sync script on this machine. `~/.claude/skills/` is the installed co
 maps it, linked skills included.
 
 ## Installed skills
-### Antelum web, design and media (41)
+### Antelum web, design and media (44)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
 | `accessibility` | Audit and improve web accessibility following WCAG 2.2 guidelines. | `npx skills` ← addyosmani/web-quality-skills |
+| `animate` | Build HyperFrames (HTML to MP4) videos from the RUBRIC Elements library: presenter reels 9:16/16:9, motion graphics, 3D, infographics; re... | RoboNuggets Vault j9, Antelum brand reference added |
 | `animated-component-libraries` | Pre-built animated React component collections combining Magic UI (150+ TypeScript/Tailwind/Motion components) and React Bits (90+ minima... | `npx skills` ← freshtechbro/claudedesignskills |
+| `antelum-design` | Design any Antelum or client page from the local reference libraries: borrow layout and motion from 35 RoboNuggets sites, render in the A... | house, Antelum |
 | `chrome-devtools` | Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. | `npx skills` ← chromedevtools/chrome-devtools-mcp |
 | `core-web-vitals` | Optimize Core Web Vitals (LCP, INP, CLS) for better page experience using field and lab evidence. | `npx skills` ← addyosmani/web-quality-skills |
 | `deck-images` | Search, download and generate images from free providers (Openverse, Wikimedia, Pexels, Unsplash, Gemini) with licence and attribution re... | claude-kit copy |
@@ -61,14 +63,16 @@ maps it, linked skills included.
 | `tweak` | Inject a live tweak panel into any HTML file, pick sliders, let the user dial in changes, then bake values into the source CSS and remove... | claude-kit copy |
 | `ui-ux-pro-max` | UI/UX design intelligence for web, mobile, and desktop. | `npx skills` ← nextlevelbuilder/ui-ux-pro-max-skill |
 | `vercel` | Deploy any local static site or toolkit to Vercel with a consistent project-naming convention and a repeatable pre-flight checklist. | claude-kit copy |
+| `video-design-templates` | Make 5-second 1080p motion videos as web pages in one of ten styles (line art, isometric, shape morph, flat vector...) and render MP4 loc... | RoboNuggets Vault j10 (members only), Antelum shortlist added |
 | `web3d-integration-patterns` | Meta-skill for combining Three.js, GSAP ScrollTrigger, React Three Fiber, Motion, and React Spring for complex 3D web experiences. | `npx skills` ← freshtechbro/claudedesignskills |
 | `workers-best-practices` | Cloudflare Workers best practices for production applications. | `npx skills` ← cloudflare/skills |
 
-### Writing and communication (16)
+### Writing and communication (17)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
 | `announcement` | Write short data-team announcements about gold/silver layer changes: new tables, columns, schema changes, pipelines. | claude-kit copy |
+| `antelum-proposal` | Write an Antelum client proposal as a private French web page in the house format: En bref card, the problem with measured facts, price e... | house, Antelum |
 | `caveman` | Ultra-compressed reply mode that cuts output tokens while keeping technical accuracy. | claude-kit copy |
 | `doc-review` | Strict review of a document before publishing or after writing: Confluence page, README, entity report, design doc, PR description. | claude-kit copy |
 | `docs` | Editable docs people share and comment on; default for any document (report, proposal, resume, letter, policy, guide, SOP) unless Word or... | local only, not in claude-kit |
