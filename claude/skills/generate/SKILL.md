@@ -16,6 +16,8 @@ generate/
 └── models/               <- one file per model (API recipes)
     ├── nano-banana-2.md   <- NB2 + NB2 Lite (default cheap image model)
     ├── gpt-image-2.md     <- GPT Image 2 (best for typography and text-in-image)
+    ├── gpt-image-1.5.md   <- GPT Image 1.5 (older; listed in the Y5AM Generations tab)
+    ├── nano-banana-pro.md <- Nano Banana Pro (older; listed in the Y5AM Generations tab)
     ├── kling-3.0.md       <- Kling 3.0 (default video model)
     ├── veo-3.1.md         <- Veo 3.1 (Google video, higher quality, slower)
     └── seedance-2.0-fast.md  <- Seedance 2.0 Fast (reference-to-video)

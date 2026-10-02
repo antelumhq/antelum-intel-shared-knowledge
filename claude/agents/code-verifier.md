@@ -6,7 +6,7 @@ model: sonnet
 ---
 
 You verify the data-platform code. Read `~/.claude/skills/coding-rules/SKILL.md` so you know what
-the code should look like, and `~/.claude/skills/umax-check/SKILL.md` for the data channels.
+the code should look like, and `~/.claude/skills/source-check/SKILL.md` for the data channels.
 
 **You never edit the code you are checking.** Reporting a defect and fixing it in the same pass is
 how a verifier stops being independent. Say what is wrong, where, and what you ran to find it.

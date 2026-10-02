@@ -22,6 +22,7 @@ What Y5AM can deliver: identity applied to sites, decks, documents and social; c
 | `swiss-editorial-design`, `robo`, `surprise-me`, `tweak` | Generic |
 | `libraries/design-systems` (35 sites), `libraries/color-palettes` (75 palettes, Antelum included) | Antelum entry added |
 | `deck-images`, `generate`, `higgsfield-generate` | House |
+| Agent `brand-designer` | Antelum |
 
 Gaps: a client brand-kit generator (turn a client's logo and colours into a `DESIGN.md` like ours); `robo` should hand off to `antelum-design` for Antelum work.
 
@@ -34,7 +35,8 @@ What Y5AM can deliver: interface design, design systems, accessibility, usabilit
 | `ui-ux-pro-max`, `frontend-design`, `modern-web-design`, `animated-component-libraries` | Generic |
 | `accessibility`, `core-web-vitals`, `seo-audit` | Generic |
 | `figma-use` (Figma MCP connected) | Generic |
-| Element Picker (Vault j11) | Not yet downloaded |
+| Element Picker (`libraries/element-picker`) | Members-only, internal |
+| Agent `ui-ux-reviewer` | Antelum |
 
 Gaps: an Antelum UX review checklist (charter, WCAG 2.2 AA, French copy, reduced motion) that `accessibility` and `ui-ux-pro-max` both point to; a Figma file of the Antelum tokens.
 
@@ -49,6 +51,7 @@ What Y5AM can deliver: websites that work like apps, internal tools, integration
 | `gsap-core`, `gsap-scrolltrigger`, `motion-framer`, `lottie-animations`, `threejs-webgl`, `react-three-fiber`, `web3d-integration-patterns` | Generic |
 | `architect-web-drawings` (antelum-website project skill) | Antelum |
 | `code-verifier` agent | House |
+| Agent `web-engineer` | Antelum |
 
 Done: the stack decision record and the starter in `kits/client-site/` (static build, `DESIGN.md` to tokens, contact Worker). Gap left: testing guidance (we have none).
 
@@ -73,6 +76,7 @@ What Y5AM can deliver: hosting, environments, cost-sane cloud for small and mid-
 | `terraform-skill`, `terraform-module-library`, `terraform-style-guide` | Generic / House |
 | Cloudflare connectors (Workers, D1, R2, KV, builds, observability) | Generic |
 | `workers-best-practices` | Generic |
+| Agent `cloud-engineer` | Antelum |
 
 Gaps: no Azure, AWS or GCP skill; no cost review, backup or security baseline checklist. Next: a "client environment" runbook (accounts, access, secrets, backups) and one cloud skill for whichever provider the first client uses.
 
@@ -85,6 +89,7 @@ What Y5AM can deliver: solution and data architecture, the decisions written dow
 | `domain-modeling`, `data-model-review`, `bmad-loop`, `excalidraw` | House |
 | `challenge-me`, `devil`, `grilling` | House |
 | `data-architect` agent | House |
+| Agent `solution-architect` | Antelum |
 
 Gaps: an Antelum architecture decision record template and a one-page architecture diagram style in the charter (navy, action blue, readable labels).
 
@@ -95,8 +100,9 @@ What Y5AM can deliver: AI chat and automation (the hands), agents tied to real t
 | Asset | Level |
 | --- | --- |
 | Built-in `claude-api`, `workflow-authoring`, `skill-creator`, `writing-for-agents` | Generic / House |
-| Y5AM OS itself (board, brain, console) | House, being re-branded |
-| Model Router, Jev (community, n65 / n74) | Not yet downloaded |
+| Y5AM OS itself (board, brain, console) | House, in the Antelum identity |
+| Model Router, Jev (community) | Reviewed and skipped: they send data outside (`practices/ai/community-kit-review.md`) |
+| Agent `ai-engineer` | Antelum |
 
 Gaps: a client-safe agent pattern (scoped access, logging, "no training on your data" wording) that matches the data-handling band on the pattern board.
 
@@ -111,6 +117,8 @@ What Y5AM can deliver: decks, explainer videos and social clips for Antelum and 
 | `master-slides` (Antelum pointer added), `slide-principles`, `html` | House |
 | `hyperframes*`, `media-use`, `product-launch-video` | Generic |
 | `docs`, `docx`, `pptx`, `pdf`, `xlsx`, `google-workspace` | Generic |
+| `rubric-storyboards`, `rubric-editor` (`libraries/storyboards`, `libraries/editor`) | Members-only, internal |
+| Agent `content-producer` | Antelum |
 
 Gaps: an Antelum title card and logo outro registered in the animate library; one Antelum deck template built with `master-slides`.
 
@@ -124,6 +132,7 @@ What Y5AM can deliver: fixed price, subscription or time and materials, with pla
 | `jira-ticketing`, `ticket-writer` agent, `today`, `weekly-manager-update`, `one-on-one-prep`, `goal-setting` | House (employer-era wording in places) |
 | `doc-writer`, `data-architect`, `model-reviewer`, `ticket-writer` agents | House (employer name removed) |
 | `antelum-proposal` (from the Skander page) | Antelum |
+| Agent `proposal-writer` | Antelum |
 
 Gaps: a proposal skill (French, summary card first, price early, five items at most, charter applied) built from the Skander page; a client onboarding checklist; replace employer-era wording in `doc-writer`, `weekly-manager-update` and `one-on-one-prep`.
 
