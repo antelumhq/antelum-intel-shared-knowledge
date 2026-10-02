@@ -16,6 +16,8 @@ The method is `practices/delivery/way-of-working.md` in `C:/antelumhq/antelum-in
 
 ## Moving a ticket
 
+Focused skills for the busiest steps: `ticket-spec` (Backlog to Ready), `ticket-review` (the Review stage), `sprint-month` (plan, Friday look, month review).
+
 Work one stage at a time and write the result into the ticket as a note before moving it.
 
 1. **Context.** Read what exists: the project repo, its `AGENTS.md` or `CLAUDE.md`, related tickets, the practice page, client facts. Ask the brain first (`brain_find`). Note: what exists, what is unknown, who decides.
