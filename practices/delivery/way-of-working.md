@@ -36,7 +36,7 @@ Most mistakes are made before the first line of work, by starting with a fuzzy g
 - One problem per spec. If the problem statement needs "and", it is two tickets.
 - Acceptance criteria are checkable by someone else: "the contact form sends an email to the owner within a minute", never "the form works well".
 - List the assumptions and the out-of-scope items in the spec, so the owner corrects them before the work, not after.
-- Name the smallest version that already helps someone: the MVP. Everything beyond it is a later increment, written as its own Backlog ticket.
+- Name the smallest version that already helps someone: the minimum viable product (MVP). Everything beyond it is a later increment, written as its own Backlog ticket.
 
 **Definition of ready.** A ticket may leave Ready only when all of these are true:
 1. The problem and the solution fit in a few sentences.
@@ -49,7 +49,7 @@ Most mistakes are made before the first line of work, by starting with a fuzzy g
 
 Work is delivered in increments that each leave something working. This is how we avoid doing a lot at once and breaking several things together.
 
-- **MVP first.** The first increment is the smallest thing that works end to end and can be shown: one page live, one table loading, one agent answering one question. Polish comes in later increments.
+- **Minimum viable product first.** The first increment is the smallest thing that works end to end and can be shown: one page live, one table loading, one agent answering one question. Polish comes in later increments.
 - **Every increment works on its own.** It passes its own acceptance criteria, can be reviewed alone, and leaves the system usable. No half-built layer waiting for the next ticket.
 - **Through every layer, thin.** An increment goes all the way through (data, logic, screen) for one narrow case, rather than finishing one layer for every case.
 - **One change at a time in one place.** Do not mix a restyle with a rewrite or a refactor with a feature in one ticket. When something breaks, the cause is then obvious.
