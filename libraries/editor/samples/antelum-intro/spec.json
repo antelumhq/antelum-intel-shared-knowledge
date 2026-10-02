@@ -5,9 +5,17 @@
   "clips": [
     {
       "id": "antelum-intro-v1",
-      "title": "Antelum intro v1",
-      "video": "../../../../content/antelum-intro/renders/antelum-intro-v1.mp4",
-      "note": "v1: Line Art style recoloured to the charter, French, text and music only. Pin comments; the owner may switch the style at review."
+      "title": "Antelum intro",
+      "versions": [
+        {
+          "video": "../../../../content/antelum-intro/renders/antelum-intro-v1.mp4",
+          "note": "v1: Line Art recoloured to the charter, five-second beats, round glow behind the symbol."
+        },
+        {
+          "video": "../../../../content/antelum-intro/renders/antelum-intro-v2.mp4",
+          "note": "v2: hook on frame 1, 2 to 3 s beats, travelling light, pay-off line, and the logo's own glow rising from the arch."
+        }
+      ]
     }
   ]
 }

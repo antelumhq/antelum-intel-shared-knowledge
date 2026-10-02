@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="UTF-8"/><title>Antelum logo light reveal</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Outfit";src:url("assets/fonts/outfit.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");font-weight:400}
+html,body{margin:0;background:#021529}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#021529;color:#fff;font-family:"IBM Plex Sans",sans-serif}
+.t{position:absolute;left:0;width:1920px;text-align:center;font-family:Outfit,sans-serif;white-space:nowrap}
+.m{overflow:hidden;line-height:1.18}
+</style></head><body>
+<!-- Antelum "Before the light" ending. The only glow is the logo's own antApexGlow inside the apex.
+     Story: the arch draws and brightens, light rises from the arch into the apex, the apex settles, then wordmark and line.
+     Knobs: NAME, LINE, TAG at the top of the script. Pure function of time: window.renderAt(t). -->
+<div id="root" data-composition-id="antelum-logo-light-reveal" data-start="0" data-width="1920" data-height="1080" data-duration="8">
+<svg id="logo" viewBox="0 0 240 150" style="position:absolute;left:690px;top:120px;width:540px;height:337.5px;overflow:visible">
+<defs>
+<linearGradient id="antBeam" x1="12" y1="0" x2="228" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/></linearGradient>
+<linearGradient id="antApexGlow" x1="0" y1="70" x2="0" y2="103" gradientUnits="userSpaceOnUse"><stop stop-color="#6FC3F7" stop-opacity="0"/><stop offset="1" stop-color="#6FC3F7" stop-opacity=".5"/></linearGradient>
+<clipPath id="clipApex"><rect id="clipApexR" x="0" y="110" width="240" height="0"/></clipPath>
+<clipPath id="clipArch"><rect id="clipArchR" x="0" y="40" width="0" height="120"/></clipPath>
+</defs>
+<g id="apexG"><g clip-path="url(#clipApex)">
+<path fill="#FFFFFF" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/>
+<path fill="url(#antApexGlow)" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/></g></g>
+<g clip-path="url(#clipArch)"><path id="arch" fill="url(#antBeam)" d="M12 132Q120 62 228 132Q120 87 12 132Z" opacity=".3"/></g>
+</svg>
+<div class="t m" id="name" style="top:468px;font-size:104px;font-weight:500"><div class="l"></div></div>
+<div class="t m" id="line" style="top:626px;font-size:62px;font-weight:500"><div class="l"></div></div>
+<div class="t" id="tag" style="top:760px;font-size:28px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;color:#6FC3F7"></div>
+</div>
+<script>
+const NAME="Antelum", LINE="Laissez vos données faire le travail.", TAG="Before the light";
+document.querySelector("#name .l").textContent=NAME;document.querySelector("#line .l").textContent=LINE;document.getElementById("tag").textContent=TAG;
+const tl=gsap.timeline({paused:true}),EIO="power2.inOut",OUT="power3.out";
+tl.fromTo("#clipArchR",{attr:{width:0}},{attr:{width:240},duration:1.3,ease:EIO},0.3);
+tl.fromTo("#arch",{opacity:.3},{opacity:1,duration:.8,ease:"power2.out"},1.1);
+tl.fromTo("#clipApexR",{attr:{y:112,height:0}},{attr:{y:8,height:104},duration:1.25,ease:EIO},1.9);
+tl.fromTo("#antApexGlow",{attr:{y1:150,y2:170}},{attr:{y1:70,y2:103},duration:1.25,ease:EIO},1.9);
+tl.fromTo("#apexG",{y:12},{y:-4,duration:1.25,ease:EIO},1.9).to("#apexG",{y:0,duration:.5,ease:OUT},3.15);
+tl.fromTo("#name .l",{yPercent:115},{yPercent:0,duration:.5,ease:OUT},3.6);
+tl.fromTo("#line .l",{yPercent:115},{yPercent:0,duration:.55,ease:OUT},4.2);
+tl.fromTo("#tag",{opacity:0},{opacity:1,duration:.6},5.1);
+window.__timelines=window.__timelines||{};window.__timelines["antelum-logo-light-reveal"]=tl;
+window.DURATION=8;window.renderAt=t=>{tl.time(t)};window.ready=document.fonts.ready;
+</script></body></html>

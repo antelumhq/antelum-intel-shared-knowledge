@@ -1,40 +1,250 @@
 {
  "id": "antelum-intro",
- "title": "Antelum intro, 30 s, 16:9",
+ "title": "Antelum intro v2, 30 s, 16:9",
  "aspect": "16:9",
- "request": "Logline: what Antelum does in 30 seconds, in the site's own French lines. Connect the apps, bring the data together, put it to work.\nAudience: owners and managers of small and mid-size companies.\nLength and format: 30 s, 16:9, 6 shots, text and music only, no voiceover.\nTone: calm, precise, before the light.\nStyle: Line Art (04), recoloured to the charter: ink, navy, paper, one blue accent, Outfit and IBM Plex Sans.\nMusic: a soft synthesised bed, one chime when the symbol lands.",
+ "request": "Logline: v2 of the intro. A hook in the first second, beats of 2 to 3 seconds, light travelling along the lines, and an ending where the logo lights itself.\nAudience: owners and managers of small and mid-size companies.\nLength and format: 30 s, 16:9, 8 shots, French, text and music only.\nTone: fast and exact, then calm. Before the light.\nStyle: Line Art (04) recoloured to the charter. The only glow is the logo own antApexGlow inside the apex, lit by the horizon arch.\nMusic: new synthesised bed with hits and risers on every cut; Kenney CC0 sounds on the transitions.\nChanges from v1: see the owner feedback on N-0007.",
  "briefBullets": [
-  {"label": "Goal", "text": "Say what Antelum does, using only the lines already on the site."},
-  {"label": "Audience", "text": "Owners and managers whose apps do not talk to each other."},
-  {"label": "Feel", "text": "Calm and exact. Thin lines, lots of space, one blue accent."},
-  {"label": "Shape", "text": "Promise, connect, bring together, put to work, services, signature."},
-  {"label": "Music", "text": "A soft synthesised bed with a quiet pulse, one chime on the symbol."},
-  {"label": "Not this", "text": "No voiceover, no invented numbers, no third-party logos, no glow on text."}
+  {
+   "label": "Goal",
+   "text": "Say what Antelum does, using only lines already on the site, with a hook in the first second."
+  },
+  {
+   "label": "Rhythm",
+   "text": "Eight shots of 2.5 to 4 s. Zoom-through, wipe, whip, iris match and a hard cut on the drop."
+  },
+  {
+   "label": "Pay-off",
+   "text": "The three steps converge into one line: Des données éparpillées au travail qui tourne tout seul."
+  },
+  {
+   "label": "Ending",
+   "text": "Before the light: the arch draws and brightens, light rises into the apex, the apex settles, then the wordmark and the line."
+  },
+  {
+   "label": "Glow",
+   "text": "None except the logo own gradient inside the apex. The v1 round blob is gone."
+  },
+  {
+   "label": "Music",
+   "text": "Re-cut bed: impact on frame 0, hits and risers on each cut, a drop at 21 s, chime at 24.2 s."
+  }
  ],
  "shots": [
-  {"id": "promise", "title": "La promesse", "image": "01.png", "length": 5, "t": 3,
-   "caption": "Ink ground. The label Before the light, then the headline: Le travail est fait avant que la journée commence. A thin blue horizon rises from the lower edge.",
-   "animate": "The label fades in at 0.3 s. The headline rises word by word from 0.6 s. The horizon curve draws left to right from 1.2 s to 3.4 s.",
-   "bullets": [{"label": "See", "text": "Label, two-line headline, one horizon curve."}, {"label": "Moves", "text": "Words rise one by one, curve draws once."}, {"label": "Timing", "text": "Headline complete by 2.6 s, then a calm hold."}, {"label": "Sound", "text": "Music fades in from silence."}]},
-  {"id": "connect", "title": "Relier vos applications", "image": "02.png", "length": 5, "t": 3.5,
-   "caption": "Gardez vos outils. Nous les relions. Six line icons on a ring around a centre node.",
-   "animate": "Headline rises at 0.4 s. The icons draw in one after the other from 1 s, then thin lines draw from each to the centre.",
-   "bullets": [{"label": "See", "text": "File, database, mail, message, chip and chart icons from the Antelum set."}, {"label": "Moves", "text": "Icons appear in turn, lines connect them to the centre."}, {"label": "Timing", "text": "All connected by 3.6 s."}, {"label": "Sound", "text": "A soft pluck on each connection."}]},
-  {"id": "together", "title": "Tout rassembler", "image": "03.png", "length": 5, "t": 3.5,
-   "caption": "Paper ground. Un seul endroit, les mêmes chiffres pour tous. The icons fly into one navy card.",
-   "animate": "A wipe from ink to paper at 0 s. Headline at 0.5 s. Six icons travel from scattered places into the navy card from 1.2 s.",
-   "bullets": [{"label": "See", "text": "A light scene, a navy card holding the layers icon."}, {"label": "Moves", "text": "Icons converge and are absorbed by the card."}, {"label": "Timing", "text": "Card complete at 3.4 s."}, {"label": "Sound", "text": "One low click as the card closes."}]},
-  {"id": "work", "title": "Les mettre au travail", "image": "04.png", "length": 5, "t": 3.5,
-   "caption": "De meilleures décisions, moins de travail répétitif. Three cards: Des réponses claires, Des rapports en direct, Des assistants IA.",
-   "animate": "Headline rises at 0.4 s. The three cards slide up in turn from 1.4 s, each with a line icon drawn in.",
-   "bullets": [{"label": "See", "text": "Three cards with message, chart and workflow icons."}, {"label": "Moves", "text": "Cards rise in turn, icons draw."}, {"label": "Timing", "text": "All cards in by 3.2 s."}, {"label": "Sound", "text": "Three soft ticks."}]},
-  {"id": "services", "title": "Nos services", "image": "05.png", "length": 5, "t": 3.5,
-   "caption": "Back to ink. Du conseil, une plateforme de données, et l'IA par-dessus. Antelum OS réunit les trois.",
-   "animate": "Three columns appear in turn from 1.2 s. The line Antelum OS réunit les trois closes the scene at 3.4 s.",
-   "bullets": [{"label": "See", "text": "Three service columns, numbered 01 to 03."}, {"label": "Moves", "text": "Columns draw their top rule, then the text fades in."}, {"label": "Timing", "text": "The closing line lands at 3.4 s."}, {"label": "Sound", "text": "Music holds."}]},
-  {"id": "signature", "title": "Signature", "image": "06.png", "length": 5, "t": 4,
-   "caption": "The seated apex symbol with Antelum in text, the line Laissez vos données faire le travail, then Before the light.",
-   "animate": "The symbol fades in with its soft glow at 0.4 s, the horizon draws under it, the line rises at 1.8 s, Before the light at 3 s. Music resolves and fades out.",
-   "bullets": [{"label": "See", "text": "Symbol on ink, Antelum in Outfit beside it, closing line."}, {"label": "Moves", "text": "Symbol glows once at the edge, curve draws once."}, {"label": "Timing", "text": "Everything settled by 3.6 s, hold to 5 s."}, {"label": "Sound", "text": "A single chime as the symbol lands."}]}
+  {
+   "id": "hook",
+   "title": "Le crochet",
+   "image": "v2-01.png",
+   "length": 2.5,
+   "t": 1.2,
+   "caption": "Personne ne croit les chiffres. Cela vous parle ?",
+   "animate": "Words slam in from frame 1, a small screen shake on chiffres, the question at 1.25 s. Slow push-in, then a zoom-through into the next shot.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Huge two-line question on ink."
+    },
+    {
+     "label": "Moves",
+     "text": "Word slams, shake, push-in."
+    },
+    {
+     "label": "Timing",
+     "text": "First word on screen at 0.03 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Impact on frame 0, riser to the cut."
+    }
+   ]
+  },
+  {
+   "id": "promise",
+   "title": "La promesse",
+   "image": "v2-02.png",
+   "length": 3,
+   "t": 2.1,
+   "caption": "Le travail est fait avant que la journée commence. Moins de copier-coller entre les applications. Plus de temps pour vos clients.",
+   "animate": "Lines slide up through a mask; avant and commence punch to sky blue; two site lines follow.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Label, headline, two supporting lines."
+    },
+    {
+     "label": "Moves",
+     "text": "Line reveal and word punches."
+    },
+    {
+     "label": "Timing",
+     "text": "Headline done by 1.4 s."
+    },
+    {
+     "label": "Sound",
+     "text": "First beat of the groove."
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "title": "3 étapes",
+   "image": "v2-03.png",
+   "length": 2.5,
+   "t": 1.9,
+   "caption": "3 étapes. Nous nous occupons des 3. Relier vos applications, Tout rassembler, Les mettre au travail.",
+   "animate": "A giant 3 pops with overshoot, étapes slams in, three rules draw on the beat.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Number pop and the three step labels."
+    },
+    {
+     "label": "Moves",
+     "text": "Back-ease pop, three rules in turn."
+    },
+    {
+     "label": "Timing",
+     "text": "Rules at 1.1, 1.35 and 1.6 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Three ticks and three rising notes."
+    }
+   ]
+  },
+  {
+   "id": "connect",
+   "title": "Relier vos applications",
+   "image": "v2-04.png",
+   "length": 3,
+   "t": 2,
+   "caption": "Gardez vos outils. Nous les relions. Si ça contient des données, nous le relions.",
+   "animate": "Whip pan in. Six icons pop around a hub; a dash of light travels along each line to the hub, twice.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Hub with six icons from the Antelum set."
+    },
+    {
+     "label": "Moves",
+     "text": "Icons pop, lines draw, light travels, hub pulses."
+    },
+    {
+     "label": "Timing",
+     "text": "First light arrives at 1.2 s."
+    },
+    {
+     "label": "Sound",
+     "text": "A pluck per icon."
+    }
+   ]
+  },
+  {
+   "id": "gather",
+   "title": "Tout rassembler",
+   "image": "v2-05.png",
+   "length": 3,
+   "t": 1.9,
+   "caption": "Un seul endroit, les mêmes chiffres pour tous.",
+   "animate": "Iris match: the hub circle opens into paper. Six icons connect by light and fly into one navy card.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Paper scene, navy card with layers icon."
+    },
+    {
+     "label": "Moves",
+     "text": "Light along each line, icons absorbed, ring pulse."
+    },
+    {
+     "label": "Timing",
+     "text": "Card complete at 2.2 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Glass chime on the iris, ticks on absorb."
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "title": "Les mettre au travail",
+   "image": "v2-06.png",
+   "length": 3,
+   "t": 1.8,
+   "caption": "De meilleures décisions, moins de travail répétitif. Des réponses claires, Des rapports en direct, Des assistants IA.",
+   "animate": "Whip pan. One light runs along a rail through three cards and wakes each one.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Three cards on a blue rail."
+    },
+    {
+     "label": "Moves",
+     "text": "Light arrival lights the border and draws the icon."
+    },
+    {
+     "label": "Timing",
+     "text": "Cards lit at 1.2, 1.6 and 2.0 s."
+    },
+    {
+     "label": "Sound",
+     "text": "A switch click per card."
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "title": "Le pay-off",
+   "image": "v2-07.png",
+   "length": 4,
+   "t": 3,
+   "caption": "Relier vos applications, Tout rassembler, Les mettre au travail. Des données éparpillées au travail qui tourne tout seul.",
+   "animate": "Wipe in. Three nodes connect by light, three lines converge, the letters of éparpillées scatter then settle, the last words slam in sky blue.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Three step nodes over one big line."
+    },
+    {
+     "label": "Moves",
+     "text": "Build, converge, scatter to order."
+    },
+    {
+     "label": "Timing",
+     "text": "Line complete at 2.9 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Snare roll and riser into the drop."
+    }
+   ]
+  },
+  {
+   "id": "light",
+   "title": "Before the light",
+   "image": "v2-08.png",
+   "length": 9,
+   "t": 8,
+   "caption": "The arch draws and brightens, light rises into the apex, the apex settles. Antelum. Laissez vos données faire le travail. Before the light.",
+   "animate": "Hard cut on the drop. Arch draws left to right (21.3 s), brightens, then the light rises from the arch into the apex (22.9 to 24.15 s) through the logo own antApexGlow gradient, and the apex settles. Wordmark, line, tag.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Symbol with its own glow, wordmark, line, tag."
+    },
+    {
+     "label": "Moves",
+     "text": "Arch draw, rising light, settle."
+    },
+    {
+     "label": "Timing",
+     "text": "Settled at 24.2 s, hold to 30 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Deep boom, rising shimmer, chime at 24.2 s."
+    }
+   ]
+  }
  ]
 }

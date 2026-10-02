@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-02T16:45:44.381Z",
+  "updatedAt": "2026-10-02T17:08:24.047Z",
   "items": [
     {
       "category": "3D objects",
@@ -4174,6 +4174,88 @@
       "links": [],
       "sha256": "7eff16de700450b806878d5d89dd55f513774097968c510b104c1f263b49ef75",
       "id": "asset-mur72kot"
+    },
+    {
+      "key": "antelum-logo-light-reveal",
+      "name": "Antelum logo light reveal (Before the light)",
+      "category": "Layouts",
+      "description": "Ending: the arch draws and brightens, light rises from the arch into the apex through the logo own antApexGlow gradient, the apex settles, then wordmark, line and tag. No other glow. Knobs: NAME, LINE, TAG.",
+      "image": "assets/components/antelum-logo-light-reveal/poster.png",
+      "video": "assets/components/antelum-intro-v2/preview.mp4",
+      "html": "assets/components/antelum-logo-light-reveal/index.html",
+      "tags": [
+        "antelum",
+        "brand",
+        "logo",
+        "outro",
+        "ending",
+        "16:9"
+      ],
+      "shareable": true,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "b2cad514c4f07c044d1c01f61156e48afc35e9a37c9fc45648007355d5d018cd",
+      "id": "asset-mur7vi98"
+    },
+    {
+      "key": "antelum-intro-bed-v2",
+      "name": "Antelum intro music bed v2 (30 s, cut to picture)",
+      "category": "Music",
+      "description": "Original synthesised bed, 120 bpm: impact on frame 0, groove with a hit, whoosh and riser on every cut, snare roll into a drop at 21 s, rising shimmer and chime at 24.2 s. make-music-v2.mjs, no samples.",
+      "audio": "assets/components/antelum-intro-bed-v2/antelum-intro-v2-bed.mp3",
+      "tags": [
+        "antelum",
+        "brand",
+        "music",
+        "original",
+        "cut-to-picture"
+      ],
+      "shareable": true,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "c0bbe5c956e5dd6d9ff5572fbd06dda6ada3b61f7192076eaf3d1d10b4c40781",
+      "id": "asset-mur7vic8"
+    },
+    {
+      "key": "antelum-intro-v2",
+      "name": "Antelum intro v2 (30 s, French)",
+      "category": "Layouts",
+      "description": "Eight-shot 30 s intro: hook on frame 1, 2 to 3 s beats, travelling light along the lines, pay-off line, and the logo own glow rising from the arch. HyperFrames source, render and music script in source/.",
+      "image": "assets/components/antelum-intro-v2/poster.png",
+      "video": "assets/components/antelum-intro-v2/preview.mp4",
+      "html": "assets/components/antelum-intro-v2/source/index.html",
+      "tags": [
+        "antelum",
+        "brand",
+        "intro",
+        "video",
+        "16:9",
+        "hyperframes"
+      ],
+      "shareable": false,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "815213295448390ce9be00938ec392496f09b7dafcce658b1ae198380891d7d8",
+      "id": "asset-mur7vpk0"
+    },
+    {
+      "key": "antelum-motion-blocks",
+      "name": "Antelum motion blocks (slam, line reveal, punch, push-in, comet, whip)",
+      "category": "Motion",
+      "description": "Seek-safe GSAP helpers from intro v2: word slam, masked line reveal, colour punch, camera push-in, moving-blur whip, travelling light comet, plus the transition recipes (zoom-through, wipe, whip, iris match).",
+      "image": "assets/components/antelum-motion-blocks/poster.png",
+      "tags": [
+        "antelum",
+        "brand",
+        "motion",
+        "kinetic-type",
+        "transitions"
+      ],
+      "shareable": true,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "47e9caafcba59f7c3ad2f025512aca5ad0beb2761dee1be4ec44e3dde5afbcc0",
+      "id": "asset-mur7vptb"
     }
   ]
 }

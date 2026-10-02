@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Antelum intro v2, 30 s</title>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/icons.js"></script>
+<style>
+@font-face{font-family:"Outfit";src:url("assets/fonts/outfit.woff2") format("woff2");font-weight:100 900;font-style:normal}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal}
+:root{--ink:#021529;--navy:#0B2D4F;--action:#006BC7;--sky:#6FC3F7;--beam:#0C91F6;--paper:#F7F7F7;--slate:#4A5B70;--wash:#EEF4FA;--line:#D9DEE5;--mute:#A9C2DA}
+html,body{margin:0;background:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--ink);font-family:"IBM Plex Sans",sans-serif;color:#fff}
+.clip{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+.cam,.fx{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.ink{background:var(--ink)}
+.paper{background:var(--paper);color:var(--ink)}
+.k{position:absolute;left:160px;font-family:"Outfit",sans-serif;font-weight:500;font-size:28px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);white-space:nowrap}
+.paper .k{color:var(--action)}
+.h{position:absolute;left:160px;font-family:"Outfit",sans-serif;font-weight:500;line-height:1.14;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.paper .h{color:var(--ink)}
+.h .m{overflow:hidden;display:block}
+.h .l{display:block}
+.h .w,.h .pk,.h .c{display:inline-block;white-space:pre}
+.pk{font-weight:700}
+.p{position:absolute;left:160px;font-size:36px;line-height:1.45;color:var(--mute);font-weight:400}
+.paper .p{color:var(--slate)}
+svg.full{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.card{position:absolute;box-sizing:border-box;width:480px;height:320px;background:#fff;border:2px solid var(--line);border-radius:28px;top:520px}
+.card .ic{position:absolute;left:40px;top:40px;width:110px;height:110px;border-radius:55px;background:var(--wash)}
+.card .ic svg{position:absolute;left:25px;top:25px;width:60px;height:60px;overflow:visible}
+.card .t{position:absolute;left:40px;top:186px;font-family:"Outfit",sans-serif;font-weight:500;font-size:44px;line-height:1.1;color:var(--ink)}
+.col{position:absolute;top:790px;width:480px}
+.col .rule{height:3px;width:0;background:var(--beam)}
+.col .n{position:absolute;left:0;top:22px;font-family:"Outfit",sans-serif;font-weight:500;font-size:26px;letter-spacing:.2em;color:var(--sky)}
+.col .t{position:absolute;left:0;top:70px;font-family:"Outfit",sans-serif;font-weight:500;font-size:44px;line-height:1.1;color:#fff;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="antelum-intro-v2" data-start="0" data-width="1920" data-height="1080" data-duration="30">
+
+  <!-- 1. Hook, 0 to 2.5 s -->
+  <section id="s1" class="clip ink" data-start="0" data-duration="2.6">
+    <div class="cam"><div class="fx">
+      <div class="h" style="top:270px;font-size:176px;font-weight:600;line-height:1.05">
+        <div class="l"><span class="w">Personne </span><span class="w">ne </span><span class="w">croit</span></div>
+        <div class="l"><span class="w">les </span><span class="w pk" style="color:#6FC3F7">chiffres.</span></div>
+      </div>
+      <div id="s1-q" class="k" style="top:760px;font-size:46px;letter-spacing:.04em;text-transform:none;color:#A9C2DA">Cela vous parle&nbsp;?</div>
+    </div></div>
+  </section>
+
+  <!-- 2. La promesse, 2.5 to 5.5 s -->
+  <section id="s2" class="clip ink" data-start="2" data-duration="3.6">
+    <div class="cam"><div class="fx">
+      <div id="s2-k" class="k" style="top:250px">Before the light</div>
+      <div class="h" style="top:312px;font-size:108px">
+        <div class="m"><div class="l">Le travail est fait <b class="pk">avant</b> que</div></div>
+        <div class="m"><div class="l">la journée <b class="pk">commence.</b></div></div>
+      </div>
+      <div id="s2-p1" class="p" style="top:640px;font-size:42px;color:#fff">Moins de copier-coller entre les applications.</div>
+      <div id="s2-p2" class="p" style="top:706px;font-size:42px;color:#6FC3F7">Plus de temps pour vos clients.</div>
+    </div></div>
+  </section>
+
+  <!-- 3. Trois étapes, 5.5 to 8 s -->
+  <section id="s3" class="clip ink" data-start="4.9" data-duration="3.2">
+    <div class="cam"><div class="fx">
+      <div id="s3-n" style="position:absolute;left:150px;top:150px;font-family:Outfit,sans-serif;font-weight:700;font-size:600px;line-height:.82;color:#6FC3F7">3</div>
+      <div id="s3-e" style="position:absolute;left:640px;top:236px;font-family:Outfit,sans-serif;font-weight:600;font-size:200px;line-height:1;color:#fff">étapes.</div>
+      <div id="s3-s" style="position:absolute;left:648px;top:490px;font-family:Outfit,sans-serif;font-weight:400;font-size:54px;color:#A9C2DA">Nous nous occupons des 3.</div>
+      <div class="col" style="left:160px"><div class="rule"></div><div class="n">01</div><div class="t">Relier vos applications</div></div>
+      <div class="col" style="left:720px"><div class="rule"></div><div class="n">02</div><div class="t">Tout rassembler</div></div>
+      <div class="col" style="left:1280px"><div class="rule"></div><div class="n">03</div><div class="t">Les mettre au travail</div></div>
+    </div></div>
+  </section>
+
+  <!-- 4. Relier vos applications, 8 to 11 s -->
+  <section id="s4" class="clip ink" data-start="7.5" data-duration="3.6">
+    <div class="cam"><div class="fx">
+      <div id="s4-k" class="k" style="top:280px">01 · Relier vos applications</div>
+      <div class="h" style="top:340px;font-size:100px">
+        <div class="m"><div class="l">Gardez vos outils.</div></div>
+        <div class="m"><div class="l">Nous les relions.</div></div>
+      </div>
+      <div id="s4-p" class="p" style="top:620px;width:800px;font-size:40px;color:#fff">Si ça contient des données, nous le relions.</div>
+      <svg id="s4-svg" class="full" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    </div></div>
+  </section>
+
+  <!-- 5. Tout rassembler, 11 to 14 s -->
+  <section id="s5" class="clip paper" data-start="10.5" data-duration="3.6">
+    <div class="cam"><div class="fx">
+      <div id="s5-k" class="k" style="top:170px">02 · Tout rassembler</div>
+      <div class="h" style="top:228px;font-size:96px">
+        <div class="m"><div class="l">Un seul endroit,</div></div>
+        <div class="m"><div class="l">les mêmes chiffres pour tous.</div></div>
+      </div>
+      <div id="s5-p" class="p" style="top:560px;width:760px;font-size:36px">Vos données se rassemblent sur une seule plateforme, nettoyées et organisées.</div>
+      <svg id="s5-svg" class="full" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    </div></div>
+  </section>
+
+  <!-- 6. Les mettre au travail, 14 to 17 s -->
+  <section id="s6" class="clip paper" data-start="13.5" data-duration="3.6">
+    <div class="cam"><div class="fx">
+      <div id="s6-k" class="k" style="top:130px">03 · Les mettre au travail</div>
+      <div class="h" style="top:188px;font-size:88px">
+        <div class="m"><div class="l">De meilleures décisions,</div></div>
+        <div class="m"><div class="l">moins de travail répétitif.</div></div>
+      </div>
+      <svg id="s6-svg" class="full" viewBox="0 0 1920 1080" aria-hidden="true"><path id="s6-rail" d="M0 615 L1920 615" fill="none" stroke="#0C91F6" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="s6-comet" d="M0 615 L1920 615" fill="none" stroke="#006BC7" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="0.1 3" stroke-dashoffset="0.1" style="opacity:0"/></svg>
+      <div class="card" style="left:160px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#006BC7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-icon="message-square"></svg></div><div class="t"><span style="display:block">Des réponses</span><span style="display:block">claires</span></div></div>
+      <div class="card" style="left:720px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#006BC7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-icon="chart-column"></svg></div><div class="t"><span style="display:block">Des rapports</span><span style="display:block">en direct</span></div></div>
+      <div class="card" style="left:1280px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#006BC7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-icon="workflow"></svg></div><div class="t"><span style="display:block">Des assistants</span><span style="display:block">IA</span></div></div>
+    </div></div>
+  </section>
+
+  <!-- 7. Pay-off: the three steps build into one line, 17 to 21 s -->
+  <section id="s7" class="clip ink" data-start="16.5" data-duration="4.5">
+    <div class="cam"><div class="fx">
+      <svg id="s7-svg" class="full" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+      <div id="s7-l1" style="position:absolute;left:310px;width:340px;text-align:center;top:392px;font-family:Outfit,sans-serif;font-weight:500;font-size:32px;color:#fff;line-height:1.2">Relier vos<br>applications</div>
+      <div id="s7-l2" style="position:absolute;left:790px;width:340px;text-align:center;top:392px;font-family:Outfit,sans-serif;font-weight:500;font-size:32px;color:#fff;line-height:1.2">Tout<br>rassembler</div>
+      <div id="s7-l3" style="position:absolute;left:1270px;width:340px;text-align:center;top:392px;font-family:Outfit,sans-serif;font-weight:500;font-size:32px;color:#fff;line-height:1.2">Les mettre<br>au travail</div>
+      <div id="s7-h" class="h" style="left:0;width:1920px;text-align:center;top:600px;font-size:104px;font-weight:600">
+        <div class="l"><span class="w">Des </span><span class="w">données </span><span class="w sc">éparpillées</span></div>
+        <div class="l"><span class="w">au </span><span class="w">travail </span><span class="w" style="color:#6FC3F7">qui </span><span class="w" style="color:#6FC3F7">tourne </span><span class="w" style="color:#6FC3F7">tout </span><span class="w" style="color:#6FC3F7">seul.</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 8. Before the light: the logo's own glow, 21 to 30 s -->
+  <section id="s8" class="clip ink" data-start="21" data-duration="9">
+    <div class="cam"><div class="fx">
+      <svg id="logo" viewBox="0 0 240 150" role="img" aria-label="Antelum" style="position:absolute;left:690px;top:120px;width:540px;height:337.5px;overflow:visible">
+        <defs>
+          <linearGradient id="antBeam" x1="12" y1="0" x2="228" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/></linearGradient>
+          <linearGradient id="antApexGlow" x1="0" y1="70" x2="0" y2="103" gradientUnits="userSpaceOnUse"><stop stop-color="#6FC3F7" stop-opacity="0"/><stop offset="1" stop-color="#6FC3F7" stop-opacity=".5"/></linearGradient>
+          <clipPath id="clipApex"><rect id="clipApexR" x="0" y="110" width="240" height="0"/></clipPath>
+          <clipPath id="clipArch"><rect id="clipArchR" x="0" y="40" width="0" height="120"/></clipPath>
+        </defs>
+        <g id="apexG">
+          <g clip-path="url(#clipApex)">
+            <path fill="#FFFFFF" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/>
+            <path fill="url(#antApexGlow)" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/>
+          </g>
+        </g>
+        <g clip-path="url(#clipArch)"><path id="arch" fill="url(#antBeam)" d="M12 132Q120 62 228 132Q120 87 12 132Z" opacity=".3"/></g>
+      </svg>
+      <div id="s8-name" class="h" style="left:0;width:1920px;text-align:center;top:468px;font-size:104px;font-weight:500"><div class="m"><div class="l">Antelum</div></div></div>
+      <div id="s8-line" class="h" style="left:0;width:1920px;text-align:center;top:626px;font-size:62px"><div class="m"><div class="l">Laissez vos données faire le travail.</div></div></div>
+      <div id="s8-tag" class="k" style="left:0;width:1920px;text-align:center;top:760px;letter-spacing:.3em">Before the light</div>
+      <div id="s8-url" class="p" style="left:0;width:1920px;text-align:center;top:836px;font-size:30px;color:#A9C2DA">antelum.com</div>
+    </div></div>
+  </section>
+
+  <!-- audio: re-cut synthesised bed (tools/make-music-v2.mjs) plus Kenney CC0 interface sounds on the cuts -->
+  <audio id="a-bed" src="assets/audio/antelum-intro-v2-bed.mp3" data-start="0" data-duration="30" data-track-index="10" data-volume="0.85"></audio>
+  <audio id="x01" src="assets/audio/drop_001.wav" data-start="0.0" data-duration="0.14" data-track-index="11" data-volume="0.6"></audio>
+  <audio id="x02" src="assets/audio/click_001.wav" data-start="0.34" data-duration="0.12" data-track-index="12" data-volume="0.6"></audio>
+  <audio id="x03" src="assets/audio/maximize_001.wav" data-start="2.15" data-duration="0.27" data-track-index="13" data-volume="0.55"></audio>
+  <audio id="x04" src="assets/audio/minimize_001.wav" data-start="5.1" data-duration="0.27" data-track-index="14" data-volume="0.55"></audio>
+  <audio id="x05" src="assets/audio/drop_001.wav" data-start="5.62" data-duration="0.14" data-track-index="15" data-volume="0.65"></audio>
+  <audio id="x06" src="assets/audio/click_003.wav" data-start="6.6" data-duration="0.03" data-track-index="16" data-volume="0.7"></audio>
+  <audio id="x07" src="assets/audio/click_003.wav" data-start="6.85" data-duration="0.03" data-track-index="17" data-volume="0.7"></audio>
+  <audio id="x08" src="assets/audio/click_003.wav" data-start="7.1" data-duration="0.03" data-track-index="18" data-volume="0.7"></audio>
+  <audio id="x09" src="assets/audio/scroll_001.wav" data-start="7.5" data-duration="0.7" data-track-index="19" data-volume="0.5"></audio>
+  <audio id="x10" src="assets/audio/pluck_001.wav" data-start="7.85" data-duration="0.12" data-track-index="20" data-volume="0.5"></audio>
+  <audio id="x11" src="assets/audio/pluck_001.wav" data-start="7.97" data-duration="0.12" data-track-index="21" data-volume="0.5"></audio>
+  <audio id="x12" src="assets/audio/pluck_001.wav" data-start="8.09" data-duration="0.12" data-track-index="22" data-volume="0.5"></audio>
+  <audio id="x13" src="assets/audio/pluck_001.wav" data-start="8.21" data-duration="0.12" data-track-index="23" data-volume="0.5"></audio>
+  <audio id="x14" src="assets/audio/pluck_001.wav" data-start="8.33" data-duration="0.12" data-track-index="24" data-volume="0.5"></audio>
+  <audio id="x15" src="assets/audio/pluck_001.wav" data-start="8.45" data-duration="0.12" data-track-index="25" data-volume="0.5"></audio>
+  <audio id="x16" src="assets/audio/glass_001.wav" data-start="10.6" data-duration="0.3" data-track-index="26" data-volume="0.5"></audio>
+  <audio id="x17" src="assets/audio/click_001.wav" data-start="12.55" data-duration="0.12" data-track-index="27" data-volume="0.6"></audio>
+  <audio id="x18" src="assets/audio/click_001.wav" data-start="12.75" data-duration="0.12" data-track-index="28" data-volume="0.6"></audio>
+  <audio id="x19" src="assets/audio/click_001.wav" data-start="12.95" data-duration="0.12" data-track-index="29" data-volume="0.6"></audio>
+  <audio id="x20" src="assets/audio/glass_001.wav" data-start="13.15" data-duration="0.3" data-track-index="30" data-volume="0.5"></audio>
+  <audio id="x21" src="assets/audio/scroll_001.wav" data-start="13.5" data-duration="0.7" data-track-index="31" data-volume="0.5"></audio>
+  <audio id="x22" src="assets/audio/switch_001.wav" data-start="15.2" data-duration="0.4" data-track-index="32" data-volume="0.45"></audio>
+  <audio id="x23" src="assets/audio/switch_001.wav" data-start="15.63" data-duration="0.4" data-track-index="33" data-volume="0.45"></audio>
+  <audio id="x24" src="assets/audio/switch_001.wav" data-start="16.05" data-duration="0.4" data-track-index="34" data-volume="0.45"></audio>
+  <audio id="x25" src="assets/audio/minimize_001.wav" data-start="16.6" data-duration="0.27" data-track-index="35" data-volume="0.5"></audio>
+  <audio id="x26" src="assets/audio/pluck_001.wav" data-start="17.2" data-duration="0.12" data-track-index="36" data-volume="0.55"></audio>
+  <audio id="x27" src="assets/audio/pluck_001.wav" data-start="17.55" data-duration="0.12" data-track-index="37" data-volume="0.55"></audio>
+  <audio id="x28" src="assets/audio/pluck_001.wav" data-start="17.9" data-duration="0.12" data-track-index="38" data-volume="0.55"></audio>
+  <audio id="x29" src="assets/audio/drop_001.wav" data-start="18.6" data-duration="0.14" data-track-index="39" data-volume="0.7"></audio>
+  <audio id="x30" src="assets/audio/confirmation_001.wav" data-start="24.3" data-duration="0.3" data-track-index="40" data-volume="0.45"></audio>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const tl = gsap.timeline({ paused: true });
+  const OUT = "power3.out", EIO = "power2.inOut";
+  const C = { s1: 0, s2: 2.5, s3: 5.5, s4: 7.55, s5: 11, s6: 14, s7: 17, s8: 21 };
+
+  document.querySelectorAll("[data-icon]").forEach(el => { el.innerHTML = window.ICONS[el.dataset.icon]; });
+
+  // scatter letters of the word "éparpillées" (fixed offsets, nothing random)
+  const sc = document.querySelector("#s7-h .sc"), letters = sc.textContent.split("");
+  sc.textContent = "";
+  letters.forEach(ch => { const s = document.createElement("span"); s.className = "c"; s.textContent = ch; sc.appendChild(s); });
+
+  const q = (s, r) => (r || document).querySelector(s);
+  const qa = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  /* ---------- helpers ---------- */
+  const slam = (el, t, from, dur) => tl.fromTo(el, { scale: from || 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: dur || 0.16, ease: OUT }, t);
+  const fadeUp = (el, t, dy, dur) => tl.fromTo(el, { y: dy == null ? 26 : dy, opacity: 0 }, { y: 0, opacity: 1, duration: dur || 0.4, ease: OUT }, t);
+  const lineIn = (sel, t, step) => qa(sel + " .l").forEach((l, i) => tl.fromTo(l, { yPercent: 115 }, { yPercent: 0, duration: 0.45, ease: OUT }, t + i * (step || 0.18)));
+  const punch = (el, t, to) => { tl.to(el, { scale: to || 1.16, color: "#6FC3F7", duration: 0.1, ease: "power2.out" }, t); tl.to(el, { scale: 1, duration: 0.3, ease: OUT }, t + 0.1); };
+  const push = (id, t0, dur, to, ox, oy) => { gsap.set("#" + id + " .cam", { transformOrigin: (ox || 50) + "% " + (oy || 50) + "%" }); tl.fromTo("#" + id + " .cam", { scale: 1 }, { scale: to, duration: dur, ease: "none" }, t0); };
+  const blurPass = (sel, t, peak) => { tl.fromTo(sel, { filter: "blur(0px)" }, { filter: "blur(" + peak + "px)", duration: 0.2, ease: "power2.in" }, t); tl.to(sel, { filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, t + 0.2); };
+  function drawIcon(g, t, dur) {
+    g.querySelectorAll("path,circle,ellipse,rect,line,polyline,polygon").forEach(el => {
+      const L = el.getTotalLength ? Math.ceil(el.getTotalLength()) + 1 : 100;
+      tl.fromTo(el, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: dur, ease: EIO }, t);
+      gsap.set(el, { strokeDasharray: L, strokeDashoffset: L });
+    });
+  }
+  const draw = (el, t, dur) => tl.fromTo(el, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: dur, ease: EIO }, t);
+  function node(svg, r, icon, stroke, fill, ring) {
+    const g = document.createElementNS(NS, "g");
+    g.innerHTML = '<circle r="' + r + '" fill="' + fill + '" stroke="' + ring + '" stroke-width="2"/>' +
+      '<g class="ico" transform="translate(' + (-r * 0.5) + ',' + (-r * 0.5) + ') scale(' + (r / 24) + ')" fill="none" stroke="' + stroke + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + window.ICONS[icon] + '</g>';
+    svg.appendChild(g);
+    return g;
+  }
+  function seg(svg, x1, y1, x2, y2, color, w) {
+    const ln = document.createElementNS(NS, "line");
+    ln.setAttribute("x1", x1); ln.setAttribute("y1", y1); ln.setAttribute("x2", x2); ln.setAttribute("y2", y2);
+    ln.setAttribute("stroke", color); ln.setAttribute("stroke-width", w); ln.setAttribute("stroke-linecap", "round");
+    ln.setAttribute("pathLength", "1"); ln.setAttribute("stroke-dasharray", "1"); ln.setAttribute("stroke-dashoffset", "1");
+    svg.appendChild(ln); return ln;
+  }
+  // a short bright dash that travels along a line (no blur, no glow); returns the time the head arrives
+  function comet(svg, x1, y1, x2, y2, color, t, dur, w) {
+    const len = 0.14, ln = seg(svg, x1, y1, x2, y2, color, w || 6);
+    ln.setAttribute("stroke-dasharray", len + " 3"); ln.setAttribute("stroke-dashoffset", len); ln.style.opacity = 0;
+    tl.set(ln, { opacity: 1 }, t);
+    tl.fromTo(ln, { strokeDashoffset: len }, { strokeDashoffset: -1, duration: dur, ease: "none" }, t);
+    tl.set(ln, { opacity: 0 }, t + dur);
+    return t + dur / (1 + len);
+  }
+  const pulse = (g, t, to) => { tl.to(g, { scale: to || 1.12, duration: 0.08, ease: "power2.out" }, t); tl.to(g, { scale: 1, duration: 0.22, ease: "power2.out" }, t + 0.08); };
+
+  /* ---------- 1. Hook (0 s, text on screen by frame 3) ---------- */
+  const w1 = qa("#s1 .w");
+  [0.03, 0.1, 0.17, 0.28, 0.34].forEach((t, i) => slam(w1[i], t, i === 4 ? 1.7 : 1.4, i === 4 ? 0.16 : 0.12));
+  tl.to("#s1 .fx", { x: -12, duration: 0.04, ease: "none" }, 0.34).to("#s1 .fx", { x: 9, duration: 0.05, ease: "none" }, 0.38).to("#s1 .fx", { x: -4, duration: 0.05, ease: "none" }, 0.43).to("#s1 .fx", { x: 0, duration: 0.08, ease: "none" }, 0.48);
+  fadeUp("#s1-q", 1.25, 30, 0.35);
+  push("s1", 0, 2.6, 1.1);
+
+  /* ---------- 2. La promesse ---------- */
+  tl.fromTo("#s2", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 2.15);
+  tl.fromTo("#s2 .fx", { scale: 0.55, filter: "blur(22px)" }, { scale: 1, filter: "blur(0px)", duration: 0.4, ease: OUT }, 2.1);
+  tl.to("#s1 .fx", { scale: 2.4, opacity: 0, filter: "blur(18px)", duration: 0.32, ease: "power3.in" }, 2.1);
+  fadeUp("#s2-k", C.s2 + 0.15, 14, 0.3);
+  lineIn("#s2", C.s2 + 0.25, 0.18);
+  const pk2 = qa("#s2 .pk");
+  punch(pk2[0], C.s2 + 0.85); punch(pk2[1], C.s2 + 1.2);
+  fadeUp("#s2-p1", C.s2 + 1.55, 26, 0.35);
+  fadeUp("#s2-p2", C.s2 + 1.95, 26, 0.35);
+  push("s2", 2.0, 3.6, 1.06, 30, 55);
+
+  /* ---------- 3. 3 étapes: number pop ---------- */
+  tl.fromTo("#s3", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power3.inOut" }, 5.1);
+  tl.fromTo("#s3-n", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.6)", transformOrigin: "50% 60%" }, C.s3 + 0.02);
+  slam("#s3-e", C.s3 + 0.38, 1.4, 0.2);
+  fadeUp("#s3-s", C.s3 + 0.62, 24, 0.35);
+  qa("#s3 .col").forEach((c, i) => {
+    const t = C.s3 + 1.1 + i * 0.25;
+    tl.fromTo(q(".rule", c), { width: 0 }, { width: 480, duration: 0.3, ease: OUT }, t);
+    fadeUp(q(".n", c), t + 0.05, 10, 0.25); fadeUp(q(".t", c), t + 0.1, 16, 0.3);
+  });
+  push("s3", 4.9, 3.2, 1.05, 25, 50);
+  tl.to("#s3", { x: -1920, duration: 0.4, ease: "power3.inOut" }, 7.6);
+  blurPass("#s3 .fx", 7.6, 30);
+
+  /* ---------- 4. Relier vos applications ---------- */
+  tl.fromTo("#s4", { x: 1920 }, { x: 0, duration: 0.4, ease: "power3.inOut" }, 7.6);
+  blurPass("#s4 .fx", 7.6, 30);
+  fadeUp("#s4-k", C.s4 + 0.12, 14, 0.3);
+  lineIn("#s4", C.s4 + 0.2, 0.2);
+  fadeUp("#s4-p", C.s4 + 1.15, 22, 0.35);
+  let hubG;
+  (function () {
+    const svg = document.getElementById("s4-svg"), cx = 1450, cy = 540, R = 290, r = 56, hub = 84;
+    const icons = ["file-text", "database", "mail", "message-square", "cpu", "chart-column"];
+    const lines = document.createElementNS(NS, "g"); svg.appendChild(lines);
+    const centre = node(svg, hub, "link", "#6FC3F7", "#0B2D4F", "#0C91F6"); hubG = centre;
+    gsap.set(centre, { x: cx, y: cy });
+    tl.fromTo(centre, { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, C.s4 + 0.1);
+    drawIcon(centre.querySelector(".ico"), C.s4 + 0.2, 0.6);
+    icons.forEach((name, i) => {
+      const a = (-90 + 60 * i) * Math.PI / 180, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+      const x1 = x - (r + 2) * Math.cos(a), y1 = y - (r + 2) * Math.sin(a), x2 = cx + (hub + 2) * Math.cos(a), y2 = cy + (hub + 2) * Math.sin(a);
+      const ln = seg(lines, x1, y1, x2, y2, "#0C91F6", 2.5);
+      const g = node(svg, r, name, "#6FC3F7", "#0B2D4F", "#45627E");
+      gsap.set(g, { x, y });
+      const t = C.s4 + 0.3 + i * 0.12;
+      tl.fromTo(g, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, t);
+      drawIcon(g.querySelector(".ico"), t, 0.4);
+      draw(ln, t + 0.2, 0.3);
+      const arr = comet(lines, x1, y1, x2, y2, "#6FC3F7", C.s4 + 0.85 + i * 0.12, 0.45, 6);
+      pulse(centre, arr, 1.1);
+      const arr2 = comet(lines, x1, y1, x2, y2, "#6FC3F7", C.s4 + 1.75 + i * 0.07, 0.4, 6);
+      pulse(centre, arr2, 1.06);
+    });
+  })();
+  push("s4", 7.5, 3.6, 1.06, 70, 50);
+
+  /* ---------- 5. Tout rassembler (match: the hub circle opens into the paper scene) ---------- */
+  tl.fromTo("#s5", { clipPath: "circle(0px at 1450px 540px)" }, { clipPath: "circle(2200px at 1450px 540px)", duration: 0.4, ease: "power2.in" }, 10.6);
+  tl.to(hubG, { scale: 1.6, duration: 0.45, ease: "power2.in" }, 10.55);
+  fadeUp("#s5-k", C.s5 + 0.3, 14, 0.3);
+  lineIn("#s5", C.s5 + 0.38, 0.18);
+  fadeUp("#s5-p", C.s5 + 1.5, 22, 0.35);
+  (function () {
+    const svg = document.getElementById("s5-svg"), cx = 1450, cy = 730;
+    const card = document.createElementNS(NS, "g");
+    card.innerHTML = '<rect x="-180" y="-180" width="360" height="360" rx="44" fill="#0B2D4F"/>' +
+      '<circle id="s5-ring" r="180" fill="none" stroke="#0C91F6" stroke-width="3" opacity="0"/>' +
+      '<g id="s5-lay" transform="translate(-80,-80) scale(6.67)" fill="none" stroke="#6FC3F7" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">' + window.ICONS.layers + '</g>';
+    const lines = document.createElementNS(NS, "g"); svg.appendChild(lines);
+    svg.appendChild(card); gsap.set(card, { x: cx, y: cy });
+    tl.fromTo(card, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, C.s5 + 0.45);
+    drawIcon(card.querySelector("#s5-lay"), C.s5 + 0.6, 0.6);
+    const starts = [[1090, 650], [1230, 960], [1810, 600], [1800, 960], [1640, 470], [1000, 820]];
+    ["file-text", "database", "mail", "message-square", "cpu", "chart-column"].forEach((name, i) => {
+      const [sx, sy] = starts[i], t = C.s5 + 0.5 + i * 0.1;
+      const d = Math.hypot(cx - sx, cy - sy), ux = (cx - sx) / d, uy = (cy - sy) / d;
+      const ln = seg(lines, sx + ux * 58, sy + uy * 58, cx - ux * 150, cy - uy * 150, "#D9DEE5", 2.5);
+      const g = node(svg, 50, name, "#006BC7", "#FFFFFF", "#D9DEE5");
+      gsap.set(g, { x: sx, y: sy });
+      tl.fromTo(g, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, t);
+      drawIcon(g.querySelector(".ico"), t, 0.4);
+      draw(ln, t + 0.2, 0.25);
+      comet(lines, sx + ux * 58, sy + uy * 58, cx - ux * 150, cy - uy * 150, "#006BC7", t + 0.5, 0.35, 6);
+      tl.to(g, { x: cx, y: cy, duration: 0.45, ease: "power3.in" }, t + 0.85);
+      tl.to(g, { opacity: 0, scale: 0.6, duration: 0.12, ease: "none" }, t + 1.2);
+      pulse(card, t + 1.25, 1.05);
+    });
+    tl.fromTo("#s5-ring", { attr: { r: 180 }, opacity: 0.9 }, { attr: { r: 250 }, opacity: 0, duration: 0.7, ease: OUT }, C.s5 + 2.15);
+  })();
+  push("s5", 10.5, 3.6, 1.05, 70, 65);
+  tl.to("#s5", { x: 1920, duration: 0.4, ease: "power3.inOut" }, 13.6);
+  blurPass("#s5 .fx", 13.6, 30);
+
+  /* ---------- 6. Les mettre au travail: light runs along the rail and wakes each card ---------- */
+  tl.fromTo("#s6", { x: -1920 }, { x: 0, duration: 0.4, ease: "power3.inOut" }, 13.6);
+  blurPass("#s6 .fx", 13.6, 30);
+  fadeUp("#s6-k", C.s6 + 0.15, 14, 0.3);
+  lineIn("#s6", C.s6 + 0.22, 0.18);
+  draw("#s6-rail", C.s6 + 0.45, 0.6);
+  const cards = qa("#s6 .card");
+  cards.forEach((c, i) => fadeUp(c, C.s6 + 0.5 + i * 0.12, 70, 0.4));
+  const T0 = C.s6 + 0.9, DUR = 1.6;
+  tl.set("#s6-comet", { opacity: 1 }, T0);
+  tl.fromTo("#s6-comet", { strokeDashoffset: 0.1 }, { strokeDashoffset: -1, duration: DUR, ease: "none" }, T0);
+  tl.set("#s6-comet", { opacity: 0 }, T0 + DUR);
+  [400, 960, 1520].forEach((x, i) => {
+    const ta = T0 + DUR * (x / 1920) / 1.1 - 0.1;
+    tl.to(cards[i], { borderColor: "#006BC7", scale: 1.04, duration: 0.12, ease: "power2.out" }, ta);
+    tl.to(cards[i], { scale: 1, duration: 0.25, ease: "power2.out" }, ta + 0.12);
+    drawIcon(q("svg", cards[i]), ta, 0.5);
+  });
+  push("s6", 13.5, 3.6, 1.05, 50, 55);
+  tl.fromTo("#s7", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power3.inOut" }, 16.6);
+
+  /* ---------- 7. Pay-off: three steps converge into one line ---------- */
+  (function () {
+    const svg = document.getElementById("s7-svg"), ys = 280, xs = [480, 960, 1440], r = 76;
+    const links = document.createElementNS(NS, "g"); svg.appendChild(links);
+    const ic = ["link", "layers", "workflow"];
+    const gs = xs.map((x, i) => { const g = node(svg, r, ic[i], "#6FC3F7", "#0B2D4F", "#0C91F6"); gsap.set(g, { x, y: ys }); return g; });
+    gs.forEach((g, i) => {
+      const t = C.s7 + 0.25 + i * 0.35;
+      tl.fromTo(g, { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2.2)" }, t);
+      drawIcon(g.querySelector(".ico"), t + 0.05, 0.4);
+      fadeUp("#s7-l" + (i + 1), t + 0.15, 16, 0.3);
+      if (i > 0) {
+        const ln = seg(links, xs[i - 1] + r + 4, ys, xs[i] - r - 4, ys, "#0C91F6", 2.5);
+        draw(ln, t, 0.3);
+        comet(links, xs[i - 1] + r + 4, ys, xs[i] - r - 4, ys, "#6FC3F7", t + 0.15, 0.3, 6);
+      }
+    });
+    // the three converge on one point above the final line
+    const px = 960, py = 560;
+    xs.forEach((x, i) => {
+      const ln = seg(links, x, ys + r + 112, px, py, "#0C91F6", 2.5);
+      draw(ln, C.s7 + 1.35, 0.3);
+      comet(links, x, ys + r + 112, px, py, "#6FC3F7", C.s7 + 1.45, 0.3, 6);
+    });
+  })();
+  const w7 = qa("#s7-h .w:not(.sc)");
+  const cs = qa("#s7-h .c");
+  cs.forEach((c, i) => {
+    const dx = ((i * 73 + 19) % 41 - 20) * 7, dy = ((i * 37 + 11) % 31 - 15) * 5, rot = ((i * 53 + 7) % 41 - 20) * 1.6;
+    tl.fromTo(c, { x: dx, y: dy, rotation: rot, opacity: 0 }, { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, C.s7 + 1.6 + i * 0.012);
+    gsap.set(c, { x: dx, y: dy, rotation: rot, opacity: 0 });
+  });
+  [0, 1].forEach(i => tl.fromTo(w7[i], { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: OUT }, C.s7 + 1.6 + i * 0.1));
+  w7.slice(2).forEach((w, i) => slam(w, C.s7 + 2.25 + i * 0.1, 1.35, 0.2));
+  push("s7", 16.5, 4.0, 1.05, 50, 60);
+  tl.to("#s7 .fx", { scale: 1.25, opacity: 0, filter: "blur(14px)", duration: 0.45, ease: "power2.in" }, 20.5);
+
+  /* ---------- 8. Before the light: the arch draws and brightens, light rises into the apex, the apex settles ---------- */
+  const E = C.s8;
+  tl.fromTo("#clipArchR", { attr: { width: 0 } }, { attr: { width: 240 }, duration: 1.3, ease: EIO }, E + 0.3);
+  tl.fromTo("#arch", { opacity: 0.3 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, E + 1.1);
+  // light front rises from the arch: reveal edge climbs while the antApexGlow window travels up to y 70..103
+  tl.fromTo("#clipApexR", { attr: { y: 112, height: 0 } }, { attr: { y: 8, height: 104 }, duration: 1.25, ease: "power2.inOut" }, E + 1.9);
+  tl.fromTo("#antApexGlow", { attr: { y1: 150, y2: 170 } }, { attr: { y1: 70, y2: 103 }, duration: 1.25, ease: "power2.inOut" }, E + 1.9);
+  tl.fromTo("#apexG", { y: 12 }, { y: -4, duration: 1.25, ease: "power2.inOut" }, E + 1.9);
+  tl.to("#apexG", { y: 0, duration: 0.5, ease: "power3.out" }, E + 3.15);
+  tl.fromTo("#s8-name .l", { yPercent: 115 }, { yPercent: 0, duration: 0.5, ease: OUT }, E + 3.6);
+  tl.fromTo("#s8-line .l", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: OUT }, E + 4.2);
+  tl.fromTo("#s8-tag", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, E + 5.1);
+  tl.fromTo("#s8-url", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, E + 5.6);
+  tl.fromTo("#s8 .cam", { scale: 1.05 }, { scale: 1, duration: 5, ease: "power2.out" }, E);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["antelum-intro-v2"] = tl;
+})();
+</script>
+</body>
+</html>
