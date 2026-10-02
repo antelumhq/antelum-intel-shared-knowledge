@@ -1,0 +1,233 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Cloud - photo cloud (3D)</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Doto:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2efe8;--card:#faf8f2;--ink:#1c1a16;--muted:#6f6a5c;--orange:#ff6b1a;
+  --hard:rgba(28,26,22,.9);
+  --sA:#f6f3ec;--sB:#f2efe8;--sC:#e9e4d8;--cw:190px;
+}
+body.dark{
+  --paper:#141310;--card:#211e18;--ink:#f1ece0;--muted:#9d978a;--orange:#ff7a2e;
+  --hard:rgba(0,0,0,.6);--sA:#1a1813;--sB:#141310;--sC:#0b0a07;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;color:var(--ink);font:400 15px/1.5 'Outfit',system-ui,sans-serif;
+  background:radial-gradient(120% 120% at 50% 40%, var(--sA) 0%, var(--sB) 55%, var(--sC) 100%);transition:background .35s,color .35s;}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;}
+#scene{position:fixed;inset:0;overflow:hidden;cursor:grab;perspective:1500px;perspective-origin:50% 50%;z-index:1;}
+#scene.dragging{cursor:grabbing;}
+#world{position:absolute;left:50%;top:50%;transform-style:preserve-3d;}
+
+.ph{position:absolute;left:0;top:0;width:var(--cw);height:auto;display:block;cursor:grab;
+  will-change:transform,opacity,filter;-webkit-user-drag:none;user-select:none;}
+
+/* header */
+.head{position:fixed;top:18px;left:18px;z-index:100;}
+.head .kick{font-family:'Doto',monospace;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:10px;color:var(--muted);}
+.head h1{font-weight:500;letter-spacing:-.5px;font-size:21px;margin:2px 0;}
+.head h1 .doto{font-family:'Doto',monospace;font-weight:900;color:var(--orange);}
+.head .hint{font-family:'Doto',monospace;font-weight:700;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+
+/* control panel */
+.panel{position:fixed;top:18px;right:18px;z-index:100;width:236px;border:2px solid var(--ink);background:var(--card);
+  box-shadow:6px 6px 0 var(--hard);padding:14px;}
+.phead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.phead .pt{font-family:'Doto',monospace;font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:13px;color:var(--orange);}
+.phead button{border:none;background:none;color:var(--muted);cursor:pointer;font-family:'Doto',monospace;font-weight:900;font-size:16px;}
+.panel.min .pbody{display:none;}
+.prow{margin-bottom:11px;}
+.pl{display:flex;justify-content:space-between;font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.pl .pv{font-family:'Doto',monospace;font-weight:900;color:var(--orange);}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border:1.5px solid var(--ink);cursor:pointer;outline:none;margin:0;
+  background:linear-gradient(90deg,var(--orange) 0%,var(--orange) var(--fill,50%),var(--paper) var(--fill,50%),var(--paper) 100%);}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:var(--orange);border:2px solid var(--ink);cursor:grab;}
+.plabel{font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:12px 0 6px;}
+.ppresets{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.tgrow{display:flex;gap:6px;margin-top:10px;}
+.tg,.ppresets button{border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;
+  font-family:'Doto',monospace;font-weight:700;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:7px 8px;
+  box-shadow:2px 2px 0 var(--hard);transition:transform .1s,box-shadow .1s,color .1s,background .1s;flex:1;}
+.tg:hover,.ppresets button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--orange);color:var(--orange);}
+.tg.on,.ppresets button.on{background:var(--orange);color:var(--paper);box-shadow:2px 2px 0 var(--ink);}
+
+/* play bar */
+.playbar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:14px;
+  border:2px solid var(--ink);background:var(--card);box-shadow:5px 5px 0 var(--hard);padding:10px 16px 10px 12px;}
+.playbtn{width:46px;height:46px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;
+  display:grid;place-items:center;font-size:18px;box-shadow:2px 2px 0 var(--hard);transition:transform .1s,box-shadow .1s,background .1s,color .1s;}
+.playbtn:hover{transform:translate(-1px,-2px);box-shadow:3px 4px 0 var(--orange);}
+.playbtn.on{background:var(--orange);color:var(--paper);box-shadow:2px 2px 0 var(--ink);}
+.spd{display:flex;align-items:center;gap:10px;}
+.spd label{font-family:'Doto',monospace;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+.spd input{width:150px;}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:200;background:rgba(10,9,7,.8);display:none;align-items:center;justify-content:center;padding:40px;cursor:zoom-out;}
+#lb.show{display:flex;}
+#lb img{max-width:88vw;max-height:88vh;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6);}
+</style></head>
+<body>
+
+<canvas id="bg"></canvas>
+<div id="scene"><div id="world"></div></div>
+
+<div class="head">
+  <div class="kick">Image Cloud</div>
+  <h1>Photo <span class="doto">cloud</span></h1>
+  <div class="hint">drag to orbit &middot; scroll to zoom &middot; click to focus</div>
+</div>
+
+<div class="panel" id="panel">
+  <div class="phead"><span class="pt">Controls</span><button id="collapse" title="Collapse">&minus;</button></div>
+  <div class="pbody">
+    <div class="prow"><div class="pl"><span>Spacing</span><span class="pv" id="v-spread">1.00</span></div><input type="range" id="s-spread" min="0.5" max="2.0" step="0.01" value="1"></div>
+    <div class="prow"><div class="pl"><span>Depth</span><span class="pv" id="v-depth">1.00</span></div><input type="range" id="s-depth" min="0.3" max="1.8" step="0.01" value="1"></div>
+    <div class="prow"><div class="pl"><span>Photo size</span><span class="pv" id="v-size">1.00</span></div><input type="range" id="s-size" min="0.6" max="1.8" step="0.01" value="1"></div>
+
+    <div class="plabel">Composition</div>
+    <div class="ppresets">
+      <button data-p="editorial" class="on">Editorial</button>
+      <button data-p="gallery">Gallery</button>
+      <button data-p="orbit">Orbit</button>
+      <button data-p="dense">Dense</button>
+    </div>
+
+    <div class="tgrow">
+      <button class="tg on" id="t-fade">Fade far</button>
+      <button class="tg" id="t-tilt">Tilt</button>
+    </div>
+    <div class="tgrow">
+      <button class="tg" id="t-dark">Dark</button>
+      <button class="tg" id="t-reset">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="playbar">
+  <button class="playbtn" id="play" title="Play / pause rotation">&#9654;</button>
+  <div class="spd"><label>Speed</label><input type="range" id="s-rot" min="0.05" max="1.6" step="0.01" value="0.4"></div>
+</div>
+
+<div id="lb"><img id="lbimg" alt=""></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var IMAGES = window.IMAGES || [];
+  var scene=document.getElementById('scene'), world=document.getElementById('world'), root=document.documentElement;
+  var GA=Math.PI*(3-Math.sqrt(5)), baseR=720, n=IMAGES.length, U=[], cards=[];
+  for(var i=0;i<n;i++){
+    var y=1-(i/(n-1))*2, rr=Math.sqrt(1-y*y), th=i*GA;
+    U.push([Math.cos(th)*rr, y, Math.sin(th)*rr]);
+    var o=IMAGES[i], im=document.createElement('img'); im.className='ph'; im.src=o.src; im.alt=''; im._data=o;
+    world.appendChild(im); cards.push(im);
+  }
+
+  var cfg={spread:1, depth:1, size:1, rot:0.4, fade:true, tilt:false};
+  var yaw=0, pitch=-0.12, camZ=-120, vYaw=0, vPitch=0, autospin=false, dragging=false, lastX=0, lastY=0, moved=0;
+  var darkMode=false, shadow='rgba(28,26,22,.30)';
+
+  function render(){
+    var RS=baseR*cfg.spread, zmax=RS*Math.max(cfg.depth,0.5);
+    var cy=Math.cos(yaw), sy=Math.sin(yaw), cx=Math.cos(pitch), sx=Math.sin(pitch);
+    for(var i=0;i<n;i++){
+      var u=U[i], x=u[0]*RS, y0=u[1]*RS, z=u[2]*RS*cfg.depth;
+      var x1=x*cy+z*sy, z1=-x*sy+z*cy, y1=y0;
+      var y2=y1*cx-z1*sx, z2=y1*sx+z1*cx, x2=x1;
+      var t=Math.max(0,Math.min(1,(z2/zmax+1)/2));
+      var c=cards[i];
+      var ry=cfg.tilt?(-x2*0.02).toFixed(2):0, rx=cfg.tilt?(y2*0.02).toFixed(2):0;
+      c.style.transform='translate3d('+x2.toFixed(1)+'px,'+y2.toFixed(1)+'px,'+(z2+camZ).toFixed(1)+'px) translate(-50%,-50%) rotateY('+ry+'deg) rotateX('+rx+'deg)';
+      c.style.opacity=cfg.fade?(0.18+0.82*t).toFixed(3):1;
+      var blur=(cfg.fade&&t<0.5)?'blur('+((0.5-t)*3.4).toFixed(2)+'px) ':'';
+      c.style.filter=blur+'drop-shadow(0 '+(8+t*8).toFixed(0)+'px 22px '+shadow+')';
+      c.style.zIndex=(1000+Math.round(z2)).toString();
+    }
+  }
+
+  // moving dot-matrix background
+  var bg=document.getElementById('bg'), bx=bg.getContext('2d'), BW=0, BH=0, bt=0;
+  function bresize(){ BW=bg.width=innerWidth; BH=bg.height=innerHeight; }
+  addEventListener('resize', bresize); bresize();
+  function drawBG(){
+    bx.clearRect(0,0,BW,BH);
+    var base=darkMode?[241,236,224]:[28,26,22], gap=30, ox=Math.cos(bt*0.3)*8, oy=Math.sin(bt*0.4)*8;
+    for(var y=gap/2;y<BH+gap;y+=gap){ for(var x=gap/2;x<BW+gap;x+=gap){
+      var sh=Math.sin((x+y)*0.011 - bt)*0.5+0.5;
+      var a=(darkMode?0.05:0.06)*(0.35+0.65*sh);
+      var r=1.0+sh*1.7;
+      var col=sh>0.86?[255,107,26]:base;
+      bx.beginPath(); bx.fillStyle='rgba('+col[0]+','+col[1]+','+col[2]+','+a.toFixed(3)+')';
+      bx.arc(x+ox, y+oy, r, 0, 6.2832); bx.fill();
+    }}
+  }
+
+  function loop(){
+    if(!dragging){
+      yaw+=vYaw; pitch+=vPitch; vYaw*=0.93; vPitch*=0.93;
+      if(Math.abs(vYaw)<0.00008) vYaw=0; if(Math.abs(vPitch)<0.00008) vPitch=0;
+      if(autospin) yaw+=cfg.rot*0.006;
+    }
+    pitch=Math.max(-1.2,Math.min(1.2,pitch));
+    render(); drawBG(); bt+=0.02; requestAnimationFrame(loop);
+  }
+  loop();
+
+  // orbit + inertia + click focus
+  scene.addEventListener('pointerdown', function(e){ dragging=true; moved=0; lastX=e.clientX; lastY=e.clientY; scene.classList.add('dragging'); scene.setPointerCapture(e.pointerId); });
+  scene.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    var dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
+    yaw+=dx*0.006; pitch+=dy*0.006; vYaw=dx*0.006; vPitch=dy*0.006;
+  });
+  scene.addEventListener('pointerup', function(e){
+    dragging=false; scene.classList.remove('dragging');
+    if(moved<6 && e.target.classList.contains('ph')) openLB(e.target._data);
+  });
+  scene.addEventListener('wheel', function(e){ e.preventDefault(); camZ+=-e.deltaY*0.55; camZ=Math.max(-900,Math.min(760,camZ)); }, {passive:false});
+
+  // sliders
+  function fill(el){ var v=+el.value,mn=+el.min,mx=+el.max; el.style.setProperty('--fill',((v-mn)/(mx-mn)*100)+'%'); }
+  function bind(id,key,vid){ var el=document.getElementById(id), out=document.getElementById(vid);
+    function upd(){ cfg[key]=+el.value; if(out) out.textContent=(+el.value).toFixed(2); fill(el); if(key==='size') root.style.setProperty('--cw',(190*cfg.size).toFixed(0)+'px'); }
+    el.addEventListener('input', function(){ upd(); if(key!=='rot') clearPreset(); }); el._upd=upd; upd(); return el; }
+  var sSpread=bind('s-spread','spread','v-spread'), sDepth=bind('s-depth','depth','v-depth'),
+      sSize=bind('s-size','size','v-size'), sRot=bind('s-rot','rot',null);
+
+  // play button
+  var playBtn=document.getElementById('play');
+  function setPlay(on){ autospin=on; playBtn.classList.toggle('on',on); playBtn.innerHTML= on ? '&#10073;&#10073;' : '&#9654;'; }
+  playBtn.addEventListener('click', function(){ setPlay(!autospin); });
+
+  // toggles
+  function toggle(id,on,fn){ var b=document.getElementById(id); b.classList.toggle('on',on); b.addEventListener('click', function(){ fn(b); }); return b; }
+  var bFade=toggle('t-fade',cfg.fade,function(b){ cfg.fade=!cfg.fade; b.classList.toggle('on',cfg.fade); });
+  var bTilt=toggle('t-tilt',cfg.tilt,function(b){ cfg.tilt=!cfg.tilt; b.classList.toggle('on',cfg.tilt); });
+  toggle('t-dark',false,function(b){ document.body.classList.toggle('dark'); darkMode=document.body.classList.contains('dark'); shadow=darkMode?'rgba(0,0,0,.55)':'rgba(28,26,22,.30)'; b.classList.toggle('on'); });
+  document.getElementById('t-reset').addEventListener('click', function(){ yaw=0; pitch=-0.12; camZ=-120; vYaw=0; vPitch=0; });
+  document.getElementById('collapse').addEventListener('click', function(){ document.getElementById('panel').classList.toggle('min'); });
+
+  // presets
+  var PRE={ editorial:{spread:1.0,depth:1.0,size:1.0,rot:0.4,tilt:false,fade:true},
+            gallery:{spread:1.5,depth:0.6,size:1.25,rot:0.2,tilt:false,fade:true},
+            orbit:{spread:1.0,depth:1.35,size:0.9,rot:0.55,tilt:true,fade:true},
+            dense:{spread:0.72,depth:1.45,size:0.78,rot:0.35,tilt:true,fade:true} };
+  var preBtns=document.querySelectorAll('.ppresets button');
+  function clearPreset(){ preBtns.forEach(function(b){ b.classList.remove('on'); }); }
+  function applyPreset(name){ var p=PRE[name]; if(!p) return;
+    sSpread.value=p.spread; sDepth.value=p.depth; sSize.value=p.size; sRot.value=p.rot;
+    sSpread._upd(); sDepth._upd(); sSize._upd(); sRot._upd();
+    cfg.tilt=p.tilt; cfg.fade=p.fade; bTilt.classList.toggle('on',cfg.tilt); bFade.classList.toggle('on',cfg.fade);
+    clearPreset(); document.querySelector('.ppresets button[data-p="'+name+'"]').classList.add('on'); }
+  preBtns.forEach(function(b){ b.addEventListener('click', function(){ applyPreset(b.dataset.p); }); });
+
+  // lightbox
+  var lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg');
+  function openLB(o){ lbimg.src=o.src; lb.classList.add('show'); }
+  lb.addEventListener('click', function(e){ if(e.target===lb) lb.classList.remove('show'); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') lb.classList.remove('show'); });
+})();
+</script>
+</body></html>

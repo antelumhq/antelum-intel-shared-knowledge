@@ -48,6 +48,7 @@ What Y5AM can deliver: websites that work like apps, internal tools, integration
 | --- | --- |
 | `coding-rules`, `diagnosing-bugs`, built-in `code-review`, `security-review`, `simplify` | House |
 | `nextjs-on-cloudflare`, `workers-best-practices`, `vercel`, `sanity-best-practices` | Generic |
+| `cinematic-sites` with `libraries/cinematic-sites` (30 modules, charter fit marked) and `libraries/image-cloud` (3D photo cloud) | Antelum |
 | `gsap-core`, `gsap-scrolltrigger`, `motion-framer`, `lottie-animations`, `threejs-webgl`, `react-three-fiber`, `web3d-integration-patterns` | Generic |
 | `architect-web-drawings` (antelum-website project skill) | Antelum |
 | `code-verifier` agent | House |
@@ -119,6 +120,7 @@ What Y5AM can deliver: decks, explainer videos and social clips for Antelum and 
 | `docs`, `docx`, `pptx`, `pdf`, `xlsx`, `google-workspace` | Generic |
 | `rubric-storyboards`, `rubric-editor` (`libraries/storyboards`, `libraries/editor`) | Members-only, internal |
 | Agent `content-producer` | Antelum |
+| `render-studio` (`libraries/render-studio`): Instagram carousels for Antelum's own marketing; needs FAL_KEY and OPENROUTER_API_KEY | Antelum |
 
 Gaps: an Antelum title card and logo outro registered in the animate library; one Antelum deck template built with `master-slides`.
 

@@ -1,0 +1,2 @@
+# RENDER Studio runs on the Python standard library only - no third-party packages.
+# This file exists so Railway/Nixpacks detects a Python app and provisions Python.

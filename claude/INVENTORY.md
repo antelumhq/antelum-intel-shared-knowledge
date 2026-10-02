@@ -180,3 +180,11 @@ Installed in `~/.claude/agents/`, all on the Y5AM Console's Team tab and in the 
 House skills win wherever a third-party skill touches ground a house skill owns, as written in the
 global `CLAUDE.md`. Every reply goes through `caveman`; every written deliverable goes through
 `humanizer`, then `stop-slop`.
+
+## Community kits credited
+
+| Kit | Licence | Credit |
+| --- | --- | --- |
+| `libraries/cinematic-sites`, skill `cinematic-sites` | MIT | Jay from RoboLabs |
+| `libraries/render-studio`, skill `render-studio` | CC BY 4.0 | RoboNuggets |
+| `libraries/image-cloud` | CC BY 4.0 | RoboNuggets |

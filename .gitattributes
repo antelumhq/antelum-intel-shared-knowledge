@@ -4,3 +4,4 @@ libraries/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
 libraries/**/*.wav filter=lfs diff=lfs merge=lfs -text
 libraries/animate/**/*.png filter=lfs diff=lfs merge=lfs -text
 libraries/animate/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+libraries/cinematic-sites/**/*.jpg filter=lfs diff=lfs merge=lfs -text

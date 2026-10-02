@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Cloud - photo cloud</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Doto:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2efe8;--card:#faf8f2;--ink:#1c1a16;--muted:#6f6a5c;--orange:#ff6b1a;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;background:var(--paper);color:var(--ink);
+  font:400 15px/1.5 'Outfit',system-ui,sans-serif;}
+#viewport{position:fixed;inset:0;overflow:hidden;cursor:grab;
+  background:var(--paper);background-image:radial-gradient(rgba(28,26,22,.06) 1px,transparent 1px);background-size:24px 24px;}
+#viewport.panning{cursor:grabbing;}
+#world{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform;}
+
+.card{position:absolute;width:220px;background:var(--card);border:2px solid var(--ink);
+  box-shadow:7px 7px 0 rgba(28,26,22,.9);cursor:grab;user-select:none;
+  transition:box-shadow .15s ease, transform .15s ease;opacity:0;animation:pop .5s ease forwards;}
+.card:hover{box-shadow:10px 10px 0 var(--orange);z-index:5;}
+.card.dragging{cursor:grabbing;box-shadow:12px 12px 0 var(--orange);z-index:50;transition:none;}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.card .imgwrap{width:100%;height:200px;background:var(--paper);display:grid;place-items:center;overflow:hidden;border-bottom:2px solid var(--ink);}
+.card img{max-width:100%;max-height:100%;object-fit:contain;display:block;pointer-events:none;}
+.card .cap{padding:8px 10px;}
+.card .cap .b{font-weight:600;font-size:12.5px;letter-spacing:-.2px;line-height:1.15;}
+.card .cap .r{font-family:'Doto',monospace;font-weight:700;font-size:10px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--orange);margin-top:2px;}
+
+/* header */
+.head{position:fixed;top:18px;left:18px;z-index:100;border:2px solid var(--ink);background:var(--card);
+  box-shadow:5px 5px 0 rgba(28,26,22,.9);padding:12px 16px;max-width:340px;}
+.head .kick{font-family:'Doto',monospace;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:10px;color:var(--muted);}
+.head h1{font-weight:500;letter-spacing:-.5px;font-size:20px;margin:3px 0 2px;}
+.head h1 .doto{font-family:'Doto',monospace;font-weight:900;color:var(--orange);}
+.head .meta{font-size:12.5px;color:var(--muted);}
+.head .hint{margin-top:7px;font-family:'Doto',monospace;font-weight:700;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+
+/* toolbar */
+.tools{position:fixed;bottom:18px;right:18px;z-index:100;display:flex;gap:8px;}
+.tools button{width:42px;height:42px;border:2px solid var(--ink);background:var(--card);color:var(--ink);
+  box-shadow:3px 3px 0 rgba(28,26,22,.9);cursor:pointer;font-family:'Doto',monospace;font-weight:900;font-size:18px;
+  display:grid;place-items:center;transition:transform .12s, box-shadow .12s, color .12s;}
+.tools button:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--orange);color:var(--orange);}
+.tools button.lab{width:auto;padding:0 14px;font-size:11px;letter-spacing:2px;text-transform:uppercase;}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:200;background:rgba(28,26,22,.72);display:none;
+  align-items:center;justify-content:center;padding:40px;cursor:zoom-out;}
+#lb.show{display:flex;}
+#lb .box{max-width:88vw;max-height:88vh;background:var(--card);border:2px solid var(--ink);box-shadow:12px 12px 0 var(--orange);padding:14px;cursor:default;}
+#lb img{max-width:82vw;max-height:74vh;display:block;}
+#lb .cap{margin-top:10px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;}
+#lb .cap .b{font-weight:600;font-size:16px;}
+#lb .cap .r{font-family:'Doto',monospace;font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);}
+</style></head>
+<body>
+
+<div id="viewport"><div id="world"></div></div>
+
+<div class="head">
+  <div class="kick">Image Cloud</div>
+  <h1>Photo <span class="doto">cloud</span></h1>
+  <div class="meta" id="meta">loading...</div>
+  <div class="hint">drag to pan &middot; scroll to zoom &middot; click an image to enlarge</div>
+</div>
+
+<div class="tools">
+  <button id="zout" title="Zoom out">&minus;</button>
+  <button id="zin" title="Zoom in">+</button>
+  <button id="reset" class="lab" title="Reset view">Reset</button>
+</div>
+
+<div id="lb"><div class="box"><img id="lbimg" alt=""><div class="cap"><span class="b" id="lbb"></span><span class="r" id="lbr"></span></div></div></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var IMAGES = window.IMAGES || [];
+  var viewport = document.getElementById('viewport');
+  var world = document.getElementById('world');
+  var meta = document.getElementById('meta');
+
+  // seeded rng for deterministic scatter
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  var rand = mulberry32(7);
+
+  var roleName = function(o){ return o.role ? o.role : ('slide ' + o.slide); };
+
+  // ---- layout: jittered grid, grouped in IMAGES order (already by brand) ----
+  var COLS = 6, CW = 220, IMGH = 200, CAPH = 46, GX = 46, GY = 56;
+  var brands = {};
+  IMAGES.forEach(function(o, i){
+    var col = i % COLS, row = (i / COLS) | 0;
+    var x = col * (CW + GX) + (rand() - .5) * 34;
+    var y = row * (IMGH + CAPH + GY) + (rand() - .5) * 34;
+    var rot = (rand() - .5) * 4.2;
+
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.style.left = x + 'px'; card.style.top = y + 'px';
+    card.style.transform = 'rotate(' + rot.toFixed(2) + 'deg)';
+    card.style.animationDelay = (i * 0.03).toFixed(2) + 's';
+    card.dataset.x = x; card.dataset.y = y; card.dataset.rot = rot;
+    card.innerHTML = '<div class="imgwrap"><img src="' + o.src + '" alt=""></div>' +
+      '<div class="cap"><div class="b">' + o.brand + '</div><div class="r">' + roleName(o) + ' &middot; post ' + o.post + '</div></div>';
+    card._data = o;
+    world.appendChild(card);
+    brands[o.brand] = true;
+  });
+  meta.textContent = IMAGES.length + ' slides · ' + Object.keys(brands).length + ' brands';
+
+  // world content size
+  var rows = Math.ceil(IMAGES.length / COLS);
+  var contentW = COLS * (CW + GX);
+  var contentH = rows * (IMGH + CAPH + GY);
+
+  // ---- pan / zoom state ----
+  var tx = 0, ty = 0, scale = 1;
+  function apply(){ world.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')'; }
+  function fit(){
+    var vw = innerWidth, vh = innerHeight;
+    scale = Math.min((vw - 120) / contentW, (vh - 160) / contentH, 1);
+    scale = Math.max(scale, 0.25);
+    tx = (vw - contentW * scale) / 2;
+    ty = (vh - contentH * scale) / 2 + 20;
+    apply();
+  }
+  fit();
+  document.getElementById('reset').onclick = fit;
+
+  function zoomAt(cx, cy, factor){
+    var ns = Math.min(Math.max(scale * factor, 0.15), 4);
+    tx = cx - (cx - tx) * (ns / scale);
+    ty = cy - (cy - ty) * (ns / scale);
+    scale = ns; apply();
+  }
+  document.getElementById('zin').onclick = function(){ zoomAt(innerWidth/2, innerHeight/2, 1.25); };
+  document.getElementById('zout').onclick = function(){ zoomAt(innerWidth/2, innerHeight/2, 0.8); };
+  viewport.addEventListener('wheel', function(e){ e.preventDefault(); zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.12 : 0.89); }, {passive:false});
+
+  // ---- pointer: pan background, drag cards, click to enlarge ----
+  var mode = null, startX = 0, startY = 0, moved = 0, dragCard = null, cardSX = 0, cardSY = 0;
+  viewport.addEventListener('pointerdown', function(e){
+    var card = e.target.closest('.card');
+    startX = e.clientX; startY = e.clientY; moved = 0;
+    if(card){
+      mode = 'card'; dragCard = card; card.classList.add('dragging');
+      cardSX = parseFloat(card.dataset.x); cardSY = parseFloat(card.dataset.y);
+    } else {
+      mode = 'pan'; viewport.classList.add('panning');
+    }
+    viewport.setPointerCapture(e.pointerId);
+  });
+  viewport.addEventListener('pointermove', function(e){
+    if(!mode) return;
+    var dx = e.clientX - startX, dy = e.clientY - startY;
+    moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
+    if(mode === 'pan'){ tx += e.movementX; ty += e.movementY; apply(); }
+    else if(mode === 'card'){
+      var nx = cardSX + dx / scale, ny = cardSY + dy / scale;
+      dragCard.style.left = nx + 'px'; dragCard.style.top = ny + 'px';
+      dragCard.dataset.x = nx; dragCard.dataset.y = ny;
+    }
+  });
+  viewport.addEventListener('pointerup', function(e){
+    if(mode === 'card'){
+      dragCard.classList.remove('dragging');
+      if(moved < 6) openLB(dragCard._data);
+    }
+    mode = null; dragCard = null; viewport.classList.remove('panning');
+  });
+
+  // ---- lightbox ----
+  var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
+  function openLB(o){ lbimg.src = o.src; document.getElementById('lbb').textContent = o.brand;
+    document.getElementById('lbr').textContent = roleName(o) + ' · post ' + o.post; lb.classList.add('show'); }
+  lb.addEventListener('click', function(e){ if(e.target === lb) lb.classList.remove('show'); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') lb.classList.remove('show'); });
+
+  addEventListener('resize', function(){ /* keep current view */ });
+})();
+</script>
+</body></html>

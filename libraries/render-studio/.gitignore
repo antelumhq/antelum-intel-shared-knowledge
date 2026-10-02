@@ -1,0 +1,20 @@
+# secrets - never commit these
+.env
+env.local
+deploy/studio-password.txt
+
+# local runtime state (created while you use the app)
+/data/brand-state.json
+/data/studio-state.json
+/data/*-photos
+
+# generated output
+/output
+/renders
+*.bak
+__pycache__
+*.pyc
+
+# os
+.DS_Store
+Thumbs.db
