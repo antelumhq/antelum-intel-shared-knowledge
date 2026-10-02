@@ -99,6 +99,7 @@ When iterating on an image ("change X", "make Y bigger"), the prompt MUST list e
 
 ## Operations
 
+- Every generation lands in Studio: after a Higgsfield (or any outside) generation, save it with `node C:/antelumhq/y5am-os/tools/studio-import.mjs --url <result url> --source higgsfield --prompt "<prompt>" --model "<model>" --style <style id>`. Studio Create (Codex, Hugging Face) saves on its own.
 - Every saved file gets its prompt logged with `log-gen.mjs` (mandatory).
 - Uploads for reference images, file naming and adding a model: `references/operations.md`.
 - Prompting tips and content-policy notes: `references/prompting.md`.
