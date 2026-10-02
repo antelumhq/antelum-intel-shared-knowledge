@@ -1,0 +1,7 @@
+- [Machine layout](machine-layout.md) — where repos and Y5AM OS live on this PC; Claude desktop AppData virtualization trap
+- [Antelum hosting](antelum-hosting.md) — Cloudflare personal account, antelum.com + antelum.nl
+- [Antelum plain language](antelum-plain-language.md) — site copy must be jargon-free for non-technical readers in EN/FR/NL
+- [Skander Tlili project](skander-tlili-project.md) — first client, no longer a priority; full record lives in docs/clients/skander-tlili/
+- [Embedded page animations](embedded-page-animations.md) — why scroll effects die inside the artifact viewer, and what to use instead
+- [Antelum business focus](antelum-business-focus.md) — agentic core + internal OS first, website side task, people-agnostic company
+- [Way-of-working memories](C:/Users/ykamm/.claude/projects/C--antelumhq-y5am-os/memory/MEMORY.md) — writing order, docs style, delivery, agent economy; shared by every project, read when writing or shipping

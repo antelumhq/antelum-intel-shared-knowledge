@@ -1,0 +1,3 @@
+- [LAI Studio project](lai-studio-project.md) — Antelum client site, own brand, address private, passwords file still in git history
+- [Way-of-working memories](C:/Users/ykamm/.claude/projects/C--antelumhq-y5am-os/memory/MEMORY.md) — writing order, docs style, delivery, agent economy; shared by every project, read when writing or shipping
+- [This PC and the projects](C:/Users/ykamm/.claude/projects/C--antelumhq-antelum-website/memory/machine-layout.md) — where Antelum, LAI Studio and the OS live; work vs personal; calendar route

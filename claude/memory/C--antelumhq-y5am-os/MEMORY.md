@@ -1,0 +1,21 @@
+- [Say what it is](say-what-it-is.md) — describe what a thing is; no "X, not Y", negative titles or tailing negations; search before shipping.
+- [Writing pass order](writing-pass-order.md) — house skill, then humanizer, then stop-slop; chat compressed, files in full prose.
+- [Docs show the final product](docs-show-the-final-product.md) — no history, no measured numbers, no provenance, no working notes, no internal ids.
+- [Review rules for reader pages](review-rules-for-reader-pages.md) — numbered standing rules for pages outside reviewers read, and for running a review.
+- [Review message style](review-message-style.md) — short, links on text, explorer link always, re-reviews lead with what changed.
+- [Mermaid classDiagram notation](mermaid-class-diagram-notation.md) — min-max both ends, directional fk arrow, verb-only labels, NBSP padding; never erDiagram.
+- [Confluence publishing](confluence-publishing.md) — PNG not fences, full-width, publish by script, fold in live edits, repo twin in step.
+- [Jira markdown mangling](jira-markdown-mangling.md) — underscores in bold, headings and lists corrupt; ADF through REST; re-read after writing.
+- [Documentation house style](documentation-house-style.md) — dense, diagram-first, depth by tree position, References section, matched terminology.
+- [Notebook documentation style](notebook-documentation-style.md) — extended top-cell template, no Mermaid, never condense an existing header.
+- [Repo AI-config convention](repo-ai-config-convention.md) — one shared AGENTS file, thin per-agent files, house rules inside.
+- [Way of working per entity](way-of-working-per-entity.md) — ten steps, human gates, MVP increments, the human runs generated work.
+- [Delivery habits](delivery-habits.md) — push and open the PR, changelog-style PR text, rerun only failed tests, no manual builds, verify first.
+- [Agent economy and usage](agent-economy-and-usage.md) — what drives cost, subagent rules, /clear discipline, end-of-session question.
+- [Clean model over speed](clean-model-over-speed.md) — the model wins; Gold keeps source values, no translation, no boolean conversion.
+- [Key naming and prefixes](key-naming-and-prefixes.md) — pk_/fk_/nk_, prefix only where ambiguous, schema is the one place a name lives.
+- [Fabric Spark lessons](fabric-spark-lessons.md) — try_cast, nullif trap, TIMESTAMP_NTZ, SQL endpoint lag, concurrent merge retry, IF EXISTS kind.
+- [Y5AM system map](y5am-system-map.md) — board, brain, console; one source of truth per fact; HTML pages build local.
+- [Y5AM console and palette](y5am-console-and-palette.md) — palette, four-form recolour sweep, console template traps.
+- [Y5AM local model tools](y5am-local-model-tools.md) — local mail triage, DuckDB fact store, Ollama gotchas, browser MCP.
+- [This PC and the projects](C:/Users/ykamm/.claude/projects/C--antelumhq-antelum-website/memory/machine-layout.md) — where Antelum, LAI Studio and the OS live; work vs personal; calendar route; Claude desktop vs Code

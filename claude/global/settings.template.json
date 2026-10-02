@@ -1,0 +1,50 @@
+{
+  "model": "claude-sonnet-5-5",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 1 -X POST http://localhost:5050/api/agent-status -H \"Content-Type: application/json\" -d '{\"agent\":\"y5am\",\"status\":\"active\",\"task\":\"session started\"}' >/dev/null 2>&1 || true",
+            "timeout": 5,
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" C:/antelumhq/y5am-os/tools/session-start.js",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "git -C C:/Workspaces/stop-slop pull --ff-only -q >/dev/null 2>&1 || true",
+            "timeout": 30,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 1 -X POST http://localhost:5050/api/agent-status -H \"Content-Type: application/json\" -d '{\"agent\":\"y5am\",\"status\":\"idle\",\"task\":\"session ended\"}' >/dev/null 2>&1 || true",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      }
+    ]
+  },
+  "effortLevel": "medium",
+  "enabledPlugins": {
+    "engineering@inline": false,
+    "data@inline": false,
+    "cowork-plugin-management@inline": false,
+    "anthropic-skills@inline": false
+  },
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark",
+  "remoteControlAtStartup": false
+}
