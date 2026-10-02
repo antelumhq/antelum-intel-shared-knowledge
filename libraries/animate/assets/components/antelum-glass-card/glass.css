@@ -1,0 +1,5 @@
+/* Antelum glass card: soft translucency over a gradient, 1px hairline, no outer glow.
+   Dark scene: <div class="a-glass">. Light scene: <div class="a-glass a-glass-light">.
+   Tilt with GSAP: gsap.set(el,{transformPerspective:1300,transformOrigin:"50% 100%"}); fromTo rotationX -50 to 0, rotationY drifting a few degrees. */
+.a-glass{box-sizing:border-box;background:linear-gradient(140deg,rgba(255,255,255,.17),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border-radius:28px;color:#fff}
+.a-glass-light{background:linear-gradient(140deg,rgba(255,255,255,.92),rgba(255,255,255,.55));border:1px solid #fff;box-shadow:0 34px 60px -34px rgba(2,21,41,.28);color:#021529}

@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Antelum intro v3 (English), 30 s</title>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/icons.js"></script>
+<style>
+@font-face{font-family:"Outfit";src:url("assets/fonts/outfit.woff2") format("woff2");font-weight:100 900;font-style:normal}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal}
+:root{--ink:#021529;--navy:#0B2D4F;--action:#006BC7;--sky:#6FC3F7;--beam:#0C91F6;--paper:#F7F7F7;--slate:#4A5B70;--wash:#EEF4FA;--line:#D9DEE5;--mute:#A9C2DA}
+html,body{margin:0;background:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--ink);font-family:"IBM Plex Sans",sans-serif;color:#fff}
+.clip{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+.cam,.fx,.pz{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.paper{background:var(--paper);color:var(--ink)}
+/* persistent gradient world: charter colours only, drifting slowly */
+.blob{position:absolute;border-radius:50%;will-change:transform}
+#bg .base{position:absolute;inset:0;background:linear-gradient(165deg,#021529 0%,#04203a 55%,#0B2D4F 130%)}
+.pbg{position:absolute;inset:0;background:linear-gradient(160deg,#F7F7F7 0%,#EEF4FA 100%)}
+#grain{position:absolute;left:-512px;top:-512px;width:2944px;height:2112px;background:url(assets/grain.png);background-size:512px 512px;opacity:.5;mix-blend-mode:soft-light;pointer-events:none}
+#morph{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+#ringA,#ringB{filter:blur(7px)}
+/* type */
+.k{position:absolute;left:160px;font-family:"Outfit",sans-serif;font-weight:500;font-size:28px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);white-space:nowrap}
+.paper .k{color:var(--action)}
+.h{position:absolute;left:160px;font-family:"Outfit",sans-serif;font-weight:500;line-height:1.14;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.paper .h{color:var(--ink)}
+.h .m{overflow:hidden;display:block;padding:.08em 0 .16em;margin:-.08em 0 -.16em}
+.h .l{display:block}
+.h .w,.h .c{display:inline-block;white-space:pre}
+.gt{background:linear-gradient(100deg,#0C91F6 0%,#6FC3F7 45%,#0C91F6 90%);background-size:220% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-weight:700}
+.paper .gt{background-image:linear-gradient(100deg,#006BC7 0%,#0C91F6 45%,#006BC7 90%)}
+.p{position:absolute;left:160px;font-size:36px;line-height:1.45;color:var(--mute);font-weight:400}
+.paper .p{color:var(--slate)}
+svg.full{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.tilt{position:absolute;left:0;top:0;width:1920px;height:1080px}
+/* glass */
+.glass{box-sizing:border-box;background:linear-gradient(140deg,rgba(255,255,255,.17),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border-radius:28px}
+.paper .glass{background:linear-gradient(140deg,rgba(255,255,255,.92),rgba(255,255,255,.55));border:1px solid #fff;box-shadow:0 34px 60px -34px rgba(2,21,41,.28)}
+.col{position:absolute;top:760px;width:480px;height:196px}
+.col .rule{position:absolute;left:36px;top:30px;height:3px;width:0;background:linear-gradient(90deg,#0C91F6,#6FC3F7)}
+.col .n{position:absolute;left:36px;top:46px;font-family:"Outfit",sans-serif;font-weight:500;font-size:26px;letter-spacing:.2em;color:var(--sky)}
+.col .t{position:absolute;left:36px;top:96px;font-family:"Outfit",sans-serif;font-weight:500;font-size:44px;line-height:1.1;color:#fff;white-space:nowrap}
+.card{position:absolute;width:480px;height:320px;top:520px}
+.card .ic{position:absolute;left:40px;top:40px;width:110px;height:110px;border-radius:55px;background:linear-gradient(140deg,#EEF4FA,#D6E7F7)}
+.card .ic svg{position:absolute;left:25px;top:25px;width:60px;height:60px;overflow:visible}
+.card .t{position:absolute;left:40px;top:186px;font-family:"Outfit",sans-serif;font-weight:500;font-size:44px;line-height:1.1;color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="antelum-intro-v3" data-start="0" data-width="1920" data-height="1080" data-duration="30">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="gBS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/></linearGradient>
+    <linearGradient id="gAB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#006BC7"/><stop offset="1" stop-color="#0C91F6"/></linearGradient>
+    <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>
+    <linearGradient id="gNavy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B2D4F"/><stop offset="1" stop-color="#021529"/></linearGradient>
+    <linearGradient id="gRail" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#006BC7"/><stop offset="1" stop-color="#0C91F6"/></linearGradient>
+  </defs></svg>
+
+  <!-- persistent layers: mesh gradient world, out-of-focus rings, morphing ring -->
+  <section id="bgc" class="clip" data-start="0" data-duration="30">
+    <div id="bg" class="clip">
+      <div class="base"></div>
+      <div id="b1" class="blob" style="left:-300px;top:-420px;width:1500px;height:1300px;background:radial-gradient(closest-side,rgba(11,45,79,.95),rgba(11,45,79,0))"></div>
+      <div id="b2" class="blob" style="left:1100px;top:430px;width:1300px;height:1100px;background:radial-gradient(closest-side,rgba(0,107,199,.50),rgba(0,107,199,0))"></div>
+      <div id="b3" class="blob" style="left:1250px;top:-420px;width:1100px;height:1000px;background:radial-gradient(closest-side,rgba(12,145,246,.30),rgba(12,145,246,0))"></div>
+      <div id="b4" class="blob" style="left:-420px;top:640px;width:1200px;height:900px;background:radial-gradient(closest-side,rgba(11,45,79,.9),rgba(11,45,79,0))"></div>
+      <div id="b5" class="blob" style="left:760px;top:60px;width:900px;height:800px;background:radial-gradient(closest-side,rgba(111,195,247,.10),rgba(111,195,247,0))"></div>
+    </div>
+    <svg id="morph" viewBox="0 0 1920 1080" aria-hidden="true">
+      <circle id="ringB" cx="1560" cy="540" r="650" fill="none" stroke="url(#gBS)" stroke-width="3" opacity="0"/>
+      <circle id="ringA" cx="1560" cy="540" r="490" fill="none" stroke="url(#gBS)" stroke-width="3" opacity="0"/>
+      <circle id="ring" cx="1560" cy="540" r="360" fill="none" stroke="url(#gBS)" stroke-width="3" opacity="0"/>
+    </svg>
+  </section>
+
+  <!-- 1. Hook, 0 to 2.6 s -->
+  <section id="s1" class="clip" data-start="0" data-duration="2.6">
+    <div class="cam"><div class="fx">
+      <div class="pz" data-z="0.5">
+        <div class="h" data-lines="Nobody trusts|the *numbers.*" style="top:270px;font-size:176px;font-weight:600;line-height:1.05"></div>
+        <div id="s1-q" class="k" style="top:760px;font-size:46px;letter-spacing:.04em;text-transform:none;color:#A9C2DA">Sound familiar?</div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 2. The promise, 2.5 to 5.5 s -->
+  <section id="s2" class="clip" data-start="2" data-duration="3.6">
+    <div class="cam"><div class="fx">
+      <div class="pz" data-z="0.6">
+        <div id="s2-k" class="k" style="top:250px">Before the light</div>
+        <div class="h" data-lines="The work is done *before*|the day *starts.*" style="top:312px;font-size:108px"></div>
+        <div id="s2-p1" class="p" style="top:640px;font-size:42px;color:#fff">Less copying between apps.</div>
+        <div id="s2-p2" class="p" style="top:706px;font-size:42px;color:#6FC3F7">More time for your clients.</div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 3. Three steps, 5.5 to 8 s -->
+  <section id="s3" class="clip" data-start="4.9" data-duration="3.2">
+    <div class="cam"><div class="fx">
+      <div class="pz" data-z="0.5">
+        <div id="s3-n" class="gt" style="position:absolute;left:150px;top:150px;font-family:Outfit,sans-serif;font-weight:700;font-size:600px;line-height:.82;background-image:linear-gradient(170deg,#6FC3F7 0%,#0C91F6 100%);background-size:100% 100%;background-position:0 0">3</div>
+        <div id="s3-e" style="position:absolute;left:640px;top:236px;font-family:Outfit,sans-serif;font-weight:600;font-size:200px;line-height:1;color:#fff">steps.</div>
+        <div id="s3-s" style="position:absolute;left:648px;top:490px;font-family:Outfit,sans-serif;font-weight:400;font-size:54px;color:#A9C2DA">We handle all of them.</div>
+      </div>
+      <div class="pz" data-z="1.3">
+        <div class="col glass" style="left:160px"><div class="rule"></div><div class="n">01</div><div class="t">Connect your apps</div></div>
+        <div class="col glass" style="left:720px"><div class="rule"></div><div class="n">02</div><div class="t">Bring it together</div></div>
+        <div class="col glass" style="left:1280px"><div class="rule"></div><div class="n">03</div><div class="t">Put it to work</div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 4. Connect your apps, 7.5 to 11 s -->
+  <section id="s4" class="clip" data-start="7.5" data-duration="3.6">
+    <div class="cam"><div class="fx">
+      <div class="pz" data-z="0.6">
+        <div id="s4-k" class="k" style="top:280px">01 · Connect your apps</div>
+        <div class="h" data-lines="Keep your *tools.*|We connect them." style="top:340px;font-size:100px"></div>
+        <div id="s4-p" class="p" style="top:620px;width:800px;font-size:40px;color:#fff">If it holds data, we connect it.</div>
+      </div>
+      <div class="pz" data-z="1.4"><div id="s4-tilt" class="tilt"><svg id="s4-svg" class="full" viewBox="0 0 1920 1080" aria-hidden="true"></svg></div></div>
+    </div></div>
+  </section>
+
+  <!-- 5. Bring it together, 10.5 to 14 s -->
+  <section id="s5" class="clip paper" data-start="10.5" data-duration="3.6">
+    <div class="pbg">
+      <div id="pb1" class="blob" style="left:1100px;top:-380px;width:1100px;height:1000px;background:radial-gradient(closest-side,rgba(111,195,247,.30),rgba(111,195,247,0))"></div>
+      <div id="pb2" class="blob" style="left:-400px;top:560px;width:1100px;height:900px;background:radial-gradient(closest-side,rgba(0,107,199,.10),rgba(0,107,199,0))"></div>
+    </div>
+    <div class="cam"><div class="fx">
+      <div class="pz" data-z="0.6">
+        <div id="s5-k" class="k" style="top:170px">02 · Bring it together</div>
+        <div class="h" data-lines="One place,|the *same numbers* for everyone." style="top:228px;font-size:96px"></div>
+        <div id="s5-p" class="p" style="top:560px;width:760px;font-size:36px">Your data comes together on one platform, cleaned and organized.</div>
+      </div>
+      <div class="pz" data-z="1.4"><div id="s5-tilt" class="tilt"><svg id="s5-svg" class="full" viewBox="0 0 1920 1080" aria-hidden="true"></svg></div></div>
+    </div></div>
+  </section>
+
+  <!-- 6. Put it to work, 13.5 to 17 s -->
+  <section id="s6" class="clip paper" data-start="13.5" data-duration="3.6">
+    <div class="pbg">
+      <div id="pb3" class="blob" style="left:-300px;top:-420px;width:1200px;height:1000px;background:radial-gradient(closest-side,rgba(111,195,247,.28),rgba(111,195,247,0))"></div>
+      <div id="pb4" class="blob" style="left:1100px;top:560px;width:1100px;height:900px;background:radial-gradient(closest-side,rgba(0,107,199,.10),rgba(0,107,199,0))"></div>
+    </div>
+    <div class="cam"><div class="fx">
+      <div class="pz" data-z="0.6">
+        <div id="s6-k" class="k" style="top:130px">03 · Put it to work</div>
+        <div class="h" data-lines="Better *decisions,*|less repeat work." style="top:188px;font-size:88px"></div>
+      </div>
+      <div class="pz" data-z="1.2"><div id="s6-tilt" class="tilt">
+        <svg id="s6-svg" class="full" viewBox="0 0 1920 1080" aria-hidden="true"><path id="s6-rail" d="M0 615 L1920 615" fill="none" stroke="url(#gRail)" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="s6-comet" d="M0 615 L1920 615" fill="none" stroke="#006BC7" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="0.1 3" stroke-dashoffset="0.1" style="opacity:0"/></svg>
+        <div class="card glass" style="left:160px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#006BC7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-icon="message-square"></svg></div><div class="t"><span style="display:block">Clear</span><span style="display:block">answers</span></div></div>
+        <div class="card glass" style="left:720px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#006BC7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-icon="chart-column"></svg></div><div class="t"><span style="display:block">Live</span><span style="display:block">reports</span></div></div>
+        <div class="card glass" style="left:1280px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#006BC7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-icon="workflow"></svg></div><div class="t"><span style="display:block">AI</span><span style="display:block">assistants</span></div></div>
+      </div></div>
+    </div></div>
+  </section>
+
+  <!-- 7. Pay-off: the three steps build into one line, 16.5 to 21 s -->
+  <section id="s7" class="clip" data-start="16.5" data-duration="4.5">
+    <div class="cam"><div class="fx">
+      <div class="pz" data-z="1.2"><svg id="s7-svg" class="full" viewBox="0 0 1920 1080" aria-hidden="true"></svg></div>
+      <div class="pz" data-z="0.6">
+        <div id="s7-l1" style="position:absolute;left:310px;width:340px;text-align:center;top:392px;font-family:Outfit,sans-serif;font-weight:500;font-size:32px;color:#fff;line-height:1.2">Connect<br>your apps</div>
+        <div id="s7-l2" style="position:absolute;left:790px;width:340px;text-align:center;top:392px;font-family:Outfit,sans-serif;font-weight:500;font-size:32px;color:#fff;line-height:1.2">Bring it<br>together</div>
+        <div id="s7-l3" style="position:absolute;left:1270px;width:340px;text-align:center;top:392px;font-family:Outfit,sans-serif;font-weight:500;font-size:32px;color:#fff;line-height:1.2">Put it<br>to work</div>
+        <div id="s7-h" class="h" style="left:0;width:1920px;text-align:center;top:590px;font-size:96px;font-weight:600">
+          <div class="l"><span class="w">From </span><span class="w sc">scattered</span><span class="w"> data</span></div>
+          <div class="l"><span class="w">to </span><span class="w gt">work </span><span class="w gt">that </span><span class="w gt">runs </span><span class="w gt">itself.</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 8. Before the light: the logo's own glow, 21 to 30 s -->
+  <section id="s8" class="clip" data-start="21" data-duration="9">
+    <div class="cam"><div class="fx">
+      <svg id="logo" viewBox="0 0 240 150" role="img" aria-label="Antelum" style="position:absolute;left:690px;top:120px;width:540px;height:337.5px;overflow:visible">
+        <defs>
+          <linearGradient id="antBeam" x1="12" y1="0" x2="228" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/></linearGradient>
+          <linearGradient id="antApexGlow" x1="0" y1="70" x2="0" y2="103" gradientUnits="userSpaceOnUse"><stop stop-color="#6FC3F7" stop-opacity="0"/><stop offset="1" stop-color="#6FC3F7" stop-opacity=".5"/></linearGradient>
+          <clipPath id="clipApex"><rect id="clipApexR" x="0" y="110" width="240" height="0"/></clipPath>
+          <clipPath id="clipArch"><rect id="clipArchR" x="0" y="40" width="0" height="120"/></clipPath>
+        </defs>
+        <g id="apexG">
+          <g clip-path="url(#clipApex)">
+            <path fill="#FFFFFF" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/>
+            <path fill="url(#antApexGlow)" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/>
+          </g>
+        </g>
+        <g clip-path="url(#clipArch)"><path id="arch" fill="url(#antBeam)" d="M12 132Q120 62 228 132Q120 87 12 132Z" opacity=".3"/></g>
+      </svg>
+      <div id="s8-name" class="h" style="left:0;width:1920px;text-align:center;top:468px;font-size:104px;font-weight:500"><div class="m"><div class="l">Antelum</div></div></div>
+      <div id="s8-line" class="h" style="left:0;width:1920px;text-align:center;top:626px;font-size:62px"><div class="m"><div class="l">Let your data do the work.</div></div></div>
+      <div id="s8-tag" class="k" style="left:0;width:1920px;text-align:center;top:760px;letter-spacing:.3em">Before the light</div>
+      <div id="s8-url" class="p" style="left:0;width:1920px;text-align:center;top:836px;font-size:30px;color:#A9C2DA">antelum.com</div>
+    </div></div>
+  </section>
+
+  <!-- film grain over everything: kills banding in the gradients -->
+  <section id="grainc" class="clip" data-start="0" data-duration="30"><div id="grain"></div></section>
+
+  <!-- audio: re-cut synthesised bed (tools/make-music-v3.mjs) plus Kenney CC0 interface sounds on the beats -->
+  <audio id="a-bed" src="assets/audio/antelum-intro-v3-bed.mp3" data-start="0" data-duration="30" data-track-index="10" data-volume="0.85"></audio>
+  <audio id="x01" src="assets/audio/drop_001.wav" data-start="0.0" data-duration="0.14" data-track-index="11" data-volume="0.6"></audio>
+  <audio id="x02" src="assets/audio/click_001.wav" data-start="0.24" data-duration="0.12" data-track-index="12" data-volume="0.55"></audio>
+  <audio id="x03" src="assets/audio/maximize_001.wav" data-start="2.15" data-duration="0.27" data-track-index="13" data-volume="0.5"></audio>
+  <audio id="x04" src="assets/audio/minimize_001.wav" data-start="5.1" data-duration="0.27" data-track-index="14" data-volume="0.5"></audio>
+  <audio id="x05" src="assets/audio/drop_001.wav" data-start="5.62" data-duration="0.14" data-track-index="15" data-volume="0.6"></audio>
+  <audio id="x06" src="assets/audio/click_003.wav" data-start="6.6" data-duration="0.03" data-track-index="16" data-volume="0.65"></audio>
+  <audio id="x07" src="assets/audio/click_003.wav" data-start="6.85" data-duration="0.03" data-track-index="17" data-volume="0.65"></audio>
+  <audio id="x08" src="assets/audio/click_003.wav" data-start="7.1" data-duration="0.03" data-track-index="18" data-volume="0.65"></audio>
+  <audio id="x09" src="assets/audio/scroll_001.wav" data-start="7.5" data-duration="0.7" data-track-index="19" data-volume="0.5"></audio>
+  <audio id="x10" src="assets/audio/pluck_001.wav" data-start="7.85" data-duration="0.12" data-track-index="20" data-volume="0.5"></audio>
+  <audio id="x11" src="assets/audio/pluck_001.wav" data-start="7.97" data-duration="0.12" data-track-index="21" data-volume="0.5"></audio>
+  <audio id="x12" src="assets/audio/pluck_001.wav" data-start="8.09" data-duration="0.12" data-track-index="22" data-volume="0.5"></audio>
+  <audio id="x13" src="assets/audio/pluck_001.wav" data-start="8.21" data-duration="0.12" data-track-index="23" data-volume="0.5"></audio>
+  <audio id="x14" src="assets/audio/pluck_001.wav" data-start="8.33" data-duration="0.12" data-track-index="24" data-volume="0.5"></audio>
+  <audio id="x15" src="assets/audio/pluck_001.wav" data-start="8.45" data-duration="0.12" data-track-index="25" data-volume="0.5"></audio>
+  <audio id="x16" src="assets/audio/glass_001.wav" data-start="10.6" data-duration="0.3" data-track-index="26" data-volume="0.5"></audio>
+  <audio id="x17" src="assets/audio/click_001.wav" data-start="12.55" data-duration="0.12" data-track-index="27" data-volume="0.55"></audio>
+  <audio id="x18" src="assets/audio/click_001.wav" data-start="12.75" data-duration="0.12" data-track-index="28" data-volume="0.55"></audio>
+  <audio id="x19" src="assets/audio/click_001.wav" data-start="12.95" data-duration="0.12" data-track-index="29" data-volume="0.55"></audio>
+  <audio id="x20" src="assets/audio/glass_001.wav" data-start="13.15" data-duration="0.3" data-track-index="30" data-volume="0.5"></audio>
+  <audio id="x21" src="assets/audio/scroll_001.wav" data-start="13.5" data-duration="0.7" data-track-index="31" data-volume="0.5"></audio>
+  <audio id="x22" src="assets/audio/switch_001.wav" data-start="15.2" data-duration="0.4" data-track-index="32" data-volume="0.45"></audio>
+  <audio id="x23" src="assets/audio/switch_001.wav" data-start="15.63" data-duration="0.4" data-track-index="33" data-volume="0.45"></audio>
+  <audio id="x24" src="assets/audio/switch_001.wav" data-start="16.05" data-duration="0.4" data-track-index="34" data-volume="0.45"></audio>
+  <audio id="x25" src="assets/audio/minimize_001.wav" data-start="16.6" data-duration="0.27" data-track-index="35" data-volume="0.5"></audio>
+  <audio id="x26" src="assets/audio/pluck_001.wav" data-start="17.2" data-duration="0.12" data-track-index="36" data-volume="0.55"></audio>
+  <audio id="x27" src="assets/audio/pluck_001.wav" data-start="17.55" data-duration="0.12" data-track-index="37" data-volume="0.55"></audio>
+  <audio id="x28" src="assets/audio/pluck_001.wav" data-start="17.9" data-duration="0.12" data-track-index="38" data-volume="0.55"></audio>
+  <audio id="x29" src="assets/audio/drop_001.wav" data-start="18.6" data-duration="0.14" data-track-index="39" data-volume="0.65"></audio>
+  <audio id="x30" src="assets/audio/confirmation_001.wav" data-start="24.3" data-duration="0.3" data-track-index="40" data-volume="0.45"></audio>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const tl = gsap.timeline({ paused: true });
+  const OUT = "power3.out", EIO = "power2.inOut", IO3 = "power3.inOut";
+  const C = { s1: 0, s2: 2.5, s3: 5.5, s4: 7.55, s5: 11, s6: 14, s7: 17, s8: 21 };
+  const q = (s, r) => (r || document).querySelector(s);
+  const qa = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  document.querySelectorAll("[data-icon]").forEach(el => { el.innerHTML = window.ICONS[el.dataset.icon]; });
+
+  /* ---------- headline builder: "a *b c* d|next line" -> masked lines of word spans, *x* = gradient fill ---------- */
+  qa(".h[data-lines]").forEach(el => {
+    let on = false;
+    el.innerHTML = el.dataset.lines.split("|").map(line => '<div class="m"><div class="l">' + line.split(" ").map(w => {
+      if (w[0] === "*") { on = true; w = w.slice(1); }
+      let end = false; if (w[w.length - 1] === "*") { end = true; w = w.slice(0, -1); }
+      const h = '<span class="w' + (on ? " gt" : "") + '">' + w + "</span>"; if (end) on = false; return h;
+    }).join(" ") + "</div></div>").join("");
+  });
+  // letters of the word "scattered" (fixed offsets, nothing random)
+  const sc = q("#s7-h .sc"), letters = sc.textContent.split("");
+  sc.textContent = "";
+  letters.forEach(ch => { const s = document.createElement("span"); s.className = "c"; s.textContent = ch; sc.appendChild(s); });
+
+  /* ---------- helpers ---------- */
+  const slam = (el, t, from, dur) => tl.fromTo(el, { scale: from || 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: dur || 0.16, ease: OUT }, t);
+  const fadeUp = (el, t, dy, dur) => tl.fromTo(el, { y: dy == null ? 26 : dy, opacity: 0 }, { y: 0, opacity: 1, duration: dur || 0.4, ease: OUT }, t);
+  // staggered kinetic type: every word rises through its line mask, slightly rotated, then settles
+  const kin = (sel, t, step) => qa(sel + " .w").forEach((w, i) => tl.fromTo(w, { yPercent: 120, rotation: 5, transformOrigin: "0% 100%" }, { yPercent: 0, rotation: 0, duration: 0.55, ease: OUT }, t + i * (step || 0.07)));
+  // gradient sweep across gradient-filled words
+  const sweep = (sel, t, dur) => qa(sel + " .gt").forEach((g, i) => tl.fromTo(g, { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: dur || 1.8, ease: "sine.inOut" }, t + i * 0.12));
+  const push = (id, t0, dur, to, ox, oy) => { gsap.set("#" + id + " .cam", { transformOrigin: (ox || 50) + "% " + (oy || 50) + "%" }); tl.fromTo("#" + id + " .cam", { scale: 1 }, { scale: to, duration: dur, ease: "none" }, t0); };
+  // parallax: every .pz layer drifts by its own depth, so layers slide against each other
+  const par = (id, t0, dur) => qa("#" + id + " .pz").forEach(l => { const z = +l.dataset.z || 1; tl.fromTo(l, { x: 26 * z, y: 6 * z }, { x: -26 * z, y: -6 * z, duration: dur, ease: "none" }, t0); });
+  const blurPass = (sel, t, peak) => { tl.fromTo(sel, { filter: "blur(0px)" }, { filter: "blur(" + peak + "px)", duration: 0.25, ease: "power2.in" }, t); tl.to(sel, { filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, t + 0.25); };
+  // gentle 3D tilt: perspective on the wrapper, rotation drifts across the beat
+  const tilt = (sel, ox, oy, t0, dur, ry0, ry1, rx0, rx1) => { gsap.set(sel, { transformPerspective: 1500, transformOrigin: ox + "px " + oy + "px" }); tl.fromTo(sel, { rotationY: ry0, rotationX: rx0 }, { rotationY: ry1, rotationX: rx1, duration: dur, ease: "sine.inOut" }, t0); };
+  function drawIcon(g, t, dur) {
+    g.querySelectorAll("path,circle,ellipse,rect,line,polyline,polygon").forEach(el => {
+      const L = el.getTotalLength ? Math.ceil(el.getTotalLength()) + 1 : 100;
+      tl.fromTo(el, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: dur, ease: EIO }, t);
+      gsap.set(el, { strokeDasharray: L, strokeDashoffset: L });
+    });
+  }
+  const draw = (el, t, dur) => tl.fromTo(el, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: dur, ease: EIO }, t);
+  let gid = 0;
+  function grad(svg, x1, y1, x2, y2, c0, c1) { // a gradient along one line (objectBoundingBox fails on straight lines)
+    let defs = svg.querySelector("defs");
+    if (!defs) { defs = document.createElementNS(NS, "defs"); svg.insertBefore(defs, svg.firstChild); }
+    const g = document.createElementNS(NS, "linearGradient"), id = "lg" + (gid++);
+    g.setAttribute("id", id); g.setAttribute("gradientUnits", "userSpaceOnUse");
+    g.setAttribute("x1", x1); g.setAttribute("y1", y1); g.setAttribute("x2", x2); g.setAttribute("y2", y2);
+    g.innerHTML = '<stop offset="0" stop-color="' + c0 + '"/><stop offset="1" stop-color="' + c1 + '"/>';
+    defs.appendChild(g); return "url(#" + id + ")";
+  }
+  function node(svg, r, icon, stroke, fill, glass, ring) {
+    const g = document.createElementNS(NS, "g");
+    g.innerHTML = '<circle r="' + r + '" fill="' + fill + '"/>' + (glass ? '<circle r="' + r + '" fill="url(#gGlass)"/>' : "") + '<circle r="' + r + '" fill="none" stroke="' + ring + '" stroke-width="2"/>' +
+      '<g class="ico" transform="translate(' + (-r * 0.5) + ',' + (-r * 0.5) + ') scale(' + (r / 24) + ')" fill="none" stroke="' + stroke + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + window.ICONS[icon] + '</g>';
+    svg.appendChild(g);
+    return g;
+  }
+  function seg(svg, x1, y1, x2, y2, c0, c1, w) {
+    const ln = document.createElementNS(NS, "line");
+    ln.setAttribute("x1", x1); ln.setAttribute("y1", y1); ln.setAttribute("x2", x2); ln.setAttribute("y2", y2);
+    ln.setAttribute("stroke", c1 ? grad(svg, x1, y1, x2, y2, c0, c1) : c0); ln.setAttribute("stroke-width", w); ln.setAttribute("stroke-linecap", "round");
+    ln.setAttribute("pathLength", "1"); ln.setAttribute("stroke-dasharray", "1"); ln.setAttribute("stroke-dashoffset", "1");
+    svg.appendChild(ln); return ln;
+  }
+  // light trail: a bright head dash with a longer, fainter tail, travelling along a line (no blur, no glow); returns the arrival time of the head
+  function comet(svg, x1, y1, x2, y2, head, tail, t, dur, w) {
+    const len = 0.12, tl2 = 0.32, hd = seg(svg, x1, y1, x2, y2, head, null, w || 6), tr = seg(svg, x1, y1, x2, y2, tail, null, Math.max(3, (w || 6) - 2));
+    hd.setAttribute("stroke-dasharray", len + " 3"); hd.setAttribute("stroke-dashoffset", len); hd.style.opacity = 0;
+    tr.setAttribute("stroke-dasharray", tl2 + " 3"); tr.setAttribute("stroke-dashoffset", tl2); tr.style.opacity = 0;
+    tl.set([hd], { opacity: 1 }, t); tl.set([tr], { opacity: 0.45 }, t);
+    tl.fromTo(hd, { strokeDashoffset: len }, { strokeDashoffset: -1, duration: dur, ease: "none" }, t);
+    tl.fromTo(tr, { strokeDashoffset: tl2 }, { strokeDashoffset: -1, duration: dur * 1.06, ease: "none" }, t);
+    tl.set([hd, tr], { opacity: 0 }, t + dur * 1.08);
+    return t + dur / (1 + len);
+  }
+  const pulse = (g, t, to) => { tl.to(g, { scale: to || 1.12, duration: 0.08, ease: "power2.out" }, t); tl.to(g, { scale: 1, duration: 0.22, ease: "power2.out" }, t + 0.08); };
+
+  /* ---------- persistent gradient world: mesh blobs drift, hue-free; sky and beam fade out before the logo ---------- */
+  const drift = (id, pts) => pts.forEach((p, i) => tl.to(id, { x: p[0], y: p[1], duration: 10, ease: "sine.inOut" }, i * 10));
+  drift("#b1", [[120, 90], [-60, 160], [40, 40]]);
+  drift("#b2", [[-160, -90], [60, -150], [-100, -40]]);
+  drift("#b3", [[-120, 110], [90, 150], [-40, 60]]);
+  drift("#b4", [[140, -70], [60, -150], [190, -60]]);
+  drift("#b5", [[-120, 80], [140, 130], [-60, 40]]);
+  // each scene shifts the mesh a little (the camera moves through it); paper scenes cover it
+  tl.to("#bg", { scale: 1.12, transformOrigin: "50% 50%", duration: 30, ease: "none" }, 0);
+  tl.to("#b2,#b3,#b5", { opacity: 0, duration: 1.4, ease: "power2.inOut" }, 19.6);
+  tl.to("#b1,#b4", { opacity: 0.55, duration: 1.4, ease: "power2.inOut" }, 19.6);
+  // light paper meshes drift across their beats
+  tl.fromTo("#pb1", { x: 140, y: 40 }, { x: -120, y: 100, duration: 3.6, ease: "none" }, 10.5);
+  tl.fromTo("#pb2", { x: -80, y: 20 }, { x: 120, y: -60, duration: 3.6, ease: "none" }, 10.5);
+  tl.fromTo("#pb3", { x: -120, y: 60 }, { x: 140, y: 10, duration: 3.6, ease: "none" }, 13.5);
+  tl.fromTo("#pb4", { x: 100, y: 0 }, { x: -140, y: -60, duration: 3.6, ease: "none" }, 13.5);
+  // film grain steps at ten frames a second
+  tl.fromTo("#grain", { x: 0, y: 0 }, { x: 480, y: 300, duration: 30, ease: "steps(300)" }, 0);
+
+  /* ---------- morphing ring: wraps hook, promise and the 3, then becomes the hub of step 01; out-of-focus echoes follow it ---------- */
+  const R = { cx: 1560, cy: 540, r: 360 };
+  function ring(t, dur, cx, cy, r, w) {
+    const ease = IO3;
+    tl.fromTo("#ring", { attr: { cx: R.cx, cy: R.cy, r: R.r } }, { attr: { cx, cy, r }, duration: dur, ease }, t);
+    tl.fromTo("#ringA", { attr: { cx: R.cx, cy: R.cy, r: R.r * 1.36 } }, { attr: { cx, cy, r: r * 1.36 }, duration: dur, ease }, t + 0.1);
+    tl.fromTo("#ringB", { attr: { cx: R.cx, cy: R.cy, r: R.r * 1.8 } }, { attr: { cx, cy, r: r * 1.8 }, duration: dur, ease }, t + 0.2);
+    if (w) tl.to("#ring", { attr: { "stroke-width": w }, duration: dur, ease }, t);
+    R.cx = cx; R.cy = cy; R.r = r;
+  }
+  tl.fromTo("#ring", { opacity: 0 }, { opacity: 0.5, duration: 0.3, ease: "none" }, 0);
+  tl.fromTo("#ringA", { opacity: 0 }, { opacity: 0.2, duration: 0.5, ease: "none" }, 0.1);
+  tl.fromTo("#ringB", { opacity: 0 }, { opacity: 0.12, duration: 0.6, ease: "none" }, 0.2);
+  ring(2.2, 0.9, 1560, 560, 300);
+  ring(5.2, 0.9, 330, 395, 330, 4);
+  ring(7.45, 0.8, 1450, 540, 84, 2);
+  tl.to("#ring,#ringA,#ringB", { opacity: 0, duration: 0.25, ease: "none" }, 8.35);
+
+  /* ---------- 1. Hook (words on screen by frame 10) ---------- */
+  const w1 = qa("#s1 .w");
+  [0.02, 0.07, 0.12, 0.18].forEach((t, i) => slam(w1[i], t, i === 3 ? 1.7 : 1.4, i === 3 ? 0.14 : 0.1));
+  w1[3].style.display = "inline-block";
+  tl.to("#s1 .fx", { x: -12, duration: 0.04, ease: "none" }, 0.2).to("#s1 .fx", { x: 9, duration: 0.05, ease: "none" }, 0.245).to("#s1 .fx", { x: -4, duration: 0.05, ease: "none" }, 0.30).to("#s1 .fx", { x: 0, duration: 0.08, ease: "none" }, 0.355);
+  sweep("#s1", 0.2, 2.4);
+  fadeUp("#s1-q", 1.15, 30, 0.35);
+  push("s1", 0, 2.6, 1.1);
+  par("s1", 0, 2.6);
+  // exit: the text pushes through the camera while the next beat arrives out of focus
+  tl.to("#s1 .fx", { scale: 1.5, opacity: 0, filter: "blur(16px)", duration: 0.4, ease: "power3.in" }, 2.15);
+
+  /* ---------- 2. The promise ---------- */
+  tl.fromTo("#s2 .fx", { scale: 0.8, opacity: 0, filter: "blur(18px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: OUT }, 2.25);
+  fadeUp("#s2-k", C.s2 + 0.2, 14, 0.3);
+  kin("#s2", C.s2 + 0.3, 0.06);
+  sweep("#s2", C.s2 + 0.6, 1.8);
+  fadeUp("#s2-p1", C.s2 + 1.4, 26, 0.35);
+  fadeUp("#s2-p2", C.s2 + 1.8, 26, 0.35);
+  push("s2", 2.0, 3.6, 1.06, 30, 55);
+  par("s2", 2.2, 3.4);
+  tl.to("#s2 .fx", { y: -60, opacity: 0, filter: "blur(12px)", duration: 0.4, ease: "power2.in" }, 5.2);
+
+  /* ---------- 3. 3 steps: number pop and glass cards flipping up ---------- */
+  tl.fromTo("#s3", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: IO3 }, 5.0);
+  tl.fromTo("#s3-n", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2.6)", transformOrigin: "50% 60%" }, C.s3 + 0.02);
+  tl.fromTo("#s3-n", { backgroundPosition: "0 0", backgroundSize: "100% 220%" }, { backgroundPosition: "0 100%", duration: 2.4, ease: "sine.inOut", immediateRender: false }, C.s3);
+  slam("#s3-e", C.s3 + 0.38, 1.4, 0.2);
+  fadeUp("#s3-s", C.s3 + 0.62, 24, 0.35);
+  qa("#s3 .col").forEach((c, i) => {
+    const t = C.s3 + 0.95 + i * 0.22;
+    gsap.set(c, { transformPerspective: 1100, transformOrigin: "50% 100%" });
+    tl.fromTo(c, { rotationX: -55, y: 60, opacity: 0 }, { rotationX: 0, y: 0, opacity: 1, duration: 0.6, ease: OUT }, t);
+    tl.fromTo(q(".rule", c), { width: 0 }, { width: 408, duration: 0.45, ease: OUT }, t + 0.15);
+    tl.fromTo(c, { rotationY: 0 }, { rotationY: (i - 1) * -5, duration: 1.4, ease: "sine.inOut" }, t + 0.6);
+    fadeUp(q(".n", c), t + 0.2, 10, 0.25); fadeUp(q(".t", c), t + 0.28, 16, 0.3);
+  });
+  push("s3", 4.9, 3.2, 1.05, 25, 50);
+  par("s3", 5.0, 3.0);
+  tl.to("#s3", { x: -1920, duration: 0.5, ease: IO3 }, 7.55);
+  blurPass("#s3 .fx", 7.55, 26);
+
+  /* ---------- 4. Connect your apps ---------- */
+  tl.fromTo("#s4", { x: 1920 }, { x: 0, duration: 0.5, ease: IO3 }, 7.55);
+  blurPass("#s4 .fx", 7.55, 26);
+  fadeUp("#s4-k", C.s4 + 0.14, 14, 0.3);
+  kin("#s4", C.s4 + 0.22, 0.08);
+  sweep("#s4", C.s4 + 0.5, 1.8);
+  fadeUp("#s4-p", C.s4 + 1.15, 22, 0.35);
+  let hubG;
+  (function () {
+    const svg = document.getElementById("s4-svg"), cx = 1450, cy = 540, RR = 290, r = 56, hub = 84;
+    const icons = ["file-text", "database", "mail", "message-square", "cpu", "chart-column"];
+    const lines = document.createElementNS(NS, "g"); svg.appendChild(lines);
+    const centre = node(svg, hub, "link", "#6FC3F7", "#0B2D4F", true, "url(#gBS)"); hubG = centre;
+    gsap.set(centre, { x: cx, y: cy });
+    tl.fromTo(centre, { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, C.s4 + 0.7);
+    drawIcon(centre.querySelector(".ico"), C.s4 + 0.85, 0.6);
+    icons.forEach((name, i) => {
+      const a = (-90 + 60 * i) * Math.PI / 180, x = cx + RR * Math.cos(a), y = cy + RR * Math.sin(a);
+      const x1 = x - (r + 2) * Math.cos(a), y1 = y - (r + 2) * Math.sin(a), x2 = cx + (hub + 2) * Math.cos(a), y2 = cy + (hub + 2) * Math.sin(a);
+      const ln = seg(lines, x1, y1, x2, y2, "#0C91F6", "#6FC3F7", 2.5);
+      const g = node(svg, r, name, "#6FC3F7", "#0B2D4F", true, "#45627E");
+      gsap.set(g, { x, y });
+      const t = C.s4 + 0.55 + i * 0.1;
+      tl.fromTo(g, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, t);
+      drawIcon(g.querySelector(".ico"), t, 0.4);
+      draw(ln, t + 0.2, 0.3);
+      const arr = comet(lines, x1, y1, x2, y2, "#FFFFFF", "#6FC3F7", C.s4 + 1.0 + i * 0.12, 0.45, 6);
+      pulse(centre, arr, 1.1);
+      const arr2 = comet(lines, x1, y1, x2, y2, "#FFFFFF", "#6FC3F7", C.s4 + 1.9 + i * 0.07, 0.4, 6);
+      pulse(centre, arr2, 1.06);
+    });
+  })();
+  tilt("#s4-tilt", 1450, 540, 7.55, 3.4, 16, -6, -4, 4);
+  push("s4", 7.5, 3.6, 1.06, 70, 50);
+  par("s4", 7.6, 3.4);
+
+  /* ---------- 5. Bring it together (match: the hub circle opens into the paper scene and becomes the card) ---------- */
+  tl.fromTo("#s5", { clipPath: "circle(0px at 1450px 540px)" }, { clipPath: "circle(2200px at 1450px 540px)", duration: 0.5, ease: "power2.in" }, 10.5);
+  tl.to(hubG, { scale: 1.5, duration: 0.5, ease: "power2.in" }, 10.5);
+  fadeUp("#s5-k", C.s5 + 0.3, 14, 0.3);
+  kin("#s5", C.s5 + 0.36, 0.09);
+  sweep("#s5", C.s5 + 0.7, 1.8);
+  fadeUp("#s5-p", C.s5 + 1.5, 22, 0.35);
+  (function () {
+    const svg = document.getElementById("s5-svg"), cx = 1450, cy = 730;
+    const card = document.createElementNS(NS, "g");
+    card.innerHTML = '<rect id="s5-rect" x="-84" y="-84" width="168" height="168" rx="84" fill="url(#gNavy)"/>' +
+      '<rect id="s5-rect2" x="-84" y="-84" width="168" height="168" rx="84" fill="url(#gGlass)" opacity=".5"/>' +
+      '<circle id="s5-ring" r="180" fill="none" stroke="url(#gAB)" stroke-width="3" opacity="0"/>' +
+      '<g id="s5-lay" transform="translate(-80,-80) scale(6.67)" fill="none" stroke="#6FC3F7" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0">' + window.ICONS.layers + '</g>';
+    const lines = document.createElementNS(NS, "g"); svg.appendChild(lines);
+    svg.appendChild(card);
+    tl.fromTo(card, { x: 1450, y: 540 }, { x: cx, y: cy, duration: 0.7, ease: IO3 }, 10.75);
+    ["#s5-rect", "#s5-rect2"].forEach(id => tl.fromTo(id, { attr: { x: -84, y: -84, width: 168, height: 168, rx: 84 } }, { attr: { x: -180, y: -180, width: 360, height: 360, rx: 44 }, duration: 0.7, ease: IO3 }, 10.75));
+    tl.fromTo("#s5-lay", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, C.s5 + 0.65);
+    drawIcon(card.querySelector("#s5-lay"), C.s5 + 0.7, 0.6);
+    const starts = [[1090, 650], [1230, 960], [1810, 600], [1800, 960], [1640, 470], [1000, 820]];
+    ["file-text", "database", "mail", "message-square", "cpu", "chart-column"].forEach((name, i) => {
+      const [sx, sy] = starts[i], t = C.s5 + 0.55 + i * 0.1;
+      const d = Math.hypot(cx - sx, cy - sy), ux = (cx - sx) / d, uy = (cy - sy) / d;
+      const a1x = sx + ux * 58, a1y = sy + uy * 58, a2x = cx - ux * 150, a2y = cy - uy * 150;
+      const ln = seg(lines, a1x, a1y, a2x, a2y, "#D9DEE5", "#9CCBEF", 2.5);
+      const g = node(svg, 50, name, "#006BC7", "#FFFFFF", false, "url(#gAB)");
+      gsap.set(g, { x: sx, y: sy });
+      tl.fromTo(g, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, t);
+      drawIcon(g.querySelector(".ico"), t, 0.4);
+      draw(ln, t + 0.2, 0.25);
+      comet(lines, a1x, a1y, a2x, a2y, "#006BC7", "#0C91F6", t + 0.5, 0.35, 6);
+      tl.to(g, { x: cx, y: cy, duration: 0.45, ease: "power3.in" }, t + 0.85);
+      tl.to(g, { opacity: 0, scale: 0.6, duration: 0.12, ease: "none" }, t + 1.2);
+      pulse(card, t + 1.25, 1.05);
+    });
+    tl.fromTo("#s5-ring", { attr: { r: 180 }, opacity: 0.9 }, { attr: { r: 250 }, opacity: 0, duration: 0.7, ease: OUT }, C.s5 + 2.15);
+  })();
+  tilt("#s5-tilt", 1450, 730, 10.6, 3.4, -14, 8, 5, -3);
+  push("s5", 10.5, 3.6, 1.05, 70, 65);
+  par("s5", 10.8, 3.2);
+  tl.to("#s5", { x: 1920, duration: 0.5, ease: IO3 }, 13.55);
+  blurPass("#s5 .fx", 13.55, 26);
+
+  /* ---------- 6. Put it to work: light runs along the rail and wakes each glass card ---------- */
+  tl.fromTo("#s6", { x: -1920 }, { x: 0, duration: 0.5, ease: IO3 }, 13.55);
+  blurPass("#s6 .fx", 13.55, 26);
+  fadeUp("#s6-k", C.s6 + 0.15, 14, 0.3);
+  kin("#s6", C.s6 + 0.24, 0.09);
+  sweep("#s6", C.s6 + 0.55, 1.8);
+  draw("#s6-rail", C.s6 + 0.45, 0.6);
+  const cards = qa("#s6 .card");
+  cards.forEach((c, i) => {
+    gsap.set(c, { transformPerspective: 1300, transformOrigin: "50% 100%" });
+    tl.fromTo(c, { y: 90, rotationX: -50, opacity: 0 }, { y: 0, rotationX: 0, opacity: 1, duration: 0.6, ease: OUT }, C.s6 + 0.5 + i * 0.12);
+    tl.fromTo(c, { rotationY: (1 - i) * 14 }, { rotationY: (1 - i) * -4, duration: 2.6, ease: "sine.inOut" }, C.s6 + 0.5 + i * 0.12);
+  });
+  const T0 = C.s6 + 0.9, DUR = 1.6;
+  tl.set("#s6-comet", { opacity: 1 }, T0);
+  tl.fromTo("#s6-comet", { strokeDashoffset: 0.1 }, { strokeDashoffset: -1, duration: DUR, ease: "none" }, T0);
+  tl.set("#s6-comet", { opacity: 0 }, T0 + DUR);
+  [400, 960, 1520].forEach((x, i) => {
+    const ta = T0 + DUR * (x / 1920) / 1.1 - 0.1;
+    tl.to(cards[i], { borderColor: "#0C91F6", scale: 1.04, duration: 0.12, ease: "power2.out" }, ta);
+    tl.to(cards[i], { scale: 1, duration: 0.25, ease: "power2.out" }, ta + 0.12);
+    drawIcon(q("svg", cards[i]), ta, 0.5);
+  });
+  push("s6", 13.5, 3.6, 1.05, 50, 55);
+  par("s6", 13.8, 3.2);
+  // the paper scene whips away and reveals the dark mesh again
+  tl.to("#s6", { x: -1920, duration: 0.5, ease: IO3 }, 16.55);
+  blurPass("#s6 .fx", 16.55, 26);
+
+  /* ---------- 7. Pay-off: three steps converge into one line ---------- */
+  tl.fromTo("#s7 .fx", { x: 360, opacity: 0, filter: "blur(18px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: OUT }, 16.6);
+  (function () {
+    const svg = document.getElementById("s7-svg"), ys = 280, xs = [480, 960, 1440], r = 76;
+    const links = document.createElementNS(NS, "g"); svg.appendChild(links);
+    const ic = ["link", "layers", "workflow"];
+    const gs = xs.map((x, i) => { const g = node(svg, r, ic[i], "#6FC3F7", "#0B2D4F", true, "url(#gBS)"); gsap.set(g, { x, y: ys }); return g; });
+    gs.forEach((g, i) => {
+      const t = C.s7 + 0.25 + i * 0.35;
+      tl.fromTo(g, { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2.2)" }, t);
+      drawIcon(g.querySelector(".ico"), t + 0.05, 0.4);
+      fadeUp("#s7-l" + (i + 1), t + 0.15, 16, 0.3);
+      if (i > 0) {
+        const ln = seg(links, xs[i - 1] + r + 4, ys, xs[i] - r - 4, ys, "#0C91F6", "#6FC3F7", 2.5);
+        draw(ln, t, 0.3);
+        comet(links, xs[i - 1] + r + 4, ys, xs[i] - r - 4, ys, "#FFFFFF", "#6FC3F7", t + 0.15, 0.3, 6);
+      }
+    });
+    const px = 960, py = 560;
+    xs.forEach((x, i) => {
+      const ln = seg(links, x, ys + r + 112, px, py, "#0C91F6", "#6FC3F7", 2.5);
+      draw(ln, C.s7 + 1.35, 0.3);
+      comet(links, x, ys + r + 112, px, py, "#FFFFFF", "#6FC3F7", C.s7 + 1.45, 0.3, 6);
+    });
+  })();
+  const w7 = qa("#s7-h .w:not(.sc):not(.gt)");
+  const g7 = qa("#s7-h .w.gt");
+  const cs = qa("#s7-h .c");
+  cs.forEach((c, i) => {
+    const dx = ((i * 73 + 19) % 41 - 20) * 7, dy = ((i * 37 + 11) % 31 - 15) * 5, rot = ((i * 53 + 7) % 41 - 20) * 1.6;
+    tl.fromTo(c, { x: dx, y: dy, rotation: rot, opacity: 0 }, { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, C.s7 + 1.6 + i * 0.012);
+    gsap.set(c, { x: dx, y: dy, rotation: rot, opacity: 0 });
+  });
+  w7.forEach((w, i) => tl.fromTo(w, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: OUT }, C.s7 + 1.6 + i * 0.1));
+  g7.forEach((w, i) => { slam(w, C.s7 + 2.25 + i * 0.1, 1.35, 0.2); tl.fromTo(w, { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.6, ease: "sine.inOut" }, C.s7 + 2.3 + i * 0.1); });
+  push("s7", 16.5, 4.0, 1.05, 50, 60);
+  par("s7", 17.0, 3.5);
+  tl.to("#s7 .fx", { scale: 1.25, opacity: 0, filter: "blur(14px)", duration: 0.5, ease: "power2.in" }, 20.45);
+
+  /* ---------- 8. Before the light: the arch draws and brightens, light rises into the apex, the apex settles (as v2, untouched) ---------- */
+  const E = C.s8;
+  tl.fromTo("#clipArchR", { attr: { width: 0 } }, { attr: { width: 240 }, duration: 1.3, ease: EIO }, E + 0.3);
+  tl.fromTo("#arch", { opacity: 0.3 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, E + 1.1);
+  tl.fromTo("#clipApexR", { attr: { y: 112, height: 0 } }, { attr: { y: 8, height: 104 }, duration: 1.25, ease: "power2.inOut" }, E + 1.9);
+  tl.fromTo("#antApexGlow", { attr: { y1: 150, y2: 170 } }, { attr: { y1: 70, y2: 103 }, duration: 1.25, ease: "power2.inOut" }, E + 1.9);
+  tl.fromTo("#apexG", { y: 12 }, { y: -4, duration: 1.25, ease: "power2.inOut" }, E + 1.9);
+  tl.to("#apexG", { y: 0, duration: 0.5, ease: "power3.out" }, E + 3.15);
+  tl.fromTo("#s8-name .l", { yPercent: 115 }, { yPercent: 0, duration: 0.5, ease: OUT }, E + 3.6);
+  tl.fromTo("#s8-line .l", { yPercent: 115 }, { yPercent: 0, duration: 0.55, ease: OUT }, E + 4.2);
+  tl.fromTo("#s8-tag", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, E + 5.1);
+  tl.fromTo("#s8-url", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, E + 5.6);
+  tl.fromTo("#s8 .cam", { scale: 1.05 }, { scale: 1, duration: 5, ease: "power2.out" }, E);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["antelum-intro-v3"] = tl;
+})();
+</script>
+</body>
+</html>

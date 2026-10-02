@@ -14,6 +14,10 @@
         {
           "video": "../../../../content/antelum-intro/renders/antelum-intro-v2.mp4",
           "note": "v2: hook on frame 1, 2 to 3 s beats, travelling light, pay-off line, and the logo's own glow rising from the arch."
+        },
+        {
+          "video": "../../../../content/antelum-intro/renders/antelum-intro-v3-en.mp4",
+          "note": "v3 (English): same story, drifting charter-colour mesh gradients with grain, gradient type, glass cards, parallax and 3D tilt, a ring that morphs between scenes. Ending unchanged."
         }
       ]
     }

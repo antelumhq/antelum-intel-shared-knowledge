@@ -1,0 +1,246 @@
+{
+ "id": "antelum-intro-v3",
+ "title": "Antelum intro v3 (English), 30 s, 16:9",
+ "aspect": "16:9",
+ "request": "Logline: the English version of the intro, with a drifting charter-colour mesh, gradient type, glass cards and one continuous camera.\nAudience: owners and managers of small and mid-size companies.\nLength and format: 30 s, 16:9, 8 shots, English, text and music only.\nTone: fast and exact, then calm. Before the light.\nStyle: Line Art direction recoloured to the charter, plus slow mesh gradients (ink, navy, action, sky, beam, paper), film grain, glass cards, beam-to-sky gradient fills. The only glow is the logo own antApexGlow inside the apex.\nMusic: the v2 bed re-cut with softer cuts; Kenney CC0 sounds on the beats.\nCopy: every line from the English site (antelum-website/site/index.html).",
+ "briefBullets": [
+  {
+   "label": "Goal",
+   "text": "The v2 story in English, with more motion and modern gradients."
+  },
+  {
+   "label": "Backgrounds",
+   "text": "Slow drifting radial mesh from charter colours only, with grain against banding."
+  },
+  {
+   "label": "Motion",
+   "text": "Parallax layers, gentle 3D tilt, rack-focus blur, staggered kinetic type, a ring that morphs from scene to scene, match cuts."
+  },
+  {
+   "label": "Ending",
+   "text": "Exactly the v2 logo ending: antApexGlow inside the apex, light rising from the arch, no round glow."
+  },
+  {
+   "label": "Contrast",
+   "text": "hyperframes check: 27 of 27 text checks pass."
+  }
+ ],
+ "shots": [
+  {
+   "id": "hook",
+   "title": "The hook",
+   "image": "v3-01.png",
+   "length": 2.5,
+   "t": 1.2,
+   "caption": "Nobody trusts the numbers. Sound familiar?",
+   "animate": "Words slam in from frame 1 on a drifting ink and navy mesh; numbers carries a beam-to-sky gradient fill that sweeps across it. A thin gradient ring sits behind. The text pushes through the camera into the next beat.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Huge two-line question, gradient on numbers."
+    },
+    {
+     "label": "Moves",
+     "text": "Word slams, shake, slow push and parallax; out-of-focus echo rings."
+    },
+    {
+     "label": "Timing",
+     "text": "All four words on screen by frame 10 (0.33 s)."
+    },
+    {
+     "label": "Sound",
+     "text": "Impact on frame 0, riser to the cut."
+    }
+   ]
+  },
+  {
+   "id": "promise",
+   "title": "The promise",
+   "image": "v3-02.png",
+   "length": 3,
+   "t": 2.1,
+   "caption": "The work is done before the day starts. Less copying between apps. More time for your clients.",
+   "animate": "Rack focus: the beat arrives blurred and settles. Words rise through line masks one after another; before and starts take the gradient sweep. The ring glides to the right.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Kicker Before the light, two-line headline, two support lines."
+    },
+    {
+     "label": "Moves",
+     "text": "Staggered kinetic type, gradient sweep, parallax."
+    },
+    {
+     "label": "Timing",
+     "text": "Beat of 3 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Soft whoosh into the beat."
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "title": "Three steps",
+   "image": "v3-03.png",
+   "length": 2.5,
+   "t": 1.9,
+   "caption": "3 steps. We handle all of them.",
+   "animate": "The ring wraps the giant 3, which carries a vertical gradient fill. Three glass cards flip up in 3D: Connect your apps, Bring it together, Put it to work.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "3, steps., three glass cards."
+    },
+    {
+     "label": "Moves",
+     "text": "Ring morph onto the 3, back-out pop, cards flip up with a gentle tilt."
+    },
+    {
+     "label": "Timing",
+     "text": "Cards at 6.5, 6.7 and 6.9 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Three accent notes on 01, 02, 03."
+    }
+   ]
+  },
+  {
+   "id": "connect",
+   "title": "Connect your apps",
+   "image": "v3-04.png",
+   "length": 3,
+   "t": 2,
+   "caption": "01 Connect your apps. Keep your tools. We connect them. If it holds data, we connect it.",
+   "animate": "The ring shrinks into the hub of a six-app network; glassy nodes pop in, gradient trails and light dashes travel to the hub. The cluster tilts in 3D.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Hub with six app icons."
+    },
+    {
+     "label": "Moves",
+     "text": "Whip in with moving blur, gradient light trails, 3D tilt, parallax."
+    },
+    {
+     "label": "Timing",
+     "text": "Each node 0.1 s after the last."
+    },
+    {
+     "label": "Sound",
+     "text": "Six plucks as the nodes appear."
+    }
+   ]
+  },
+  {
+   "id": "gather",
+   "title": "Bring it together",
+   "image": "v3-05.png",
+   "length": 3,
+   "t": 1.9,
+   "caption": "02 Bring it together. One place, the same numbers for everyone. Your data comes together on one platform, cleaned and organized.",
+   "animate": "Match cut: the hub circle opens into a light scene and becomes the navy card, morphing from a circle to a rounded square. Icons fly into it along gradient trails.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Light mesh scene, one navy card, six icons."
+    },
+    {
+     "label": "Moves",
+     "text": "Iris from the hub, circle to card morph, tilt."
+    },
+    {
+     "label": "Timing",
+     "text": "Icons arrive 0.1 s apart."
+    },
+    {
+     "label": "Sound",
+     "text": "Glass chime on the iris."
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "title": "Put it to work",
+   "image": "v3-06.png",
+   "length": 3,
+   "t": 1.8,
+   "caption": "03 Put it to work. Better decisions, less repeat work. Clear answers, Live reports, AI assistants.",
+   "animate": "Three frosted glass cards flip up over a light mesh; a gradient rail draws and light runs along it, waking each card in turn.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Three glass cards on a rail."
+    },
+    {
+     "label": "Moves",
+     "text": "3D flip-up, rail draw, travelling light, card pulses."
+    },
+    {
+     "label": "Timing",
+     "text": "One card every 0.4 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Three switch clicks."
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "title": "The pay-off",
+   "image": "v3-07.png",
+   "length": 4,
+   "t": 3,
+   "caption": "From scattered data to work that runs itself.",
+   "animate": "The paper scene whips away; the three steps link up and converge on one line. Scattered flies in as letters; work that runs itself lands with a gradient fill.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Three icons converge on the line."
+    },
+    {
+     "label": "Moves",
+     "text": "Whip reveal of the mesh, letters assemble, gradient slam on the last words."
+    },
+    {
+     "label": "Timing",
+     "text": "Line complete at 19.4 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Snare roll into the drop."
+    }
+   ]
+  },
+  {
+   "id": "light",
+   "title": "Before the light",
+   "image": "v3-08.png",
+   "length": 9,
+   "t": 8,
+   "caption": "Antelum. Let your data do the work. Before the light. antelum.com",
+   "animate": "Unchanged from v2: the arch draws and brightens, light rises into the apex through the logo own antApexGlow, the apex settles, then wordmark and line. The mesh fades to ink and navy so nothing competes with the logo.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Symbol, wordmark, line, tag, address."
+    },
+    {
+     "label": "Moves",
+     "text": "Arch draw, light rising, settle, slow settle of the camera."
+    },
+    {
+     "label": "Timing",
+     "text": "Apex lit at 24.2 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Drop at 21 s, chime at 24.2 s."
+    }
+   ]
+  }
+ ]
+}

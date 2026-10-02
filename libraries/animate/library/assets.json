@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-02T17:08:24.047Z",
+  "updatedAt": "2026-10-02T17:49:02.203Z",
   "items": [
     {
       "category": "3D objects",
@@ -4256,6 +4256,113 @@
       "status": "Reusable",
       "sha256": "47e9caafcba59f7c3ad2f025512aca5ad0beb2761dee1be4ec44e3dde5afbcc0",
       "id": "asset-mur7vptb"
+    },
+    {
+      "key": "antelum-mesh-gradient-bg",
+      "name": "Antelum mesh gradient background (dark and light)",
+      "category": "Backgrounds",
+      "description": "Slow drifting radial mesh from charter colours only (ink, navy, action, beam, sky; paper variant), position shifts without hue change, film-grain tile stepping at 10 fps against banding. Pure function of t. Knobs: variant, speed, grain, calmAt (fades the sky and beam blobs before a logo ending).",
+      "image": "assets/components/antelum-mesh-gradient-bg/poster.png",
+      "html": "assets/components/antelum-mesh-gradient-bg/index.html",
+      "tags": [
+        "antelum",
+        "brand",
+        "background",
+        "gradient",
+        "mesh",
+        "grain",
+        "16:9"
+      ],
+      "shareable": true,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "b216a7b51ab6715af2f91e6ae2d1464dae2c5b86f258a9c7491656139ceab428",
+      "id": "asset-mur9byn6"
+    },
+    {
+      "key": "antelum-glass-card",
+      "name": "Antelum glass card (dark and light)",
+      "category": "Graphics",
+      "description": "Soft translucent card over a gradient: 1px hairline, backdrop blur, no outer glow. Light variant is frosted white with a soft drop shadow. Demo flips it up with a 3D tilt (perspective, rotationX entrance, rotationY drift).",
+      "image": "assets/components/antelum-glass-card/poster.png",
+      "html": "assets/components/antelum-glass-card/index.html",
+      "tags": [
+        "antelum",
+        "brand",
+        "card",
+        "glass",
+        "3d-tilt",
+        "16:9"
+      ],
+      "shareable": true,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "4c7cef8ed5ea65c6901069f686fd12abfb27e19ec6a0d300e23b7f4a84fb0b17",
+      "id": "asset-mur9byrc"
+    },
+    {
+      "key": "antelum-gradient-text-trail",
+      "name": "Antelum gradient text and light trail",
+      "category": "Motion",
+      "description": "Beam-to-sky (action-to-beam on light) gradient fills with a sweeping highlight, staggered kinetic headline builder (*word* marks gradient words), gradient stroke helper for straight lines and a two-dash light trail between icons. kit.js, seek-safe GSAP.",
+      "image": "assets/components/antelum-gradient-text-trail/poster.png",
+      "html": "assets/components/antelum-gradient-text-trail/index.html",
+      "tags": [
+        "antelum",
+        "brand",
+        "text",
+        "gradient",
+        "trail",
+        "kinetic-type",
+        "16:9"
+      ],
+      "shareable": true,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "ba164d63da2e5c0915bea7e56a17bd638a5789a83c5dab1fa9d9aa481b2b90b7",
+      "id": "asset-mur9byvi"
+    },
+    {
+      "key": "antelum-intro-bed-v3",
+      "name": "Antelum intro music bed v3 (30 s)",
+      "category": "Music",
+      "description": "The v2 synthesised bed with softer cut hits and longer risers for the smoother v3 picture; drop at 21 s, chime at 24.2 s. make-music-v3.mjs, no samples.",
+      "audio": "assets/components/antelum-intro-bed-v3/antelum-intro-v3-bed.mp3",
+      "tags": [
+        "antelum",
+        "brand",
+        "music",
+        "original",
+        "cut-to-picture"
+      ],
+      "shareable": true,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "247609cbc47d7bd1ad56ab6c6e6dc150ec01d23755daf50ed5f533e29dffb798",
+      "id": "asset-mur9bz05"
+    },
+    {
+      "key": "antelum-intro-v3",
+      "name": "Antelum intro v3 (30 s, English)",
+      "category": "Layouts",
+      "description": "English 30 s intro with a drifting charter-colour mesh, grain, gradient type, glass cards, parallax, 3D tilt, a ring that morphs between scenes, and the logo own antApexGlow ending. HyperFrames source, music script and grain tile in source/.",
+      "image": "assets/components/antelum-intro-v3/poster.png",
+      "video": "assets/components/antelum-intro-v3/preview.mp4",
+      "html": "assets/components/antelum-intro-v3/source/index.html",
+      "tags": [
+        "antelum",
+        "brand",
+        "intro",
+        "video",
+        "16:9",
+        "hyperframes",
+        "english"
+      ],
+      "shareable": false,
+      "links": [],
+      "status": "Reusable",
+      "sha256": "e4a67cc45bad305594352216894352161dba184ed25efb15a4870a17c2988407",
+      "id": "asset-mur9bz3v"
     }
   ]
 }

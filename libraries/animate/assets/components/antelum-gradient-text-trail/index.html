@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><title>Antelum gradient text and trail</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Outfit";src:url("assets/fonts/outfit.woff2") format("woff2");font-weight:100 900}
+html,body{margin:0;background:#021529}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Outfit,sans-serif;color:#fff;background:linear-gradient(165deg,#021529,#0B2D4F)}
+.h{position:absolute;left:160px;top:250px;font-size:128px;font-weight:500;line-height:1.14;white-space:nowrap}
+.h .m{overflow:hidden;display:block;padding:.08em 0 .16em;margin:-.08em 0 -.16em}.h .l{display:block}.h .w{display:inline-block;white-space:pre}
+.gt{background:linear-gradient(100deg,#0C91F6 0%,#6FC3F7 45%,#0C91F6 90%);background-size:220% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-weight:700}
+svg{position:absolute;left:0;top:0}
+</style></head><body>
+<!-- Gradient headline with staggered kinetic type and a gradient light trail between two nodes. -->
+<div id="root" data-composition-id="antelum-gradient-text-trail" data-start="0" data-width="1920" data-height="1080" data-duration="5">
+<div class="h" id="h" data-lines="Keep your *tools.*|We connect them."></div>
+<svg id="sv" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/></linearGradient></defs><circle cx="420" cy="800" r="70" fill="none" stroke="url(#gb)" stroke-width="3"/><circle cx="1500" cy="800" r="70" fill="none" stroke="url(#gb)" stroke-width="3"/></svg>
+</div>
+<script src="kit.js"></script>
+<script>
+const tl = gsap.timeline({ paused: true });
+buildHeadline(document.getElementById("h"));
+kin("#h", 0.2, 0.08); sweep("#h", 0.5, 2);
+const sv = document.getElementById("sv");
+const ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+[["x1", 492], ["y1", 800], ["x2", 1428], ["y2", 800], ["stroke", gradLine(sv, 492, 800, 1428, 800, "#0C91F6", "#6FC3F7")], ["stroke-width", 3], ["pathLength", 1], ["stroke-dasharray", 1], ["stroke-dashoffset", 1]].forEach(([k, v]) => ln.setAttribute(k, v));
+sv.appendChild(ln);
+tl.fromTo(ln, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 1.2);
+trail(sv, 492, 800, 1428, 800, "#FFFFFF", "#6FC3F7", 1.9, 1.2, 6);
+trail(sv, 492, 800, 1428, 800, "#FFFFFF", "#6FC3F7", 3.4, 1.0, 6);
+window.DURATION = 5; window.renderAt = t => tl.time(t);
+window.__timelines = { "antelum-gradient-text-trail": tl };
+</script>
+</body></html>

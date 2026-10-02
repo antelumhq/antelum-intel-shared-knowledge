@@ -31,3 +31,16 @@ Composition: `v2/index.html`, render `renders/antelum-intro-v2.mp4`. Everything 
 | Render | HyperFrames CLI 0.8.112 | Local headless render | Open source |
 
 Copy: every line is from the Antelum French site copy: "Personne ne croit les chiffres.", "Cela vous parle ?", the promise, "Moins de copier-coller entre les applications.", "Plus de temps pour vos clients.", "3 étapes. Nous nous occupons des 3.", the three step names and lines, "Des données éparpillées au travail qui tourne tout seul.", "Laissez vos données faire le travail.", "Before the light". Third-party app names are left out. The number 3 is the site own count of steps.
+
+## v3, English (N-0007)
+
+Composition: `v3/index.html`, render `renders/antelum-intro-v3-en.mp4`. Local and free: HyperFrames 0.8.112 render, ffmpeg re-encode (H.264 CRF 22, because the grain makes the raw render 90 MB), no paid service, no generated images, no Codex credit.
+
+| Asset | File | Source | Licence |
+|---|---|---|---|
+| Music bed v3 (30 s) | `v3/assets/audio/antelum-intro-v3-bed.mp3` | `v3/tools/make-music-v3.mjs`, the v2 script with softer cut hits and slightly longer risers, loudness-normalised with ffmpeg | Original work by Antelum |
+| SFX | `v3/assets/audio/*.wav` | Kenney Interface Sounds 1.0, as v2 | CC0 |
+| Film grain tile | `v3/assets/grain.png` | Generated with ffmpeg (`noise` filter on flat grey) | Original work by Antelum |
+| Fonts, icons, symbol geometry, GSAP | `v3/assets/` | As v2. Logo paths and antApexGlow gradient unchanged | As v1 |
+
+Copy: every line is from the English site (`antelum-website/site/index.html`, `lang="en"`): "Nobody trusts the numbers.", "Sound familiar?", "The work is done before the day starts.", "Less copying between apps.", "More time for your clients.", "3 steps. We handle all of them.", "Connect your apps", "Bring it together", "Put it to work", "Keep your tools. We connect them.", "If it holds data, we connect it.", "One place, the same numbers for everyone.", "Your data comes together on one platform, cleaned and organized.", "Better decisions, less repeat work.", "Clear answers", "live reports", "AI assistants", "From scattered data to work that runs itself.", "Let your data do the work.", "Before the light". The promise is unchanged. Third-party app names are left out.

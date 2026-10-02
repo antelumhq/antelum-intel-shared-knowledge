@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><title>Antelum glass card</title>
+<script src="assets/gsap.min.js"></script><link rel="stylesheet" href="glass.css"/>
+<style>
+@font-face{font-family:"Outfit";src:url("assets/fonts/outfit.woff2") format("woff2");font-weight:100 900}
+html,body{margin:0;background:#021529}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Outfit,sans-serif;background:linear-gradient(165deg,#021529,#0B2D4F)}
+.bl{position:absolute;border-radius:50%}
+.a-glass{position:absolute;width:520px;height:340px;top:370px;padding:44px;font-size:52px;font-weight:500;line-height:1.1}
+.lt{position:absolute;left:960px;top:0;width:960px;height:1080px;overflow:hidden;background:linear-gradient(160deg,#F7F7F7,#EEF4FA)}
+</style></head><body>
+<!-- Glass card on dark (left) and light (right), flipping up and tilting. Pure function of time via the paused GSAP timeline. -->
+<div id="root" data-composition-id="antelum-glass-card" data-start="0" data-width="1920" data-height="1080" data-duration="4">
+<div class="bl" style="left:-200px;top:300px;width:900px;height:800px;background:radial-gradient(closest-side,rgba(0,107,199,.5),rgba(0,107,199,0))"></div>
+<div class="lt"><div class="bl" style="left:300px;top:-200px;width:900px;height:800px;background:radial-gradient(closest-side,rgba(111,195,247,.35),rgba(111,195,247,0))"></div></div>
+<div class="a-glass" id="g1" style="left:220px">Clear<br>answers</div>
+<div class="a-glass a-glass-light" id="g2" style="left:1180px">Live<br>reports</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+["#g1", "#g2"].forEach((s, i) => {
+  gsap.set(s, { transformPerspective: 1300, transformOrigin: "50% 100%" });
+  tl.fromTo(s, { y: 90, rotationX: -50, opacity: 0 }, { y: 0, rotationX: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.2 + i * 0.12);
+  tl.fromTo(s, { rotationY: 14 }, { rotationY: -5, duration: 3.4, ease: "sine.inOut" }, 0.2 + i * 0.12);
+});
+window.DURATION = 4; window.renderAt = t => tl.time(t);
+window.__timelines = { "antelum-glass-card": tl };
+</script></body></html>

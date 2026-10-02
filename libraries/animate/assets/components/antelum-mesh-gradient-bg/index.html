@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><title>Antelum mesh gradient background</title>
+<script src="assets/gsap.min.js"></script><script src="mesh.js"></script>
+<style>
+@font-face{font-family:"Outfit";src:url("assets/fonts/outfit.woff2") format("woff2");font-weight:100 900}
+html,body{margin:0;background:#021529}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Outfit,sans-serif}
+.half{position:absolute;top:0;height:1080px;width:960px;overflow:hidden}
+.l{position:absolute;left:80px;top:470px;font-size:84px;font-weight:600;color:#fff}.light .l{color:#021529}
+</style></head><body>
+<!-- Mesh gradient demo: dark variant left, light variant right. Knobs in AntelumMesh.defaults. -->
+<div id="root" data-composition-id="antelum-mesh-gradient-bg" data-start="0" data-width="1920" data-height="1080" data-duration="8">
+<div class="half" id="a" style="left:0"></div>
+<div class="half light" id="b" style="left:960px"></div>
+<div class="l" style="left:80px;position:absolute">Mesh, dark</div>
+<div class="l" style="left:1040px;position:absolute;color:#021529">Mesh, light</div>
+</div>
+<script>
+const A = AntelumMesh.create({ container: document.getElementById("a"), width: 960, height: 1080 });
+const B = AntelumMesh.create({ container: document.getElementById("b"), width: 960, height: 1080, config: { variant: "light", grain: 0.25 } });
+window.renderAt = t => { A.renderAt(t); B.renderAt(t); };
+const o = { t: 0 }, tl = gsap.timeline({ paused: true });
+tl.to(o, { t: 8, duration: 8, ease: "none", onUpdate: () => window.renderAt(o.t) }, 0);
+window.renderAt(0); window.DURATION = 8;
+window.__timelines = { "antelum-mesh-gradient-bg": tl };
+</script></body></html>
