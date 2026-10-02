@@ -45,6 +45,8 @@ Most mistakes are made before the first line of work, by starting with a fuzzy g
 4. Size is S, M or L, and the due date is set.
 5. Nothing it depends on is still open.
 
+The tracker enforces the written part: a move into Ready, In Progress, Review or Done, and a ticket created in one of them, is refused with 422 and the list of what is missing until the context (what exists), the spec (problem, solution, MVP, out of scope), three to seven acceptance criteria with text, a design note or a design marked not needed, a size of S, M or L and a due date are all written.
+
 ## Increments: small, sure, steady
 
 Work is delivered in increments that each leave something working. This is how we avoid doing a lot at once and breaking several things together.

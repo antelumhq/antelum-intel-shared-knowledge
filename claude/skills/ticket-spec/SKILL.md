@@ -43,4 +43,6 @@ Only when the ticket changes a look or a structure: a sketch in the charter (`an
   4. Size and due date set.
   5. No open dependency.
 
+The tracker enforces the written part: a move into Ready, In Progress, Review or Done, and a ticket created in one of them, is refused with 422 and the list of what is missing until the context (what exists), the spec (problem, solution, MVP, out of scope), three to seven acceptance criteria with text, a design note or a design marked not needed, a size of S, M or L and a due date are all written. Fill those fields before the move.
+
 Tick `criteriaApproved` only after the owner approved the criteria; never tick a box to silence the warning. Move to Ready only when all five are ticked. The server still allows the move with a box unticked and returns a warning; treat it as a stop.
