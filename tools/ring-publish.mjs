@@ -23,6 +23,7 @@ const PAGES = [
   { src: 'practices/cloud/client-environment-runbook.md', slug: 'antelum-client-environment-runbook', kind: 'runbook', svg: "<path d='M14 34h22a8 8 0 0 0 0-16 12 12 0 0 0-23-2 9 9 0 0 0 1 18z'/>" },
   { src: 'practices/architecture/decision-record.md', slug: 'antelum-decision-records', kind: 'template', svg: "<rect x='10' y='6' width='28' height='36' rx='2'/><path d='M16 16h16M16 24h16M16 32h10'/>" },
   { src: 'practices/ai/client-safe-agents.md', slug: 'antelum-client-safe-agents', kind: 'pattern', svg: "<path d='M24 6l14 6v10c0 9-6 16-14 20-8-4-14-11-14-20V12z'/><path d='M18 24l4 4 8-8'/>" },
+  { src: 'practices/delivery/way-of-working.md', slug: 'antelum-way-of-working', kind: 'method', svg: "<rect x='6' y='10' width='10' height='28'/><rect x='19' y='10' width='10' height='20'/><rect x='32' y='10' width='10' height='12'/>" },
   { src: 'practices/ai/community-kit-review.md', slug: 'antelum-community-kit-review', kind: 'review', svg: "<circle cx='20' cy='20' r='12'/><path d='M29 29l11 11'/><path d='M15 20l4 4 7-7'/>" },
   { src: 'kits/client-site/DECISIONS.md', slug: 'antelum-web-stack-decisions', kind: 'decisions', svg: "<rect x='6' y='10' width='36' height='28' rx='2'/><path d='M6 18h36'/><circle cx='11' cy='14' r='1'/><circle cx='15' cy='14' r='1'/>" },
   { src: 'libraries/color-palettes/systems/antelum/DESIGN.md', slug: 'antelum-design-system', kind: 'charter', svg: "<path d='M6 40c8-12 28-12 36 0'/><path d='M24 8l8 14H16z'/>" },

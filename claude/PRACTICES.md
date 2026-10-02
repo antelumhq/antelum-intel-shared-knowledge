@@ -132,6 +132,7 @@ What Y5AM can deliver: fixed price, subscription or time and materials, with pla
 | `jira-ticketing`, `ticket-writer` agent, `today`, `weekly-manager-update`, `one-on-one-prep`, `goal-setting` | House (employer-era wording in places) |
 | `doc-writer`, `data-architect`, `model-reviewer`, `ticket-writer` agents | House (employer name removed) |
 | `antelum-proposal` (from the Skander page) | Antelum |
+| `antelum-way-of-working` and `practices/delivery/way-of-working.md`: Kanban inside a monthly sprint, ticket stages with owner gates | Antelum |
 | `client-discovery` (adapted from the community market-research flow): measured facts, peers, gaps before a proposal | Antelum |
 | Agent `proposal-writer` | Antelum |
 
