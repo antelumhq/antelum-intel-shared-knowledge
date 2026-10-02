@@ -23,6 +23,7 @@ Internal and private. Antelum's public positioning and website live in `antelumh
 | `claude/memory/` | Project memory for the Antelum folders |
 | `claude/global/` | The global `CLAUDE.md` and settings template |
 | `claude/kit/` | Fresh-machine setup: bootstrap stages, MCP servers, playbooks, memory seed |
+| `practices/` | How each practice works at Antelum: methods and blueprints, one folder per practice |
 | `kits/` | Starters Antelum reuses, such as `client-site` |
 | `libraries/` | Design systems (35 sites), colour palettes (75, Antelum included), the animate video pack, Robo Capture |
 

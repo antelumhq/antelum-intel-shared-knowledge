@@ -62,7 +62,7 @@ What Y5AM can deliver: the data platform, the engine behind everything: ingestio
 | `entity-docs`, `entity-tickets`, `entity-status`, `source-check`, `announcement` | House (generalised from the previous employer) |
 | Agents `data-engineer`, `data-architect`, `model-reviewer`, `source-verifier`, `entity-reporter` | House |
 
-Gaps: the method is Fabric-centred; Antelum clients may run on Postgres, BigQuery, Snowflake or plain files. Next: a stack-neutral version of the ten-step way of working, and a small-company data platform blueprint (the "Keep your tools. We connect them." offer).
+Gaps: the method is Fabric-centred; Antelum clients may run on Postgres, BigQuery, Snowflake or plain files. Done: `practices/data/way-of-working.md` (the ten steps, stack-neutral, roles for a small client) and `practices/data/small-company-platform.md` (Connect, See, Act; store choice by size).
 
 ## 5. Cloud and infrastructure
 
@@ -134,7 +134,7 @@ Each one ends verified and committed before the next starts.
 1. This map. *(done)*
 2. Delivery: `antelum-proposal` skill from the Skander page, and remove employer-era wording from the agents. *(done)*
 3. Web: stack decision record plus a client-site starter wired to `DESIGN.md`. *(done: `kits/client-site/`)*
-4. Data: stack-neutral way of working and the small-company platform blueprint.
+4. Data: stack-neutral way of working and the small-company platform blueprint. *(done: `practices/data/`)*
 5. UI and UX: the Antelum review checklist shared by the design skills.
 6. Content: Antelum title card and outro in the animate library; Antelum deck template.
 7. Cloud: client environment runbook and the first provider skill.
