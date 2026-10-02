@@ -16,14 +16,13 @@ A community release earns a place in Y5AM when all three hold:
 |---|---|---|
 | Agentic OS (board) | Skip | Same release we forked, or older. Our server, calendar tool and dashboard already go further. |
 | RUBRIC console | Skip | No code change. Six `.env.example` files only. |
-| RUBRIC Second Brain | Adopt one change | Keys are now masked in the memory index (`_install/antelum-brain-redact.js`). The filed-index change waits until `MEMORY.md` has section headings. |
+| RUBRIC Second Brain | Adopt both changes | Keys are masked in the memory index (`_install/antelum-brain-redact.js`). New memories are filed under their type's heading, User, Feedback, Project or Reference (`_install/antelum-brain-filed-index.js`). |
 | Model Router v2 | Skip | Workers send build specs and file content to OpenAI through a proxy logged in to a ChatGPT account. Not acceptable for client work, and the terms-of-service position is the vendor's own claim. |
 | Jev | Skip | Posts every prompt to a third-party decision model and needs a key. Our model rule in the global config does the same job locally. |
 
 ## Open options
 
 - **Console token.** The console templates support a shared `RUBRIC_TOKEN` header. Turning it on would close the unauthenticated localhost console, at the cost of a small patch to every tab's frontend.
-- **Filed memory index.** Add `## User` and `## Project` headings to the memory index, then adapt the Second Brain change so new entries land under the right heading.
 
 ## Next review
 
