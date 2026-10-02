@@ -51,3 +51,7 @@ Blue is the only accent. Do not add orange, purple or any other colour for varie
 ## Library
 
 New Antelum elements go under `assets/components/antelum-<name>/` and are registered with tags `antelum` and `brand`, so `/antelum-design` and `/animate` can both find them.
+
+## Picking elements back out
+
+To reuse a piece of a finished video, run the Element Picker: `py serve.py <video-folder>` from `C:/antelumhq/antelum-intel-shared-knowledge/libraries/element-picker/`, open the link it prints, pause, click the element, save. It copies selector, box and time for the agent. Register anything reused in the library as `antelum-<name>`.
