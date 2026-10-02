@@ -59,7 +59,7 @@
           '<div data-r="lock" style="display:flex;align-items:center;opacity:0">' +
             '<svg data-r="sym" viewBox="0 0 240 150" aria-hidden="true">' +
               '<defs><linearGradient id="' + id + '-b" x1="12" y1="0" x2="228" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/></linearGradient></defs>' +
-              '<path fill="#FFFFFF" d="M120 16 174 103 151 100 120 58 89 100 66 103Z"/>' +
+              '<path fill="#FFFFFF" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/><linearGradient id="antApexGlow" x1="0" y1="70" x2="0" y2="103" gradientUnits="userSpaceOnUse"><stop stop-color="#6FC3F7" stop-opacity="0"/><stop offset="1" stop-color="#6FC3F7" stop-opacity=".5"/></linearGradient><path fill="url(#antApexGlow)" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/>' +
               '<path fill="url(#' + id + '-b)" d="M12 132Q120 62 228 132Q120 87 12 132Z"/>' +
             '</svg>' +
             '<span data-r="word" style="font-family:Outfit,system-ui,sans-serif;font-weight:500;letter-spacing:-.03em;color:#fff;line-height:1">Antelum</span>' +
