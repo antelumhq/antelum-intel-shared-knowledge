@@ -15,14 +15,14 @@ A community release earns a place in Y5AM when all three hold:
 | Release | Decision | Reason |
 |---|---|---|
 | Agentic OS (board) | Skip | Same release we forked, or older. Our server, calendar tool and dashboard already go further. |
-| RUBRIC console | Skip | No code change. Six `.env.example` files only. |
+| RUBRIC console | Adopt the token | No code change upstream, but its templates support a shared API token, which we now switch on. |
 | RUBRIC Second Brain | Adopt both changes | Keys are masked in the memory index (`_install/antelum-brain-redact.js`). New memories are filed under their type's heading, User, Feedback, Project or Reference (`_install/antelum-brain-filed-index.js`). |
 | Model Router v2 | Skip | Workers send build specs and file content to OpenAI through a proxy logged in to a ChatGPT account. Not acceptable for client work, and the terms-of-service position is the vendor's own claim. |
 | Jev | Skip | Posts every prompt to a third-party decision model and needs a key. Our model rule in the global config does the same job locally. |
 
-## Open options
+## Console token
 
-- **Console token.** The console templates support a shared `RUBRIC_TOKEN` header. Turning it on would close the unauthenticated localhost console, at the cost of a small patch to every tab's frontend.
+Adopted. The console API now requires the shared `RUBRIC_TOKEN` header. The scaffold creates the token on first start, hands it to its own page, and refuses requests not addressed to localhost (`_install/antelum-console-token.js`). Scripts that call the console read the token from `y5am-os/console/.rubric-token`.
 
 ## Next review
 
