@@ -12,6 +12,7 @@ Ask the brain first with the `brain_find` tool, then open the hit (`brain_read`,
 | New-machine setup | `C:/antelumhq/antelum-website/docs/setup/README.md` | |
 | LAI Massage Studio (client, own brand) | `C:/antelumhq/clients/lai-studio` | its `CLAUDE.md`, `README.md`, `TODO.md` |
 | Y5AM OS (internal OS) | `C:/antelumhq/y5am-os` | `AGENTS.md`; router `Y5AM.md` |
+| Antelum Studio (Hugging Face space `youssefkhammassi/antelum`, image generation in the Antelum styles) | `C:/antelumhq/antelum-hf-space` | `README.md`; provider for the Y5AM Studio |
 
 Rules that apply everywhere here: anonymous commits (`antelum.contributor1`), every repo
 private, public copy plain and jargon-free, no prices or names on public pages.
