@@ -1,0 +1,67 @@
+{
+  "id": "antelum-video-styles",
+  "title": "Antelum video styles",
+  "kicker": "house styles",
+  "clips": [
+    {
+      "id": "01-frame-by-frame",
+      "title": "Frame by frame",
+      "video": "../../../../claude/skills/video-design-templates/templates/01-frame-by-frame/preview.mp4",
+      "note": "style preview: pin what fits the charter, approve the styles to keep"
+    },
+    {
+      "id": "02-isometric",
+      "title": "Isometric",
+      "video": "../../../../claude/skills/video-design-templates/templates/02-isometric/preview.mp4",
+      "note": "style preview: pin what fits the charter, approve the styles to keep"
+    },
+    {
+      "id": "03-flat-vector",
+      "title": "Flat vector",
+      "video": "../../../../claude/skills/video-design-templates/templates/03-flat-vector/preview.mp4",
+      "note": "style preview: pin what fits the charter, approve the styles to keep"
+    },
+    {
+      "id": "04-line-art",
+      "title": "Line art",
+      "video": "../../../../claude/skills/video-design-templates/templates/04-line-art/preview.mp4",
+      "note": "style preview: pin what fits the charter, approve the styles to keep"
+    },
+    {
+      "id": "05-3d-render",
+      "title": "3D render",
+      "video": "../../../../claude/skills/video-design-templates/templates/05-3d-render/preview.mp4",
+      "note": "style preview: pin what fits the charter, approve the styles to keep"
+    },
+    {
+      "id": "06-shape-morph",
+      "title": "Shape morph",
+      "video": "../../../../claude/skills/video-design-templates/templates/06-shape-morph/preview.mp4",
+      "note": "style preview: pin what fits the charter, approve the styles to keep"
+    },
+    {
+      "id": "09-collage",
+      "title": "Collage",
+      "video": "../../../../claude/skills/video-design-templates/templates/09-collage/preview.mp4",
+      "note": "style preview: pin what fits the charter, approve the styles to keep"
+    },
+    {
+      "id": "10-aurora-glass",
+      "title": "Aurora glass",
+      "video": "../../../../claude/skills/video-design-templates/templates/10-aurora-glass/preview.mp4",
+      "note": "style preview: pin what fits the charter, approve the styles to keep"
+    },
+    {
+      "id": "11-bauhaus",
+      "title": "Bauhaus",
+      "video": "../../../../claude/skills/video-design-templates/templates/11-bauhaus/preview.mp4",
+      "note": "style preview: pin what fits the charter, approve the styles to keep"
+    },
+    {
+      "id": "14-liquid",
+      "title": "Liquid",
+      "video": "../../../../claude/skills/video-design-templates/templates/14-liquid/preview.mp4",
+      "note": "style preview: pin what fits the charter, approve the styles to keep"
+    }
+  ]
+}

@@ -12,3 +12,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log
+
+# Editor projects are built from samples/*/spec.json with tools/make-project.mjs (videos and filmstrips, large)
+libraries/editor/projects/*/
