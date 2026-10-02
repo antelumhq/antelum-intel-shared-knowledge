@@ -1,0 +1,13 @@
+{
+  "id": "antelum-intro",
+  "title": "Antelum intro",
+  "kicker": "intro, 30 s, 16:9",
+  "clips": [
+    {
+      "id": "antelum-intro-v1",
+      "title": "Antelum intro v1",
+      "video": "../../../../content/antelum-intro/renders/antelum-intro-v1.mp4",
+      "note": "v1: Line Art style recoloured to the charter, French, text and music only. Pin comments; the owner may switch the style at review."
+    }
+  ]
+}

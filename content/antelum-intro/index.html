@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Antelum intro, 30 s</title>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/icons.js"></script>
+<style>
+@font-face{font-family:"Outfit";src:url("assets/fonts/outfit.woff2") format("woff2");font-weight:100 900;font-style:normal}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"IBM Plex Sans";src:url("assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal}
+:root{--ink:#021529;--navy:#0B2D4F;--action:#006BC7;--sky:#6FC3F7;--beam:#0C91F6;--paper:#F7F7F7;--slate:#4A5B70;--wash:#EEF4FA;--line:#D9DEE5;--mute:#A9C2DA}
+html,body{margin:0;background:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--ink);font-family:"IBM Plex Sans",sans-serif;color:#fff}
+.clip{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+.ink{background:var(--ink)}
+.paper{background:var(--paper);color:var(--ink)}
+.k{position:absolute;left:160px;font-family:"Outfit",sans-serif;font-weight:500;font-size:28px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);white-space:nowrap}
+.paper .k{color:var(--action)}
+.h{position:absolute;left:160px;font-family:"Outfit",sans-serif;font-weight:500;line-height:1.1;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.paper .h{color:var(--ink)}
+.h .line{display:block}
+.h .w{display:inline-block;white-space:pre}
+.p{position:absolute;left:160px;font-size:34px;line-height:1.45;color:var(--mute);font-weight:400}
+.paper .p{color:var(--slate)}
+svg.full{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.card{position:absolute;box-sizing:border-box;width:480px;height:340px;background:#fff;border:2px solid var(--line);border-radius:28px;top:560px}
+.card .ic{position:absolute;left:40px;top:40px;width:110px;height:110px;border-radius:55px;background:var(--wash)}
+.card .ic svg{position:absolute;left:25px;top:25px;width:60px;height:60px;overflow:visible}
+.card .t{position:absolute;left:40px;top:196px;font-family:"Outfit",sans-serif;font-weight:500;font-size:44px;line-height:1.1;color:var(--ink)}
+.col{position:absolute;top:520px;width:480px}
+.col .rule{height:3px;width:0;background:var(--beam)}
+.col .ci{position:absolute;left:0;top:36px;width:64px;height:64px;overflow:visible}
+.col .n{position:absolute;right:0;top:44px;font-family:"Outfit",sans-serif;font-weight:500;font-size:28px;letter-spacing:.2em;color:var(--sky)}
+.col .t{position:absolute;left:0;top:140px;font-family:"Outfit",sans-serif;font-weight:500;font-size:46px;line-height:1.1;color:#fff;white-space:nowrap}
+.col .s{position:absolute;left:0;top:210px;font-size:28px;line-height:1.45;color:var(--mute);width:440px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="antelum-intro" data-start="0" data-width="1920" data-height="1080" data-duration="30">
+
+  <!-- 1. La promesse -->
+  <section id="s1" class="clip ink" data-start="0" data-duration="5.2">
+    <div id="s1-k" class="k" style="top:318px">Before the light</div>
+    <div class="h" style="top:376px;font-size:108px">
+      <div class="line">Le travail est fait avant que</div>
+      <div class="line">la journée commence.</div>
+    </div>
+    <svg class="full" viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/></linearGradient></defs>
+      <path id="s1-curve" d="M-60 1100 C 600 1075, 1300 985, 1980 690" fill="none" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    </svg>
+  </section>
+
+  <!-- 2. Relier vos applications -->
+  <section id="s2" class="clip ink" data-start="4.8" data-duration="5.2">
+    <div id="s2-k" class="k" style="top:300px">01 · Relier vos applications</div>
+    <div class="h" style="top:358px;font-size:92px">
+      <div class="line">Gardez vos outils.</div>
+      <div class="line">Nous les relions.</div>
+    </div>
+    <div id="s2-p" class="p" style="top:600px;width:820px">Comptabilité, CRM, ERP, documents, e-mails, machines et capteurs. Nous relions ce que vous utilisez déjà, sans rien remplacer.</div>
+    <svg id="s2-svg" class="full" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  </section>
+
+  <!-- 3. Tout rassembler -->
+  <section id="s3" class="clip paper" data-start="9.6" data-duration="5.2">
+    <div id="s3-k" class="k" style="top:200px">02 · Tout rassembler</div>
+    <div class="h" style="top:258px;font-size:92px">
+      <div class="line">Un seul endroit,</div>
+      <div class="line">les mêmes chiffres pour tous.</div>
+    </div>
+    <div id="s3-p" class="p" style="top:560px;width:800px">Vos données se rassemblent sur une seule plateforme, nettoyées et organisées.</div>
+    <svg id="s3-svg" class="full" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  </section>
+
+  <!-- 4. Les mettre au travail -->
+  <section id="s4" class="clip paper" data-start="14.4" data-duration="5.2">
+    <div id="s4-k" class="k" style="top:150px">03 · Les mettre au travail</div>
+    <div class="h" style="top:208px;font-size:92px">
+      <div class="line">De meilleures décisions,</div>
+      <div class="line">moins de travail répétitif.</div>
+    </div>
+    <div class="card" style="left:160px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#006BC7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-icon="message-square"></svg></div><div class="t"><span style="display:block">Des réponses</span><span style="display:block">claires</span></div></div>
+    <div class="card" style="left:720px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#006BC7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-icon="chart-column"></svg></div><div class="t"><span style="display:block">Des rapports</span><span style="display:block">en direct</span></div></div>
+    <div class="card" style="left:1280px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#006BC7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-icon="workflow"></svg></div><div class="t"><span style="display:block">Des assistants</span><span style="display:block">IA</span></div></div>
+  </section>
+
+  <!-- 5. Nos services -->
+  <section id="s5" class="clip ink" data-start="19.2" data-duration="5.2">
+    <div id="s5-k" class="k" style="top:150px">Nos services</div>
+    <div class="h" style="top:208px;font-size:80px">
+      <div class="line">Du conseil, une plateforme de données,</div>
+      <div class="line">et l'IA par-dessus.</div>
+    </div>
+    <div class="col" style="left:160px"><div class="rule"></div><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="#6FC3F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-icon="users"></svg><div class="n">01</div><div class="t">Consulting et conseil</div><div class="s">Préparez votre entreprise à l'ère de l'IA.</div></div>
+    <div class="col" style="left:720px"><div class="rule"></div><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="#6FC3F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-icon="database"></svg><div class="n">02</div><div class="t">Plateforme de données</div><div class="s">Toutes vos données au même endroit, et fiables.</div></div>
+    <div class="col" style="left:1280px"><div class="rule"></div><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="#6FC3F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-icon="cpu"></svg><div class="n">03</div><div class="t">Couche d'intelligence</div><div class="s">Une IA qui vous enlève du travail.</div></div>
+    <div id="s5-close" class="h" style="top:900px;font-size:56px"><div class="line">Antelum OS réunit les trois.</div></div>
+  </section>
+
+  <!-- 6. Signature -->
+  <section id="s6" class="clip ink" data-start="24" data-duration="6">
+    <svg class="full" viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/></linearGradient></defs>
+      <path id="s6-curve" d="M-60 1090 C 620 1050, 1300 1010, 1980 840" fill="none" stroke="url(#g6)" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    </svg>
+    <div id="s6-glow" style="position:absolute;left:500px;top:60px;width:920px;height:600px;background:radial-gradient(closest-side at 38% 62%, rgba(111,195,247,.30) 0%, rgba(111,195,247,0) 100%);opacity:0"></div>
+    <img id="s6-sym" src="assets/symbol-reversed.svg" alt="" style="position:absolute;left:610px;top:230px;width:300px;height:188px"/>
+    <div id="s6-name" class="h" style="left:940px;top:262px;font-size:124px;font-weight:500"><div class="line">Antelum</div></div>
+    <div id="s6-line" class="h" style="left:0;width:1920px;text-align:center;top:560px;font-size:76px"><div class="line">Laissez vos données faire le travail.</div></div>
+    <div id="s6-tag" class="k" style="left:0;width:1920px;text-align:center;top:700px;letter-spacing:.3em">Before the light</div>
+    <div id="s6-url" class="p" style="left:0;width:1920px;text-align:center;top:800px;font-size:30px;color:var(--mute)">antelum.com</div>
+  </section>
+
+  <!-- audio: original synthesised bed (tools/make-music.mjs) and Kenney CC0 interface sounds -->
+  <audio id="a-bed" src="assets/audio/antelum-intro-bed.mp3" data-start="0" data-duration="30" data-track-index="10" data-volume="0.8"></audio>
+  <audio id="a-p1" src="assets/audio/pluck_001.wav" data-start="6.15" data-duration="0.12" data-track-index="11" data-volume="0.5"></audio>
+  <audio id="a-p2" src="assets/audio/pluck_001.wav" data-start="6.43" data-duration="0.12" data-track-index="12" data-volume="0.5"></audio>
+  <audio id="a-p3" src="assets/audio/pluck_001.wav" data-start="6.71" data-duration="0.12" data-track-index="13" data-volume="0.5"></audio>
+  <audio id="a-p4" src="assets/audio/pluck_001.wav" data-start="6.99" data-duration="0.12" data-track-index="14" data-volume="0.5"></audio>
+  <audio id="a-p5" src="assets/audio/pluck_001.wav" data-start="7.27" data-duration="0.12" data-track-index="15" data-volume="0.5"></audio>
+  <audio id="a-p6" src="assets/audio/pluck_001.wav" data-start="7.55" data-duration="0.12" data-track-index="16" data-volume="0.5"></audio>
+  <audio id="a-c1" src="assets/audio/glass_001.wav" data-start="13.2" data-duration="0.3" data-track-index="17" data-volume="0.45"></audio>
+  <audio id="a-t1" src="assets/audio/drop_001.wav" data-start="15.85" data-duration="0.14" data-track-index="18" data-volume="0.5"></audio>
+  <audio id="a-t2" src="assets/audio/drop_001.wav" data-start="16.45" data-duration="0.14" data-track-index="19" data-volume="0.5"></audio>
+  <audio id="a-t3" src="assets/audio/drop_001.wav" data-start="17.05" data-duration="0.14" data-track-index="20" data-volume="0.5"></audio>
+  <audio id="a-ok" src="assets/audio/confirmation_001.wav" data-start="26.5" data-duration="0.3" data-track-index="21" data-volume="0.4"></audio>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const tl = gsap.timeline({ paused: true });
+  const EASE = "power2.out", EIO = "power2.inOut";
+  const S = { s1: 0, s2: 4.8, s3: 9.6, s4: 14.4, s5: 19.2, s6: 24 };
+
+  // fill every data-icon with the Antelum icon markup
+  document.querySelectorAll("[data-icon]").forEach(el => { el.innerHTML = window.ICONS[el.dataset.icon]; });
+
+  // split headline lines into words (done once at build, nothing time-based)
+  document.querySelectorAll(".h .line").forEach(line => {
+    const words = line.textContent.split(" ");
+    line.textContent = "";
+    words.forEach((w, i) => {
+      const s = document.createElement("span");
+      s.className = "w"; s.textContent = w + (i < words.length - 1 ? " " : "");
+      line.appendChild(s);
+    });
+  });
+  const words = id => Array.from(document.querySelectorAll("#" + id + " .h .w"));
+
+  function riseWords(id, t, step) {
+    tl.fromTo(words(id), { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: EASE, stagger: step || 0.1 }, t);
+  }
+  function fadeUp(sel, t, dy, dur) {
+    tl.fromTo(sel, { y: dy == null ? 24 : dy, opacity: 0 }, { y: 0, opacity: 1, duration: dur || 0.7, ease: EASE }, t);
+  }
+  function drawIcon(g, t, dur) {
+    g.querySelectorAll("path,circle,ellipse,rect,line,polyline,polygon").forEach(el => {
+      const L = el.getTotalLength ? Math.ceil(el.getTotalLength()) + 1 : 100;
+      tl.fromTo(el, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: dur, ease: EIO }, t);
+    });
+  }
+  function draw(sel, t, dur) {
+    tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: dur, ease: EIO }, t);
+  }
+  function node(svg, name, r, icon, stroke, fill, ring) {
+    const g = document.createElementNS(NS, "g");
+    g.innerHTML = '<circle r="' + r + '" fill="' + fill + '" stroke="' + ring + '" stroke-width="2"/>' +
+      '<g class="ico" transform="translate(' + (-r * 0.5) + ',' + (-r * 0.5) + ') scale(' + (r / 24) + ')" fill="none" stroke="' + stroke + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + window.ICONS[icon] + '</g>';
+    svg.appendChild(g);
+    return g;
+  }
+
+  /* ---------- transitions (incoming scene covers the outgoing one) ---------- */
+  const fadeIn = (id, t) => tl.fromTo("#" + id, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: EIO }, t);
+  const wipeIn = (id, t) => tl.fromTo("#" + id, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: EIO }, t);
+
+  /* ---------- 1. La promesse ---------- */
+  tl.fromTo("#s1-k", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: EASE }, 0.3);
+  riseWords("s1", 0.6, 0.11);
+  draw("#s1-curve", 1.2, 2.4);
+
+  /* ---------- 2. Relier vos applications ---------- */
+  fadeIn("s2", S.s2);
+  tl.fromTo("#s2-k", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: EASE }, S.s2 + 0.4);
+  riseWords("s2", S.s2 + 0.5, 0.1);
+  fadeUp("#s2-p", S.s2 + 1.2);
+  (function () {
+    const svg = document.getElementById("s2-svg"), cx = 1400, cy = 540, R = 290, r = 56, hub = 84;
+    const icons = ["file-text", "database", "mail", "message-square", "cpu", "chart-column"];
+    const lines = document.createElementNS(NS, "g"); svg.appendChild(lines);
+    const centre = node(svg, "c", hub, "link", "#6FC3F7", "#0B2D4F", "#0C91F6");
+    gsap.set(centre, { x: cx, y: cy });
+    tl.fromTo(centre, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: EASE }, S.s2 + 0.8);
+    drawIcon(centre.querySelector(".ico"), S.s2 + 0.9, 0.9);
+    icons.forEach((name, i) => {
+      const a = (-90 + 60 * i) * Math.PI / 180, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+      const ln = document.createElementNS(NS, "line");
+      ln.setAttribute("x1", x - (r + 2) * Math.cos(a)); ln.setAttribute("y1", y - (r + 2) * Math.sin(a));
+      ln.setAttribute("x2", cx + (hub + 2) * Math.cos(a)); ln.setAttribute("y2", cy + (hub + 2) * Math.sin(a));
+      ln.setAttribute("stroke", "#0C91F6"); ln.setAttribute("stroke-width", "2.5"); ln.setAttribute("stroke-linecap", "round");
+      ln.setAttribute("pathLength", "1"); ln.setAttribute("stroke-dasharray", "1"); ln.setAttribute("stroke-dashoffset", "1");
+      lines.appendChild(ln);
+      const g = node(svg, name, r, name, "#6FC3F7", "#0B2D4F", "#45627E");
+      gsap.set(g, { x, y });
+      const t = S.s2 + 1.3 + i * 0.28;
+      tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: EASE }, t);
+      drawIcon(g.querySelector(".ico"), t, 0.7);
+      draw(ln, t + 0.25, 0.5);
+    });
+  })();
+
+  /* ---------- 3. Tout rassembler ---------- */
+  wipeIn("s3", S.s3);
+  tl.fromTo("#s3-k", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: EASE }, S.s3 + 0.5);
+  riseWords("s3", S.s3 + 0.6, 0.1);
+  fadeUp("#s3-p", S.s3 + 1.4);
+  (function () {
+    const svg = document.getElementById("s3-svg"), cx = 1450, cy = 720;
+    const card = document.createElementNS(NS, "g");
+    card.innerHTML = '<rect x="-190" y="-190" width="380" height="380" rx="44" fill="#0B2D4F"/>' +
+      '<circle id="s3-ring" r="190" fill="none" stroke="#0C91F6" stroke-width="3" opacity="0"/>' +
+      '<g id="s3-lay" transform="translate(-84,-84) scale(7)" fill="none" stroke="#6FC3F7" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">' + window.ICONS.layers + '</g>';
+    svg.appendChild(card); gsap.set(card, { x: cx, y: cy });
+    tl.fromTo(card, { opacity: 0, y: cy + 40 }, { opacity: 1, y: cy, duration: 0.7, ease: EASE }, S.s3 + 1.0);
+    drawIcon(card.querySelector("#s3-lay"), S.s3 + 3.0, 0.9);
+    const starts = [[1100, 640], [1230, 920], [1790, 560], [1780, 940], [1560, 470], [1000, 800]];
+    ["file-text", "database", "mail", "message-square", "cpu", "chart-column"].forEach((name, i) => {
+      const g = node(svg, name, 50, name, "#006BC7", "#FFFFFF", "#D9DEE5");
+      gsap.set(g, { x: starts[i][0], y: starts[i][1] });
+      const t = S.s3 + 1.3 + i * 0.2;
+      tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: EASE }, t);
+      drawIcon(g.querySelector(".ico"), t, 0.6);
+      tl.to(g, { x: cx, y: cy, duration: 0.7, ease: "power2.in" }, t + 1.0);
+      tl.to(g, { opacity: 0, duration: 0.15, ease: "none" }, t + 1.55);
+    });
+    tl.fromTo("#s3-ring", { attr: { r: 190 }, opacity: 0.9 }, { attr: { r: 250 }, opacity: 0, duration: 0.8, ease: EASE }, S.s3 + 3.6);
+  })();
+
+  /* ---------- 4. Les mettre au travail ---------- */
+  fadeIn("s4", S.s4);
+  tl.fromTo("#s4-k", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: EASE }, S.s4 + 0.4);
+  riseWords("s4", S.s4 + 0.5, 0.09);
+  document.querySelectorAll("#s4 .card").forEach((c, i) => {
+    const t = S.s4 + 1.4 + i * 0.6;
+    fadeUp(c, t, 60, 0.7);
+    drawIcon(c.querySelector("svg"), t + 0.3, 0.8);
+  });
+
+  /* ---------- 5. Nos services ---------- */
+  wipeIn("s5", S.s5);
+  tl.fromTo("#s5-k", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: EASE }, S.s5 + 0.5);
+  riseWords("s5", S.s5 + 0.6, 0.07);
+  document.querySelectorAll("#s5 .col").forEach((c, i) => {
+    const t = S.s5 + 1.4 + i * 0.5;
+    tl.fromTo(c.querySelector(".rule"), { width: 0 }, { width: 480, duration: 0.8, ease: EIO }, t);
+    drawIcon(c.querySelector(".ci"), t + 0.2, 0.8);
+    fadeUp(c.querySelector(".n"), t + 0.3, 14, 0.5);
+    fadeUp(c.querySelector(".t"), t + 0.4, 20, 0.6);
+    fadeUp(c.querySelector(".s"), t + 0.6, 20, 0.6);
+  });
+  tl.fromTo("#s5-close .w", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: EASE, stagger: 0.1 }, S.s5 + 3.6);
+
+  /* ---------- 6. Signature ---------- */
+  fadeIn("s6", S.s6);
+  draw("#s6-curve", S.s6 + 0.5, 2.2);
+  tl.fromTo("#s6-sym", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease: EASE }, S.s6 + 0.9);
+  tl.fromTo("#s6-glow", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: EIO }, S.s6 + 1.6);
+  fadeUp("#s6-name", S.s6 + 1.4, 20, 0.7);
+  fadeUp("#s6-line", S.s6 + 2.4, 24, 0.8);
+  tl.fromTo("#s6-tag", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: EASE }, S.s6 + 3.3);
+  tl.fromTo("#s6-url", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: EASE }, S.s6 + 3.8);
+
+  window.__timelines["antelum-intro"] = tl;
+})();
+</script>
+</body>
+</html>
