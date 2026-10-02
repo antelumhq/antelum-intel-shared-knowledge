@@ -37,7 +37,10 @@ function toCss(maps) {
   for (const [k, v] of Object.entries(maps.spacing ?? {})) lines.push(`  --space-${k}: ${v};`);
   const families = [...new Set(Object.values(maps.typography ?? {}).map(t => t.fontFamily).filter(Boolean))];
   families.forEach((f, i) => lines.push(`  --font-${i === 0 ? 'display' : i === 1 ? 'body' : `extra-${i}`}: '${f}', system-ui, sans-serif;`));
-  return `/* Generated from DESIGN.md by tools/tokens.mjs. Edit the DESIGN.md, not this file. */\n:root {\n${lines.join('\n')}\n}\n`;
+  // Preview loading from Google Fonts; for production, self-host WOFF2 and drop this line.
+  const query = families.map(f => `family=${encodeURIComponent(f).replace(/%20/g, '+')}:wght@400;500;600`).join('&');
+  const fonts = families.length ? `@import url('https://fonts.googleapis.com/css2?${query}&display=swap');\n` : '';
+  return `/* Generated from DESIGN.md by tools/tokens.mjs. Edit the DESIGN.md, not this file. */\n${fonts}:root {\n${lines.join('\n')}\n}\n`;
 }
 
 const [src = 'design/DESIGN.md', out = 'site/assets/tokens.css'] = process.argv.slice(2);

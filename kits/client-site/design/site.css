@@ -1,0 +1,60 @@
+/* Site styles. The only block to edit per client is ROLES: it maps the client's
+   DESIGN.md tokens (generated into tokens.css) onto the roles the components use.
+   Defaults below map the Antelum DESIGN.md. Everything under it uses roles only. */
+
+/* ---- ROLES ------------------------------------------------------------- */
+:root {
+  --bg: var(--color-paper);
+  --surface: var(--color-white);
+  --text: var(--color-ink);
+  --muted: var(--color-slate);
+  --line: var(--color-line);
+  --accent: var(--color-action);          /* text, links and buttons on --bg: must pass 4.5:1 */
+  --accent-hover: var(--color-action-hover);
+  --on-accent: var(--color-on-action);
+  --hero-bg: var(--color-ink);
+  --hero-text: var(--color-inverse-ink);
+  --hero-muted: var(--color-inverse-ink-muted);
+  --hero-accent: var(--color-sky);
+  --radius: var(--radius-control, 8px);
+  --display: var(--font-display);
+  --body: var(--font-body);
+}
+/* ------------------------------------------------------------------------ */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+.wrap { width: min(75rem, calc(100% - 3rem)); margin-inline: auto; }
+.narrow { width: min(40rem, calc(100% - 3rem)); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .5rem 1rem; z-index: 10; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.bar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; gap: 1rem; }
+.brand { font: 600 1.25rem/1 var(--display); color: var(--text); text-decoration: none; }
+.bar nav a { color: var(--accent); margin-left: 1rem; }
+
+.hero { background: var(--hero-bg); color: var(--hero-text); padding-block: clamp(4rem, 10vw, 8rem); }
+.hero .eyebrow { color: var(--hero-accent); }
+.hero .lead { color: var(--hero-muted); max-width: 58ch; }
+h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.03em; line-height: 1.08; margin: 0 0 1.25rem; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); max-width: 18ch; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
+.copy { color: var(--muted); max-width: 62ch; }
+.section { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--line); }
+
+.button { display: inline-flex; align-items: center; min-height: 48px; padding: .75rem 1.25rem; border: 0; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font: 500 1rem/1.4 var(--body); text-decoration: none; cursor: pointer; }
+.button:hover { background: var(--accent-hover); }
+
+form { display: grid; gap: .5rem; margin-top: 2rem; }
+label { font-weight: 500; margin-top: 1rem; }
+input, textarea { width: 100%; min-height: 48px; padding: .75rem 1rem; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; }
+.help { font-size: .875rem; color: var(--muted); }
+form .button { justify-self: start; margin-top: 1rem; }
+
+.foot { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

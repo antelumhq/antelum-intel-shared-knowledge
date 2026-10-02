@@ -1,0 +1,18 @@
+// Cloudflare Worker for one client site. Replace every <placeholder> before the first deploy.
+// Secret: `npx wrangler secret put CONTACT_TO` (the address that receives the form).
+{
+  "name": "<client-slug>",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": { "FROM_ADDRESS": "website@<client-domain>", "MAIN_LANG": "fr" },
+  "send_email": [{ "name": "CONTACT_MAILER" }],
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  }
+  // "routes": [{ "pattern": "<client-domain>/*", "zone_name": "<client-domain>" }]
+}

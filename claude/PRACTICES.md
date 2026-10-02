@@ -50,7 +50,7 @@ What Y5AM can deliver: websites that work like apps, internal tools, integration
 | `architect-web-drawings` (antelum-website project skill) | Antelum |
 | `code-verifier` agent | House |
 
-Gaps: an Antelum web stack decision record (Cloudflare Workers, static generation, Sanity or not, when Next.js); a project starter that ships a new client site with the charter or the client's `DESIGN.md` already wired; testing guidance (we have none).
+Done: the stack decision record and the starter in `kits/client-site/` (static build, `DESIGN.md` to tokens, contact Worker). Gap left: testing guidance (we have none).
 
 ## 4. Data engineering
 
@@ -133,7 +133,7 @@ Each one ends verified and committed before the next starts.
 
 1. This map. *(done)*
 2. Delivery: `antelum-proposal` skill from the Skander page, and remove employer-era wording from the agents. *(done)*
-3. Web: stack decision record plus a client-site starter wired to `DESIGN.md`.
+3. Web: stack decision record plus a client-site starter wired to `DESIGN.md`. *(done: `kits/client-site/`)*
 4. Data: stack-neutral way of working and the small-company platform blueprint.
 5. UI and UX: the Antelum review checklist shared by the design skills.
 6. Content: Antelum title card and outro in the animate library; Antelum deck template.
