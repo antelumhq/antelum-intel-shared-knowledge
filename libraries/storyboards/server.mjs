@@ -490,11 +490,32 @@ function tokenOk(req) {
 const COMMENT_ID = /^[A-Za-z0-9_-]{1,40}$/;
 const isoOr = (v, d) => (typeof v === 'string' && v.length <= 40 && !isNaN(Date.parse(v)) ? v : d);
 
+/* antelum-y0025-redirect: a browser that opens this port lands on the same page on :5050 (see _install/antelum-y0025-redirect.js) */
+let y25Up = true, y25At = 0;
+function y25Alive() {
+  if (Date.now() - y25At > 5000) {
+    y25At = Date.now();
+    const r = http.request({ host: '127.0.0.1', port: 5050, method: 'HEAD', path: '/y5-bar.js', timeout: 300 }, (pr) => { y25Up = pr.statusCode < 500; pr.resume(); });
+    r.on('timeout', () => { y25Up = false; r.destroy(); });
+    r.on('error', () => { y25Up = false; });
+    r.end();
+  }
+  return y25Up;
+}
+/** The address on :5050 for a browser navigation, or null: not a navigation, a proxied request, an API call, a path with no home there, or no gateway. */
+function y25Away(req, pathname, search, map) {
+  if (req.method !== 'GET' || req.headers['x-y5-via']) return null;
+  if (!/text\/html/i.test(String(req.headers.accept || '')) || pathname.startsWith('/api/')) return null;
+  const to = map(pathname);
+  return to && y25Alive() ? 'http://localhost:5050' + to + (search || '') : null;
+}
 const server = http.createServer(async (req, res) => {
   try {
     if (!ALLOWED_HOSTS.has(String(req.headers.host || '').toLowerCase())) return send(res, 403, { error: 'unknown host' });
     const url = new URL(req.url, 'http://127.0.0.1');
-    let parts;
+    const y25to = y25Away(req, url.pathname, url.search, (path) => (path === '/' || path === '/index.html' ? '/storyboards' : null));   /* antelum-y0025-redirect */
+    if (y25to) { res.writeHead(302, { Location: y25to, 'Cache-Control': 'no-store' }); return res.end(); }
+    let parts;   /* antelum-y0025-apps */
     try { parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent); } catch { return send(res, 400, { error: 'bad address' }); }
 
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) return sendApp(res);

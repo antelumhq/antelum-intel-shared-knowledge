@@ -21,7 +21,7 @@
   Object.keys(pending).forEach(function (k) { try { if (pending[k] === null) rem0.call(ls, k); else set0.call(ls, k, pending[k]); } catch (e) {} });
   savePend();
 
-  var url = '/api/state/' + encodeURIComponent(C.project), timer = null, busy = false, banner = null;
+  var url = (C.base || '') + '/api/state/' + encodeURIComponent(C.project)   /* antelum-y0025-apps */, timer = null, busy = false, banner = null;
   var headers = { 'Content-Type': 'application/json' };
   if (C.token) headers['x-rubric-token'] = C.token;
   function showOffline(on, why) {

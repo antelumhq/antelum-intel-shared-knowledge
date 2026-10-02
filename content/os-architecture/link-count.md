@@ -114,3 +114,30 @@ Files scanned: Board dashboard.html, progress.html, widgets.html. Brain brain/pu
 | progress.html | 108 | `http://localhost:5050/#sprint` |
 | widgets.html | 196 | `http://localhost:50000` |
 | widgets.html | 201 | `http://localhost:50000` |
+
+## Storyboards (port 5303) and Refs (port 5298), counted 2026-10-03 for Y-0025 part 2
+
+Step 1 of the part 2 build sheet: count first, build after. Same method as above (a script read each file line by line and matched any string, template literal, attribute or `url()` value that starts with a single `/` followed by a letter, `_` or `.`), run on the two apps and the files that build their pages.
+
+Result: 29 root-relative paths in Storyboards and 3 in Refs, 32 in all. That is far below the one-person-day threshold, so both apps are built in this increment. The count is not a reason to park either one.
+
+| App | Root-relative | API paths | File links (`/p/<project>/...`) | Script and page links | Where they are |
+| --- | --- | --- | --- | --- | --- |
+| Storyboards | 29 | 21 | 7 | 1 | `app.html` only; `server.mjs` holds the route table, not links |
+| Refs | 3 | 2 | 0 | 1 | `build.js`, which writes `data/index.html`; the screenshots are linked by relative name (`shots/<id>.jpg`) |
+
+What the numbers mean for the prefix pass:
+
+- Storyboards: all 21 API paths reach `fetch` through one helper, `api(method, url, body)` at `app.html` line 546 (the `fetch` call at line 551). One edit moves them. The 7 `/p/<project>/...` file links (lines 615, 699, 711, 902, 946 twice, 1177) are template literals and take the prefix one by one. `/player.js` at line 530 becomes the relative name `player.js`.
+- Refs: the two `/api/refs` calls (`build.js` lines 292 and 337) take the prefix; the brand link at line 144 is `/` and leaves the frame. After the change, `node references/build.js` rebuilds `data/index.html`.
+- Both apps answer only their own address in `Host` and `Origin`. The gateway rewrites both to the app's own origin on every request it proxies, so nothing in either server changes for that.
+- Storyboards `/` answers 200 today, not the 404 the brief expected; the shell frames `/storyboards/index.html` all the same.
+
+| File | Line | Path | Kind |
+| --- | --- | --- | --- |
+| storyboards/app.html | 530 | `/player.js` | Script |
+| storyboards/app.html | 551 | `fetch(url)` in `api()`, 21 callers | API |
+| storyboards/app.html | 615, 699, 711, 902, 946 (2), 1177 | `/p/<project>/...` | File |
+| refs/build.js | 144 | `/` | Page |
+| refs/build.js | 292 | `/api/refs/<id>` | API |
+| refs/build.js | 337 | `/api/refs` | API |

@@ -140,11 +140,11 @@ function info(p) {
   const pic = () => p.poster ? (vert ? '<img class="blur" alt="" loading="lazy" src="' + esc(p.poster) + '">' : '') + '<img class="fg" alt="" loading="lazy" src="' + esc(p.poster) + '">' : '';
   const work = '<span><b>' + p.comments + '</b> ' + (p.comments === 1 ? 'comment' : 'comments') + '</span>' +
     (p.approved ? '<span class="ok"><b>' + p.approved + '</b> approved</span>' : '');
-  return { vert, size, pic, work, href: '/projects/' + encodeURIComponent(p.id) + '/' };
+  return { vert, size, pic, work, href: (CONF.base ? '/videos/' : '/projects/') + encodeURIComponent(p.id) + '/' };   /* antelum-y0025-apps: under the shell a project opens as the whole window */
 }
 function card(p) {
   const x = info(p);
-  return '<a class="card" href="' + x.href + '">' +
+  return '<a class="card" target="_top" href="' + x.href + '">' +
     '<div class="pv' + (x.vert ? ' vert' : '') + '">' + x.pic() +
       (p.video ? '<video muted loop playsinline preload="none" data-src="' + esc(p.video) + '"></video>' : '') +
       '<span class="len">' + esc(x.size) + '</span></div>' +
@@ -195,7 +195,7 @@ document.addEventListener('click', e => {
   const v = e.target.closest('[data-view]'); if (v) { VIEW = v.dataset.view; store.set('rubric-home-view', VIEW); render(); return; }
   const f = e.target.closest('[data-f]'); if (f) { FILTER = f.dataset.f; render(); return; }
   const s = e.target.closest('[data-s]'); if (s) { SORT = s.dataset.s; render(); return; }
-  const r = e.target.closest('tr.row'); if (r) location.href = r.dataset.href;
+  const r = e.target.closest('tr.row'); if (r) (window.top || window).location.href = r.dataset.href;
 });
 // hover a card: its first clip plays, muted
 document.addEventListener('mouseover', e => {
@@ -205,7 +205,7 @@ document.addEventListener('mouseover', e => {
   card.classList.add('playing'); v.play().catch(() => {});
   card.addEventListener('mouseleave', () => { card.classList.remove('playing'); v.pause(); }, { once: true });
 });
-fetch('/api/projects', { headers: CONF.token ? { 'x-rubric-token': CONF.token } : {} })
+fetch((CONF.base || '') + '/api/projects', { headers: CONF.token ? { 'x-rubric-token': CONF.token } : {} })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => { ITEMS = d.projects || []; render(); })
   .catch(() => { document.getElementById('view').innerHTML = '<p class="empty">Couldn\'t load the projects. Is the server still running?</p>'; });

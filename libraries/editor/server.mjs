@@ -69,7 +69,7 @@ const jsVar = (txt, name) => {
   try { return m ? JSON.parse(m[1]) : null; } catch (_) { return null; }
 };
 const validId = id => typeof id === 'string' && /^[A-Za-z0-9][A-Za-z0-9_.-]{0,80}$/.test(id) && !id.includes('..');
-const urlOf = (id, rel) => rel ? '/projects/' + encodeURIComponent(id) + '/' + String(rel).split('/').map(encodeURIComponent).join('/') : null;
+const urlOf = (id, rel, pre = '') => rel ? pre + '/projects/' + encodeURIComponent(id) + '/' + String(rel).split('/').map(encodeURIComponent).join('/') : null;
 
 // ---------- projects ----------
 function readConf(dir) { try { return JSON.parse(fs.readFileSync(path.join(dir, 'rubric.json'), 'utf8')) || {}; } catch (_) { return {}; } }
@@ -100,7 +100,7 @@ const mine = (p, k) => p.prefixes.some(x => k === x || k.startsWith(x + ':'));
 
 // What a homepage card shows: the newest version of each clip, the first clip's poster and video, the total length,
 // the dates, and how many comments and approvals are saved.
-function card(p) {
+function card(p, pre = '') {
   const reels = jsVar(read(path.join(p.dir, 'reels-data.js')), 'REELS') || [];
   const newest = new Map(), vnum = r => Number((String(r.version || '').match(/\d+/) || [0])[0]);
   for (const r of reels) { const k = r.base || r.id; const cur = newest.get(k); if (!cur || vnum(r) >= vnum(cur)) newest.set(k, r); }
@@ -112,27 +112,29 @@ function card(p) {
   const created = Date.parse(p.conf.created || '') || born(p.dir);
   return { id: p.id, title: p.title, kicker: p.kicker, orientation: p.conf.orientation || p.batch.orientation || 'landscape',
     clips: clips.length, seconds: Math.round(clips.reduce((s, r) => s + (Number(r.duration) || 0), 0)),
-    poster: urlOf(p.id, first.poster), video: urlOf(p.id, first.video),
+    poster: urlOf(p.id, first.poster, pre), video: urlOf(p.id, first.video, pre),
     created, edited: Math.max(mtime(path.join(p.dir, 'reels-data.js')), st.workAt || 0), comments, approved };
 }
 
 // ---------- pages ----------
 function boot(obj) { return `<script>window.__RUBRIC_APP=${JSON.stringify(obj).replace(/</g, '\\u003c')};</script>`; }
-function editorPage(p) {
+function editorPage(p, pre = '') {
   let h = read(path.join(APP, 'editor.html'));
   const swap = (a, b) => { if (!h.includes(a)) throw new Error('editor.html is missing ' + a); h = h.split(a).join(b); };
-  swap('href="editor-timeline.css"', 'href="/__rubric/timeline.css"');
-  swap('<script src="editor-timeline.js"></script>', `<script src="/__rubric/timeline.js?ns=${encodeURIComponent(p.ns)}"></script>`);
+  swap('href="editor-timeline.css"', 'href="' + pre + '/__rubric/timeline.css"');
+  swap('<script src="editor-timeline.js"></script>', `<script src="${pre}/__rubric/timeline.js?ns=${encodeURIComponent(p.ns)}"></script>`);
   h = h.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(p.title)} · RUBRIC Editor (beta)</title>`)
        .replace(/const STORE_KEY = '[^']*';/, () => `const STORE_KEY = ${JSON.stringify(p.storeKey)};`)
        .replace(/<div class="kicker batch-kicker">[\s\S]*?<\/div>/, () => `<div class="kicker batch-kicker">${esc(p.title)}` +
          (p.kicker ? ` · <span style="color:var(--accent)">${esc(p.kicker)}</span>` : '') + '</div>');
-  const b = boot({ project: p.id, prefixes: p.prefixes, keys: loadState(p).keys || {}, token: TOKEN || null });
-  return h.replace(/<head[^>]*>/, m => `${m}\n${b}\n<script src="/__rubric/shim.js"></script>`);
+  const b = boot({ project: p.id, prefixes: p.prefixes, keys: loadState(p).keys || {}, token: TOKEN || null, base: pre });
+  /* antelum-y0025-apps: "All projects" goes to the list in the shell, as the whole window */
+  if (pre) h = h.split('class="btn tiny ghost home-link" href="/"').join('class="btn tiny ghost home-link" href="/videos" target="_top"');
+  return h.replace(/<head[^>]*>/, m => `${m}\n${b}\n<script src="${pre}/__rubric/shim.js"></script>`);
 }
-function homePage() {
+function homePage(pre = '') {
   const h = read(path.join(APP, 'home.html')) || '';
-  return h.replace(/<head[^>]*>/, m => `${m}\n${boot({ token: TOKEN || null, version: VERSION })}`);
+  return h.replace(/<head[^>]*>/, m => `${m}\n${boot({ token: TOKEN || null, version: VERSION, base: pre })}`);
 }
 
 // ---------- responses ----------
@@ -178,16 +180,40 @@ async function jsonBody(req) {
 const HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`, `[::1]:${PORT}`]);
 
 // ---------- server ----------
+/* antelum-y0025-redirect: a browser that opens this port lands on the same page on :5050 (see _install/antelum-y0025-redirect.js) */
+let y25Up = true, y25At = 0;
+function y25Alive() {
+  if (Date.now() - y25At > 5000) {
+    y25At = Date.now();
+    const r = http.request({ host: '127.0.0.1', port: 5050, method: 'HEAD', path: '/y5-bar.js', timeout: 300 }, (pr) => { y25Up = pr.statusCode < 500; pr.resume(); });
+    r.on('timeout', () => { y25Up = false; r.destroy(); });
+    r.on('error', () => { y25Up = false; });
+    r.end();
+  }
+  return y25Up;
+}
+/** The address on :5050 for a browser navigation, or null: not a navigation, a proxied request, an API call, a path with no home there, or no gateway. */
+function y25Away(req, pathname, search, map) {
+  if (req.method !== 'GET' || req.headers['x-y5-via']) return null;
+  if (!/text\/html/i.test(String(req.headers.accept || '')) || pathname.startsWith('/api/')) return null;
+  const to = map(pathname);
+  return to && y25Alive() ? 'http://localhost:5050' + to + (search || '') : null;
+}
+/* antelum-y0025-apps: the mount the gateway served this request under (/editor), written in front of every URL the pages hold; empty on the own port */
+const prefixOf = (req) => { const h = String(req.headers['x-y5-prefix'] || ''); return /^\/[a-z][a-z0-9-]{0,20}$/.test(h) ? h : ''; };
 const server = http.createServer(async (req, res) => {
   try {
     if (!HOSTS.has(String(req.headers.host || '').toLowerCase())) return send(res, 403, 'text/plain; charset=utf-8', 'Forbidden');
     const u = new URL(req.url, 'http://127.0.0.1');
     const p = u.pathname;
+    const pre = prefixOf(req);   /* antelum-y0025-apps */
+    const y25to = y25Away(req, p, u.search, (path) => { if (path === '/' || path === '/index.html') return '/videos'; const m = path.match(/^\/projects\/([^/]+)\/?(?:index\.html)?$/); return m ? '/videos/' + m[1] + '/' : null; });   /* antelum-y0025-redirect */
+    if (y25to) { res.writeHead(302, { Location: y25to, 'Cache-Control': 'no-store' }); return res.end(); }
 
     if (p.startsWith('/api/')) {
       if (TOKEN && req.headers['x-rubric-token'] !== TOKEN) return json(res, { error: 'Missing or wrong x-rubric-token' }, 401);
       if (p === '/api/health' && req.method === 'GET') return json(res, { ok: true, app: 'rubric-editor', version: VERSION, projects: projects().length });
-      if (p === '/api/projects' && req.method === 'GET') return json(res, { projects: projects().map(card) });
+      if (p === '/api/projects' && req.method === 'GET') return json(res, { projects: projects().map((x) => card(x, pre)) });
       const m = p.match(/^\/api\/state\/([^/]+)$/);
       if (m) {
         const proj = project(decodeURIComponent(m[1]));
@@ -209,7 +235,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'text/plain; charset=utf-8', 'Method not allowed');
-    if (p === '/' || p === '/index.html') return send(res, 200, 'text/html; charset=utf-8', homePage());
+    if (p === '/' || p === '/index.html') return send(res, 200, 'text/html; charset=utf-8', homePage(pre));
     if (p === '/__rubric/shim.js') return sendFile(req, res, path.join(APP, 'shim.js'));
     if (p === '/__rubric/timeline.css') return sendFile(req, res, path.join(APP, 'editor-timeline.css'));
     if (p === '/__rubric/timeline.js') {
@@ -221,7 +247,7 @@ const server = http.createServer(async (req, res) => {
     let m = p.match(/^\/projects\/([^/]+)\/(index\.html)?$/);
     if (m) {
       const proj = project(decodeURIComponent(m[1]));
-      return proj ? send(res, 200, 'text/html; charset=utf-8', editorPage(proj)) : notFound(res);
+      return proj ? send(res, 200, 'text/html; charset=utf-8', editorPage(proj, pre)) : notFound(res);
     }
     if (p.match(/^\/projects\/[^/]+$/)) { res.writeHead(302, { ...HEADERS, Location: p + '/' }); return res.end(); }
     m = p.match(/^\/projects\/([^/]+)\/(.+)$/);

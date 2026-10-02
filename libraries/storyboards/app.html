@@ -527,7 +527,8 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="/player.js"></script>
+<script>/* antelum-y0025-apps: the mount prefix, empty on the own port */ window.Y5BASE = location.pathname.indexOf('/storyboards') === 0 ? '/storyboards' : '';</script>
+<script src="player.js"></script>
 <script>
 (function () {
   'use strict';
@@ -548,7 +549,7 @@
     if (window.RUBRIC_TOKEN) headers['x-rubric-token'] = window.RUBRIC_TOKEN;
     const writes = method === 'POST' || method === 'PUT' || method === 'PATCH';
     if (writes) headers['Content-Type'] = 'application/json';
-    const r = await fetch(url, { method, headers, body: writes ? JSON.stringify(body || {}) : undefined });
+    const r = await fetch((window.Y5BASE || '') + url, { method, headers, body: writes ? JSON.stringify(body || {}) : undefined });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
     return j;
@@ -612,7 +613,7 @@
   const isPlayer = () => S.view === 'final' || S.view === 'video';
   const pad2 = n => String(n).padStart(2, '0');
   const panelIndex = id => board().findIndex(b => b.id === id);
-  const imgSrc = b => `/p/${encodeURIComponent(S.id)}/${b.file.split('/').map(encodeURIComponent).join('/')}?t=${b.t}`;
+  const imgSrc = b => `${window.Y5BASE || ''}/p/${encodeURIComponent(S.id)}/${b.file.split('/').map(encodeURIComponent).join('/')}?t=${b.t}`;
   const boardSort = (a, b) => { const i = panelIndex(a.panel), j = panelIndex(b.panel); return (i < 0 ? 1e9 : i) - (j < 0 ? 1e9 : j) || String(a.created).localeCompare(String(b.created)); };
   /** The board as a timeline: one block per still, from its time to the next still's (the first from 0), or the
       shot's own start and end when the panel knows them. */
@@ -696,7 +697,7 @@
     $('stageTag').textContent = S.view === 'final' ? `FINAL v${S.finV}` : S.view === 'video' ? 'VIDEO' : S.sb ? `WIREFRAME v${S.wfV}` : '';
     $('stageTag').style.display = S.sb && !onBoard ? 'block' : 'none';
     if (S.view === 'video') {
-      const src = `/p/${encodeURIComponent(S.id)}/${encodeURIComponent(S.p.video?.file || 'video.mp4')}`;
+      const src = `${window.Y5BASE || ''}/p/${encodeURIComponent(S.id)}/${encodeURIComponent(S.p.video?.file || 'video.mp4')}`;
       const key = S.id + src;
       if (reelLoadedFor !== key) {
         reelLoadedFor = key;
@@ -708,7 +709,7 @@
       }
     } else if (S.view === 'final') {
       const f = curFinal();
-      const src = `/p/${encodeURIComponent(S.id)}/${encodeURIComponent(f.dir)}/index.html`;
+      const src = `${window.Y5BASE || ''}/p/${encodeURIComponent(S.id)}/${encodeURIComponent(f.dir)}/index.html`;
       const key = S.id + src;
       if (reelLoadedFor !== key) {
         reelLoadedFor = key;
@@ -899,7 +900,7 @@
     $('exportBtn').disabled = busy || !fin;
     $('exportBtn').style.display = fin && !fin.export ? '' : 'none';
     $('dlBtn').style.display = fin?.export ? '' : 'none';
-    if (fin?.export) { $('dlBtn').href = `/p/${encodeURIComponent(S.id)}/${String(fin.export.file).split('/').map(encodeURIComponent).join('/')}`; $('dlBtn').setAttribute('download', `${(p.title || 'video').replace(/[^\w-]+/g, '-')}-v${fin.v}.mp4`); }
+    if (fin?.export) { $('dlBtn').href = `${window.Y5BASE || ''}/p/${encodeURIComponent(S.id)}/${String(fin.export.file).split('/').map(encodeURIComponent).join('/')}`; $('dlBtn').setAttribute('download', `${(p.title || 'video').replace(/[^\w-]+/g, '-')}-v${fin.v}.mp4`); }
     $('lastErr').textContent = lastRunNote(p?.lastJob);
   }
   /** The model names come from WIREFRAME_MODELS and FINAL_MODELS in env.local; an unlisted id shows as itself. */
@@ -943,7 +944,7 @@
       $('vidLink').innerHTML = `<span class="lt">${esc(txt)}</span> ›`; $('vidLink').title = `Open ${link.title}`; $('vidLink').dataset.go = link.id;
     }
     // the download: the imported video, or the exported final on screen
-    const dl = vid ? `/p/${encodeURIComponent(S.id)}/${encodeURIComponent(v.file || 'video.mp4')}` : fin?.export ? `/p/${encodeURIComponent(S.id)}/${String(fin.export.file).split('/').map(encodeURIComponent).join('/')}` : '';
+    const dl = vid ? `${window.Y5BASE || ''}/p/${encodeURIComponent(S.id)}/${encodeURIComponent(v.file || 'video.mp4')}` : fin?.export ? `${window.Y5BASE || ''}/p/${encodeURIComponent(S.id)}/${String(fin.export.file).split('/').map(encodeURIComponent).join('/')}` : '';
     $('vidDl').hidden = !dl;
     if (dl) { $('vidDl').href = dl; $('vidDl').setAttribute('download', `${(p.title || 'video').replace(/[^\w-]+/g, '-')}${vid ? '' : `-v${fin.v}`}.mp4`); }
     $('briefExport').hidden = vid || pitch || !fin || !!fin.export;
@@ -1174,7 +1175,7 @@
   $('sizeSeg').addEventListener('click', e => { const b = e.target.closest('[data-size]'); if (!b) return; store.set('rsb-board-size', b.dataset.size); layoutBoard(); scrollCard(curPanel(), true); });
   new ResizeObserver(() => layoutBoard()).observe($('boardArea'));
 
-  const clipSrc = b => `/p/${encodeURIComponent(S.id)}/${b.clip.split('/').map(encodeURIComponent).join('/')}`;
+  const clipSrc = b => `${window.Y5BASE || ''}/p/${encodeURIComponent(S.id)}/${b.clip.split('/').map(encodeURIComponent).join('/')}`;
   /** The comments (on the project this one answers) a shot answers, numbered like their pins. On a card: the chips,
       then the notes as one line that truncates. Long (large view, side panel): one row per comment. */
   function answersHtml(b, long) {
