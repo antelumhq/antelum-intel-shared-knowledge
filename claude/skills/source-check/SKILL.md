@@ -3,6 +3,8 @@ name: source-check
 description: "Verify against a source system: population counts, grain/duplicate checks, option-set labels, live production cross-checks. Triggers: \"check in the source\", \"verify against the source\", \"count in the source\", \"what does this value mean\"."
 ---
 
+Updated: 2026-10-02
+
 # Source check — verify data, meanings and live state
 
 Read-only verification against the source system. Scope is **the operational source only** — the legacy

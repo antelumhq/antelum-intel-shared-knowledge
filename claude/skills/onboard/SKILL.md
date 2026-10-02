@@ -3,6 +3,8 @@ name: onboard
 description: Onboard onto a project workspace — locate the project folder, read context, and ask clarifying questions until intent is clear before doing any work. Triggers on "/onboard [project name or ID]", "onboard [project]", "onboard me to [project]".
 ---
 
+Updated: 2026-10-02
+
 # Onboard
 
 Get up to speed on a project before touching it. The goal is **clarity of intent before action** — load the workspace, then ask questions until you know exactly what the user wants out of this session.

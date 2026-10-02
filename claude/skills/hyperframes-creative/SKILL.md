@@ -3,6 +3,8 @@ name: hyperframes-creative
 description: "Non-animation creative direction for HyperFrames videos: design spec (frame.md/design.md), palettes, typography, narration, beat planning, audio-reactive visuals, brand/style. Motion patterns go to `hyperframes-animation`."
 ---
 
+Updated: 2026-10-02
+
 # HyperFrames Creative
 
 Brand, pacing, style, narration, and composition direction. Use after the technical contract from `hyperframes-core` is in place.

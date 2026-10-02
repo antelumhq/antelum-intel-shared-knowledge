@@ -3,6 +3,8 @@ name: animate
 description: "Build HyperFrames (HTML to MP4) videos from the RUBRIC Elements library: presenter reels 9:16/16:9, motion graphics, 3D, infographics; register new elements back. Triggers: \"/animate\", \"make a reel\", \"motion graphics\", \"register this asset\"."
 ---
 
+Updated: 2026-10-02
+
 # Animate
 
 > **On this machine.** The pack root is `C:/antelumhq/antelum-intel-shared-knowledge/libraries/animate/`. Every `library/`, `assets/` and `skills/animate/scripts/` path below is relative to that root, so run the commands from there. **For any Antelum video, read [references/antelum-brand.md](references/antelum-brand.md) first**; it overrides the palette, type and logo choices in the other references.

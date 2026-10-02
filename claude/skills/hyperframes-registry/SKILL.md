@@ -3,6 +3,8 @@ name: hyperframes-registry
 description: "Install and wire HyperFrames registry blocks and components: `hyperframes add`, `hyperframes catalog`, hyperframes.json, index.html wiring, and authoring new blocks to contribute upstream."
 ---
 
+Updated: 2026-10-02
+
 # HyperFrames Registry
 
 The registry provides reusable blocks and components installable via `hyperframes add <name>`.

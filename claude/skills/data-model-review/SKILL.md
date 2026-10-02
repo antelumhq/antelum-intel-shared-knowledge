@@ -3,6 +3,8 @@ name: data-model-review
 description: "Review a dimensional model against Kimball and the data: grain, keys, bridge vs fact, redundancy, naming. Triggers: \"review the model\", \"is this a bridge\", \"should this be a fact\", \"check the grain\", \"is this redundant\", \"kimball\"."
 ---
 
+Updated: 2026-10-02
+
 # Dimensional model review
 
 Check a model against **Kimball's definitions** and against **the data**, in that order. Most modelling

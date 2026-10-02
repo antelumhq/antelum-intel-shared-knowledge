@@ -3,6 +3,8 @@ name: align
 description: Pre-work alignment check. Before starting any task, ask short numbered clarifying questions so direction is clear before effort is spent. Triggers on "/align", "align", "/align [task]", "align [task]".
 ---
 
+Updated: 2026-10-02
+
 # Align: Clarify Intent Before Working
 
 ## What This Does

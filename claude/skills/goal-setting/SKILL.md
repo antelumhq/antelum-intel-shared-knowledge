@@ -3,6 +3,8 @@ name: goal-setting
 description: "Write yearly objectives, development goals and review answers using a FAST frame with SMART evidence. Triggers: \"objectives form\", \"set my goals\", \"development plan\", \"performance review\", \"1:1 prep\", \"year-end review\"."
 ---
 
+Updated: 2026-10-02
+
 # Goal setting
 
 ## The stack

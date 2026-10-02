@@ -3,6 +3,8 @@ name: deck-images
 description: "Search, download and generate images from free providers (Openverse, Wikimedia, Pexels, Unsplash, Gemini) with licence and attribution recorded. Triggers: \"find images\", \"stock photo\", \"hero image\", \"images for my presentation\", \"image credits\"."
 ---
 
+Updated: 2026-10-02
+
 # Sourcing images for visual deliverables
 
 Every image used in a deliverable must arrive with its licence attached. This

@@ -3,6 +3,8 @@ name: quick
 description: "Answer fast. \"/quick [question]\" = ADHD-friendly default (action first, numbered steps, one next step). \"/quick N [question]\" = exactly N bullets, bold title plus one sentence each."
 ---
 
+Updated: 2026-10-02
+
 # Quick
 
 Fast answers, zero padding. Two modes, picked by whether the user gives a number.

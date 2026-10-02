@@ -3,6 +3,8 @@ name: documentation
 description: "Write technical documentation in house style: design docs, runbooks, lineage write-ups, READMEs, wiki pages; targets Confluence, ADO Wiki or repo markdown. Triggers: \"write a doc\", \"document this\", \"write a runbook\", \"write a README\"."
 ---
 
+Updated: 2026-10-02
+
 # Documentation — house style
 
 Write technical documentation a data engineer would be proud to hand to the data team — and that someone from outside the domain can still follow. Dense but complete, heavily structured, diagram-first, with the strict minimum of words carrying maximum understanding. Same voice and bar as the `jira-ticketing` skill; this skill covers longer-form docs and the diagrams/glossary that go with them.

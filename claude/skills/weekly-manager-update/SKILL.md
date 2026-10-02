@@ -3,6 +3,8 @@ name: weekly-manager-update
 description: "Write the weekly progress email to the manager (Wednesday to Wednesday) from tracker snapshot, git log and memory, in house format. Triggers: \"weekly update\", \"update for my manager\", \"Wednesday email\", \"status email\"."
 ---
 
+Updated: 2026-10-02
+
 # Weekly manager update
 
 ## Who reads it

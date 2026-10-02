@@ -3,6 +3,8 @@ name: one-on-one-prep
 description: "Prepare the fortnightly 1:1 with the manager: gather progress from tracker, entity board, git and analytics, map to the year objectives, write the prep note and log. Triggers: \"prepare 1:1\", \"1:1 prep\", \"log the 1:1\", \"what do I report\"."
 ---
 
+Updated: 2026-10-02
+
 # Prepare the 1:1
 
 The 1:1 is the fortnightly meeting with the manager (programme lead). It is where the year's

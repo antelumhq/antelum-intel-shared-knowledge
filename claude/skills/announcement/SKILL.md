@@ -3,6 +3,8 @@ name: announcement
 description: "Write short data-team announcements about gold/silver layer changes: new tables, columns, schema changes, pipelines. Per-table Added/Removed/Changed diff, flags breaking changes. Triggers: \"write an announcement\", \"tell the team\", \"post to Teams\"."
 ---
 
+Updated: 2026-10-02
+
 # Announcement — house style
 
 Write a short announcement for the **data team** (data engineers, analysts, scientists) about something that changed in the data platform — new gold tables, added columns, a reworked model, a pipeline. You are **a data engineer talking to other data people**, not marketing and not a manager. The reader wants to know: *what's new, how do I use it, and will it break anything I already built.*

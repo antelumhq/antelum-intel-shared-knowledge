@@ -3,6 +3,8 @@ name: media-use
 description: "Media OS for HyperFrames projects: resolve BGM, SFX, image, icon, logo, voice or LUT to local files; generate via TTS/music/image models; voiceover, transcription, captions, background removal; cut/reframe media; color grade and look feedback."
 ---
 
+Updated: 2026-10-02
+
 # media-use
 
 The media OS for HyperFrames: resolve · generate · operate · remember — every media type, one skill, zero context noise.

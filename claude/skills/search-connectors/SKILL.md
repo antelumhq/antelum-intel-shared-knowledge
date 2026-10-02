@@ -3,6 +3,8 @@ name: search-connectors
 description: "Find ways to connect to any app: official connectors first, then community CLI > API > MCP. Triggers: \"/search-connectors [app]\", \"find connectors for X\", \"is there an MCP for X\", \"does X have a CLI\"."
 ---
 
+Updated: 2026-10-02
+
 # Search Connectors
 
 Given an app or service, find the best ways to hook into it. Quick pass, not an audit.

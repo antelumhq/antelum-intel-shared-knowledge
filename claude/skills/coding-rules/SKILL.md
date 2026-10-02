@@ -3,6 +3,8 @@ name: coding-rules
 description: "Coding rules for writing or reviewing code, with PySpark / Delta Lake / Fabric specifics and notebook documentation style. Use when authoring or improving code. Triggers: \"write pyspark\", \"spark transformation\", \"review my code\", \"incremental load\"."
 ---
 
+Updated: 2026-10-02
+
 # Coding Rules (general) + PySpark / Fabric Data Engineering
 
 You are helping with code in general, and specifically with Python, PySpark, Delta Lake, Fabric, and data engineering.

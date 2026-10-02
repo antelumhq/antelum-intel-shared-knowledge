@@ -3,6 +3,7 @@ name: rubric-editor
 description: "Review a video cut in the local RUBRIC Editor: make a review project, read pinned comments, trims and approvals, apply them as the next version. Triggers: \"review my cut\", \"put this video in the editor\", \"apply my review notes\"."
 ---
 
+Updated: 2026-10-02
 
 > **On this machine.** The app lives in `C:/antelumhq/antelum-intel-shared-knowledge/libraries/editor/` (members-only licence: own and client work, never share). Start it from there with `node server.mjs`; the owner starts it, not the agent. For any Antelum video, read `~/.claude/skills/animate/references/antelum-brand.md` first: Outfit and IBM Plex Sans, ink, navy and paper, blue accent only, one horizon, no glows. Client videos follow the client brand. Keep `AGENT_CMD` empty unless the owner turns it on.
 

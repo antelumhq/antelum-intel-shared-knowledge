@@ -3,6 +3,8 @@ name: hyperframes-core
 description: "HyperFrames composition contract: structure, `data-*` timing attributes, `class=\"clip\"`, tracks, sub-compositions, variables, deterministic-render rules, validation, Tailwind, STORYBOARD.md/SCRIPT.md. Read before writing composition HTML."
 ---
 
+Updated: 2026-10-02
+
 # HyperFrames Core
 
 HyperFrames renders video from HTML. A composition is an HTML file whose DOM declares timing with `data-*` attributes, whose animation runtime is seekable, and whose media playback is owned by the framework.

@@ -5,6 +5,8 @@ metadata:
   lifecycle-status: active
 ---
 
+Updated: 2026-10-02
+
 # Terraform Style Guide
 
 Generate and maintain Terraform code following HashiCorp's official style conventions and best practices.

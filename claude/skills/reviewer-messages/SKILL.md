@@ -3,6 +3,8 @@ name: reviewer-messages
 description: "Write the message inviting data stewards, translators or analysts to review an entity, one section per audience. Triggers: \"steward review\", \"invite the data stewards\", \"translator review\", \"invite the analysts\", \"send <entity> for review\"."
 ---
 
+Updated: 2026-10-02
+
 # Reviewer messages
 
 Three audiences review the same entity, each with its own message. **Never mix audiences in one

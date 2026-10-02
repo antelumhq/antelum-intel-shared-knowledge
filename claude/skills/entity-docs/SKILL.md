@@ -3,6 +3,8 @@ name: entity-docs
 description: "Standard for documenting a data entity (dimensions, facts, references, bridges) in the docs repo and wiki: pages, sections, relationships, diagrams. Triggers: \"the report\", \"the reference\", \"the semantic mapping\", \"document the entity\"."
 ---
 
+Updated: 2026-10-02
+
 # Entity documentation — the standard
 
 Every entity is documented the same way, in the same three pages, and mirrored to the wiki in the same

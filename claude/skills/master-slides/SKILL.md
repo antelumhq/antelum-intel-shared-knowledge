@@ -3,6 +3,8 @@ name: master-slides
 description: "Build single-file HTML decks with paper typography and isometric/cinematic graphics from a brief, with scroll-snap slides and animations. Triggers: \"master-slides\", \"build slides\", \"create deck\", \"make a presentation\", \"/tweak [N]\"."
 ---
 
+Updated: 2026-10-02
+
 # Master Slides
 
 Build single-file HTML presentations from a brief. Paper typography + cinematic graphics + configurable branding. The deck opens directly in a browser — no build step.

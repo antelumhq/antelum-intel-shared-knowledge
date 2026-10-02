@@ -3,6 +3,8 @@ name: html
 description: "Produce HTML output instead of markdown for any agent task: static doc, visual artifact, interactive tool, throwaway tool. Triggers: \"/html\", \"html this\", \"render as html\", \"build me an html\", \"make an html artifact\"."
 ---
 
+Updated: 2026-10-02
+
 # /html - HTML output skill
 
 **Stop reaching for markdown.** When the agent is asked to produce a doc, plan, report, review, design, prototype, dashboard, or editor - make it HTML instead. Higher information density, easier to read, easier to share, and (at levels 3-4) interactive.

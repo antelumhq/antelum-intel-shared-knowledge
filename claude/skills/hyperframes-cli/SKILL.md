@@ -3,6 +3,8 @@ name: hyperframes-cli
 description: "HyperFrames CLI dev loop: init, add, capture, lint, check, snapshot, preview, render (local, cloud, Lambda, Cloud Run), publish, doctor, transcribe, tts. Also for diagnosing build or render failures."
 ---
 
+Updated: 2026-10-02
+
 # HyperFrames CLI
 
 Run commands as `npx hyperframes ...` unless project instructions provide a wrapper. Obey the wrapper when present. The CLI requires Node.js 22 or newer and FFmpeg.

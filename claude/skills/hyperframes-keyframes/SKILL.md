@@ -3,6 +3,8 @@ name: hyperframes-keyframes
 description: "Seek-safe 2D/3D keyframes for HyperFrames: punch-in/out, zoom, reframe, Ken Burns, camera moves, match/whip handoff, SVG morph/draw, masks, `hyperframes keyframes` diagnostics. Not for scene strategy, brand design, media, captions."
 ---
 
+Updated: 2026-10-02
+
 # HyperFrames Keyframes
 
 Keyframes are a pose contract: visible states, continuous subject identity, seek-safe runtime, verified pixels.

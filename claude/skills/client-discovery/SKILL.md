@@ -3,11 +3,11 @@ name: client-discovery
 description: "Research a prospective client before a proposal: frame the need, measure their current site and tools, map 5-8 peers, list gaps by practice. Writes the client's discovery brief and facts file. Triggers: \"discovery\", \"research this client\"."
 ---
 
+Updated: 2026-10-02
+
 # Client discovery
 
 Turns a client's name, website and first message into the facts a proposal needs. It feeds `antelum-proposal`: the measured numbers go into "Le problème", the peers and gaps into "Ce que vous recevez" and "Pourquoi nous".
-
-Adapted from the RoboNuggets market-research-brief flow (pick niche, find competitors, analyse positioning, write report), refocused on one client and on what Antelum can deliver.
 
 ## Input
 

@@ -3,6 +3,8 @@ name: burst
 description: "Generate N distinct variations of a request, default N=3. Flags long tasks and paid generation first. Triggers: \"/burst {N} [request]\", \"burst N [thing]\", \"give me N variations\"."
 ---
 
+Updated: 2026-10-02
+
 # Burst
 
 Generate N distinct variations of whatever the user asks for.

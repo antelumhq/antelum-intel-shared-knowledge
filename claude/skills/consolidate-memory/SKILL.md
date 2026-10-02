@@ -3,6 +3,8 @@ name: "consolidate-memory"
 description: "Reflective pass over your memory files — merge duplicates, fix stale facts, prune the index."
 ---
 
+Updated: 2026-10-02
+
 # Memory Consolidation
 
 You're doing a reflective pass over what you've learned about this user and their work. The goal: a future session should be able to orient quickly — who they work with, what they're focused on, how they like things done — without re-asking.

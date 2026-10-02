@@ -3,6 +3,8 @@ name: antelum-proposal
 description: "Write an Antelum client proposal as a private French web page in the house format: En bref card, the problem with measured facts, price early, plan, what we need. Built from the Skander proposal. Triggers: \"proposition\", \"proposal for\", \"devis\"."
 ---
 
+Updated: 2026-10-02
+
 # Antelum proposal
 
 Turns a client brief into the proposal page Antelum sends: one private, unlinked web page in French, in the Antelum charter. The reference is the Skander Tlili proposal, which was accepted as the house format.

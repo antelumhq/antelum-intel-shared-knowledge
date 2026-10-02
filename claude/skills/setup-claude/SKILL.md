@@ -3,6 +3,8 @@ name: "setup-claude"
 description: "Guided setup — install role-matched plugins, connect your tools, try a skill."
 ---
 
+Updated: 2026-10-02
+
 # Guided setup
 
 Help the user get Claude set up for their work. The steps — role, plugins, connectors, try a skill, writing voice (only when available — Step 0 says when), wrap.

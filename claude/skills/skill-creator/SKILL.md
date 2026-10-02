@@ -3,6 +3,8 @@ name: skill-creator
 description: "Create, modify and improve skills, run evals, benchmark skill performance, and optimize a skill's description for better triggering. Use when creating a skill from scratch or editing an existing one."
 ---
 
+Updated: 2026-10-02
+
 # Skill Creator
 
 A skill for creating new skills and iteratively improving them.

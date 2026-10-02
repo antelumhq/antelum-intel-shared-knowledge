@@ -3,6 +3,8 @@ name: check-updates
 description: "Check for skills-for-fabric marketplace updates: compare local version with GitHub releases, show changelog. Triggers: \"check for updates\", \"am I up to date\", \"what version\", \"update skills\", \"show changelog\"."
 ---
 
+Updated: 2026-10-02
+
 # Check for Updates
 
 This skill checks for updates to the skills-for-fabric marketplace at the start of each session.

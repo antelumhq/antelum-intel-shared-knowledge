@@ -3,6 +3,8 @@ name: coordinate
 description: "Cross-session project coordination: load or create the shared workspace at {WORKSPACE}/projects/{ID}-* for context, decisions and output. Triggers: \"/coordinate [ID]\", \"load project [ID]\", \"pick up [ID]\"."
 ---
 
+Updated: 2026-10-02
+
 # Coordinate
 
 Cross-session project coordination. When invoked, loads or creates a shared project workspace so all sessions working on the same project share context, decisions, and output.

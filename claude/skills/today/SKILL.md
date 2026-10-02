@@ -3,6 +3,8 @@ name: today
 description: "Work out what to do today from the live tracker board (continue, pick up, stuck, finished-but-open) and refresh the TODAY widget. Triggers: \"what should I do today\", \"what is in flight\", \"what is blocked\", \"today\", \"refresh today\"."
 ---
 
+Updated: 2026-10-02
+
 # Today
 
 Answers the question the board is opened with, in the order the answers are cheapest to act on.

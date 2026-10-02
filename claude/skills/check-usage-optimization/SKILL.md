@@ -3,6 +3,8 @@ name: check-usage-optimization
 description: "Report what Claude Code usage actually cost and whether the plan fits, from local transcripts and live plan utilisation. Triggers: \"check usage\", \"what does Claude cost\", \"why did I hit the limit\", \"should I upgrade my plan\", \"token spend\"."
 ---
 
+Updated: 2026-10-02
+
 # Check usage optimization
 
 Answers three questions, in this order, because the second is meaningless without the first and

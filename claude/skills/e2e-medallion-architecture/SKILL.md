@@ -3,6 +3,8 @@ name: e2e-medallion-architecture
 description: "Implement Bronze/Silver/Gold lakehouse patterns in Microsoft Fabric with PySpark, Delta Lake and pipelines. Triggers: \"medallion architecture\", \"bronze silver gold\", \"lakehouse layers\", \"e2e data pipeline\", \"build medallion\"."
 ---
 
+Updated: 2026-10-02
+
 > **Update Check — ONCE PER SESSION (mandatory)**
 > The first time this skill is used in a session, run the **check-updates** skill before proceeding.
 > - **GitHub Copilot CLI / VS Code**: invoke the `check-updates` skill.

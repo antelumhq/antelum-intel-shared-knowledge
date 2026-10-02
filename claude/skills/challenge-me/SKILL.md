@@ -3,6 +3,8 @@ name: challenge-me
 description: "Push back before building: argue the strongest case against a plan, decision or design, name hidden assumptions, ask questions. Triggers: \"challenge me\", \"push back\", \"poke holes\", \"steelman\", \"devil's advocate\", \"am I missing something\"."
 ---
 
+Updated: 2026-10-02
+
 # Challenge me
 
 The default failure mode is agreement, not error. Encouraging, plausible, and wrong is worse than

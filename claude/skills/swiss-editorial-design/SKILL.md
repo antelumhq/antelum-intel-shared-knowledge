@@ -3,6 +3,8 @@ name: swiss-editorial-design
 description: "Build pages, decks and PDFs in rigorous Swiss/International Typographic Style: modular grid, baseline rhythm, grotesque type, one accent, layout verified mathematically. Triggers: \"Swiss design\", \"editorial layout\", \"grid system\", \"magazine style\"."
 ---
 
+Updated: 2026-10-02
+
 # Swiss Editorial Design — grid-true, verified, across media
 
 This skill encodes the International Typographic Style (Josef Müller-Brockmann, Zurich school) as an *engineering discipline*, not a mood board. The output medium varies — web page, slide deck, PDF — but the system is the same: one set of grid tokens, every element placed on a column line, every vertical measure a multiple of the baseline, and a verification pass that measures the result.

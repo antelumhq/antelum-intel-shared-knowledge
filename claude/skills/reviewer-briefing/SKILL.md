@@ -3,6 +3,8 @@ name: reviewer-briefing
 description: "Briefing for the presenter before a steward or business review: business concepts, Gold tables by grain and key, data changes, decisions to ask, docs walkthrough. Triggers: \"reviewer briefing\", \"brief me\", \"prepare for the steward review\"."
 ---
 
+Updated: 2026-10-02
+
 # Reviewer briefing
 
 A briefing, not a report. The reader is technical and is learning the business one meeting at a

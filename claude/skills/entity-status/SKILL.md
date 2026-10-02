@@ -3,6 +3,8 @@ name: entity-status
 description: "Report where every data-model entity stands against the ten-step way of working and the tracker board, and refresh the Y5AM OS feed. Triggers: \"entity status\", \"where are we\", \"entity progress\", \"what's in flight\", \"refresh the board\"."
 ---
 
+Updated: 2026-10-02
+
 # Entity status
 
 One page that answers "where are we" for the enterprise data model: every entity on the roadmap, the

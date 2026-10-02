@@ -3,6 +3,8 @@ name: jira-ticketing
 description: "Create and document Jira tickets (Epic, Story, Subtask, Task) in the house style for data-platform work via the `jira` MCP. Triggers: \"open a ticket\", \"log a story\", \"create an epic\", \"add a subtask\"."
 ---
 
+Updated: 2026-10-02
+
 # Jira ticketing — house style
 
 Create well-structured Jira issues in the team's Jira project that match the team's convention and the house writing voice. This skill covers choosing the right level, gathering the right fields, writing in the correct style, and creating + linking the issue via the `jira` MCP tools.

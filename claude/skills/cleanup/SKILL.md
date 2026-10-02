@@ -3,6 +3,8 @@ name: cleanup
 description: "Find and clear agent leftovers on this machine (scratchpads, throwaway scripts, dumps, logs, caches, orphaned venvs). Reports first, deletes only what is approved. Triggers: \"cleanup\", \"clean up\", \"what is filling my disk\", \"housekeeping\"."
 ---
 
+Updated: 2026-10-02
+
 # Cleanup
 
 Agent sessions leave debris. Scratchpad folders per session, one-off scripts written to

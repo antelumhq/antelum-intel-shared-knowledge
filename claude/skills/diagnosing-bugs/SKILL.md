@@ -3,6 +3,8 @@ name: diagnosing-bugs
 description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
 ---
 
+Updated: 2026-10-02
+
 # Diagnosing Bugs
 
 > **House:** the House adaptations at the end of this file modify Phases 5–6 (regression tests, architecture handoff) — read them before executing the phases.

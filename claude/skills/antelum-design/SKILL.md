@@ -3,6 +3,8 @@ name: antelum-design
 description: "Design any Antelum or client page from the local reference libraries: borrow layout and motion from 35 RoboNuggets sites, render in the Antelum charter or a client palette. Triggers: \"in Antelum style\", \"use a design ref\", \"pick a palette\"."
 ---
 
+Updated: 2026-10-02
+
 # Antelum design
 
 Turns the two local reference libraries into finished pages without breaking the Antelum charter. The libraries supply structure, layout and motion. The charter supplies every colour, font and graphic.

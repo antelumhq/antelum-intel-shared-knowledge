@@ -3,6 +3,8 @@ name: y5am-refresh
 description: "Bring the Y5AM system back into step: sync skills, refresh board feeds, rescan the Second Brain, scan for new things, capture learning into memory. Triggers: \"refresh y5am\", \"sync everything\", \"update the brain\", \"rescan\", \"what is new\"."
 ---
 
+Updated: 2026-10-02
+
 # Y5AM refresh
 
 The system is only as true as its last scan. Repos get created, workspaces get added, a skill

@@ -3,6 +3,8 @@ name: ticket-review
 description: "Review an Antelum tracker ticket in the Review stage: check every acceptance criterion with evidence, pass or fail each, and prepare the owner's close or send it back. Never review your own work. Triggers: \"review this ticket\", \"check Y-0005\"."
 ---
 
+Updated: 2026-10-02
+
 # Ticket review
 
 The Review stage of `practices/delivery/way-of-working.md`. The reviewer is never the person or agent who did the work. Tracker access is in the `sprint-backlog` skill.

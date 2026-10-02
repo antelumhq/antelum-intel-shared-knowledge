@@ -3,6 +3,8 @@ name: surprise-me
 description: "Max visual acuity mode: full creative freedom, advanced techniques, real assets, and a mandatory 3+ pass screenshot-critique loop before showing. Triggers: \"/surprise-me\", \"surprise me\", \"/surprise-me [target]\"."
 ---
 
+Updated: 2026-10-02
+
 # /surprise-me - max visual acuity mode
 
 The point: produce work at the level of the "25 websites" extreme-capability prompt. That prompt works because of five mechanics. Run all five, every time.

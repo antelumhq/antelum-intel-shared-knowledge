@@ -3,6 +3,8 @@ name: morning
 description: "Render the morning brief as a styled HTML artifact, or set it up as a weekday task. Use only when explicitly asked for the morning brief or \"/morning\"; a question about the day or calendar is answered directly."
 ---
 
+Updated: 2026-10-02
+
 ## Context
 
 This page is my 30-second morning glance: one calm view of the shape of my day and the few things worth knowing, so I start oriented instead of overwhelmed.

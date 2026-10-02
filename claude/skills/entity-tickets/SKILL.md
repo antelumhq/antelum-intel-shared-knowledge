@@ -3,6 +3,8 @@ name: entity-tickets
 description: "Initiate or extend the ticket set for one entity per the ten-step way of working, via the tracker MCP. Triggers: \"/entity-tickets\", \"start entity\", \"tickets for E<N>\", \"scaffold the entity\", \"next increment for <entity>\"."
 ---
 
+Updated: 2026-10-02
+
 # Entity tickets — initiate an entity through the way of working
 
 Scaffold the tickets that take one entity through the ten-step way of working

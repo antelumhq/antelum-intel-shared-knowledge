@@ -4,6 +4,8 @@ description: A relentless interview to sharpen a plan or design, which also crea
 disable-model-invocation: true
 ---
 
+Updated: 2026-10-02
+
 Run a `/grilling` session, using the `/domain-modeling` skill.
 
 ## House adaptations

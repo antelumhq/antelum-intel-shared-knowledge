@@ -3,6 +3,8 @@ name: antelum-way-of-working
 description: "Run Antelum work through the tracker: Kanban inside a monthly sprint, tickets moving Context, Spec, Design, Ready, In progress, Review, Done with owner gates. Triggers: \"new ticket\", \"plan the month\", \"spec this\", \"month review\"."
 ---
 
+Updated: 2026-10-02
+
 # Antelum way of working
 
 The method is `practices/delivery/way-of-working.md` in `C:/antelumhq/antelum-intel-shared-knowledge`. Read it once per session before touching tickets. This skill is how to apply it with the tracker.

@@ -3,6 +3,8 @@ name: hyperframes-animation
 description: "HyperFrames animation knowledge: motion rules, scene blueprints, transitions, text effects, and runtime adapters (GSAP, Lottie, Three.js, Anime.js, CSS, WAAPI). Use for any motion task or auditing a composition's choreography."
 ---
 
+Updated: 2026-10-02
+
 # HyperFrames Animation
 
 All motion knowledge in one skill: **rules** (atomic recipes), **blueprints** (multi-phase scene templates), **transitions** (scene-to-scene), **techniques** (broader motion-design patterns), and **adapters** (per-runtime APIs).

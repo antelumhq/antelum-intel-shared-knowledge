@@ -3,6 +3,8 @@ name: ticket-spec
 description: "Take an Antelum tracker ticket from Backlog to Ready: load context, write the spec with checkable acceptance criteria, name the minimum viable product, split increments, check the definition of ready. Triggers: \"spec this\", \"get it ready\"."
 ---
 
+Updated: 2026-10-02
+
 # Ticket spec
 
 Brings one tracker ticket to Ready, following `practices/delivery/way-of-working.md` in `C:/antelumhq/antelum-intel-shared-knowledge`. Tracker access is in the `sprint-backlog` skill (base URL, token header, update and note calls).

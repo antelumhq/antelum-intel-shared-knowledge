@@ -3,6 +3,8 @@ name: hyperframes
 description: "Mandatory entry point for any request to make, edit, animate or render a video, animation or motion graphic (promo, explainer, captions, title card, deck), or work on a HyperFrames project. Read first; it routes to the right workflow."
 ---
 
+Updated: 2026-10-02
+
 # HyperFrames entry point
 
 HyperFrames **renders video from HTML** — a composition is an HTML file whose DOM declares timing with `data-*` attributes, whose animation runtime is seekable, and whose media playback is owned by the framework. The full authoring contract lives in `/hyperframes-core`; read it before writing composition HTML.

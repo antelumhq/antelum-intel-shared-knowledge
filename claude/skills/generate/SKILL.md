@@ -3,6 +3,8 @@ name: generate
 description: "Media generation via AI model APIs: images and videos, adding models, managing visual styles. Triggers: \"/generate\", \"generate image\", \"generate video\", \"thumbnail\", \"animate\", \"nano banana\", \"kling\", \"veo\", \"seedance\"."
 ---
 
+Updated: 2026-10-02
+
 # /generate
 
 Generate images and videos via AI model APIs. One command, routed to the cheapest capable model, saved into one folder, with every prompt logged.

@@ -3,6 +3,8 @@ name: devil
 description: Red-team a specific artifact before it ships — sharp, blunt criticism only, no fixes, no padding. Triggers on "/devil", "devil", "/devil [artifact]", "red-team this".
 ---
 
+Updated: 2026-10-02
+
 # Devil: Red-Team A Specific Artifact
 
 ## What This Does

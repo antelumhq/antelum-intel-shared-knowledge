@@ -3,6 +3,8 @@ name: sprint-month
 description: "Run Antelum's monthly sprint in the tracker: plan the month on the first working day, the Friday 15-minute look, and the month review published to the ring. Triggers: \"plan the month\", \"friday look\", \"month review\"."
 ---
 
+Updated: 2026-10-02
+
 # Monthly sprint
 
 The month cycle of `practices/delivery/way-of-working.md`. The sprint label is the month (`2026-10`) unless a project set its own cadence in the tracker config. Tracker access is in the `sprint-backlog` skill; history and stats come from `/api/sprint/history` and `/api/sprint/stats`.

@@ -3,6 +3,8 @@ name: google-workspace
 description: "Use before the first Drive, Docs, Sheets or Slides connector call that creates or changes a Google file; includes helper scripts. Triggers: a docs.google.com link to change, \"edit my Google Doc\", \"add a tab\". Not for read-only or Office files."
 ---
 
+Updated: 2026-10-02
+
 # Google Docs, Sheets, and Slides
 
 The Google connectors are thin wrappers over Google's raw APIs, with almost no guidance of their own. This skill supplies that guidance: which connector does what, the rules that keep edits in the user's file, and, in one reference file per app, how each API really behaves. Most of the app-specific rules in the references were tested against Google's Docs, Sheets and Slides APIs; the rest were seen through the connectors, and a few have not been checked yet.

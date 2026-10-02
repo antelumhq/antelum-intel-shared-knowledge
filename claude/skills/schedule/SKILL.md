@@ -3,6 +3,8 @@ name: "schedule"
 description: "Create or update a scheduled task that runs automatically. Use when the user says things like \"every day\", \"each morning\", \"remind me in an hour\", \"run this at noon\", or wants to reschedule an existing task."
 ---
 
+Updated: 2026-10-02
+
 First, decide whether the user wants to **create a new** scheduled task or **change an existing** one.
 
 ## Updating an existing task

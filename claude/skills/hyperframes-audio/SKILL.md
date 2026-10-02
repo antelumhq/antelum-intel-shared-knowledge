@@ -3,6 +3,8 @@ name: hyperframes-audio
 description: "Mix audio already in a HyperFrames composition: fades, crossfade, gain, ducking, voiceover carve, EQ/compressor/reverb effects, automation, submix bus. Not for sourcing audio (/media-use) or clip timing (/hyperframes-core)."
 ---
 
+Updated: 2026-10-02
+
 # HyperFrames Audio
 
 A mix is a set of relationships, not a stack of processors. Two tracks that each

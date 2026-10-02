@@ -3,6 +3,8 @@ name: bmad-loop
 description: "Delivery loop for big data-platform work: Clarify, Plan, Build & verify, Learn & adjust (BMAD). Use before building, planning a backlog, or re-grounding drifted work. Triggers: \"plan this out\", \"where are we\", \"before we build\", \"bmad\"."
 ---
 
+Updated: 2026-10-02
+
 # The delivery loop
 
 Adapted from [BMAD](https://github.com/bmad-code-org/bmad-method) — *Breakthrough Method for Agile AI Driven

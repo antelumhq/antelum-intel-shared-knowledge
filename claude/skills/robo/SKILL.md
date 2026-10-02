@@ -3,6 +3,8 @@ name: robo
 description: "ROBO design style: static infographic visuals, dot-matrix art, Outfit + Doto type, white/black/orange palette. Routes to lite, slides, apps, courses, infographic. Triggers: \"/robo\", \"robo slides\", \"robo lite\", \"robo infographic\"."
 ---
 
+Updated: 2026-10-02
+
 # /robo - The ROBO Visual Style
 
 This house style, locked. Static, professional, infographic-heavy, dot-matrix art. Defined 2026-06-11 from the engine-bay exploration (now kept durably in this skill's `references/` folder).

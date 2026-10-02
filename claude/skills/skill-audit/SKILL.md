@@ -3,6 +3,8 @@ name: skill-audit
 description: "Audit the skill estate for staleness: unpulled upstream releases, dead paths or tools, memory contradictions, overlaps. Reports first, changes only what you approve. Triggers: \"skill audit\", \"audit my skills\", \"are my skills stale\"."
 ---
 
+Updated: 2026-10-02
+
 # Skill audit
 
 A skill goes stale quietly. It keeps loading, keeps sounding authoritative, and keeps pointing
@@ -127,3 +129,7 @@ On approval, and only for what was named:
 - The engineer decides what changes. This skill reads, reasons and proposes.
 - Do not create tickets from findings unless asked. Report, then let the user pick what becomes
   work.
+
+## Dates
+
+Every owned skill starts with an `Updated: YYYY-MM-DD` line (rules in `skill-writer`). Report skills whose line is missing or older than their files: `node C:/antelumhq/antelum-intel-shared-knowledge/claude/tools/skill-dates.mjs` (add `--write` only when told to fix).

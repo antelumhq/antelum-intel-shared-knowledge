@@ -3,6 +3,8 @@ name: slide-principles
 description: "Apply 15 research-backed principles (message, attention, memory, cognitive load, data storytelling) when building or critiquing slides and decks. Triggers: \"build slides\", \"make a deck\", \"pitch deck\", \"fix my slides\", \"slide principles\"."
 ---
 
+Updated: 2026-10-02
+
 # Slide Principles
 
 Most slide advice is about how a slide *looks* - fonts, grids, colour, spacing. That is the easy

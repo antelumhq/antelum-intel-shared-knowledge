@@ -3,6 +3,8 @@ name: doc-review
 description: "Strict review of a document before publishing or after writing: Confluence page, README, entity report, design doc, PR description. Use when asked if a doc is ready, too long, repetitive or out of date; tightens and approves docs."
 ---
 
+Updated: 2026-10-02
+
 Documentation fails in four ways: it says something untrue, it says the same thing twice, it says
 what the reader already knows, or it explains itself instead of its subject. This review finds all
 four. It is deliberately strict. A doc that survives it is one somebody can act on without asking a

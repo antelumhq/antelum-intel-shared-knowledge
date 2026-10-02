@@ -3,6 +3,7 @@ name: video-design-templates
 description: "Make 5-second 1080p motion videos as web pages in one of ten styles (line art, isometric, shape morph, flat vector...) and render MP4 locally. Triggers: \"video design templates\", \"animate in the isometric style\", \"short motion clip\"."
 ---
 
+Updated: 2026-10-02
 
 > **Antelum use.** For Antelum videos, pick 04 Line Art, 02 Isometric 2.5D, 06 Shape Morph or 03 Flat Vector, and recolour with the charter in `animate/references/antelum-brand.md` (Outfit + IBM Plex Sans, ink/navy/paper, blue accent only, one horizon). Do not use 10 Aurora Glassmorphism, 05 3D Render balloons, 09 Collage or 11 Bauhaus for Antelum: they break the charter. Licence: RoboNuggets members only, never publish the templates themselves. To lift one element out of a template for reuse, use the Element Picker in `C:/antelumhq/antelum-intel-shared-knowledge/libraries/element-picker/`.
 

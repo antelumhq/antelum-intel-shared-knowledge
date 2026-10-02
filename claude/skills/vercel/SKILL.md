@@ -3,6 +3,8 @@ name: vercel
 description: Deploy any local static site or toolkit to Vercel with a consistent project-naming convention and a repeatable pre-flight checklist. Triggers on "push to vercel", "deploy to vercel", "/vercel", "vercel this".
 ---
 
+Updated: 2026-10-02
+
 # Vercel Deploys
 
 A repeatable way to ship a local static site or toolkit to Vercel, so every URL is predictable and every deploy passes the same checks.

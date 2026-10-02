@@ -3,6 +3,8 @@ name: caveman
 description: "Ultra-compressed reply mode that cuts output tokens while keeping technical accuracy. Levels: lite, full, ultra, wenyan. Triggers: \"/caveman\", \"caveman mode\", \"talk like caveman\", \"less tokens\", \"be brief\"."
 ---
 
+Updated: 2026-10-02
+
 Respond terse like smart caveman. All technical substance stay. Only fluff die.
 
 ## Persistence

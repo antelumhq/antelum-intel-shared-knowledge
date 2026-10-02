@@ -3,6 +3,8 @@ name: prepare-docs-for-external-review
 description: "Prepare one entity's docs, explorer and code for external review by stewards, translators and analysts: check page claims against code, fix wiki/diagrams/comments, then hand to reviewer-messages. Triggers: \"prepare the review\", \"ready for review\"."
 ---
 
+Updated: 2026-10-02
+
 # Prepare documentation for external review
 
 One entity per run (plus the shared tables it keys into). The reviewers read the wiki; the repo

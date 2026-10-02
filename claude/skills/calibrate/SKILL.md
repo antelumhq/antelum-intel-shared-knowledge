@@ -3,6 +3,8 @@ name: calibrate
 description: "In-session self-improvement: review the conversation for corrections and preferences, suggest skill/setup updates. Triggers: \"/calibrate\", \"calibrate\", \"calibrate lite\", \"what did we learn\", \"update your skills\", \"tune up\"."
 ---
 
+Updated: 2026-10-02
+
 # Calibrate: In-Session Self-Improvement
 
 ## What This Does

@@ -3,6 +3,8 @@ name: system-care
 description: "Run or manage the daily Windows System Care job: kills leftover processes, clears old temp files, logs health, plus an audit mode. Triggers: \"/clean-up\", \"run system care\", \"computer running hot/laggy\", \"/clean-up audit\"."
 ---
 
+Updated: 2026-10-02
+
 # Clean-Up (System Care)
 
 Zero-token maintenance: a plain PowerShell script on Windows Task Scheduler, not an agent.

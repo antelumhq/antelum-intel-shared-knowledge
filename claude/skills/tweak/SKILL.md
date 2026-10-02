@@ -3,6 +3,8 @@ name: tweak
 description: "Inject a live tweak panel into any HTML file, pick sliders, let the user dial in changes, then bake values into the source CSS and remove the panel. Levels: `tweak light` (5 sliders), `tweak max` (10)."
 ---
 
+Updated: 2026-10-02
+
 # tweak
 
 Drop a live controls panel into any single-file HTML output, let the user dial in changes in the browser, then bake the values back into the source.
