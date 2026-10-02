@@ -7,7 +7,7 @@ Ask the brain first with the `brain_find` tool, then open the hit (`brain_read`,
 | --- | --- | --- |
 | Antelum website (EN/FR/NL, Cloudflare Worker) | `C:/antelumhq/antelum-website` | `README.md`, then `CLAUDE.md` for anything visual |
 | Brand kit | `C:/antelumhq/antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/` | `ASSET-MAP.md`, `DESIGN.md`, `antelum-patterns.html` |
-| Design and video libraries (35 sites, 75 palettes, animate; CC BY 4.0) | `C:/antelumhq/antelum-intel-shared-knowledge/libraries/` | skill `antelum-design` |
+| Design and video libraries (35 sites, 75 palettes, animate; CC BY 4.0) | `C:/antelumhq/antelum-intel-shared-knowledge/libraries/` | skills `antelum-design`, `apple-hig` (UI structure, layering, type, motion, navigation) |
 | Client records (private, never served) | `C:/antelumhq/antelum-website/docs/clients/<client>/` | `project-knowledge.md` |
 | New-machine setup | `C:/antelumhq/antelum-website/docs/setup/README.md` | |
 | LAI Massage Studio (client, own brand) | `C:/antelumhq/clients/lai-studio` | its `CLAUDE.md`, `README.md`, `TODO.md` |

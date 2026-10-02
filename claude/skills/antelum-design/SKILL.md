@@ -64,4 +64,12 @@ Glows, text shadows, `backdrop-filter`, purple or lavender palettes, radial-grad
 
 Use Lucide from `libraries/icons/` in the knowledge repo: the Antelum set (`antelum/<name>.svg`, meanings in `antelum-set.json`) first, the full `lucide/` set only when the meaning is not in it. Outline, 1.5px stroke, 16/20/24 px, action blue on light, sky on dark, slate for secondary; an icon supports a label, never replaces it. Rules and search: `libraries/icons/preview.html`.
 
+## Graphics
+
+SVG or code first. Icons, illustrations, diagrams and charts are SVG (or drawn in code): scalable, editable and animatable. Raster is only for photographs and generated imagery.
+
+## Interface screens
+
+For any UI, dashboard or app screen, also apply the `apple-hig` skill: layering, type, spacing, motion, navigation and target sizes. The charter still decides colour and fonts.
+
 ## Lessons

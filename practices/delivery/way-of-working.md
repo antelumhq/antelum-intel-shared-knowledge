@@ -63,6 +63,15 @@ Most mistakes are made before the first line of work, by starting with a fuzzy g
 
 The tracker enforces the written part: a move into Ready, In Progress, Review or Done, and a ticket created in one of them, is refused with 422 and the list of what is missing until the context (what exists), the spec (problem, solution, MVP, out of scope), three to seven acceptance criteria with text, a design note or a design marked not needed, a size of S, M or L and a due date are all written.
 
+## Design references
+
+Applies to any ticket that changes how something looks, at the Design stage.
+
+- **Shortlist first.** Before any mock-up, Claude proposes three references from our libraries (`libraries/design-systems`, `libraries/color-palettes`, the pattern board). The owner does not browse the galleries; Claude does, and brings back three.
+- **Each reference names its contribution.** The design note says what each chosen reference gives: for example type from one, layout from another, motion from a third. A reference with no named contribution is dropped. For Antelum pages the charter still sets every colour, font and graphic.
+- **One-click reference capture.** A reference seen in the wild is saved with its page, a screenshot and a note, so the library grows by use. The capture runs on the `libraries/robo-capture` extension. Extending it to save a whole page is pending: the owner has to load the unpacked extension in Chrome.
+- **Interface screens** are also checked against the `apple-hig` skill.
+
 ## Increments: small, sure, steady
 
 Work is delivered in increments that each leave something working. This is how we avoid doing a lot at once and breaking several things together.

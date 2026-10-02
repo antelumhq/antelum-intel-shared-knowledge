@@ -25,6 +25,7 @@ maps it, linked skills included.
 | `accessibility` | Audit and improve web accessibility following WCAG 2.2 guidelines. | `npx skills` ← addyosmani/web-quality-skills |
 | `animate` | Build HyperFrames (HTML to MP4) videos from the RUBRIC Elements library: presenter reels 9:16/16:9, motion graphics, 3D, infographics; re... | RoboNuggets Vault j9, Antelum brand reference added |
 | `animated-component-libraries` | Pre-built animated React component collections combining Magic UI (150+ TypeScript/Tailwind/Motion components) and React Bits (90+ minima... | `npx skills` ← freshtechbro/claudedesignskills |
+| `apple-hig` | Apple Human Interface Guidelines as Antelum rules: layering, type, 8 pt spacing, motion, navigation, 44 px targets. | house, Antelum |
 | `antelum-design` | Design any Antelum or client page from the local reference libraries: borrow layout and motion from 35 RoboNuggets sites, render in the A... | house, Antelum |
 | `chrome-devtools` | Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. | `npx skills` ← chromedevtools/chrome-devtools-mcp |
 | `core-web-vitals` | Optimize Core Web Vitals (LCP, INP, CLS) for better page experience using field and lab evidence. | `npx skills` ← addyosmani/web-quality-skills |
