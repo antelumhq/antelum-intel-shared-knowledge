@@ -83,17 +83,21 @@ Names are kebab-case and unique within a screen. The shell owns the first row; e
 | `/videos/:project` | `video-project`, `version-list`, `open-in` |
 | `/videos/:project/:version` | `video-version`, `version-player` |
 | `/docs` | `docs`, `docs-tree`, `docs-playbooks`, `docs-recent` |
-| `/docs?pane=playbooks` | `docs-stages`, `docs-playbook-list` |
+| `/docs?pane=playbooks` | `docs-stages`, `docs-playbook-list`, `flows-view` |
+| `/docs?pane=playbooks&view=graph` | `docs-flows`, `flows-view`, `flows-visualize` |
 | `/docs/*path` | `doc`, `doc-actions` |
 | `/search` | `search` |
-| `/library` | `library-list`, `library-sections` |
+| `/library` | `library-list`, `library-view`, `library-grid` |
+| `/library?view=list` | `library-sections` |
 | `/library/:section/*key` | `library-item` |
 | `/agents` | `agents` |
 | `/agents/:id` | `agent` |
 | `/deck` | `deck` |
-| `/skills` | `skills` |
+| `/skills` | `skills`, `skills-view` |
+| `/skills?view=graph` | `skills-graph`, `skills-view` |
 | `/skills/:name` | `skill` |
-| `/routines` | `routines`, `routine-week` |
+| `/routines` | `routines`, `routine-week`, `routines-view` |
+| `/routines?view=grid` | `routine-grid`, `routines-view` |
 | `/routines/:id` | `routine` |
 | `/calendar` | `calendar`, `range-toggle` |
 | `/mail` | `mail`, `mail-list` |

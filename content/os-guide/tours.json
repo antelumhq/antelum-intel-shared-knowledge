@@ -209,10 +209,10 @@
           "body": "A file explorer: the tree of every project on the left, the open file beside it. Filter the tree, open a folder, click a file; on a writable project the file can be edited, renamed or deleted."
         },
         {
-          "path": "/docs?pane=playbooks",
-          "target": "docs-playbook-list",
-          "title": "Playbooks lens",
-          "body": "Playbooks are a lens of Docs: how a piece of work moves, stage by stage, and which agent takes each step."
+          "path": "/docs?pane=playbooks&view=graph",
+          "target": "docs-flows",
+          "title": "Flows",
+          "body": "Each playbook as a diagram: the agent and its steps. Pick one on the left, use Visualize playbook for the pipeline, and Play to watch it step through."
         },
         {
           "path": "/brain",
@@ -222,9 +222,9 @@
         },
         {
           "path": "/library",
-          "target": "library-sections",
+          "target": "library-grid",
           "title": "Library",
-          "body": "Design systems, palettes, motion, brand and icons to reuse. Check here before designing anything new."
+          "body": "Design systems, palettes, motion, brand and icons as preview cards. A card in view shows its page live; open one for its detail or copy its path. The List toggle gives the compact sections."
         },
         {
           "path": "/apps",
@@ -275,6 +275,12 @@
           "target": "agents",
           "title": "Agents",
           "body": "The lead and the specialists, what each holds right now and its limit. Open an agent for its skills and tickets."
+        },
+        {
+          "path": "/skills?view=graph",
+          "target": "skills-graph",
+          "title": "Skills as a graph",
+          "body": "Every agent and every skill, joined by who uses what. Click a node for its detail in the side panel, drag to move it, and switch back to the List with the toggle above."
         },
         {
           "path": "/deck",

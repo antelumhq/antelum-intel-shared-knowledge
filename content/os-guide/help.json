@@ -455,14 +455,14 @@
       ],
       "tour": {
         "id": "run-the-os",
-        "step": 7
+        "step": 8
       }
     },
     {
       "path": "/skills",
       "title": "Skills",
-      "what": "Every skill, with search and group and agent filters.",
-      "try": "Filter to one agent to see the skills it uses.",
+      "what": "Every skill as a list, or as a graph of agents and skills. Search and group and agent filters apply to both, and a click on a node opens its detail.",
+      "try": "Switch to Graph, click an agent, then open a skill from its panel.",
       "related": [
         {
           "label": "Agents",
@@ -475,7 +475,7 @@
       ],
       "tour": {
         "id": "run-the-os",
-        "step": 6
+        "step": 7
       }
     },
     {
@@ -495,13 +495,13 @@
       ],
       "tour": {
         "id": "run-the-os",
-        "step": 6
+        "step": 7
       }
     },
     {
       "path": "/agents",
       "title": "Agents",
-      "what": "The lead and the specialists, grouped by role, with what each holds now and its limit.",
+      "what": "The lead and the specialists, each with a mascot that moves while it works, its hand-off, its limit and its tickets.",
       "try": "Open the agent that holds your ticket.",
       "related": [
         {
@@ -549,8 +549,8 @@
     {
       "path": "/routines",
       "title": "Routines",
-      "what": "Scheduled routines as a week grid and a list, with the schedule in words and the next run.",
-      "try": "Open a routine to see its schedule and what it does.",
+      "what": "Scheduled routines as a list, or as an hour-by-day grid with a line for now and countdowns to the next runs.",
+      "try": "Switch to Grid and check the line against your next routine.",
       "related": [
         {
           "label": "Calendar",
@@ -589,8 +589,8 @@
     {
       "path": "/library",
       "title": "Library",
-      "what": "Nine sections of design systems, palettes, motion, brand and icons to reuse.",
-      "try": "Search for a style, then open an item to preview it.",
+      "what": "Nine sections of design systems, palettes, motion, brand and icons as preview cards, or as a compact list by section.",
+      "try": "Scroll the grid: a card in view shows its page live. Copy a path, or open an item.",
       "related": [
         {
           "label": "Studio",
@@ -803,7 +803,7 @@
       ],
       "tour": {
         "id": "run-the-os",
-        "step": 8
+        "step": 9
       }
     },
     {
