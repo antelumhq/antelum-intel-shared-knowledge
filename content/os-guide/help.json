@@ -313,8 +313,8 @@
     {
       "path": "/library",
       "title": "Library",
-      "what": "Design systems, palettes, motion, brand and icons to reuse.",
-      "try": "Search before you design: most patterns already exist.",
+      "what": "Design systems, palettes, motion, video styles, brand assets and AI tool logos, in nine sections with counts.",
+      "try": "Type a word, pick a section, or switch on Fits Antelum. The address keeps your search, so you can share it.",
       "related": [
         {
           "label": "Studio",
@@ -323,6 +323,38 @@
         {
           "label": "Docs",
           "path": "/docs"
+        }
+      ]
+    },
+    {
+      "path": "/library/:section",
+      "title": "Library section",
+      "what": "Every item of one library section.",
+      "try": "Open an item to see its preview and where it is used.",
+      "related": [
+        {
+          "label": "Library",
+          "path": "/library"
+        },
+        {
+          "label": "Studio",
+          "path": "/studio"
+        }
+      ]
+    },
+    {
+      "path": "/library/:section/*key",
+      "title": "Library item",
+      "what": "One library item: a preview, the details, where it is used and its file path.",
+      "try": "Copy path puts the file path on the clipboard for an agent or a script.",
+      "related": [
+        {
+          "label": "Library",
+          "path": "/library"
+        },
+        {
+          "label": "Studio",
+          "path": "/studio"
         }
       ]
     },
@@ -509,8 +541,8 @@
     {
       "path": "/apps",
       "title": "Apps",
-      "what": "Local apps and outside links in groups.",
-      "try": "Add a link you use often so it is one click away.",
+      "what": "Every app and link: the OS apps first (they open in this window), then outside tools and references (they open in a new tab).",
+      "try": "Search by name or host. Rail screens are not repeated here.",
       "related": [
         {
           "label": "Settings",
