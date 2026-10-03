@@ -84,6 +84,13 @@ Surface an opportunity only when a concrete signal is present:
 
 Rules that keep this a help, not nagware: **grounded, not generic** (no signal → no suggestion); **opinionated + concrete** (propose the specific fix with defaults chosen — the human approves **all / some / none**); **once per project** (one consolidated ask; respect "leave it"); **surface, never silently mutate** (color grades especially: propose and preview — a gray-world "correction" ruins an intentional sunset or neon look).
 
+## Free audio first
+
+Prefer free, commercially usable tools: sound effects and simple music beds synthesised in code,
+Kokoro 82M (Apache-2.0) for English voice, Chatterbox (MIT) for French, Arabic and voice cloning
+with consent, ACE-Step 1.5 (Apache-2.0) for richer music. Never MusicGen weights (CC-BY-NC) on
+client work. Beat sync and the mix live in `motion-director` (`references/sound-and-beat.md`).
+
 ## Where to look — read only the file your task needs
 
 | Task                                                                      | Read                             |

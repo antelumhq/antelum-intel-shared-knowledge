@@ -37,6 +37,16 @@
 - House skills win over third-party ones. Prefer a listed skill to working from memory.
 - Few subagents, narrow reads, writers and verifiers on Sonnet, no agent spawns an agent.
 
+## Design and motion
+- Anything visual (video, motion graphic, animated chart, deck, infographic, website or page) goes
+  through the `motion-director` harness before the build skill: brand files read, one named
+  reference, beat or layout grid approved before code, sound designed for films, critique loop
+  scored 8+ on every axis before delivery.
+- Never ship the bans: centred title on a gradient, system fonts, one ease for everything, text
+  that only fades, a logo dropped in the last frame.
+- Audio from free tools first (code-synthesised effects and beds, Kokoro, Chatterbox, ACE-Step);
+  no non-commercial weights on client work.
+
 ## Y5AM OS
 - The board at `http://localhost:50000` is the long-term memory of everything built. Every
   finished HTML page is written into its ring folder with a `.json` beside it, never published to

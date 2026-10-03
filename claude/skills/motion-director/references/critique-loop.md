@@ -1,0 +1,31 @@
+Updated: 2026-10-03
+
+# Critique loop
+
+Great AI-made films are not one-shot; they come from many rounds of render, score and fix. Run
+this loop on every draft, for videos, decks, charts and pages alike.
+
+## The rubric (score 1 to 10)
+
+| Axis | 8 means |
+|---|---|
+| Hierarchy | One focal point per moment; the eye knows where to go. |
+| Brand fit | Palette, type, logo and tone match `brand.md` with no stray choices. |
+| Motion craft | Varied eases by role, motivated transitions, no idle frames, no jitter. |
+| Depth | Layers, parallax, shadow or texture give space; nothing looks flat by accident. |
+| Pacing | Shot lengths match the style guide; text is readable; the end lands. |
+| Sound sync | Cuts and hits land on the grid; every key interaction has its sound. (Films only.) |
+| Clarity | A first-time viewer can say what the product does after one watch. |
+| Data truth | Numbers, axes and charts are correct and labelled. (When there is data.) |
+| Originality | It does not read as a template; none of the bans in `studio-rules.md`. |
+
+## The loop
+
+1. Render stills at every beat change (films) or screenshots at desktop and mobile (pages, decks).
+2. Score each axis with one line of evidence pointing at a still or timestamp.
+3. Fix the lowest axis first. Change one thing per axis per round.
+4. Re-render and rescore. Stop when every axis is 8 or more.
+5. Three rounds at most; then show the owner the scores and the stills and ask.
+6. Optional second opinion: give Codex the stills and the rubric and compare its scores.
+
+Report the final table with the delivery.

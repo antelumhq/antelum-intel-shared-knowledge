@@ -3,7 +3,7 @@ name: product-launch-video
 description: "Turn a product or marketing URL, script or brief into a launch/promo video: SaaS promos, feature reveals, demos, site tours. Default for any commercial URL. Unclear -> /hyperframes."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-03
 
 > **First, keep this skill fresh — confirm with the user before running:** `npx hyperframes skills update product-launch-video`. A fast no-op when everything is current; otherwise it refreshes this skill plus the core domain skills it depends on before you rely on them.
 
@@ -22,6 +22,13 @@ You are the orchestrator. Work in `videos/<project>/`. Run steps in order and pa
 Workflow: Step 0 setup -> `hyperframes.json`; Step 1 capture -> `capture/`; Step 2 design system -> `frame.md`; Step 3 storyboard/script -> `STORYBOARD.md` and `SCRIPT.md`; Step 3.1 audio -> `audio_meta.json`; Step 4 visual design -> enriched `STORYBOARD.md`; Step 5 frames -> `compositions/frames/NN-*.html` and `index.html`; Step 6 final render -> `renders/video.mp4`.
 
 ---
+
+## Director harness (read first)
+
+Before building, run the `motion-director` harness: brand files (`brand.md`, `style-guide.md`,
+`spec-list.md`), one named reference with its grammar extracted, the beat grid approved by the owner
+before code, sound scored to `beats.json`, and the critique loop scored 8 or more on every axis before delivery. This
+skill owns the build; `motion-director` owns the direction.
 
 ## Step 0: Setup
 

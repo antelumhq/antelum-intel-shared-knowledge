@@ -3,7 +3,7 @@ name: hyperframes-creative
 description: "Non-animation creative direction for HyperFrames videos: design spec (frame.md/design.md), palettes, typography, narration, beat planning, audio-reactive visuals, brand/style. Motion patterns go to `hyperframes-animation`."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-03
 
 # HyperFrames Creative
 
@@ -17,6 +17,13 @@ For motion patterns, scene blueprints, transitions, and CSS marker effects, use 
 > - `references/video-composition.md` — video-medium scale, depth, and foreground detail. It explains how to avoid empty web-page layouts without imposing a universal element count.
 >
 > Skipping these is the single biggest cause of generic, web-page-looking output. They are not optional rows in the routing table below — for anything beyond a one-line edit, open both before you choose colors or write HTML.
+
+## Director harness (read first)
+
+Before building, run the `motion-director` harness: brand files (`brand.md`, `style-guide.md`,
+`spec-list.md`), one named reference with its grammar extracted, the beat grid approved by the owner
+before code, sound scored to `beats.json`, and the critique loop scored 8 or more on every axis before delivery. This
+skill owns the build; `motion-director` owns the direction.
 
 ## Workflow
 

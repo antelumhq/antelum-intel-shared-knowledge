@@ -1,0 +1,44 @@
+Updated: 2026-10-03
+
+# Studio rules
+
+Paste these four blocks at the top of any video session, before the first prompt. They are the
+standing contract; the brief only adds what is specific to one film.
+
+## 1. Render contract
+
+- Every frame is a pure function of time. No `setTimeout`, no `Date.now()`, no unseeded random, no
+  state that builds up between frames. A seek to any second gives the same picture.
+- One composition per film, fixed size (1920x1080, 1080x1920 or 1080x1080) and fixed frame rate
+  (30 fps by default, 60 for fast UI motion).
+- Render through the chosen route: HyperFrames CLI for framework builds; for hand-coded builds,
+  Playwright in headless Chrome steps the clock frame by frame and FFmpeg encodes the frames.
+- Fonts, images and audio are local files loaded before frame zero. No network at render time.
+- Check the render: duration, frame count, audio length and a contact sheet of stills every second.
+
+## 2. The look
+
+- One brand palette from `brand.md`; no colour outside it except greys derived from it.
+- Display and text faces from the brand; never a system default.
+- Layout on a grid with an off-centre focal point. A centred headline over a gradient is a fail.
+- Eases vary by role: snappy out-eases for UI, slow in-out for camera, springs for playful
+  elements. One curve for everything is a fail.
+- Texture where the style guide asks for it (grain, halftone, dot matrix), kept subtle.
+- Text enters and leaves with intent (mask, split by word, track in); it never just fades.
+- Hold readable text on screen for at least its word count divided by three, in seconds.
+- The logo is built up to, not dropped in.
+
+## 3. The sound
+
+- Music on a known BPM, measured into `beats.json`; cuts and key motions land on beats or
+  downbeats.
+- A sound for every interaction: click on press, whoosh on morph or transition, thump or chime on
+  the logo, ticks on counters.
+- Voiceover sits on top; music ducks under it.
+- Loudness around -14 LUFS for social, peaks under -1 dBTP.
+
+## 4. Feedback loop
+
+- After each render, export stills at the key beats and look at them before calling anything done.
+- Score with `critique-loop.md`, fix the lowest axis first, re-render, rescore.
+- Write what changed and why in the project's `NOTES.md`, so the next round does not undo it.

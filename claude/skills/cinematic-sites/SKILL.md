@@ -3,11 +3,18 @@ name: cinematic-sites
 description: "Build a cinematic single-page site from a brand: brand card, 3D hero scene animated into a scroll-driven frame sequence, 2-4 modules. Antelum charter or client brand. Triggers: \"cinematic site\", \"make this site cinematic\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-03
 
 # Cinematic sites
 
 Builds a scroll-driven, single-file cinematic site. The full method (hard rules, prompts, frame extraction, page structure) is `libraries/cinematic-sites/method.md` in `C:/antelumhq/antelum-intel-shared-knowledge`; the 30 modules are in `libraries/cinematic-sites/cinematic-site-components/` (open `index.html` to browse them), with a working example in `examples/`.
+
+## Director harness (read first)
+
+Before building, run the `motion-director` harness: brand files (`brand.md`, `style-guide.md`,
+`spec-list.md`), one named reference with its grammar extracted, the section and scroll grid approved by the owner
+before code, and the critique loop scored 8 or more on every axis before delivery. This
+skill owns the build; `motion-director` owns the direction.
 
 ## Steps
 

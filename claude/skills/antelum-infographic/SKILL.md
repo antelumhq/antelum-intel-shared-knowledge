@@ -3,11 +3,18 @@ name: antelum-infographic
 description: "Static infographics, dot-matrix numerals and textures, slides, course pages, app shells and cards in the Antelum charter. Use for a screenshot-ready visual. Triggers: \"infographic\", \"dot-matrix\", \"one-pager graphic\", \"antelum-infographic\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-03
 
 # Antelum infographic
 
 Builds static, professional visuals in the Antelum charter: one idea per graphic, real content, dot-matrix used only for large numerals or a quiet texture. The charter (`antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/DESIGN.md`) wins over everything here. Page structure and sections come from `antelum-design`.
+
+## Director harness (read first)
+
+Before building, run the `motion-director` harness: brand files (`brand.md`, `style-guide.md`,
+`spec-list.md`), one named reference with its grammar extracted, the layout grid approved by the owner
+before code, and the critique loop scored 8 or more on every axis before delivery. This
+skill owns the build; `motion-director` owns the direction.
 
 ## Route by what you build
 
