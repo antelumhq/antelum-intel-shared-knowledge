@@ -27,6 +27,11 @@ standing contract; the brief only adds what is specific to one film.
 - Text enters and leaves with intent (mask, split by word, track in); it never just fades.
 - Hold readable text on screen for at least its word count divided by three, in seconds.
 - The logo is built up to, not dropped in.
+- Frame 0 is the hook: the strongest graphic is on screen on beat 1, not a quiet title card. Save
+  the brand's payoff (light, logo, colour reveal) for the end.
+- Video type floors: UI, chip and button text 28 px or more at 1080p (36 px in 9:16), chart labels
+  22 px or more. Web pixel sizes from a spec list are never used as they are.
+- One focal graphic per shot. Three data graphics in one shot is a dashboard, not a film.
 
 ## 2b. Motion-graphics density (every video)
 
@@ -36,7 +41,8 @@ standing contract; the brief only adds what is specific to one film.
 - A new graphic event at least every two beats (about 1 s at 120 BPM): something builds, morphs,
   counts, draws or reveals. Nothing sits still for more than two seconds unless it is a hold the
   brief asks for.
-- Numbers are never just text: they count up, fill a bar, sweep a donut or draw a line.
+- Numbers are never just text: they count up, fill a bar, sweep a donut or draw a line. Every
+  number has a referent on screen, and what the picture shows matches it.
 - Transitions are designed graphics (shape wipe, mask, morph, match cut on a shape), not a
   crossfade.
 - Build the pieces from `spec-list.md` and register new ones in the `animate` library, so the
@@ -46,8 +52,8 @@ standing contract; the brief only adds what is specific to one film.
 
 - Music on a known BPM, measured into `beats.json`; cuts and key motions land on beats or
   downbeats.
-- A sound for every interaction: click on press, whoosh on morph or transition, thump or chime on
-  the logo, ticks on counters.
+- Sound in tiers, not on every event: whoosh on transitions, a hit on the logo, clicks on real
+  presses, ticks on counters and bars. Everything else silent; two sounds in one half-beat is clutter.
 - Voiceover sits on top; music ducks under it.
 - Loudness around -14 LUFS for social, peaks under -1 dBTP.
 

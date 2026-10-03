@@ -103,6 +103,9 @@ where the harness lives. House build skills (`animate`, `storyboards`, `master-s
 
 ## Lessons
 
+- 2026-10-03 pilot plan review: density is not punch. Plans over-filled shots, broke hold times,
+  set cuts off the downbeat and stacked sounds. Check the grid against hold time (words / 3),
+  one focal graphic per shot, cuts on downbeats and the sound tiers before any code.
 - A one-line prompt with no brand gives the model's own house style (black and orange). Always
   load the brand files, even for a test.
 - 2026-10-03: the first version forced every visual job through the full brief and an owner gate;
