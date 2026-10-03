@@ -30,7 +30,7 @@
           "path": "/",
           "target": "ring-summary",
           "title": "The ring on Today",
-          "body": "The ring counts every page the agents have built. The newest ones sit beside it. Browse the ring opens the full list."
+          "body": "The ring counts every page the agents have built and groups the newest in arcs by project. The three newest carry a halo. Hover a page to read its title in the centre; an arc label opens the ring for that project; Browse the ring opens the full list."
         },
         {
           "path": "/",
@@ -179,8 +179,8 @@
           "path": "/videos/:project/:version?t=12",
           "pick": "version",
           "target": "version-player",
-          "title": "The Editor at a second",
-          "body": "A version frames the Editor review. Add ?t=12 to the address to open it at the twelfth second, which is how a link points at a moment."
+          "title": "Play and approve",
+          "body": "A version is a player and an Approve button. Add ?t=12 to the address to open it at the twelfth second. Open in Editor, a separate button, is for comments and anything to add."
         }
       ]
     },
@@ -206,7 +206,7 @@
           "path": "/docs",
           "target": "docs-tree",
           "title": "Docs",
-          "body": "The knowledge repo by project folder. Open a folder or a document; each document shows an outline and the tickets that cite it."
+          "body": "A file explorer: the tree of every project on the left, the open file beside it. Filter the tree, open a folder, click a file; on a writable project the file can be edited, renamed or deleted."
         },
         {
           "path": "/docs?pane=playbooks",
@@ -238,7 +238,7 @@
       "id": "run-the-os",
       "title": "Run the OS",
       "minutes": 4,
-      "summary": "Settings, service health, routines, calendar, mail and agents.",
+      "summary": "Settings, service health, routines, calendar, mail, agents and the Skills deck.",
       "steps": [
         {
           "path": "/settings",
@@ -262,7 +262,7 @@
           "path": "/calendar",
           "target": "range-toggle",
           "title": "Calendar",
-          "body": "Week and month views of your events and ticket due dates. A late ticket is marked with text, not colour alone."
+          "body": "The month by default, with week as the other view. Click an event or a day for its details in a side panel. A late ticket is marked with text, not colour alone."
         },
         {
           "path": "/mail",
@@ -275,6 +275,12 @@
           "target": "agents",
           "title": "Agents",
           "body": "The lead and the specialists, what each holds right now and its limit. Open an agent for its skills and tickets."
+        },
+        {
+          "path": "/deck",
+          "target": "deck",
+          "title": "Skills deck",
+          "body": "The skills on the deck for this mode as cards. Copy a command to run it, or open a card for its detail."
         },
         {
           "path": "/guide",

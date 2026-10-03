@@ -5,8 +5,8 @@
     {
       "path": "/",
       "title": "Today",
-      "what": "The morning page. It names the one ticket to continue, what waits for you, sprint counts, late tickets, routines and the everyday widgets, with at most five items per list.",
-      "try": "Press Open on the focus line to land on your ticket, then use See all on any widget.",
+      "what": "The morning page. It names the one ticket to continue, what waits for you, sprint counts, late tickets, routines and the everyday widgets, with at most five items per list. The ring groups the newest pages by project; the Skills deck widget copies a command.",
+      "try": "Hover a page on the ring to read its title in the centre, then press Open on the focus line to land on your ticket.",
       "related": [
         {
           "label": "Tickets",
@@ -349,8 +349,8 @@
     {
       "path": "/videos/:project",
       "title": "Video project",
-      "what": "The versions of one video, newest first.",
-      "try": "Open the latest version to review it.",
+      "what": "The latest version of one video in a player, ready to play, with the versions below, newest first.",
+      "try": "Press play on the latest version, or open an older version from the list.",
       "related": [
         {
           "label": "Videos",
@@ -369,8 +369,8 @@
     {
       "path": "/videos/:project/:version",
       "title": "Video version",
-      "what": "One cut framed in the Editor review: play it, pin comments, approve.",
-      "try": "Add ?t=12 to the address to open it at the twelfth second.",
+      "what": "One cut as a player with an Approve button. Open in Editor opens the full Editor at this version and second, for comments and anything to add.",
+      "try": "Add ?t=12 to the address to open it at the twelfth second, then Approve this version.",
       "related": [
         {
           "label": "Videos",
@@ -393,8 +393,8 @@
     {
       "path": "/docs",
       "title": "Docs",
-      "what": "The knowledge repo by project folder, with Playbooks and By practice lenses. This page owns the document list.",
-      "try": "Switch to the Playbooks lens to see how a piece of work moves.",
+      "what": "A file explorer: the tree of every project on the left, the open file beside it. This page owns the document list.",
+      "try": "Filter the tree, click a file, then use Back to return to the previous one.",
       "related": [
         {
           "label": "Second Brain",
@@ -417,8 +417,8 @@
     {
       "path": "/docs/*path",
       "title": "Document",
-      "what": "One document with an outline, the tickets that cite it and an Open in menu.",
-      "try": "Use the outline to jump to a heading. Add ?classic=1 to edit.",
+      "what": "One document beside the tree, with an outline, the tickets that cite it and an Open in menu. On a writable project it can be edited, renamed or deleted.",
+      "try": "Use the outline to jump to a heading, or press Edit to change the file.",
       "related": [
         {
           "label": "Docs",
@@ -436,6 +436,26 @@
       "tour": {
         "id": "find-anything",
         "step": 3
+      }
+    },
+    {
+      "path": "/deck",
+      "title": "Skills deck",
+      "what": "The skills on the deck for this mode, as cards with the slash command, what it does, who uses it and when it last ran.",
+      "try": "Press Copy on a card, then paste the command into a session. Open a card for its detail.",
+      "related": [
+        {
+          "label": "Skills",
+          "path": "/skills"
+        },
+        {
+          "label": "Agents",
+          "path": "/agents"
+        }
+      ],
+      "tour": {
+        "id": "run-the-os",
+        "step": 7
       }
     },
     {
@@ -633,8 +653,8 @@
     {
       "path": "/calendar",
       "title": "Calendar",
-      "what": "Week and month views of your calendar events and ticket due dates.",
-      "try": "Open a due ticket from the grid.",
+      "what": "The month of your calendar events and ticket due dates, with week as the other view. A click opens the event in a side panel.",
+      "try": "Open an event or a day, or move between days with the arrow keys.",
       "related": [
         {
           "label": "Routines",
@@ -783,7 +803,7 @@
       ],
       "tour": {
         "id": "run-the-os",
-        "step": 7
+        "step": 8
       }
     },
     {

@@ -56,7 +56,7 @@ flowchart LR
 - `/studio/create` is the form for a new generation: subject, style, format and model. The provider and the cost are shown and confirmed before anything runs. The Dry run box walks the whole path with a placeholder, generates nothing and spends nothing. Use it to learn the form.
 - `/studio/<id>` holds one generation with its prompt, model, lineage and where it is used. "Send to video" and "Send to Editor" ask for a confirmation first.
 - When a job finishes, a toast links the new item. Studio, Videos and the ring refresh on their own when something finishes.
-- `/videos/<project>` lists the versions of one video. `/videos/<project>/<version>` frames the Editor review of one cut. Add `?t=12` to open it at the twelfth second, which is how a comment or a link points at a moment.
+- `/videos/<project>` opens with the latest version in a player and lists the versions of one video. `/videos/<project>/<version>` is a player and an Approve button for one cut; add `?t=12` to open it at the twelfth second, which is how a link points at a moment. Comments and trims are made in the Editor, which Open in Editor opens at that version and second.
 - An approved cut is published to the ring with its sidecar, so it appears in `/ring`, in search and on Today.
 
 ## Live updates
@@ -85,8 +85,8 @@ Each entry gives the paths, what the screen is for and when to use it, its key a
 
 | Screen | For and when | Key actions | Connects to |
 |---|---|---|---|
-| Today `/` | The morning page: the one thing to continue, what waits for you, sprint counts, late tickets, routines, and everyday widgets for mail, calendar, Studio, videos, epics, agents, skills, the library and apps. Use it first thing, or when you lose the thread. | Open the ticket to continue; every See all. | Tickets, Mail, Routines, Calendar, Ring, Studio, Agents |
-| Skills deck `/deck` | The deck of skill cards you can run. The page is being built; until it ships the address opens the Skills page. | Open, run a card. | Skills, Agents |
+| Today `/` | The morning page: the one thing to continue, what waits for you, sprint counts, late tickets, routines, and everyday widgets for mail, calendar, Studio, videos, epics, agents, the Skills deck, the library and apps. The ring in the middle groups the newest pages in arcs by project, each arc with its label; the three newest carry a halo. Hover or focus a page and the centre shows its title, kind and date; a page opens in the ring, and an arc label opens the ring for that project. On a phone the ring is a short list of projects. Use it first thing, or when you lose the thread. | Open the ticket to continue; every See all; hover a ring page; copy a skill command from the deck widget. | Tickets, Mail, Routines, Calendar, Ring, Studio, Agents |
+| Skills deck `/deck` | The skills on the deck for the current mode (Work or Personal), as cards with the slash command, a one-line purpose, the agent that uses the skill, the model and effort it runs with, and when it was last run. Search the deck, filter by agent, copy a command, and open a card for its detail in a side panel (`?skill=<name>`) with Open full page. The deck itself is the card list in `os-config.json`, so adding or removing a card is done there. | Search, filter by agent, copy a slash command, open a card. | Skills, Agents |
 | Settings `/settings` | Appearance (light and dark), which page is Home, the health of every service, and the tours. Use it to change the look, to see which server is down, or to reset your tour progress. | Set the ground, set the home page, check services again, reset tours. | Every server's port |
 | Search `/search` | One query across tickets, docs, the ring, Studio, skills, agents and videos, five results per group. Use `?q=` to share a search. | See all per group; narrow with `?in=`. | Every owner page |
 
@@ -105,7 +105,7 @@ Each entry gives the paths, what the screen is for and when to use it, its key a
 | Screen | For and when | Key actions | Connects to |
 |---|---|---|---|
 | Routines `/routines`, `/routines/<id>` | Scheduled routines as a week grid and a list, with the schedule in words, the next run and the owner. One routine shows its schedule and what it does. Use it to check that the machine ran. | Open a routine. | Calendar, Agents, Skills |
-| Calendar `/calendar` | Week and month views of your calendar events and ticket due dates; late ones are marked with text. Use it to plan the week and see what is due. | Switch week or month, open a due ticket. | Ticket due dates, Routines |
+| Calendar `/calendar` | The month by default (`?view=month`), with week as the other view. Each day shows its events and due tickets as compact chips, with +N when a day overflows; today is highlighted and late tickets are marked with text. A click on a chip or a day opens a side panel with the event's time, duration, calendar, location, attendees and description when Google sends them, a live label such as "in 2 hours" or "started 10 minutes ago", and a link to Google Calendar or the ticket (`?event=<id>` or `?day=<date>`). On a phone the month is a grid of dots with the selected day's list below. Use it to plan the month and see what is due. | Switch month or week, move with Previous, Today and Next, arrow keys between days, open an event or a day. | Ticket due dates, Routines |
 | Mail `/mail` | Mail triage ranked by urgency. It links out to Gmail; there is no per-message page. | Open in Gmail. | Today |
 | Progress `/progress` | Sprint and commit progress: counts per stage, per epic and per day, latest commits and repositories. Use it for the Friday look and the month review. | Change the sprint; Refresh. | Tickets, Epics |
 
@@ -117,8 +117,8 @@ Each entry gives the paths, what the screen is for and when to use it, its key a
 | Studio item `/studio/<id>` | One generation with prompt, model, lineage (parent, children and same prompt on other models) and where it is used. | Send to video, Send to Editor, star, copy the prompt, Open in menu. | Studio create, Videos, Ring |
 | Studio create `/studio/create` | The form for a new generation: pick a style, a format and a model, write a subject or ask Claude. Add `?ref=<id>` to start from an item. | Generate (a confirm step shows the provider and cost), Dry run, Ask Claude. | Studio item, Library |
 | Videos `/videos` | Video projects from the Editor with their versions, comments and approval state. Use it to resume a cut. | Open a project; Open the Editor. | Studio, Editor |
-| Video project `/videos/<project>` | The versions of one video. | Open a version, open a clip. | Studio item, Ring |
-| Video version `/videos/<project>/<version>` | Review one cut in the Editor frame: play it, pin comments, approve. Add `?t=<seconds>` to open at a moment. | Comment, approve, All versions, Open in Editor. | Ring, Studio |
+| Video project `/videos/<project>` | The latest version at the top in a large player, ready to play, with its label, length and date. Below, the versions of one video, the Studio assets it uses, its ring pages and its credits. | Play the latest, open a version, Open in Editor. | Studio item, Ring |
+| Video version `/videos/<project>/<version>` | A preview you can play and watch, plus Approve. A large player shows that version's render (add `?t=<seconds>` to open at a moment), with the review state and one Approve this version button that asks for a confirmation and can be undone. Open in Editor, a separate button, opens the full Editor at this version and second for comments, trims and anything to add. The Editor is never framed here, so the page works on a phone. | Play, Approve, Undo, previous and next version, Open in Editor. | Ring, Studio |
 | Storyboards `/storyboards` | Pitch boards and stills, from script to still, shown inside the shell. | Open a board. | Studio |
 | Library `/library`, `/library/<section>`, `/library/<section>/<key>` | Nine sections of design systems, palettes, motion, brand and icons to reuse, with search and filters kept in the address. One item shows a preview served over http, where it is used and a copy-path action. Use it before designing anything. | Search, filter, open an item, copy its path. | Studio, Docs |
 
@@ -126,8 +126,8 @@ Each entry gives the paths, what the screen is for and when to use it, its key a
 
 | Screen | For and when | Key actions | Connects to |
 |---|---|---|---|
-| Ring `/ring`, `/ring/<slug>` | Every page the agents have built, newest first. Group by project, topic or date, search, and filter by kind or date. One page opens in a frame with a link to its ticket and its own file. | Group by, filter, search, Open in menu. | Ring page, Tickets |
-| Docs `/docs`, `/docs/<path>` | The knowledge repo by project folder, with a Playbooks lens, By practice, and the files changed lately. One document shows a breadcrumb, an outline and the tickets that cite it. | Search, open, switch lens (`?pane=playbooks`, `?pane=practices`). | Brain, Tickets, Agents |
+| Ring `/ring`, `/ring/<slug>` | Every page the agents have built, newest first. Group by project, topic or date, search, and filter by kind, date or one project (`?group=project&project=<name>`, which an arc label on Today opens). One page opens in a frame with a link to its ticket and its own file. | Group by, filter, search, Open in menu. | Ring page, Tickets |
+| Docs `/docs`, `/docs/<path>` | A file explorer with the file beside it. The left pane is the tree of every project root with folder counts, a filter box, the current file marked, arrow keys and Enter, and its open folders remembered; it can be resized or hidden. The right pane shows the file (breadcrumb, outline, Cited by, Open in, and a View source toggle) without leaving the page, or the overview, the Playbooks lens (`?pane=playbooks`), By practice (`?pane=practices`), search results or history. On a phone the tree and the file are two steps, with a back arrow. On a writable project the open file has Edit, Rename, Delete (after a confirm) and New file here. | Open a file, filter, search, switch lens, edit, rename, delete, create. | Brain, Tickets, Agents |
 | Second Brain `/brain` | The link graph: documents, tickets and ring pages as nodes. Use it to see what relates to what. Add `?q=` to search or `?focus=` to fly to a node. | Focus a node, search. | Docs, Ring, Search |
 | Refs `/refs` | Pages saved with the browser extension, shown inside the shell. | Open a saved page. | Docs |
 
@@ -153,7 +153,7 @@ Any path that does not exist shows a Not found page with a search box and a link
 - **Palette.** Ctrl K or `/` opens it. With no words it lists every screen, grouped by Home, Work, Time, Create, Team, Know and System. Typing narrows screens, tickets, ring pages, docs, skills, agents and Studio items together; the scope chips narrow to one kind.
 - **Actions.** Beside screens, the palette runs actions: New ticket, Open Studio create, switch the ground between light and dark, switch between Work and Personal, and "Go to ticket" when you type an id such as U-0030. Each action ends in a toast. It also lists the tours, and "Continue" for one you left midway.
 - **Search page.** Shift Enter, the last palette row, or Enter in the search box of Tickets, Studio or the ring opens `/search?q=<words>`. The page groups results by owner, five per group, with See all.
-- **Open in.** Tickets, Studio items, video versions and ring pages carry an Open in menu. It lists the places that object can open: its epic, its design page, its Studio card, its ring page, the Editor or the file itself.
+- **Open in.** Tickets, Studio items, the versions in a video project's list and ring pages carry an Open in menu. It lists the places that object can open: its epic, its design page, its Studio card, its ring page, the Editor or the file itself.
 - **Toasts.** A short toast with a link confirms an action or announces a finished job. Toasts never block the page.
 
 ## Old views
@@ -163,7 +163,7 @@ A few views keep an older layout because they do something the new page does not
 | Path | What it opens |
 |---|---|
 | `/tickets/<id>?classic=1` | The old ticket drawer. The new drawer edits every field too, so you rarely need this |
-| `/docs?classic=1` | The old Docs tab, which creates, writes, renames and deletes documents |
+| `/docs?classic=1` | The old Docs tab. Docs now creates, edits, renames and deletes in its own explorer, so you rarely need this |
 | `/docs/<path>?classic=1` | One document in that editor |
 | `/?classic=1` | The original board layout |
 
@@ -189,7 +189,7 @@ A few views keep an older layout because they do something the new page does not
 | Tickets, epics, projects, sprints | The tracker database and backlog file under `console/tracker/data` in the y5am-os repo | `/tickets` |
 | Ring pages | `artifacts/work` and `artifacts/personal`, one HTML file with a `.json` sidecar each | `/ring` |
 | Generations and the media index | `console/generations/data` and the Studio media folders | `/studio` |
-| Video projects and versions | The Editor's `projects` folder in the knowledge repo libraries, with saved state per project | `/videos` |
+| Video projects and versions | The Editor's `projects` folder in the knowledge repo libraries, with saved state per project (an approval is written there by the Editor's own rule) | `/videos` |
 | Documents, practices, memory, libraries | The knowledge repo, antelum-intel-shared-knowledge | `/docs`, `/library` |
 | Link graph and file search | The brain index, built from the knowledge repo and the OS memory | `/brain`, `/search` |
 | Routines and calendar | `snapshots` feeds (`routines.json`, `calendar.json`) plus the routine definitions under `console/crons/data` | `/routines`, `/calendar` |
@@ -209,9 +209,9 @@ Tours are short guided walks over real pages. Each step goes to its page, highli
 |---|---|---|
 | First day | 8 | Today, the focus line, the widgets, the ring and the Work and Personal switch |
 | Work a ticket | 8 | Tickets, one ticket, the review actions, epics and progress |
-| Make a video | 8 | Studio create with a dry run, send to video, Videos and the Editor at a given second |
+| Make a video | 8 | Studio create with a dry run, send to video, Videos, and a version to play and approve at a given second |
 | Find anything | 7 | The palette, search, Docs, the Second Brain, the Library and Apps |
-| Run the OS | 7 | Settings, service health, routines, calendar, mail and agents |
+| Run the OS | 8 | Settings, service health, routines, calendar, mail, agents and the Skills deck |
 
 The first time you open Today, a short hint offers the First day tour once. It is remembered in the browser and never starts the tour on its own. Press `?` on any screen for its help panel: what the screen is, one thing to try, related pages, and a "Take the tour" link to the matching step. Settings lists the tours with your progress and a Reset control.
 

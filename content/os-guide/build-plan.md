@@ -81,15 +81,16 @@ Names are kebab-case and unique within a screen. The shell owns the first row; e
 | `/studio/create` | `studio-create`, `dry-run`, `recent-jobs` |
 | `/videos` | `videos-list` |
 | `/videos/:project` | `video-project`, `version-list`, `open-in` |
-| `/videos/:project/:version` | `video-version`, `version-player`, `open-in` |
+| `/videos/:project/:version` | `video-version`, `version-player` |
 | `/docs` | `docs`, `docs-tree`, `docs-playbooks`, `docs-recent` |
 | `/docs?pane=playbooks` | `docs-stages`, `docs-playbook-list` |
-| `/docs/*path` | `doc` |
+| `/docs/*path` | `doc`, `doc-actions` |
 | `/search` | `search` |
 | `/library` | `library-list`, `library-sections` |
 | `/library/:section/*key` | `library-item` |
 | `/agents` | `agents` |
 | `/agents/:id` | `agent` |
+| `/deck` | `deck` |
 | `/skills` | `skills` |
 | `/skills/:name` | `skill` |
 | `/routines` | `routines`, `routine-week` |

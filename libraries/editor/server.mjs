@@ -281,6 +281,26 @@ const server = http.createServer(async (req, res) => {
         const proj = project(decodeURIComponent(dm[1]));
         return proj ? json(res, detail(proj, pre)) : json(res, { error: 'No such project' }, 404);
       }
+      /* antelum-u0034-videos: Approve and Undo from the OS version page, the same rule as the Editor's Approve button */
+      const am = p.match(/^\/api\/approve\/([^/]+)$/);
+      if (am) {
+        if (req.method !== 'POST') return json(res, { error: 'Method not allowed' }, 405);
+        const proj = project(decodeURIComponent(am[1]));
+        if (!proj) return json(res, { error: 'No such project' }, 404);
+        const inp = await jsonBody(req), clip = String(inp.clip || ''), version = String(inp.version || ''), on = inp.approved === true;
+        const reels = jsVar(read(path.join(proj.dir, 'reels-data.js')), 'REELS') || [];
+        const reel = reels.find(r => (r.base || r.id) === clip && String(r.version || 'v1').toLowerCase() === version.toLowerCase());
+        if (!reel) return json(res, { error: 'No such clip or version' }, 404);
+        const st = loadState(proj); st.keys = st.keys || {};
+        let S = {}; try { S = JSON.parse(st.keys[proj.storeKey] || '{}') || {}; } catch (_) {}
+        const today = new Date().toLocaleDateString('en-CA');
+        S.approvals = S.approvals || {};
+        S.approvals[clip] = on ? { version: String(reel.version || 'v1'), date: today } : { off: true, date: today };
+        st.keys[proj.storeKey] = JSON.stringify(S); st.workAt = Date.now();
+        saveState(proj, st);
+        emitEvent(on ? 'review.approved' : 'review.unapproved', proj.id, { project: proj.id, clip, version: String(reel.version || 'v1') });
+        return json(res, { ok: true, approved: on, clip, version: String(reel.version || 'v1'), date: today });
+      }
       const m = p.match(/^\/api\/state\/([^/]+)$/);
       if (m) {
         const proj = project(decodeURIComponent(m[1]));
