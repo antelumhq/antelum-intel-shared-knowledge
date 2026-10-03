@@ -113,7 +113,52 @@ function card(p, pre = '') {
   return { id: p.id, title: p.title, kicker: p.kicker, orientation: p.conf.orientation || p.batch.orientation || 'landscape',
     clips: clips.length, seconds: Math.round(clips.reduce((s, r) => s + (Number(r.duration) || 0), 0)),
     poster: urlOf(p.id, first.poster, pre), video: urlOf(p.id, first.video, pre),
-    created, edited: Math.max(mtime(path.join(p.dir, 'reels-data.js')), st.workAt || 0), comments, approved };
+    created, edited: Math.max(mtime(path.join(p.dir, 'reels-data.js')), st.workAt || 0), comments, approved, ...videoFacts(p, reels, S, pre) };
+}
+
+// ---------- antelum-u0028-videos: versions, comments and approvals for the OS shell pages ----------
+const vnumOf = r => Number((String(r.version || '').match(/\d+/) || [0])[0]);
+const isComment = m => m && (m.type === 'pin' || m.type === 'add' || m.type === 'layer');
+// the same test the editor page uses to say a pin or a sound comment was applied by a later version
+function applied(RES, id, m) {
+  return (RES[id] || []).some(x => x.type === m.type && (m.type === 'pin' || m.type === 'layer'
+    ? Math.abs(x.t - m.t) < 0.06 && (x.x == null || Math.abs(x.x - m.x) < 0.05) && (x.layer == null || x.layer === m.layer)
+    : Math.abs(x.start - m.start) < 0.06 && Math.abs(x.end - m.end) < 0.06));
+}
+// Every clip of a project with its versions, newest first: render, date, comments, open comments, approval.
+function videoClips(p, reels, S, pre = '') {
+  const RES = jsVar(read(path.join(p.dir, 'resolutions.js')), 'RESOLVED') || {};
+  const signed = jsVar(read(path.join(p.dir, 'approvals.js')), 'APPROVED') || {};
+  const clips = [];
+  for (const r of reels) {
+    const base = r.base || r.id; let c = clips.find(x => x.base === base);
+    if (!c) { c = { base, title: r.title || base, versions: [] }; clips.push(c); }
+    const marks = (((S.reels || {})[r.id] || {}).marks || []).filter(isComment);
+    const open = marks.filter(m => m.type !== 'add' && !applied(RES, r.id, m)).length;
+    const mine = (S.approvals || {})[base], sign = mine ? (mine.off ? null : mine) : signed[base] || null;
+    const version = String(r.version || 'v1');
+    const render = r.fullVideo && fs.existsSync(r.fullVideo) ? r.fullVideo : path.join(p.dir, String(r.video || ''));
+    c.versions.push({ id: r.id, version, note: String(r.versionNote || r.note || ''), duration: Number(r.duration) || 0,
+      video: urlOf(p.id, r.video, pre), poster: urlOf(p.id, r.poster, pre), file: path.basename(render), rendered: mtime(render),
+      comments: marks.length, open, approved: !!sign && (!sign.version || String(sign.version).toLowerCase() === version.toLowerCase()),
+      approvedAt: sign && sign.date ? String(sign.date) : '', _n: vnumOf(r) });
+  }
+  clips.forEach(c => { c.versions.sort((a, b) => b._n - a._n); c.versions.forEach((v, i) => { v.latest = i === 0; delete v._n; }); });
+  return clips;
+}
+function videoFacts(p, reels, S, pre = '') {
+  const clips = videoClips(p, reels, S, pre), all = clips.flatMap(c => c.versions);
+  return { versions: all.length, latest: clips[0] && clips[0].versions[0] ? clips[0].versions[0].version : '',
+    lastAt: Math.max(0, ...all.map(v => v.rendered)), open: all.reduce((n, v) => n + v.open, 0),
+    approvedClips: clips.filter(c => c.versions[0] && c.versions[0].approved).length,
+    tags: Array.isArray(p.conf.tags) ? p.conf.tags.map(String) : [] };
+}
+function detail(p, pre = '') {
+  const reels = jsVar(read(path.join(p.dir, 'reels-data.js')), 'REELS') || [];
+  const st = loadState(p); let S = {}; try { S = JSON.parse((st.keys || {})[p.storeKey] || '{}') || {}; } catch (_) {}
+  return { id: p.id, title: p.title, kicker: p.kicker, orientation: p.conf.orientation || p.batch.orientation || 'landscape',
+    created: Date.parse(p.conf.created || '') || born(p.dir), edited: Math.max(mtime(path.join(p.dir, 'reels-data.js')), st.workAt || 0),
+    tags: Array.isArray(p.conf.tags) ? p.conf.tags.map(String) : [], clips: videoClips(p, reels, S, pre) };
 }
 
 // ---------- pages ----------
@@ -214,6 +259,12 @@ const server = http.createServer(async (req, res) => {
       if (TOKEN && req.headers['x-rubric-token'] !== TOKEN) return json(res, { error: 'Missing or wrong x-rubric-token' }, 401);
       if (p === '/api/health' && req.method === 'GET') return json(res, { ok: true, app: 'rubric-editor', version: VERSION, projects: projects().length });
       if (p === '/api/projects' && req.method === 'GET') return json(res, { projects: projects().map((x) => card(x, pre)) });
+      /* antelum-u0028-videos: one project with every version */
+      const dm = p.match(/^\/api\/project\/([^/]+)$/);
+      if (dm && req.method === 'GET') {
+        const proj = project(decodeURIComponent(dm[1]));
+        return proj ? json(res, detail(proj, pre)) : json(res, { error: 'No such project' }, 404);
+      }
       const m = p.match(/^\/api\/state\/([^/]+)$/);
       if (m) {
         const proj = project(decodeURIComponent(m[1]));

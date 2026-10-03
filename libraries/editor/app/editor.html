@@ -1012,6 +1012,18 @@
   let start = null; try { const v = localStorage.getItem(STORE_KEY + ':cur'); if (v != null) start = +v; } catch (e) {}
   const startGroup = (start != null && groupOf[start]) || GROUPS[0];
   selectReel(startGroup.versions[startGroup.versions.length - 1]);
+  /* antelum-u0028-videos: /videos/<project>/<version>?t=12 frames this page as ?v=v5&t=12 (&clip=<base> when a project has several clips): open that version and seek */
+  (function () {
+    const q = new URLSearchParams(location.search), v = (q.get('v') || '').toLowerCase(), clipQ = q.get('clip'), at = parseFloat(q.get('t'));
+    if (v) {
+      const hit = REELS.findIndex(r => String(r.version).toLowerCase() === v && (!clipQ || r.base === clipQ));
+      if (hit >= 0) selectReel(hit);
+    }
+    if (isFinite(at) && at >= 0) {
+      seek(at);
+      video.addEventListener('loadedmetadata', function onMeta() { video.removeEventListener('loadedmetadata', onMeta); if (Math.abs(video.currentTime - at) > 0.25) seek(at); });
+    }
+  })();
 })();
 </script>
 </body>
