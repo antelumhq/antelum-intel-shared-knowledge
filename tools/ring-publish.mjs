@@ -27,6 +27,7 @@ const PAGES = [
   { src: 'practices/delivery/tools-map.md', slug: 'antelum-tools-map', kind: 'map', svg: "<circle cx='12' cy='12' r='5'/><circle cx='36' cy='12' r='5'/><circle cx='24' cy='36' r='5'/><path d='M16 14l5 18M32 14l-5 18M17 12h14'/>" },
   { src: 'practices/ai/community-kit-review.md', slug: 'antelum-community-kit-review', kind: 'review', svg: "<circle cx='20' cy='20' r='12'/><path d='M29 29l11 11'/><path d='M15 20l4 4 7-7'/>" },
   { src: 'kits/client-site/DECISIONS.md', slug: 'antelum-web-stack-decisions', kind: 'decisions', svg: "<rect x='6' y='10' width='36' height='28' rx='2'/><path d='M6 18h36'/><circle cx='11' cy='14' r='1'/><circle cx='15' cy='14' r='1'/>" },
+  { src: 'practices/content/motion-direction.md', slug: 'antelum-motion-direction', kind: 'method', svg: "<path d='M6 34c8-10 14-10 18 0s10 10 18 0'/><circle cx='24' cy='14' r='6'/>" },
   { src: 'libraries/color-palettes/systems/antelum/DESIGN.md', slug: 'antelum-design-system', kind: 'charter', svg: "<path d='M6 40c8-12 28-12 36 0'/><path d='M24 8l8 14H16z'/>" },
 ];
 
