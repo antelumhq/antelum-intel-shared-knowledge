@@ -549,8 +549,8 @@
     {
       "path": "/routines",
       "title": "Routines",
-      "what": "Scheduled routines as a list, or as an hour-by-day grid with a line for now and countdowns to the next runs.",
-      "try": "Switch to Grid and check the line against your next routine.",
+      "what": "Scheduled routines as a list, or as an hour-by-day grid with a line for now and countdowns to the next runs. Each row shows the last result and a Run now button that starts the routine at once, outside its schedule.",
+      "try": "Press Run now on a routine (the first run of each routine asks first, because it spends usage), then read its Last result. Switch to Grid and check the line against your next routine.",
       "related": [
         {
           "label": "Calendar",
@@ -569,8 +569,8 @@
     {
       "path": "/routines/:id",
       "title": "Routine",
-      "what": "One routine: schedule, owner and what it does. Run history appears when the routine reports it.",
-      "try": "Check the next run against the calendar.",
+      "what": "One routine: schedule, owner, what Run now would start, the last result and the history of every run, scheduled or ad hoc.",
+      "try": "Press Run now, watch the elapsed time, and open the finished run from the toast. Check the next run against the calendar.",
       "related": [
         {
           "label": "Routines",

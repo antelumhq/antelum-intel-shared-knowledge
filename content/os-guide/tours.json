@@ -256,7 +256,7 @@
           "path": "/routines",
           "target": "routine-week",
           "title": "Routines",
-          "body": "Scheduled routines as a week grid and a list, with the schedule in words and the next run. Use it to check that the machine ran."
+          "body": "Scheduled routines as a week grid and a list, with the schedule in words, the next run and the last result. Run now starts one at once and asks first, because it spends usage. Use the page to check that the machine ran."
         },
         {
           "path": "/calendar",
