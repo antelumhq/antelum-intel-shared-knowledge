@@ -98,6 +98,22 @@ function saveState(p, st) {
 }
 const mine = (p, k) => p.prefixes.some(x => k === x || k.startsWith(x + ':'));
 
+// antelum-y0026-events: pins, added sounds and layers are the review comments. The count is read from the project's saved state,
+// and a save that raises it tells the gateway (review.comment), so an open Videos page and the toasts see it at once.
+function commentCount(p, st) {
+  let S = {}; try { S = JSON.parse((st.keys || {})[p.storeKey] || '{}') || {}; } catch (_) {}
+  let n = 0;
+  Object.values(S.reels || {}).forEach(r => { (r.marks || []).forEach(m => { if (m.type === 'pin' || m.type === 'add' || m.type === 'layer') n++; }); });
+  return n;
+}
+// Fire and forget to the gateway the OS gave this service (Y5_GATEWAY, RUBRIC_TOKEN). Outside the OS both are unset and nothing is sent.
+function emitEvent(type, id, data) {
+  const gw = process.env.Y5_GATEWAY, tok = process.env.RUBRIC_TOKEN;
+  if (!gw || typeof fetch !== 'function') return;
+  fetch(gw + '/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tok ? { 'x-rubric-token': tok } : {}) },
+    body: JSON.stringify({ type, id, data, source: 'editor' }), signal: AbortSignal.timeout(500) }).catch(() => {});
+}
+
 // What a homepage card shows: the newest version of each clip, the first clip's poster and video, the total length,
 // the dates, and how many comments and approvals are saved.
 function card(p, pre = '') {
@@ -272,6 +288,7 @@ const server = http.createServer(async (req, res) => {
         if (req.method === 'GET') return json(res, loadState(proj));
         if (req.method !== 'POST') return json(res, { error: 'Method not allowed' }, 405);
         const inp = await jsonBody(req), st = loadState(proj); st.keys = st.keys || {};
+        const commentsBefore = commentCount(proj, st);   // antelum-y0026-events
         let n = 0;
         for (const [k, v] of Object.entries(inp.set || {})) if (mine(proj, k)) {
           // "last edited" counts your work (comments, trims, approvals), not view settings like speed or layout
@@ -280,6 +297,8 @@ const server = http.createServer(async (req, res) => {
         }
         for (const k of Array.isArray(inp.del) ? inp.del : []) if (typeof k === 'string' && mine(proj, k)) { delete st.keys[k]; n++; }
         if (n) saveState(proj, st);
+        const commentsAfter = n ? commentCount(proj, st) : commentsBefore;   // antelum-y0026-events
+        if (commentsAfter > commentsBefore) emitEvent('review.comment', proj.id, { project: proj.id, comments: commentsAfter });
         return json(res, { ok: true, saved: n });
       }
       return json(res, { error: 'Not found' }, 404);
