@@ -7,7 +7,7 @@ Date: 2026-10-03 · Status: proposed, final design after the Opus review. The ow
 | Choice | Decision | Changed from the draft |
 | --- | --- | --- |
 | Source of truth | One Postgres 18 container, `pg`, on a named volume. It holds records, edges, search, vectors, events and jobs. | Same |
-| Database image | `apache/age:release_PG18_1.7.0` plus the PGDG package `postgresql-18-pgvector` (0.8.7), built locally and pinned by digest | Was two images |
+| Database image | `apache/age:release_PG18_1.7.0` plus the PGDG package `postgresql-18-pgvector` (0.8.6), built locally and pinned by digest | Was two images |
 | Apache AGE | Inside the main database, in its own graph schema. A derived mirror that a job rebuilds from the `edge` table. `GraphRepository` with the recursive-CTE fallback. A second container is a configuration fallback, not the default. | Was a second Postgres container |
 | AGE version | 1.7.0, the version Azure runs on PG 17 and 18. Not 1.8.0. | Was 1.8.0 |
 | Containers | Four in the end state: `edge` (Caddy), `core` (FastAPI), `worker` (same image), `pg`. They arrive one at a time: `pg` at increment 0, `core` at 1, `worker` at 6, `edge` at 7. | Was five from the start |
@@ -147,10 +147,10 @@ The gate for AGE (increment 4). AGE serves reads only if all of these hold on th
 | Option | AGE | pgvector | Managed | Support ends | Verdict |
 | --- | --- | --- | --- | --- | --- |
 | Postgres 17 | 1.7.0 image exists; Azure 1.7.0 | Yes | Everywhere | 8 Nov 2029 | Safe, one year less |
-| **Postgres 18** | 1.7.0 image (`release_PG18_1.7.0`, Feb 2026) and 1.8.0; Azure 1.7.0 | 0.8.7 in PGDG for Debian 13; Azure lists vector on PG 13 to 18 | Azure, RDS (lists 18) and the others | 14 Nov 2030 | **Chosen.** Built-in `uuidv7()` for ids, a year more support, the same AGE pair as Azure |
+| **Postgres 18** | 1.7.0 image (`release_PG18_1.7.0`, Feb 2026) and 1.8.0; Azure 1.7.0 | 0.8.6 in PGDG for Debian 13 (0.8.7 was not in the pool on 3 Oct 2026); Azure lists vector on PG 13 to 18 | Azure, RDS (lists 18) and the others | 14 Nov 2030 | **Chosen.** Built-in `uuidv7()` for ids, a year more support, the same AGE pair as Azure |
 | Postgres 19 | No AGE release | Not checked | RDS lists 19; not on the community support table today | n/a | Too new for AGE |
 
-The image is two lines on top of the AGE image. The official Postgres image configures the PGDG apt repository (checked in the Dockerfile), and the PGDG pool has `postgresql-18-pgvector_0.8.7-1.pgdg13+1_amd64.deb` (checked). The official `pgvector/pgvector` image compiles from source and has no package to reuse.
+The image is two lines on top of the AGE image. The official Postgres image configures the PGDG apt repository (checked in the Dockerfile), and the PGDG pool for Debian 13 offered `postgresql-18-pgvector` 0.8.5 and 0.8.6 only when increment 0 built the image on 3 Oct 2026, so the pin is `0.8.6-1.pgdg13+2`. The official `pgvector/pgvector` image compiles from source and has no package to reuse.
 
 ```dockerfile
 # services/db/Dockerfile. Pin the base by digest at build time.
