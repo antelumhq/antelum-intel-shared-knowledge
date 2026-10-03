@@ -1,6 +1,6 @@
 ---
 name: motion-director
-description: "Director harness for any video, motion graphic, animated chart, deck or designed page: brief, brand files, reference grammar, beat grid, sound, critique loop. Triggers: \"make a video\", \"motion graphics\", \"animate this\", \"level up the design\"."
+description: "Direction harness in front of every visual build (film, deck, chart, page): tier, brand files, reference grammar, beat grid, sound, scored critique. Triggers: \"direct this\", \"brief this video\", \"level up the design\", \"critique this video\"."
 ---
 
 Updated: 2026-10-03
@@ -11,12 +11,13 @@ The prompt is a small part of the result. Most of the quality comes from the har
 the brand files, the reference, the plan approved before code, the sound and the critique loop.
 This skill is that harness. It sits in front of the build skills (`animate`, `product-launch-video`,
 `hyperframes`, `master-slides`, `antelum-infographic`, `dataviz`, `cinematic-sites`) and decides
-what they build. They still own the build mechanics.
+what they build. They own the build mechanics, and their house limits (scene lengths, transition
+times, preview gates) win unless the brief overrides them explicitly.
 
 | Doing... | Read |
 |---|---|
 | Writing the brief for a film or motion piece | [director-brief.md](references/director-brief.md) |
-| The non-negotiable render, look and sound rules | [studio-rules.md](references/studio-rules.md) |
+| The standing render, look and sound rules | [studio-rules.md](references/studio-rules.md) |
 | Copying the style of a reference video or site | [reference-grammar.md](references/reference-grammar.md) |
 | Setting up a brand so every piece stays consistent | [brand-files.md](references/brand-files.md) |
 | Music, sound effects, voiceover, beat sync | [sound-and-beat.md](references/sound-and-beat.md) |
@@ -24,56 +25,85 @@ what they build. They still own the build mechanics.
 
 Read only the file for the job in hand.
 
-## Hard rules (every visual deliverable)
+## Pick the tier first
 
-1. **Name the route before writing code.** Hand-coded HTML/SVG rendered frame by frame, a framework
-   (HyperFrames is the house default), a mixed pipeline (generated stills or clips with code
-   composited on top), or an edit of existing footage. Left unstated, the model writes everything
-   from scratch with no framework.
-2. **Brand files first.** No build starts until `brand.md`, `style-guide.md` and `spec-list.md`
-   exist for the brand (Antelum or the client). Create them if missing; see `brand-files.md`.
-3. **Real assets over invented ones.** Use real product screenshots, the real logo and real data.
-   Gather them yourself from the site or repository before asking the owner.
-4. **A reference, not a vibe.** Every piece names at least one reference (video, site or deck) and
-   takes its grammar, never its content, logos or characters.
-5. **Beat grid approved before code.** Show the shot list or state list on a time grid as a table and
-   wait for the owner's go before building.
-6. **Sound is designed, not added.** Motion lands on the beat; every press, morph and reveal has a
-   sound. Free tools first (see `sound-and-beat.md`).
-7. **Critique loop before delivery.** Score the draft on the rubric in `critique-loop.md`; fix every
-   axis under 8 and rescore. Report the final scores with the delivery.
-8. **Bans.** Centred title over a gradient, default system fonts, stock purple-blue gradients,
-   uniform ease-in-out on everything, text that fades in with nothing else moving, logo dropped in
-   the last frame with no build-up. Each one is a fail on the Look axis.
+| Tier | Jobs | Harness |
+|---|---|---|
+| S | One chart, one slide, an internal page, a Y5AM ring page, an artifact | Read the brand files, apply the bans, one critique pass. No reference, no gate. |
+| M | A deck, an infographic, a site section, a clip of 15 s or less | Plus a named reference and a grid, shown before code, then proceed. |
+| L | A client film, any film over 15 s, a launch | Everything: full brief, owner gate on the beat grid, sound scored to the beat, full critique loop. |
+
+## Hard rules
+
+1. **Name the route before writing code** (M and L). Hand-coded HTML/SVG rendered frame by frame,
+   a framework (HyperFrames is the house default), a mixed pipeline (generated stills or clips with
+   code composited on top), or an edit of existing footage. Left unstated, the model writes
+   everything from scratch with no framework.
+2. **Brand files first.** `brand.md`, `style-guide.md` and `spec-list.md` are the source of truth;
+   framework files (`frame.md`, `design.md`, `DESIGN.md` for a site) are generated from them, never
+   edited apart. Antelum's live in
+   `C:/antelumhq/antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/motion/`; a client's
+   in the client repository's `brand/`. Create them if missing; see `brand-files.md`.
+3. **Real assets over invented ones.** Real product screenshots, the real logo, real data. Gather
+   them yourself from the site or repository before asking the owner.
+4. **A reference, not a vibe** (M and L). Take its grammar, never its content, logos or characters.
+5. **Grid before code.** Show the shot, state or layout list on a time or page grid as a table.
+   L waits for the owner. M shows it and proceeds. In autonomous mode (a subagent, or the owner
+   asked for no check-ins) write the grid to `NOTES.md` with the assumptions, continue, and flag it
+   for review at delivery.
+6. **Sound is designed, not added** (films). Motion lands on the beat; every press, morph and
+   reveal has a sound, unless the film is calm on purpose. Free tools first.
+7. **Critique before delivery.** Score on the rubric in `critique-loop.md`: 8 or more on every
+   applicable axis, three rounds at most, then ask the owner. Report the scores with the delivery.
+8. **Bans.** Centred title over a gradient, default system fonts, stock purple-blue gradients, one
+   ease for everything, text that only fades in with nothing else moving, a logo dropped into the
+   last frame with no build-up.
+9. **Motion-graphics density** (videos). Every shot carries a designed graphic layer and a new
+   graphic event lands at least every two beats; see `studio-rules.md` section 2b. Scored as the
+   Graphic richness axis.
+10. **Model and effort.** Direction, brief and critique on Opus at high effort; the build on Sonnet.
+11. **Budget.** Say the expected rounds and any paid generation before starting an L job. A top-tier
+    film can take many rounds and hours; agree the ceiling first.
 
 ## Workflow
 
-1. **Intake.** Ask only what is missing: subject or URL, audience, duration, formats (16:9, 9:16,
-   1:1), voice or no voice, deadline. Done when each has an answer.
+1. **Tier and intake.** Pick the tier. For HyperFrames routes the brief comes from the hyperframes
+   intent layer (`hyperframes/references/intent-interview.md`) into `BRIEF.md`; ask only what it
+   leaves out (formats, voice, deadline). Done when `BRIEF.md` answers each.
 2. **Brand and assets.** Load or write the three brand files; collect screenshots, logo and fonts
-   into the project's `assets/`. Done when the files exist and the assets are on disk.
-3. **Reference.** Pick one from the owner, the `antelum-design` reference library, or a gallery of
-   AI-made films; extract its grammar into `style-guide.md`. Done when the guide names palette,
-   type, shot lengths, transitions, camera, texture and text entry/exit.
-4. **Director brief.** Fill the template in `director-brief.md`. Done when every section is filled
-   or marked not applicable.
-5. **Beat grid.** Table of shots or states against time (and BPM when scored). Owner approves.
-6. **Build.** Hand over to the build skill with the brief, brand files and grid. One genre phrase
-   and an effort phrase help a one-liner ("a 15-second showreel, go all out").
-7. **Sound.** Score, sound effects and voiceover per `sound-and-beat.md`; retime animation to
-   `beats.json`.
-8. **Critique loop.** Render stills at key beats, score, fix, rescore until every axis is 8 or more,
-   three rounds at most before asking the owner.
-9. **Ship.** Render the formats, write the delivery note (route, reference, scores, assets used,
-   licences), and register new elements in the `animate` library.
+   into the project's `assets/`, fonts as local files.
+3. **Reference** (M and L). Extract the grammar into the project's style notes; see
+   `reference-grammar.md`.
+4. **Director brief** (L). Add the sections of `director-brief.md` that `BRIEF.md` lacks.
+5. **Grid.** As hard rule 5.
+6. **Build.** Hand over to the build skill with the brief, brand files and grid.
+7. **Sound** (films). Per `sound-and-beat.md`; retime animation to `beats.json`.
+8. **Critique.** Per `critique-loop.md`.
+9. **Ship.** Render the formats, write the delivery note (tier, route, reference, scores, assets,
+   licences), register new elements in the `animate` library.
+
+## Characters
+
+Original characters only. Keep one reference sheet per character (turnarounds, expressions,
+proportions) and pass it to every generated shot; for generated video use `higgsfield-generate`
+with its identity tools, cost stated first.
 
 ## Second opinions with ChatGPT
 
 Codex CLI runs on the owner's ChatGPT plan. Use it for key art and stills (GPT Image, through the
-Y5AM Studio Create panel) and as an independent critic: hand it the rendered stills and the rubric
+Y5AM Studio Create panel) and as an independent critic: give it the rendered stills and the rubric
 and compare its scores with yours. Never batch Codex image generations without the owner's yes.
+
+## Upstream skills
+
+`product-launch-video`, `hyperframes*` and `media-use` come from the upstream HyperFrames pack and
+are overwritten on update, so they carry no house text. This skill and the global CLAUDE.md are
+where the harness lives. House build skills (`animate`, `storyboards`, `master-slides`,
+`antelum-infographic`, `cinematic-sites`, `slide-principles`) carry a pointer here.
 
 ## Lessons
 
 - A one-line prompt with no brand gives the model's own house style (black and orange). Always
   load the brand files, even for a test.
+- 2026-10-03: the first version forced every visual job through the full brief and an owner gate;
+  that stalls subagents and slows small jobs. Tier first, autonomous fallback on gates.

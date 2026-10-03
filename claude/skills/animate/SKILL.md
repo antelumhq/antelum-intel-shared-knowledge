@@ -25,10 +25,10 @@ Read only the file for the job in hand.
 
 ## Director harness (read first)
 
-Before building, run the `motion-director` harness: brand files (`brand.md`, `style-guide.md`,
-`spec-list.md`), one named reference with its grammar extracted, the beat grid approved by the owner
-before code, sound scored to `beats.json`, and the critique loop scored 8 or more on every axis before delivery. This
-skill owns the build; `motion-director` owns the direction.
+Before building, pick the `motion-director` tier (S, M or L) and run its harness: the brand files
+first, the bans always, a reference and a grid for M and L, sound scored to `beats.json` for films,
+and the critique loop (8 or more on every applicable axis, three rounds at most). This skill owns
+the build and its house limits; `motion-director` owns the direction.
 
 ## Universal rules (never skipped)
 

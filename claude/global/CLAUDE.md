@@ -39,9 +39,13 @@
 
 ## Design and motion
 - Anything visual (video, motion graphic, animated chart, deck, infographic, website or page) goes
-  through the `motion-director` harness before the build skill: brand files read, one named
-  reference, beat or layout grid approved before code, sound designed for films, critique loop
-  scored 8+ on every axis before delivery.
+  through the `motion-director` harness before the build skill, sized by tier: S (one chart, slide,
+  internal page) brand files, bans and one critique pass; M (deck, infographic, site section, clip
+  of 15 s or less) adds a reference and a grid shown before code; L (client film, film over 15 s)
+  adds the full brief, the owner gate and sound scored to the beat. Critique: 8+ on every
+  applicable axis, three rounds at most.
+- Videos are motion-graphics rich: a designed graphic layer in every shot, a new graphic event at
+  least every two beats, numbers that animate, designed transitions instead of crossfades.
 - Never ship the bans: centred title on a gradient, system fonts, one ease for everything, text
   that only fades, a logo dropped in the last frame.
 - Audio from free tools first (code-synthesised effects and beds, Kokoro, Chatterbox, ACE-Step);

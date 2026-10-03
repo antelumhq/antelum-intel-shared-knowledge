@@ -12,6 +12,7 @@ this loop on every draft, for videos, decks, charts and pages alike.
 | Hierarchy | One focal point per moment; the eye knows where to go. |
 | Brand fit | Palette, type, logo and tone match `brand.md` with no stray choices. |
 | Motion craft | Varied eases by role, motivated transitions, no idle frames, no jitter. |
+| Graphic richness | A designed graphic layer in every shot; a new graphic event at least every two beats; numbers animate. (Videos.) |
 | Depth | Layers, parallax, shadow or texture give space; nothing looks flat by accident. |
 | Pacing | Shot lengths match the style guide; text is readable; the end lands. |
 | Sound sync | Cuts and hits land on the grid; every key interaction has its sound. (Films only.) |
@@ -24,7 +25,7 @@ this loop on every draft, for videos, decks, charts and pages alike.
 1. Render stills at every beat change (films) or screenshots at desktop and mobile (pages, decks).
 2. Score each axis with one line of evidence pointing at a still or timestamp.
 3. Fix the lowest axis first. Change one thing per axis per round.
-4. Re-render and rescore. Stop when every axis is 8 or more.
+4. Re-render and rescore. Stop when every applicable axis is 8 or more (mark the others n/a).
 5. Three rounds at most; then show the owner the scores and the stills and ask.
 6. Optional second opinion: give Codex the stills and the rubric and compare its scores.
 

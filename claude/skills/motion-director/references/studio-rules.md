@@ -28,6 +28,20 @@ standing contract; the brief only adds what is specific to one film.
 - Hold readable text on screen for at least its word count divided by three, in seconds.
 - The logo is built up to, not dropped in.
 
+## 2b. Motion-graphics density (every video)
+
+- Every shot carries a designed graphic layer: kinetic type, a chart or counter, UI pieces, shapes
+  and lines, a map or diagram, texture. Plain footage or a talking head never runs bare; it gets
+  captions plus at least one graphic element (lower third, callout, stat, underline, frame).
+- A new graphic event at least every two beats (about 1 s at 120 BPM): something builds, morphs,
+  counts, draws or reveals. Nothing sits still for more than two seconds unless it is a hold the
+  brief asks for.
+- Numbers are never just text: they count up, fill a bar, sweep a donut or draw a line.
+- Transitions are designed graphics (shape wipe, mask, morph, match cut on a shape), not a
+  crossfade.
+- Build the pieces from `spec-list.md` and register new ones in the `animate` library, so the
+  graphic vocabulary grows with every film.
+
 ## 3. The sound
 
 - Music on a known BPM, measured into `beats.json`; cuts and key motions land on beats or

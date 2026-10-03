@@ -16,9 +16,10 @@ content.
 
 1. Download the video into the project's `reference/` folder (ask the owner first; state source and
    size). Use `yt-dlp` or the link the owner gives.
-2. Extract a frame every half second:
-   `ffmpeg -i reference/ref.mp4 -vf fps=2 reference/frames/f_%04d.png`
-3. Look at the frames in order and write `style-guide.md` with:
+2. Extract a frame every half second, tiled into contact sheets so they are cheap to read:
+   `mkdir -p reference/sheets && ffmpeg -i reference/ref.mp4 -vf "fps=2,scale=480:-1,tile=4x4" reference/sheets/s_%02d.png`
+   Each sheet covers 8 seconds. Pull single full-size frames only where detail matters.
+3. Look at the sheets in order and write `style-guide.md` with:
    - palette (hex values sampled from frames);
    - type (faces or nearest free match, weights, sizes, case, tracking);
    - shot lengths (seconds per shot, average and range);

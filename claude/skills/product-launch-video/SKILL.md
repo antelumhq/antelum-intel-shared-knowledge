@@ -23,13 +23,6 @@ Workflow: Step 0 setup -> `hyperframes.json`; Step 1 capture -> `capture/`; Step
 
 ---
 
-## Director harness (read first)
-
-Before building, run the `motion-director` harness: brand files (`brand.md`, `style-guide.md`,
-`spec-list.md`), one named reference with its grammar extracted, the beat grid approved by the owner
-before code, sound scored to `beats.json`, and the critique loop scored 8 or more on every axis before delivery. This
-skill owns the build; `motion-director` owns the direction.
-
 ## Step 0: Setup
 
 Goal: Enter with a confirmed brief, create the HyperFrames project, and make the brief durable.

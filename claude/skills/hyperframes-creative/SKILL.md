@@ -18,13 +18,6 @@ For motion patterns, scene blueprints, transitions, and CSS marker effects, use 
 >
 > Skipping these is the single biggest cause of generic, web-page-looking output. They are not optional rows in the routing table below — for anything beyond a one-line edit, open both before you choose colors or write HTML.
 
-## Director harness (read first)
-
-Before building, run the `motion-director` harness: brand files (`brand.md`, `style-guide.md`,
-`spec-list.md`), one named reference with its grammar extracted, the beat grid approved by the owner
-before code, sound scored to `beats.json`, and the critique loop scored 8 or more on every axis before delivery. This
-skill owns the build; `motion-director` owns the direction.
-
 ## Workflow
 
 1. If a project has a design spec, **read it first** and treat its frontmatter tokens as brand truth (colors, fonts, spacing, tone, constraints). Which file to read (precedence `frame.md` → `design.md` → `DESIGN.md`) and how to parse it (frontmatter = normative, prose = context) are defined once in [`references/design-spec.md`](references/design-spec.md) — resolve and load per that doc.
