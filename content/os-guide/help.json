@@ -5,7 +5,7 @@
     {
       "path": "/",
       "title": "Today",
-      "what": "The morning page. It names the one ticket to continue, what waits for you, sprint counts, late tickets, routines and the everyday widgets, with at most five items per list. The ring groups the newest pages by project; the Skills deck widget copies a command.",
+      "what": "The morning page. It names the one ticket to continue, what waits for you, sprint counts, late tickets, routines and the everyday widgets, with at most five items per list. The ring groups the newest pages by project; the Skills deck widget runs a skill, sets its model and effort, or copies its command.",
       "try": "Hover a page on the ring to read its title in the centre, then press Open on the focus line to land on your ticket.",
       "related": [
         {
@@ -441,8 +441,8 @@
     {
       "path": "/deck",
       "title": "Skills deck",
-      "what": "The skills on the deck for this mode, as cards with the slash command, what it does, who uses it and when it last ran.",
-      "try": "Press Copy on a card, then paste the command into a session. Open a card for its detail.",
+      "what": "The skills on the deck for this mode, as cards with the slash command, what it does, who uses it, when it last ran and the model and effort it runs with. Run starts a real headless session; the gear sets the model and effort; the card menu sets its size; Add skill explains how to add a card.",
+      "try": "Press Run on a card (the first run of each skill asks first), watch the elapsed time, and open the report from the toast. Press the gear to choose a model and effort with the arrow keys and Enter.",
       "related": [
         {
           "label": "Skills",

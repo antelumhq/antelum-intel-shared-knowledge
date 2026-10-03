@@ -286,7 +286,7 @@
           "path": "/deck",
           "target": "deck",
           "title": "Skills deck",
-          "body": "The skills on the deck for this mode as cards. Copy a command to run it, or open a card for its detail."
+          "body": "The skills on the deck for this mode as cards. Run starts a real headless session (it asks first), the gear sets the model and effort, the card menu sets its size, and Add skill explains how to add one."
         },
         {
           "path": "/guide",
