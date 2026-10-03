@@ -809,8 +809,8 @@
     {
       "path": "/refs",
       "title": "Refs",
-      "what": "Pages saved with the browser extension, shown inside the shell.",
-      "try": "Open a saved page, or search the list.",
+      "what": "Pages saved with the browser extension, shown inside the shell as a wall of screenshots. Each one links to the original site and to Use as design reference. With nothing saved, the wall shows the three steps to load the extension.",
+      "try": "Open a saved page, search the list, or use one as a design reference.",
       "related": [
         {
           "label": "Docs",
