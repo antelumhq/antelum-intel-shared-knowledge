@@ -1,28 +1,27 @@
 # Y5AM OS guide
 
-For: the owner, and anyone the owner shows the system to. Source for the `/guide` page.
+For: the owner, and anyone the owner shows the system to. Source for the `/guide` page and for the ring page `y5am-os-guide`.
 
-Y5AM OS is the owner's local control room. It holds the work (tickets), the things the agents have built (the ring), the media the owner generates (Studio and videos), the knowledge repo (docs and the brain), and the clock (routines and calendar). One address, `http://localhost:5050`, opens all of it. This page says what each part is for, when to reach for it, and how the parts hand work to each other.
+Y5AM OS is the owner's local control room. It holds the work (tickets), the things the agents have built (the ring), the media the owner generates (Studio and videos), the knowledge repo (docs, search and the brain), and the clock (routines, calendar and mail). One address, `http://localhost:5050`, opens all of it. This guide says what each part is for, when to reach for it, and how the parts hand work to each other.
 
-How to use this guide: read "Start here" once, then use the index to jump to the area you need. Each screen entry gives its path, what it is for, the actions that matter and where it connects. Press `?` on any screen for a short help panel about that screen, or start a tour from the command palette.
-
-Paths marked with † are proposed in the screen inventory and wait for the owner's approval before they join the route table.
+How to use it: read "Start here" once, then use the index to jump to the area you need. Each screen entry gives its paths, what it is for, the actions that matter and where it connects. Press `?` on any screen for a short help panel about that screen. Start a guided tour from the "Start a tour" buttons on the guide page, from the command palette, or from the help panel. A tour never starts by itself.
 
 ## Start here
 
-Three moves cover most of the OS.
+Four moves cover most of the OS.
 
-1. Open the command palette with Ctrl K (Cmd K on a Mac) or `/`. Type a ticket id, a doc name, a skill or a page name and press Enter. It reaches every screen from every screen.
-2. Use the rail on the left (the menu at 390 px wide) to move between areas: Home, Tickets, Studio, Videos, Docs, Library, Agents, Routines, Calendar.
+1. Open the command palette with Ctrl K (Cmd K on a Mac) or `/`. Type a ticket id, a doc name, a skill or a page name and press Enter. It reaches every screen from every screen. Shift Enter, or the last row, sends the words to `/search`.
+2. Use the rail on the left (the menu at 390 px wide) to move between areas: Today, Tickets, Studio, Videos, Docs, Library, Agents, Routines, Calendar. Apps, Settings and the Guide sit at its foot.
 3. Follow "See all" links. Every list has exactly one owner page. A summary anywhere else shows at most five items and links to the owner, so nothing is copied and nothing goes stale in two places.
+4. Look at the Work and Personal switch in the command bar. Work is the Antelum board; Personal is the owner's own board. Both use the same screens and the same paths. The switch changes which tickets, ring pages and counts you see, and it is remembered across pages.
 
-Two boards share the ring and the numbers: work (Antelum) and personal. The ground toggle in the command bar switches between them.
+Every page has its own path, so a link, Reload and the Back button all land on the view you left. Old addresses such as `/#sprint` redirect to the matching path.
 
 ## How work flows
 
 ### Idea to Done
 
-An idea becomes a ticket, an agent works it, the owner or a checking agent reviews it, and the owner closes it. Two gates need a human: approving the spec, and closing the review.
+An idea becomes a ticket, an agent works it, a checking agent or the owner reviews it, and the owner closes it. Two gates need a human: approving the spec, and closing the review.
 
 ```mermaid
 flowchart LR
@@ -33,13 +32,13 @@ flowchart LR
   E --> F[Owner moves it to Done]
 ```
 
-- Every ticket carries a project, an epic (the outcome it serves) and a type (the practice). Stages run Backlog, Context, Spec, Design, Ready, In progress, Review, Done.
+- Every ticket carries a project, an epic (the outcome it serves) and a type (the practice). Stages run Backlog, Context, Spec, Design, Ready, In Progress, Review, Done.
 - The spec holds the problem, the solution, what is out of scope and three to seven acceptance criteria, each true or false. The owner approves it before any work starts.
 - The agent that works the ticket puts the ticket id in every commit subject. A design, when one is needed, is a page in the ring that the ticket links.
-- In Review, someone other than the worker marks each criterion pass or fail with evidence. A failed criterion sends the ticket back to In progress with a note.
+- In Review, someone other than the worker marks each criterion pass or fail with evidence, on the ticket page. A failed criterion sends the ticket back to In Progress with a note. The page offers the review actions and the move to Done; the owner gate stays with the owner.
 - Done means delivered, published where it belongs (ring, Docs, Apps) and pushed. Only the owner moves a ticket to Done.
 
-Where to do it: `/tickets` for the list, `/tickets/<id>` for one ticket (Spec, Acceptance and notes tabs), `/ring/<slug>` for its design page, `/agents` to see who holds what.
+Where to do it: `/tickets` for the board and list, `/tickets/<id>` for one ticket, `/epics/<slug>` to ask whether an outcome is reached, `/progress` for the sprint, and `/agents` to see who holds what. The "Open in" menu on a ticket reaches its epic, its project and its design page in one click.
 
 ### Studio to video to ring
 
@@ -47,105 +46,124 @@ A generated image can become a video, and a finished video lands in a project th
 
 ```mermaid
 flowchart LR
-  A[Create in Studio] --> B[Image page]
-  B --> C[Make a video from it]
-  C --> D[Video page]
-  D --> E[Add to a video project]
-  E --> F[Review a version in the Editor]
-  F --> G[Approved page in the ring]
+  A[Create in Studio] --> B[Studio item page]
+  B --> C[Send to video]
+  C --> D[Video project]
+  D --> E[Review a version]
+  E --> F[Approved page in the ring]
 ```
 
-- Studio is where every generation lives, with its prompt, model and version. Starring keeps the best ones near the top.
-- "Make a video from this image" opens the create form with the image as the reference. A paid provider asks for confirmation with the cost before it runs.
-- When the job finishes a toast links the new item. "Add to a video project" puts it into a version.
-- A version page is where comments, trims and approvals happen. An approved cut is published to the ring with its sidecar, so it appears in `/ring`, in search and on Home.
+- `/studio/create` is the form for a new generation: subject, style, format and model. The provider and the cost are shown and confirmed before anything runs. The Dry run box walks the whole path with a placeholder, generates nothing and spends nothing. Use it to learn the form.
+- `/studio/<id>` holds one generation with its prompt, model, lineage and where it is used. "Send to video" and "Send to Editor" ask for a confirmation first.
+- When a job finishes, a toast links the new item. Studio, Videos and the ring refresh on their own when something finishes.
+- `/videos/<project>` lists the versions of one video. `/videos/<project>/<version>` frames the Editor review of one cut. Add `?t=12` to open it at the twelfth second, which is how a comment or a link points at a moment.
+- An approved cut is published to the ring with its sidecar, so it appears in `/ring`, in search and on Today.
+
+## Live updates
+
+The console holds one live channel to the services. When a ticket changes, a Studio job finishes, a render is published, a review is filed or a service goes down, the pages that show that thing refresh without a reload: the Today widgets, the Tickets pages, Studio, Videos and the ring. A finished Studio job or a published render raises one toast with a link to the result. If the channel drops, the pages fall back to polling and catch up. Ring pages run in a sandbox and receive neither the channel nor a token.
 
 ## Surfaces
 
-The console on port 5050 is the front door and the one origin for everything. Other servers keep their own ports for direct access.
+The console on port 5050 is the front door and the one origin for everything. Other servers keep their own ports for direct access, but every one of them is also reachable on 5050.
 
 | Surface | Address | What it holds |
 |---|---|---|
-| Console | `http://localhost:5050` | The shell, the rail, the palette, and every path in this guide |
-| Board | `http://localhost:50000` | The home page and the ring of built pages; `/?classic=1` opens the original layout |
-| Brain | `http://localhost:5210` | The link graph and file search across the knowledge repo |
-| Editor | `http://localhost:50002` | Video projects, timeline, comments and approvals |
-| Tracker | port 5069 | Tickets and sprint data behind `/tickets` |
-| Studio server | port 5066 | Generations and the media index behind `/studio` |
-| Docs, Links, Calendar, Knowledge, Library | ports 5055, 5058, 5060, 5062, 5068 | The data servers behind their pages |
-
-Old hash addresses such as `/#sprint` redirect to the matching path, so earlier bookmarks keep working.
+| Console | `http://localhost:5050` | The shell, the rail, the palette, the help panel, and every path in this guide |
+| Board | `http://localhost:50000` | Today, the ring, Progress and the widget library; `/?classic=1` opens the original board layout |
+| Brain | `http://localhost:5210` | The link graph and file search across the knowledge repo, shown at `/brain` |
+| Editor | `http://localhost:50002` | Video projects, timeline, comments and approvals, framed by `/videos` |
+| Storyboards | `http://localhost:5303` | Pitch boards and stills, shown at `/storyboards` |
+| Refs | `http://localhost:5298` | Pages saved with the browser extension, shown at `/refs` |
+| Data servers | ports 5069, 5066, 5055, 5058, 5060, 5062, 5068 | Tracker, Studio, Docs, Links, Calendar, Knowledge and Library, behind the pages that use them |
 
 ## Screens
 
-Each entry gives the path, what the screen is for and when to use it, its key actions, and where it connects.
+Each entry gives the paths, what the screen is for and when to use it, its key actions, and where it connects. Placeholders such as `<id>` stand for one object; the guide page links each to a real example.
 
 ### Home and overview
 
 | Screen | For and when | Key actions | Connects to |
 |---|---|---|---|
-| Home `/` | The morning page: the one thing to continue, what waits for you, mail ranked by urgency, routines, sprint counts and the next events. Use it first thing, or when you lose the thread. | Open the ticket to continue; every "See all". | Tickets, Mail†, Routines, Calendar, Ring, Studio, Agents |
-| Progress `/progress` | Sprint and commit progress: counts per stage, per epic and per day. Use it for the Friday look and the month review. | Change the sprint. | Tickets, Epics† |
-| Settings `/settings` † | Appearance (light, dark, glass), which page is Home, system status of every server, and the "How the OS works" text. Use it to change the look or to see which server is down. | Set ground, set home page, reopen a tour. | Every server's port |
-| Not found `/404` † | A path that does not exist. Offers search and a link home. | Search, go home. | Search, Home |
+| Today `/` | The morning page: the one thing to continue, what waits for you, sprint counts, late tickets, routines, and everyday widgets for mail, calendar, Studio, videos, epics, agents, skills, the library and apps. Use it first thing, or when you lose the thread. | Open the ticket to continue; every See all. | Tickets, Mail, Routines, Calendar, Ring, Studio, Agents |
+| Progress `/progress` | Sprint and commit progress: counts per stage, per epic and per day, latest commits and repositories. Use it for the Friday look and the month review. | Change the sprint; Refresh. | Tickets, Epics |
+| Settings `/settings` | Appearance (light and dark), which page is Home, the health of every service, and the tours. Use it to change the look, to see which server is down, or to reset your tour progress. | Set the ground, set the home page, check services again, reset tours. | Every server's port |
+| Search `/search` | One query across tickets, docs, the ring, Studio, skills, agents and videos, five results per group. Use `?q=` to share a search. | See all per group; narrow with `?in=`. | Every owner page |
 
 ### Work
 
 | Screen | For and when | Key actions | Connects to |
 |---|---|---|---|
-| Tickets `/tickets` | Every ticket as a board or a list, with the review queue and "needs you". Use it to pick work, filter by status, epic, project, sprint or assignee, and review. | Filter, new ticket, open. | Ticket, Epics†, Projects†, Agents, Search |
-| Ticket `/tickets/<id>` | One ticket with its spec, acceptance criteria and evidence, notes and design link. Use it to approve a spec, review criteria or close. | Comment, open design page, move to Done (owner gate). | Ring page, Epic, Project, Agent, Docs |
-| Epics `/epics`, `/epics/<slug>` † | Epics with done-of-total progress, and the tickets of one epic. Use it to ask whether an outcome is reached. | Open an epic, open in Tickets. | Tickets, Progress |
-| Projects `/projects`, `/projects/<slug>` † | Tracker projects (a repository or a client engagement) with their epics and live tickets. | Open a project. | Tickets, Epics† |
+| Tickets `/tickets` | Every ticket as a board or a list, with filters kept in the address, saved filters, an overdue view and the review queue. Use it to pick work, filter by status, epic, project, sprint or assignee, and review. | Filter, save a filter, new ticket (`/tickets?new=1`), change status or assignee in place, archive with undo. | Ticket, Epics, Projects, Agents, Search |
+| Ticket `/tickets/<id>` | One ticket with its spec, acceptance criteria and evidence, history, commits and design link. Use it to approve a spec, review criteria or close. | Review actions, comment, open the design page, Open in menu, move to Done (owner gate). | Ring page, Epic, Project, Agent, Docs |
+| Epics `/epics`, `/epics/<slug>` | Epics with done-of-total progress, and the tickets of one epic. Use it to ask whether an outcome is reached. | Open an epic, open it in Tickets. | Tickets, Progress |
+| Projects `/projects`, `/projects/<slug>` | Tracker projects (a repository or a client engagement) with their epics and live tickets. | Open a project. | Tickets, Epics |
 
 ### Time
 
 | Screen | For and when | Key actions | Connects to |
 |---|---|---|---|
-| Routines `/routines` | Scheduled routines as a week grid and a list. Use it to check that the machine ran. | Open a routine; run now (when enabled). | Routine, Calendar, Agents |
-| Routine `/routines/<id>` | One routine: schedule, last runs, status. | Run now, pause. | Skill, Agent |
-| Calendar `/calendar` | Two weeks of events and ticket due dates. Use it to plan the week and see what is due. | Refresh, change range. | Ticket (due dates), Routines |
-| Mail `/mail` † | Mail triage ranked by urgency. It links out to Gmail; there is no per-message page. | Open in Gmail, sync. | Home |
+| Routines `/routines`, `/routines/<id>` | Scheduled routines as a week grid and a list, with the schedule in words, the next run and the owner. One routine shows its schedule and what it does. Use it to check that the machine ran. | Open a routine. | Calendar, Agents, Skills |
+| Calendar `/calendar` | Week and month views of your calendar events and ticket due dates; late ones are marked with text. Use it to plan the week and see what is due. | Switch week or month, open a due ticket. | Ticket due dates, Routines |
+| Mail `/mail` | Mail triage ranked by urgency. It links out to Gmail; there is no per-message page. | Open in Gmail. | Today |
 
 ### Make
 
 | Screen | For and when | Key actions | Connects to |
 |---|---|---|---|
-| Studio `/studio` | Every image and video generation in one grid. Use it to look back, find a prompt, or start something new. | Filter, star, create. | Studio item, Studio create, Library |
-| Studio item `/studio/<id>` | One generation with prompt, model and versions. | Make a video, add to a project, star, copy the prompt. | Studio create, Videos |
-| Studio create `/studio/create` | The form for a new generation: pick style and model, write or ask Claude for a prompt. | Generate, ask Claude. A paid provider asks for confirmation with the cost. | Studio item |
-| Videos `/videos` | Video projects. Use it to resume a cut. | Open a project. | Studio, Editor |
-| Video project `/videos/<project>` | The versions of one video. | Open a version, make a new one. | Studio item, Ticket |
-| Video version `/videos/<project>/<version>` | Review one cut: play it, comment, trim, approve. | Comment, approve, make next. | Ring, Studio |
+| Studio `/studio` | Every image, video and audio generation in one grid, with filters for kind, provider and video project kept in the address. Use it to look back, find a prompt, or start something new. | Filter, star, search, Create. | Studio item, Studio create, Library |
+| Studio item `/studio/<id>` | One generation with prompt, model, lineage (parent, children and same prompt on other models) and where it is used. | Send to video, Send to Editor, star, copy the prompt, Open in menu. | Studio create, Videos, Ring |
+| Studio create `/studio/create` | The form for a new generation: pick a style, a format and a model, write a subject or ask Claude. Add `?ref=<id>` to start from an item. | Generate (a confirm step shows the provider and cost), Dry run, Ask Claude. | Studio item, Library |
+| Videos `/videos` | Video projects from the Editor with their versions, comments and approval state. Use it to resume a cut. | Open a project; Open the Editor. | Studio, Editor |
+| Video project `/videos/<project>` | The versions of one video. | Open a version, open a clip. | Studio item, Ring |
+| Video version `/videos/<project>/<version>` | Review one cut in the Editor frame: play it, pin comments, approve. Add `?t=<seconds>` to open at a moment. | Comment, approve, All versions, Open in Editor. | Ring, Studio |
+| Storyboards `/storyboards` | Pitch boards and stills, from script to still, shown inside the shell. | Open a board. | Studio |
+| Library `/library`, `/library/<section>`, `/library/<section>/<key>` | Nine sections of design systems, palettes, motion, brand and icons to reuse, with search and filters kept in the address. One item shows a preview served over http, where it is used and a copy-path action. Use it before designing anything. | Search, filter, open an item, copy its path. | Studio, Docs |
 
 ### Know
 
 | Screen | For and when | Key actions | Connects to |
 |---|---|---|---|
-| Docs `/docs` | The knowledge repo by folder and by practice. Use it to read how Antelum works. | Search, open. | Doc, Brain, Playbooks† |
-| Doc `/docs/<path>` | One document, with the tickets that cite it. | Open the graph node. | Brain, Tickets |
-| Playbooks `/playbooks` † | How a piece of work moves, stage by stage, and which agent takes each step. | Open an agent. | Docs (way of working), Agents |
-| Brain `/brain` | The link graph: documents, tickets and ring pages as nodes. Use it to see what relates to what. | Focus a node, search. | Docs, Ring, Search |
-| Ring `/ring` | Every page the agents have built, filterable by kind. Use it to find a deliverable. | Filter by kind, search. | Ring page, Tickets |
-| Ring page `/ring/<slug>` | One built page in a frame with a link to its ticket. | Open the file, go to the ticket. | Ticket |
-| Library `/library` | Design systems, palettes, motion, brand and icons to reuse. Use it before designing anything. | Search, open an entry. | Studio, Docs |
-| Search `/search` | One query across tickets, docs, ring, media and skills, five results per group. | See all per group. | Every owner page |
+| Ring `/ring`, `/ring/<slug>` | Every page the agents have built, newest first. Group by project, topic or date, search, and filter by kind or date. One page opens in a frame with a link to its ticket and its own file. | Group by, filter, search, Open in menu. | Ring page, Tickets |
+| Docs `/docs`, `/docs/<path>` | The knowledge repo by project folder, with a Playbooks lens, By practice, and the files changed lately. One document shows a breadcrumb, an outline and the tickets that cite it. | Search, open, switch lens (`?pane=playbooks`, `?pane=practices`). | Brain, Tickets, Agents |
+| Second Brain `/brain` | The link graph: documents, tickets and ring pages as nodes. Use it to see what relates to what. Add `?q=` to search or `?focus=` to fly to a node. | Focus a node, search. | Docs, Ring, Search |
+| Refs `/refs` | Pages saved with the browser extension, shown inside the shell. | Open a saved page. | Docs |
 
 ### Team
 
 | Screen | For and when | Key actions | Connects to |
 |---|---|---|---|
-| Agents `/agents` | The lead and the specialists, with what each is working on right now. Use it to see who holds which ticket. | Open an agent. | Agent, Tickets |
-| Agent `/agents/<id>` | One agent: its skills, its tickets, its doc. | Open a skill or ticket. | Skills, Tickets |
-| Skills `/skills` | Every skill, grouped by agent, as a list and a map. | Search, run. | Skill, Agents |
-| Skill `/skills/<name>` | One skill and its `SKILL.md`. | Run, read. | Agents |
+| Agents `/agents`, `/agents/<id>` | The lead and the specialists, grouped by role, with what each holds, its limit and its skills. One agent shows its tickets, recent work, playbooks and definition file. Use it to see who holds which ticket. | Open an agent. | Skills, Tickets |
+| Skills `/skills`, `/skills/<name>` | Every skill, with search and group and agent filters kept in the address. One skill renders its `SKILL.md`, the agents that use it and the tickets that cite it. | Search, read. | Agents, Tickets |
 
 ### System
 
 | Screen | For and when | Key actions | Connects to |
 |---|---|---|---|
-| Apps `/apps` † | Local apps and outside links in groups: surfaces, libraries, repositories, services, references. | Open, add a link. | Every surface |
-| Guide `/guide` † | This page. | Start a tour. | All screens |
+| Apps `/apps` | The catalogue: OS apps that open on this origin, then outside links in groups (surfaces, libraries, repositories, services, references), with search. | Open, search. | Every surface |
+| Guide `/guide` | This guide, with a tour button for each tour and a search box. | Search, Start a tour. | All screens |
+| Widgets `/widgets` | The widget library: copy a widget prompt, paste it to an agent, and the widget lands on the board. It has no rail entry; open it by its address. | Copy a prompt. | Today |
+
+Any path that does not exist shows a Not found page with a search box and a link home.
+
+## Palette, search and Open in
+
+- **Palette.** Ctrl K or `/` opens it. With no words it lists every screen, grouped by Work, Create, Team, Know and System. Typing narrows screens, tickets, ring pages, docs, skills, agents and Studio items together; the scope chips narrow to one kind.
+- **Actions.** Beside screens, the palette runs actions: New ticket, Open Studio create, switch the ground between light and dark, switch between Work and Personal, and "Go to ticket" when you type an id such as U-0030. Each action ends in a toast. It also lists the tours, and "Continue" for one you left midway.
+- **Search page.** Shift Enter, the last palette row, or Enter in the search box of Tickets, Studio or the ring opens `/search?q=<words>`. The page groups results by owner, five per group, with See all.
+- **Open in.** Tickets, Studio items, video versions and ring pages carry an Open in menu. It lists the places that object can open: its epic, its design page, its Studio card, its ring page, the Editor or the file itself.
+- **Toasts.** A short toast with a link confirms an action or announces a finished job. Toasts never block the page.
+
+## Old views
+
+A few views keep an older layout because they do something the new page does not yet do. Add `?classic=1` to reach them.
+
+| Path | What it opens |
+|---|---|
+| `/tickets/<id>?classic=1` | The old ticket drawer, which edits every field |
+| `/docs?classic=1` | The old Docs tab, which creates, writes, renames and deletes documents |
+| `/docs/<path>?classic=1` | One document in that editor |
+| `/?classic=1` | The original board layout |
 
 ## Keyboard shortcuts
 
@@ -157,8 +175,9 @@ Each entry gives the path, what the screen is for and when to use it, its key ac
 | Up, Down | Move through palette results |
 | Home, End | Jump to the first or last result |
 | Enter | Opens the selected result |
+| Shift Enter | In the palette, searches everything for the words typed |
 | Esc | Closes the palette, the help panel or a tour |
-| Right arrow, Enter | Next tour step |
+| Right arrow | Next tour step |
 | Left arrow | Previous tour step |
 
 ## Where data lives
@@ -172,31 +191,31 @@ Each entry gives the path, what the screen is for and when to use it, its key ac
 | Documents, practices, memory, libraries | The knowledge repo, antelum-intel-shared-knowledge | `/docs`, `/library` |
 | Link graph and file search | The brain index, built from the knowledge repo and the OS memory | `/brain`, `/search` |
 | Routines and calendar | `snapshots` feeds (`routines.json`, `calendar.json`) plus the routine definitions under `console/crons/data` | `/routines`, `/calendar` |
-| Mail triage | `snapshots/mail-triage.json`, written by the local triage run | `/mail` † |
-| Apps and links | `console/links/data/links.json` | `/apps` † |
-| Appearance and home page | `console/scaffold/data/ui-prefs.json` | `/settings` † |
+| Mail triage | `snapshots/mail-triage.json`, written by the local triage run | `/mail` |
+| Apps and links | `console/links/data/links.json` | `/apps` |
+| Appearance and home page | `console/scaffold/data/ui-prefs.json` | `/settings` |
 | Skills | The skills folder under the user profile, mirrored into the knowledge repo | `/skills` |
-| Tour and help content | The os-guide folder in the knowledge repo; tour progress is kept in the browser only | `/guide` |
+| Tour and help content | The os-guide folder in the knowledge repo, mirrored under `console/guide/data`; tour progress is kept in the browser only | `/guide` |
 
-Credentials live outside these folders. The repo carries the system and leaves out the content it produced.
+Credentials live outside these folders, in environment variables and secret stores. The repo carries the system and leaves out the content it produced.
 
 ## Tours and help
 
-Tours are short guided walks over real pages. Start one from the palette (type "tour"), from Settings, or by pressing `?` and choosing "Tours". A tour never starts by itself.
+Tours are short guided walks over real pages. Each step goes to its page, highlights one part of it and shows a small card with Next, Back and Skip. The step is in the address (`?tour=<id>&step=<n>`), so Reload and Back keep your place. Arrow keys move between steps and Esc leaves. A tour never changes data: the video tour uses the Dry run box and starts no generation.
 
-| Tour | For |
-|---|---|
-| First look | Every main surface, in the order you will use them |
-| Morning check | What to do first, what waits for you, whether the machine ran |
-| Review and close a ticket | Checking criteria and moving a ticket to Done |
-| Make a video from a Studio image | From a generation to a version in a video project |
-| Find anything | The palette and search |
-| Run and watch agents | Who works what, and which skills they use |
-| Routines and calendar | What runs when, and what is due |
+| Tour | Steps | For |
+|---|---|---|
+| First day | 8 | Today, the focus line, the widgets, the ring and the Work and Personal switch |
+| Work a ticket | 8 | Tickets, one ticket, the review actions, epics and progress |
+| Make a video | 8 | Studio create with a dry run, send to video, Videos and the Editor at a given second |
+| Find anything | 7 | The palette, search, Docs, the Second Brain, the Library and Apps |
+| Run the OS | 7 | Settings, service health, routines, calendar, mail and agents |
+
+The first time you open Today, a short hint offers the First day tour once. It is remembered in the browser and never starts the tour on its own. Press `?` on any screen for its help panel: what the screen is, one thing to try, related pages, and a "Take the tour" link to the matching step. Settings lists the tours with your progress and a Reset control.
 
 ## References
 
 - Repos: `antelum-intel-shared-knowledge` (branch `main`, folder `content/os-guide`), `Y5AM-OS` (branch `main`).
-- Tickets: U-0030 (this guide and the tour), U-0020 (the screens), U-0021 (the shared shell), U-0017 (board home and palette).
+- Tickets: U-0030 (this guide and the tours), U-0020 (the screens), U-0021 (the shared shell), U-0022 to U-0029 (the screens built), Y-0026 (live events and Open in).
 - Related docs: `content/os-screens/inventory.md`, `content/os-screens/flows.md`, `content/os-architecture/decision.md` (the URL scheme), `practices/delivery/way-of-working.md`, the `y5am-os` README and AGENTS file.
 - Companion files in this folder: `tours.json`, `help.json`, `build-plan.md`.

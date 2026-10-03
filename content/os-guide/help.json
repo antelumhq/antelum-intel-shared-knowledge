@@ -1,12 +1,12 @@
 {
-  "version": 1,
-  "note": "One entry per screen path. Feeds the ? help panel. path is a route pattern; related lists the pages to offer. Entries for paths not yet in routes.json are kept so the panel works when those routes land.",
+  "version": 2,
+  "note": "One entry per live route pattern in console/routes.json. Feeds the ? help panel. path is the route pattern, related lists pages to offer, tour is the tours.json step the \"Take the tour\" link opens (step is 1-based).",
   "entries": [
     {
       "path": "/",
-      "title": "Home",
-      "what": "The morning page. It names the one thing to continue and summarises what waits for you, with at most five items per list.",
-      "try": "Press the continue card to open the ticket you were on, then use See all on any list.",
+      "title": "Today",
+      "what": "The morning page. It names the one ticket to continue, what waits for you, sprint counts, late tickets, routines and the everyday widgets, with at most five items per list.",
+      "try": "Press Open on the focus line to land on your ticket, then use See all on any widget.",
       "related": [
         {
           "label": "Tickets",
@@ -20,28 +20,84 @@
           "label": "Routines",
           "path": "/routines"
         }
-      ]
+      ],
+      "tour": {
+        "id": "first-day",
+        "step": 2
+      }
     },
     {
       "path": "/progress",
       "title": "Progress",
-      "what": "Sprint and commit progress by stage, epic and day.",
-      "try": "Switch the sprint to compare this month with the last.",
+      "what": "Sprint and commit progress by stage, epic and day, with the latest commits and repositories.",
+      "try": "Switch the sprint to compare this month with the last, or open an epic bar.",
       "related": [
         {
           "label": "Tickets",
           "path": "/tickets"
         },
         {
+          "label": "Epics",
+          "path": "/epics"
+        },
+        {
           "label": "Guide",
           "path": "/guide"
         }
-      ]
+      ],
+      "tour": {
+        "id": "work-a-ticket",
+        "step": 8
+      }
+    },
+    {
+      "path": "/ring",
+      "title": "The ring",
+      "what": "Every page the agents have built, newest first. This page owns the full list.",
+      "try": "Group by Date, then pick the Design chip under Kind to find a mockup page.",
+      "related": [
+        {
+          "label": "Docs",
+          "path": "/docs"
+        },
+        {
+          "label": "Search",
+          "path": "/search"
+        },
+        {
+          "label": "Tickets",
+          "path": "/tickets"
+        }
+      ],
+      "tour": {
+        "id": "first-day",
+        "step": 7
+      }
+    },
+    {
+      "path": "/ring/:slug",
+      "title": "Ring page",
+      "what": "One built page in a frame, with a link to its ticket and its own file. Ring pages run in a sandbox.",
+      "try": "Open the Open in menu to reach the ticket, or open the file on its own.",
+      "related": [
+        {
+          "label": "The ring",
+          "path": "/ring"
+        },
+        {
+          "label": "Tickets",
+          "path": "/tickets"
+        }
+      ],
+      "tour": {
+        "id": "first-day",
+        "step": 7
+      }
     },
     {
       "path": "/tickets",
       "title": "Tickets",
-      "what": "Every ticket as a board or a list. This page owns the full ticket list.",
+      "what": "Every ticket as a board or a list. Filters are kept in the address. This page owns the full ticket list.",
       "try": "Filter to Review to see what waits for a check, or filter by assignee to see what one agent holds.",
       "related": [
         {
@@ -56,13 +112,17 @@
           "label": "Search",
           "path": "/search"
         }
-      ]
+      ],
+      "tour": {
+        "id": "work-a-ticket",
+        "step": 1
+      }
     },
     {
       "path": "/tickets/:id",
       "title": "Ticket",
-      "what": "One ticket: spec, acceptance criteria with evidence, notes and the link to its design page.",
-      "try": "Open the Acceptance tab, read each result, then follow Open in to the design page.",
+      "what": "One ticket: spec, acceptance criteria with evidence, history, commits and the link to its design page.",
+      "try": "Open the Acceptance tab, read each result, then use Open in to reach the design page.",
       "related": [
         {
           "label": "Tickets",
@@ -76,7 +136,11 @@
           "label": "Agents",
           "path": "/agents"
         }
-      ]
+      ],
+      "tour": {
+        "id": "work-a-ticket",
+        "step": 3
+      }
     },
     {
       "path": "/epics",
@@ -91,30 +155,42 @@
         {
           "label": "Projects",
           "path": "/projects"
-        }
-      ]
-    },
-    {
-      "path": "/epics/:slug",
-      "title": "Epic",
-      "what": "The tickets of one epic.",
-      "try": "Select Open in Tickets to filter the full list by this epic.",
-      "related": [
-        {
-          "label": "Tickets",
-          "path": "/tickets"
         },
         {
           "label": "Progress",
           "path": "/progress"
         }
-      ]
+      ],
+      "tour": {
+        "id": "work-a-ticket",
+        "step": 6
+      }
+    },
+    {
+      "path": "/epics/:slug",
+      "title": "Epic",
+      "what": "The tickets of one epic, with the board and list filters.",
+      "try": "Open it in Tickets for the full board.",
+      "related": [
+        {
+          "label": "Epics",
+          "path": "/epics"
+        },
+        {
+          "label": "Tickets",
+          "path": "/tickets"
+        }
+      ],
+      "tour": {
+        "id": "work-a-ticket",
+        "step": 7
+      }
     },
     {
       "path": "/projects",
       "title": "Projects",
-      "what": "Tracker projects: a repository or a client engagement.",
-      "try": "Open a project to see its epics and live tickets.",
+      "what": "Tracker projects: a repository or a client engagement, with their epics and live tickets.",
+      "try": "Open a project to see its epics and what is in flight.",
       "related": [
         {
           "label": "Epics",
@@ -124,133 +200,85 @@
           "label": "Tickets",
           "path": "/tickets"
         }
-      ]
+      ],
+      "tour": {
+        "id": "work-a-ticket",
+        "step": 6
+      }
     },
     {
       "path": "/projects/:slug",
       "title": "Project",
-      "what": "One project with its epics and live tickets.",
-      "try": "Open an epic to narrow to one outcome.",
+      "what": "The epics and live tickets of one project.",
+      "try": "Follow an epic to see its tickets.",
       "related": [
+        {
+          "label": "Projects",
+          "path": "/projects"
+        },
         {
           "label": "Epics",
           "path": "/epics"
-        },
-        {
-          "label": "Tickets",
-          "path": "/tickets"
         }
-      ]
-    },
-    {
-      "path": "/routines",
-      "title": "Routines",
-      "what": "Scheduled routines as a week grid and a list.",
-      "try": "Check the week grid for late or missing runs, then open a routine for its history.",
-      "related": [
-        {
-          "label": "Calendar",
-          "path": "/calendar"
-        },
-        {
-          "label": "Agents",
-          "path": "/agents"
-        },
-        {
-          "label": "Skills",
-          "path": "/skills"
-        }
-      ]
-    },
-    {
-      "path": "/routines/:id",
-      "title": "Routine",
-      "what": "One routine with its schedule, last runs and status.",
-      "try": "Read the run history before you run it now.",
-      "related": [
-        {
-          "label": "Routines",
-          "path": "/routines"
-        },
-        {
-          "label": "Skills",
-          "path": "/skills"
-        }
-      ]
-    },
-    {
-      "path": "/calendar",
-      "title": "Calendar",
-      "what": "Two weeks of events and ticket due dates.",
-      "try": "Change the range, or refresh to read the latest events.",
-      "related": [
-        {
-          "label": "Tickets",
-          "path": "/tickets"
-        },
-        {
-          "label": "Routines",
-          "path": "/routines"
-        }
-      ]
-    },
-    {
-      "path": "/mail",
-      "title": "Mail",
-      "what": "Mail triage ranked by urgency. It links out to Gmail.",
-      "try": "Read the top items first and open them in Gmail.",
-      "related": [
-        {
-          "label": "Home",
-          "path": "/"
-        },
-        {
-          "label": "Calendar",
-          "path": "/calendar"
-        }
-      ]
+      ],
+      "tour": {
+        "id": "work-a-ticket",
+        "step": 6
+      }
     },
     {
       "path": "/studio",
       "title": "Studio",
-      "what": "Every image and video generation with its prompt and model.",
-      "try": "Star the best items, or filter by kind to find a video.",
+      "what": "Every image, video and audio generation in one grid. This page owns the full list.",
+      "try": "Filter to Videos, or star a card to keep it near the top.",
       "related": [
         {
-          "label": "Studio create",
+          "label": "Create",
           "path": "/studio/create"
-        },
-        {
-          "label": "Videos",
-          "path": "/videos"
         },
         {
           "label": "Library",
           "path": "/library"
+        },
+        {
+          "label": "Videos",
+          "path": "/videos"
         }
-      ]
+      ],
+      "tour": {
+        "id": "make-a-video",
+        "step": 1
+      }
     },
     {
       "path": "/studio/:id",
       "title": "Studio item",
-      "what": "One generation with prompt, model and versions.",
-      "try": "Select Make a video from this image, or copy the prompt to reuse it.",
+      "what": "One generation with its prompt, model, lineage and where it is used.",
+      "try": "Press Send to video to see the confirm panel, then cancel.",
       "related": [
         {
-          "label": "Studio create",
+          "label": "Studio",
+          "path": "/studio"
+        },
+        {
+          "label": "Create",
           "path": "/studio/create"
         },
         {
           "label": "Videos",
           "path": "/videos"
         }
-      ]
+      ],
+      "tour": {
+        "id": "make-a-video",
+        "step": 5
+      }
     },
     {
       "path": "/studio/create",
       "title": "Studio create",
-      "what": "The form for a new generation.",
-      "try": "Pick a model and write a prompt, or ask Claude to draft one. A paid provider asks you to confirm the cost.",
+      "what": "The form for a new generation. The provider and the cost are confirmed before anything runs.",
+      "try": "Tick Dry run, write a subject and press Generate to walk the whole path at no cost.",
       "related": [
         {
           "label": "Studio",
@@ -259,14 +287,22 @@
         {
           "label": "Library",
           "path": "/library"
+        },
+        {
+          "label": "Videos",
+          "path": "/videos"
         }
-      ]
+      ],
+      "tour": {
+        "id": "make-a-video",
+        "step": 2
+      }
     },
     {
       "path": "/videos",
       "title": "Videos",
-      "what": "Video projects.",
-      "try": "Open a project to see its versions.",
+      "what": "Video projects from the Editor, each with its versions, comments and approval state.",
+      "try": "Open a project, then a version, to review a cut.",
       "related": [
         {
           "label": "Studio",
@@ -275,14 +311,22 @@
         {
           "label": "Ring",
           "path": "/ring"
+        },
+        {
+          "label": "Library",
+          "path": "/library"
         }
-      ]
+      ],
+      "tour": {
+        "id": "make-a-video",
+        "step": 6
+      }
     },
     {
       "path": "/videos/:project",
       "title": "Video project",
-      "what": "The versions of one video.",
-      "try": "Open the latest version to review it, or make a new one.",
+      "what": "The versions of one video, newest first.",
+      "try": "Open the latest version to review it.",
       "related": [
         {
           "label": "Videos",
@@ -292,315 +336,495 @@
           "label": "Studio",
           "path": "/studio"
         }
-      ]
+      ],
+      "tour": {
+        "id": "make-a-video",
+        "step": 7
+      }
     },
     {
       "path": "/videos/:project/:version",
       "title": "Video version",
-      "what": "One cut with comments, trims and approval.",
-      "try": "Play the cut, leave a comment at a timecode, then approve it.",
+      "what": "One cut framed in the Editor review: play it, pin comments, approve.",
+      "try": "Add ?t=12 to the address to open it at the twelfth second.",
       "related": [
         {
           "label": "Videos",
           "path": "/videos"
         },
         {
+          "label": "Studio",
+          "path": "/studio"
+        },
+        {
           "label": "Ring",
           "path": "/ring"
         }
-      ]
-    },
-    {
-      "path": "/library",
-      "title": "Library",
-      "what": "Design systems, palettes, motion, video styles, brand assets and AI tool logos, in nine sections with counts.",
-      "try": "Type a word, pick a section, or switch on Fits Antelum. The address keeps your search, so you can share it.",
-      "related": [
-        {
-          "label": "Studio",
-          "path": "/studio"
-        },
-        {
-          "label": "Docs",
-          "path": "/docs"
-        }
-      ]
-    },
-    {
-      "path": "/library/:section",
-      "title": "Library section",
-      "what": "Every item of one library section.",
-      "try": "Open an item to see its preview and where it is used.",
-      "related": [
-        {
-          "label": "Library",
-          "path": "/library"
-        },
-        {
-          "label": "Studio",
-          "path": "/studio"
-        }
-      ]
-    },
-    {
-      "path": "/library/:section/*key",
-      "title": "Library item",
-      "what": "One library item: a preview, the details, where it is used and its file path.",
-      "try": "Copy path puts the file path on the clipboard for an agent or a script.",
-      "related": [
-        {
-          "label": "Library",
-          "path": "/library"
-        },
-        {
-          "label": "Studio",
-          "path": "/studio"
-        }
-      ]
-    },
-    {
-      "path": "/agents",
-      "title": "Agents",
-      "what": "The lead and the specialists, with the ticket each is on.",
-      "try": "Select a chip to open the ticket an agent is working.",
-      "related": [
-        {
-          "label": "Skills",
-          "path": "/skills"
-        },
-        {
-          "label": "Tickets",
-          "path": "/tickets"
-        }
-      ]
-    },
-    {
-      "path": "/agents/:id",
-      "title": "Agent",
-      "what": "One agent: skills, tickets and its doc.",
-      "try": "Open a skill to read what it does.",
-      "related": [
-        {
-          "label": "Agents",
-          "path": "/agents"
-        },
-        {
-          "label": "Skills",
-          "path": "/skills"
-        }
-      ]
-    },
-    {
-      "path": "/skills",
-      "title": "Skills",
-      "what": "Every skill grouped by agent, as a list and a map.",
-      "try": "Search by what you want done, not by skill name.",
-      "related": [
-        {
-          "label": "Agents",
-          "path": "/agents"
-        },
-        {
-          "label": "Docs",
-          "path": "/docs"
-        }
-      ]
-    },
-    {
-      "path": "/skills/:name",
-      "title": "Skill",
-      "what": "One skill and its SKILL.md.",
-      "try": "Read the trigger line first, then run it.",
-      "related": [
-        {
-          "label": "Skills",
-          "path": "/skills"
-        },
-        {
-          "label": "Agents",
-          "path": "/agents"
-        }
-      ]
-    },
-    {
-      "path": "/ring",
-      "title": "Ring",
-      "what": "Every page the agents have built.",
-      "try": "Filter by kind to find a design page, report or guide.",
-      "related": [
-        {
-          "label": "Tickets",
-          "path": "/tickets"
-        },
-        {
-          "label": "Search",
-          "path": "/search"
-        }
-      ]
-    },
-    {
-      "path": "/ring/:slug",
-      "title": "Ring page",
-      "what": "One built page in a frame, with a link to its ticket.",
-      "try": "Open the page in its own tab, then follow the ticket link.",
-      "related": [
-        {
-          "label": "Ring",
-          "path": "/ring"
-        },
-        {
-          "label": "Tickets",
-          "path": "/tickets"
-        }
-      ]
+      ],
+      "tour": {
+        "id": "make-a-video",
+        "step": 8
+      }
     },
     {
       "path": "/docs",
       "title": "Docs",
-      "what": "The knowledge repo by folder and by practice.",
-      "try": "Press Ctrl K and type a topic to jump straight to a document.",
+      "what": "The knowledge repo by project folder, with Playbooks and By practice lenses. This page owns the document list.",
+      "try": "Switch to the Playbooks lens to see how a piece of work moves.",
       "related": [
         {
-          "label": "Brain",
+          "label": "Second Brain",
           "path": "/brain"
         },
         {
           "label": "Search",
           "path": "/search"
+        },
+        {
+          "label": "Skills",
+          "path": "/skills"
         }
-      ]
+      ],
+      "tour": {
+        "id": "find-anything",
+        "step": 3
+      }
     },
     {
       "path": "/docs/*path",
-      "title": "Doc",
-      "what": "One document, with the tickets that cite it.",
-      "try": "Open its node in the brain to see what links to it.",
+      "title": "Document",
+      "what": "One document with an outline, the tickets that cite it and an Open in menu.",
+      "try": "Use the outline to jump to a heading. Add ?classic=1 to edit.",
       "related": [
         {
           "label": "Docs",
           "path": "/docs"
         },
         {
-          "label": "Brain",
+          "label": "Second Brain",
           "path": "/brain"
+        },
+        {
+          "label": "Tickets",
+          "path": "/tickets"
         }
-      ]
+      ],
+      "tour": {
+        "id": "find-anything",
+        "step": 3
+      }
     },
     {
-      "path": "/playbooks",
-      "title": "Playbooks",
-      "what": "How a piece of work moves, stage by stage.",
-      "try": "Open an agent to see which playbook steps it takes.",
+      "path": "/skills",
+      "title": "Skills",
+      "what": "Every skill, with search and group and agent filters.",
+      "try": "Filter to one agent to see the skills it uses.",
       "related": [
+        {
+          "label": "Agents",
+          "path": "/agents"
+        },
         {
           "label": "Docs",
           "path": "/docs"
+        }
+      ],
+      "tour": {
+        "id": "run-the-os",
+        "step": 6
+      }
+    },
+    {
+      "path": "/skills/:name",
+      "title": "Skill",
+      "what": "One skill: its SKILL.md, the agents that use it and the tickets that cite it.",
+      "try": "Follow an agent to see what else it can do.",
+      "related": [
+        {
+          "label": "Skills",
+          "path": "/skills"
         },
         {
           "label": "Agents",
           "path": "/agents"
         }
-      ]
+      ],
+      "tour": {
+        "id": "run-the-os",
+        "step": 6
+      }
     },
     {
-      "path": "/brain",
-      "title": "Brain",
-      "what": "The link graph of documents, tickets and ring pages.",
-      "try": "Search a name to focus its node and see its neighbours.",
+      "path": "/agents",
+      "title": "Agents",
+      "what": "The lead and the specialists, grouped by role, with what each holds now and its limit.",
+      "try": "Open the agent that holds your ticket.",
       "related": [
         {
-          "label": "Docs",
-          "path": "/docs"
-        },
-        {
-          "label": "Search",
-          "path": "/search"
-        }
-      ]
-    },
-    {
-      "path": "/search",
-      "title": "Search",
-      "what": "One query across tickets, docs, ring, media and skills, five results per group.",
-      "try": "Select See all on a group to reach the page that owns it.",
-      "related": [
-        {
-          "label": "Docs",
-          "path": "/docs"
+          "label": "Skills",
+          "path": "/skills"
         },
         {
           "label": "Tickets",
           "path": "/tickets"
         },
         {
-          "label": "Ring",
-          "path": "/ring"
+          "label": "Routines",
+          "path": "/routines"
         }
-      ]
+      ],
+      "tour": {
+        "id": "run-the-os",
+        "step": 6
+      }
     },
     {
-      "path": "/apps",
-      "title": "Apps",
-      "what": "Every app and link: the OS apps first (they open in this window), then outside tools and references (they open in a new tab).",
-      "try": "Search by name or host. Rail screens are not repeated here.",
+      "path": "/agents/:id",
+      "title": "Agent",
+      "what": "One agent: what it holds, its skills, recent work, playbooks and definition file.",
+      "try": "Open one of its skills.",
       "related": [
         {
-          "label": "Settings",
-          "path": "/settings"
+          "label": "Agents",
+          "path": "/agents"
         },
         {
-          "label": "Guide",
-          "path": "/guide"
+          "label": "Skills",
+          "path": "/skills"
+        },
+        {
+          "label": "Tickets",
+          "path": "/tickets"
         }
-      ]
+      ],
+      "tour": {
+        "id": "run-the-os",
+        "step": 6
+      }
     },
     {
-      "path": "/settings",
-      "title": "Settings",
-      "what": "Appearance, home page and the status of every server.",
-      "try": "Check system status when a page does not load, or reopen a tour.",
+      "path": "/routines",
+      "title": "Routines",
+      "what": "Scheduled routines as a week grid and a list, with the schedule in words and the next run.",
+      "try": "Open a routine to see its schedule and what it does.",
       "related": [
         {
-          "label": "Guide",
-          "path": "/guide"
+          "label": "Calendar",
+          "path": "/calendar"
+        },
+        {
+          "label": "Agents",
+          "path": "/agents"
+        }
+      ],
+      "tour": {
+        "id": "run-the-os",
+        "step": 3
+      }
+    },
+    {
+      "path": "/routines/:id",
+      "title": "Routine",
+      "what": "One routine: schedule, owner and what it does. Run history appears when the routine reports it.",
+      "try": "Check the next run against the calendar.",
+      "related": [
+        {
+          "label": "Routines",
+          "path": "/routines"
+        },
+        {
+          "label": "Calendar",
+          "path": "/calendar"
+        }
+      ],
+      "tour": {
+        "id": "run-the-os",
+        "step": 3
+      }
+    },
+    {
+      "path": "/library",
+      "title": "Library",
+      "what": "Nine sections of design systems, palettes, motion, brand and icons to reuse.",
+      "try": "Search for a style, then open an item to preview it.",
+      "related": [
+        {
+          "label": "Studio",
+          "path": "/studio"
+        },
+        {
+          "label": "Docs",
+          "path": "/docs"
         },
         {
           "label": "Apps",
           "path": "/apps"
         }
-      ]
+      ],
+      "tour": {
+        "id": "find-anything",
+        "step": 6
+      }
     },
     {
-      "path": "/guide",
-      "title": "Guide",
-      "what": "Every screen, how work flows, the shortcuts and where data lives.",
-      "try": "Start the First look tour, or use the index to jump to an area.",
+      "path": "/library/:section",
+      "title": "Library section",
+      "what": "The items of one library section, with search and filters.",
+      "try": "Filter by fit to see what suits Antelum.",
       "related": [
         {
-          "label": "Home",
+          "label": "Library",
+          "path": "/library"
+        },
+        {
+          "label": "Studio",
+          "path": "/studio"
+        }
+      ],
+      "tour": {
+        "id": "find-anything",
+        "step": 6
+      }
+    },
+    {
+      "path": "/library/:section/*key",
+      "title": "Library item",
+      "what": "One library item with a preview, where it is used and a copy-path action.",
+      "try": "Press Copy path to reuse the item in a build.",
+      "related": [
+        {
+          "label": "Library",
+          "path": "/library"
+        },
+        {
+          "label": "Studio",
+          "path": "/studio"
+        }
+      ],
+      "tour": {
+        "id": "find-anything",
+        "step": 6
+      }
+    },
+    {
+      "path": "/calendar",
+      "title": "Calendar",
+      "what": "Week and month views of your calendar events and ticket due dates.",
+      "try": "Open a due ticket from the grid.",
+      "related": [
+        {
+          "label": "Routines",
+          "path": "/routines"
+        },
+        {
+          "label": "Tickets",
+          "path": "/tickets"
+        },
+        {
+          "label": "Mail",
+          "path": "/mail"
+        }
+      ],
+      "tour": {
+        "id": "run-the-os",
+        "step": 4
+      }
+    },
+    {
+      "path": "/brain",
+      "title": "Second Brain",
+      "what": "The link graph of documents, tickets and ring pages. Add ?q= to search or ?focus= to fly to a node.",
+      "try": "Search a word and follow a link between two nodes.",
+      "related": [
+        {
+          "label": "Docs",
+          "path": "/docs"
+        },
+        {
+          "label": "The ring",
+          "path": "/ring"
+        },
+        {
+          "label": "Search",
+          "path": "/search"
+        }
+      ],
+      "tour": {
+        "id": "find-anything",
+        "step": 5
+      }
+    },
+    {
+      "path": "/search",
+      "title": "Search",
+      "what": "One query across tickets, docs, the ring, Studio, skills, agents and videos, five results per group.",
+      "try": "Press See all on a group to open its owner page with the query.",
+      "related": [
+        {
+          "label": "Tickets",
+          "path": "/tickets"
+        },
+        {
+          "label": "Docs",
+          "path": "/docs"
+        },
+        {
+          "label": "The ring",
+          "path": "/ring"
+        }
+      ],
+      "tour": {
+        "id": "find-anything",
+        "step": 2
+      }
+    },
+    {
+      "path": "/mail",
+      "title": "Mail",
+      "what": "Mail triage ranked by urgency. It links out to Gmail; there is no per-message page.",
+      "try": "Read the top item first, then open it in Gmail.",
+      "related": [
+        {
+          "label": "Today",
           "path": "/"
+        },
+        {
+          "label": "Calendar",
+          "path": "/calendar"
+        }
+      ],
+      "tour": {
+        "id": "run-the-os",
+        "step": 5
+      }
+    },
+    {
+      "path": "/apps",
+      "title": "Apps",
+      "what": "The catalogue of OS apps and outside links, in groups, with search.",
+      "try": "Search for a service by name.",
+      "related": [
+        {
+          "label": "Library",
+          "path": "/library"
         },
         {
           "label": "Settings",
           "path": "/settings"
         }
-      ]
+      ],
+      "tour": {
+        "id": "find-anything",
+        "step": 7
+      }
+    },
+    {
+      "path": "/settings",
+      "title": "Settings",
+      "what": "Appearance, which page is Home, the health of every service and your tour progress.",
+      "try": "Press Check again to re-read the service list.",
+      "related": [
+        {
+          "label": "Apps",
+          "path": "/apps"
+        },
+        {
+          "label": "Routines",
+          "path": "/routines"
+        },
+        {
+          "label": "Guide",
+          "path": "/guide"
+        }
+      ],
+      "tour": {
+        "id": "run-the-os",
+        "step": 1
+      }
+    },
+    {
+      "path": "/guide",
+      "title": "Guide",
+      "what": "Every screen with its paths and key actions, and a button for each tour.",
+      "try": "Search for a screen, or press Start a tour.",
+      "related": [
+        {
+          "label": "Settings",
+          "path": "/settings"
+        },
+        {
+          "label": "Search",
+          "path": "/search"
+        }
+      ],
+      "tour": {
+        "id": "run-the-os",
+        "step": 7
+      }
+    },
+    {
+      "path": "/refs",
+      "title": "Refs",
+      "what": "Pages saved with the browser extension, shown inside the shell.",
+      "try": "Open a saved page, or search the list.",
+      "related": [
+        {
+          "label": "Docs",
+          "path": "/docs"
+        },
+        {
+          "label": "Search",
+          "path": "/search"
+        }
+      ],
+      "tour": {
+        "id": "find-anything",
+        "step": 5
+      }
+    },
+    {
+      "path": "/storyboards",
+      "title": "Storyboards",
+      "what": "Pitch boards and stills, from script to still, shown inside the shell.",
+      "try": "Open a board and read its stills.",
+      "related": [
+        {
+          "label": "Studio",
+          "path": "/studio"
+        },
+        {
+          "label": "Library",
+          "path": "/library"
+        }
+      ],
+      "tour": {
+        "id": "make-a-video",
+        "step": 1
+      }
     },
     {
       "path": "/404",
       "title": "Not found",
-      "what": "This path does not exist.",
-      "try": "Search for what you wanted, or go home.",
+      "what": "No page is served at this address. The link may be old, or the page may have moved.",
+      "try": "Search for the page by name, or go back to Today.",
       "related": [
         {
           "label": "Search",
           "path": "/search"
         },
         {
-          "label": "Home",
+          "label": "Tickets",
+          "path": "/tickets"
+        },
+        {
+          "label": "Today",
           "path": "/"
         }
-      ]
+      ],
+      "tour": {
+        "id": "first-day",
+        "step": 1
+      }
     }
   ]
 }
