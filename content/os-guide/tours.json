@@ -12,7 +12,7 @@
           "path": "/",
           "target": "rail",
           "title": "The rail",
-          "body": "The rail moves you between areas: Today, Tickets, Studio, Videos, Docs and the rest. At phone width it folds into the menu button."
+          "body": "The rail moves you between areas. Today, Search and the Skills deck sit on top; Work, Time, Create, Team and Know sit below and fold. Apps, Settings and the Guide sit at the foot. At phone width it folds into the menu button, and the bottom dock keeps Today, Sprint, Ring and Go to."
         },
         {
           "path": "/",
@@ -61,14 +61,20 @@
     {
       "id": "work-a-ticket",
       "title": "Work a ticket",
-      "minutes": 5,
-      "summary": "Tickets, one ticket, the review actions, epics and progress.",
+      "minutes": 6,
+      "summary": "The sprint, tickets, one ticket in its drawer, the review actions, epics and progress.",
       "steps": [
+        {
+          "path": "/sprint",
+          "target": "sprint-board",
+          "title": "The sprint",
+          "body": "The sprint at a glance: progress, the count per stage, what needs you, then every stage as a column and every epic as a lane. Fold a lane to hide it; click a ticket to open it in a drawer."
+        },
         {
           "path": "/tickets",
           "target": "ticket-status",
           "title": "Tickets",
-          "body": "Every ticket as a board or a list. Filters sit in the address, so a filtered view is a link. This page owns the full list."
+          "body": "Every ticket, backlog included, as a list grouped by project, then epic, or as a board. Filters sit in the address, so a filtered view is a link. This page owns the full list."
         },
         {
           "path": "/tickets",
@@ -79,23 +85,23 @@
         {
           "path": "/tickets/:id",
           "pick": "ticket",
-          "target": "ticket-details",
-          "title": "One ticket",
-          "body": "The spec, the acceptance criteria with their evidence, history and commits. This is a real ticket, opened for the tour."
+          "target": "ticket-drawer",
+          "title": "One ticket, in a drawer",
+          "body": "A click on any ticket opens this drawer over the page you were on. The stepper shows its stage, the fields are editable, and Back or Esc returns you to the board. Open full page shows the whole ticket."
         },
         {
-          "path": "/tickets/:id",
+          "path": "/tickets/:id?full=1",
+          "pick": "ticket",
+          "target": "ticket-details",
+          "title": "One ticket",
+          "body": "The full page: the spec, the acceptance criteria with their evidence, history and commits. This is a real ticket, opened for the tour."
+        },
+        {
+          "path": "/tickets/:id?full=1",
           "pick": "ticket",
           "target": "ticket-actions",
           "title": "Review actions",
           "body": "Comment, open the design page or edit every field. In Review, each criterion is marked pass or fail with evidence. Only the owner moves a ticket to Done."
-        },
-        {
-          "path": "/tickets/:id",
-          "pick": "ticket",
-          "target": "open-in",
-          "title": "Open in",
-          "body": "The Open in menu reaches the epic, the project, the design page and the file behind this ticket."
         },
         {
           "path": "/epics",

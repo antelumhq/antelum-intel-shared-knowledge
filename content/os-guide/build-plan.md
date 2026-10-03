@@ -68,8 +68,10 @@ Names are kebab-case and unique within a screen. The shell owns the first row; e
 | `/progress` | `progress`, `progress-sprint` |
 | `/ring` | `ring-list`, `ring-group` |
 | `/ring/:slug` | `ring-frame`, `open-in` |
-| `/tickets` | `tickets`, `ticket-status`, `saved-filters` |
-| `/tickets/:id` | `ticket`, `ticket-details`, `ticket-actions`, `open-in` |
+| `/sprint` | `sprint`, `sprint-progress`, `sprint-stages`, `sprint-needs`, `sprint-board` |
+| `/tickets` | `tickets`, `ticket-status`, `saved-filters`, `ticket-group` |
+| `/tickets/:id` | `ticket-drawer`, `ticket-stepper` |
+| `/tickets/:id?full=1` | `ticket`, `ticket-details`, `ticket-actions`, `open-in` |
 | `/epics` | `epics`, `epic-list` |
 | `/epics/:slug` | `epic`, `epic-tickets` |
 | `/projects` | `projects`, `epic-list` |

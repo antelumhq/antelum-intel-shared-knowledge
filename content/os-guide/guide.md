@@ -11,7 +11,7 @@ How to use it: read "Start here" once, then use the index to jump to the area yo
 Four moves cover most of the OS.
 
 1. Open the command palette with Ctrl K (Cmd K on a Mac) or `/`. Type a ticket id, a doc name, a skill or a page name and press Enter. It reaches every screen from every screen. Shift Enter, or the last row, sends the words to `/search`.
-2. Use the rail on the left (the menu at 390 px wide) to move between areas: Today, Tickets, Studio, Videos, Docs, Library, Agents, Routines, Calendar. Apps, Settings and the Guide sit at its foot.
+2. Use the rail on the left (the menu at 390 px wide) to move between areas. Today, Search and the Skills deck sit on top. Below them come five groups you can fold: Work (Sprint, Tickets, Epics, Projects), Time (Calendar, Routines, Mail, Progress), Create (Studio, Videos, Storyboards, Refs, Library), Team (Agents, Skills) and Know (The ring, Docs, Second Brain). Apps, Settings and the Guide sit at its foot. The rail remembers which groups you folded. On a phone the bottom dock holds Today, Sprint, Ring and Go to.
 3. Follow "See all" links. Every list has exactly one owner page. A summary anywhere else shows at most five items and links to the owner, so nothing is copied and nothing goes stale in two places.
 4. Look at the Work and Personal switch in the command bar. Work is the Antelum board; Personal is the owner's own board. Both use the same screens and the same paths. The switch changes which tickets, ring pages and counts you see, and it is remembered across pages.
 
@@ -38,7 +38,7 @@ flowchart LR
 - In Review, someone other than the worker marks each criterion pass or fail with evidence, on the ticket page. A failed criterion sends the ticket back to In Progress with a note. The page offers the review actions and the move to Done; the owner gate stays with the owner.
 - Done means delivered, published where it belongs (ring, Docs, Apps) and pushed. Only the owner moves a ticket to Done.
 
-Where to do it: `/tickets` for the board and list, `/tickets/<id>` for one ticket, `/epics/<slug>` to ask whether an outcome is reached, `/progress` for the sprint, and `/agents` to see who holds what. The "Open in" menu on a ticket reaches its epic, its project and its design page in one click.
+Where to do it: `/sprint` for the sprint board, `/tickets` for the grouped list, `/tickets/<id>` for one ticket in a drawer (`?full=1` for the full page), `/epics/<slug>` to ask whether an outcome is reached, `/progress` for the sprint, and `/agents` to see who holds what. The "Open in" menu on a ticket reaches its epic, its project and its design page in one click.
 
 ### Studio to video to ring
 
@@ -86,7 +86,7 @@ Each entry gives the paths, what the screen is for and when to use it, its key a
 | Screen | For and when | Key actions | Connects to |
 |---|---|---|---|
 | Today `/` | The morning page: the one thing to continue, what waits for you, sprint counts, late tickets, routines, and everyday widgets for mail, calendar, Studio, videos, epics, agents, skills, the library and apps. Use it first thing, or when you lose the thread. | Open the ticket to continue; every See all. | Tickets, Mail, Routines, Calendar, Ring, Studio, Agents |
-| Progress `/progress` | Sprint and commit progress: counts per stage, per epic and per day, latest commits and repositories. Use it for the Friday look and the month review. | Change the sprint; Refresh. | Tickets, Epics |
+| Skills deck `/deck` | The deck of skill cards you can run. The page is being built; until it ships the address opens the Skills page. | Open, run a card. | Skills, Agents |
 | Settings `/settings` | Appearance (light and dark), which page is Home, the health of every service, and the tours. Use it to change the look, to see which server is down, or to reset your tour progress. | Set the ground, set the home page, check services again, reset tours. | Every server's port |
 | Search `/search` | One query across tickets, docs, the ring, Studio, skills, agents and videos, five results per group. Use `?q=` to share a search. | See all per group; narrow with `?in=`. | Every owner page |
 
@@ -94,8 +94,9 @@ Each entry gives the paths, what the screen is for and when to use it, its key a
 
 | Screen | For and when | Key actions | Connects to |
 |---|---|---|---|
-| Tickets `/tickets` | Every ticket as a board or a list, with filters kept in the address, saved filters, an overdue view and the review queue. Use it to pick work, filter by status, epic, project, sprint or assignee, and review. | Filter, save a filter, new ticket (`/tickets?new=1`), change status or assignee in place, archive with undo. | Ticket, Epics, Projects, Agents, Search |
-| Ticket `/tickets/<id>` | One ticket with its spec, acceptance criteria and evidence, history, commits and design link. Use it to approve a spec, review criteria or close. | Review actions, comment, open the design page, Open in menu, move to Done (owner gate). | Ring page, Epic, Project, Agent, Docs |
+| Sprint `/sprint` | The sprint at a glance: its name, dates and days left, one progress bar, the count per stage and the "N things need you" strip with its list. Below, every stage is a column and every epic is a collapsible lane, with nothing cut off. Use it to see where the sprint stands and what waits for you. | Filter by epic, project, assignee or words; pick another sprint (all in the address); fold a lane; click a ticket to open its drawer. | Tickets, Epics, Progress |
+| Tickets `/tickets` | Every ticket, the backlog included, as a list grouped by project, then epic (change it with Group by in the address: `?group=epic`, `?group=status` or `?group=none`), or as a board. Each group shows its count and a progress bar and folds; filters are kept in the address, with saved filters, an overdue view and the review queue. Use it to pick work, filter by status, epic, project, sprint or assignee, and review. | Filter, save a filter, new ticket (`/tickets?new=1`), change status or assignee in place, archive with undo. | Ticket, Epics, Projects, Agents, Search |
+| Ticket `/tickets/<id>` | A click on any ticket opens it in a drawer on the right, over the board or list you came from: the stage stepper, every field to edit, the context, spec, design and acceptance sections folded, notes, history and the Review actions. Back or Esc closes it. Open full page (`/tickets/<id>?full=1`) shows the whole ticket. Use it to approve a spec, review criteria or close. | Edit and save any field, move a stage, Approve, Send back with a note, Open full page, move to Done (owner gate). | Ring page, Epic, Project, Agent, Docs |
 | Epics `/epics`, `/epics/<slug>` | Epics with done-of-total progress, and the tickets of one epic. Use it to ask whether an outcome is reached. | Open an epic, open it in Tickets. | Tickets, Progress |
 | Projects `/projects`, `/projects/<slug>` | Tracker projects (a repository or a client engagement) with their epics and live tickets. | Open a project. | Tickets, Epics |
 
@@ -106,6 +107,7 @@ Each entry gives the paths, what the screen is for and when to use it, its key a
 | Routines `/routines`, `/routines/<id>` | Scheduled routines as a week grid and a list, with the schedule in words, the next run and the owner. One routine shows its schedule and what it does. Use it to check that the machine ran. | Open a routine. | Calendar, Agents, Skills |
 | Calendar `/calendar` | Week and month views of your calendar events and ticket due dates; late ones are marked with text. Use it to plan the week and see what is due. | Switch week or month, open a due ticket. | Ticket due dates, Routines |
 | Mail `/mail` | Mail triage ranked by urgency. It links out to Gmail; there is no per-message page. | Open in Gmail. | Today |
+| Progress `/progress` | Sprint and commit progress: counts per stage, per epic and per day, latest commits and repositories. Use it for the Friday look and the month review. | Change the sprint; Refresh. | Tickets, Epics |
 
 ### Make
 
@@ -148,7 +150,7 @@ Any path that does not exist shows a Not found page with a search box and a link
 
 ## Palette, search and Open in
 
-- **Palette.** Ctrl K or `/` opens it. With no words it lists every screen, grouped by Work, Create, Team, Know and System. Typing narrows screens, tickets, ring pages, docs, skills, agents and Studio items together; the scope chips narrow to one kind.
+- **Palette.** Ctrl K or `/` opens it. With no words it lists every screen, grouped by Home, Work, Time, Create, Team, Know and System. Typing narrows screens, tickets, ring pages, docs, skills, agents and Studio items together; the scope chips narrow to one kind.
 - **Actions.** Beside screens, the palette runs actions: New ticket, Open Studio create, switch the ground between light and dark, switch between Work and Personal, and "Go to ticket" when you type an id such as U-0030. Each action ends in a toast. It also lists the tours, and "Continue" for one you left midway.
 - **Search page.** Shift Enter, the last palette row, or Enter in the search box of Tickets, Studio or the ring opens `/search?q=<words>`. The page groups results by owner, five per group, with See all.
 - **Open in.** Tickets, Studio items, video versions and ring pages carry an Open in menu. It lists the places that object can open: its epic, its design page, its Studio card, its ring page, the Editor or the file itself.
@@ -160,7 +162,7 @@ A few views keep an older layout because they do something the new page does not
 
 | Path | What it opens |
 |---|---|
-| `/tickets/<id>?classic=1` | The old ticket drawer, which edits every field |
+| `/tickets/<id>?classic=1` | The old ticket drawer. The new drawer edits every field too, so you rarely need this |
 | `/docs?classic=1` | The old Docs tab, which creates, writes, renames and deletes documents |
 | `/docs/<path>?classic=1` | One document in that editor |
 | `/?classic=1` | The original board layout |

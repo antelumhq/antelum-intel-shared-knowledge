@@ -47,7 +47,7 @@
       ],
       "tour": {
         "id": "work-a-ticket",
-        "step": 8
+        "step": 9
       }
     },
     {
@@ -95,10 +95,34 @@
       }
     },
     {
+      "path": "/sprint",
+      "title": "Sprint",
+      "what": "The sprint at a glance: name, dates, days left, one progress bar, the count per stage and what needs you. Every stage is a column and every epic a lane you can fold, with nothing cut off.",
+      "try": "Fold a lane you do not need, filter by assignee, then click a ticket to open its drawer.",
+      "related": [
+        {
+          "label": "Tickets",
+          "path": "/tickets"
+        },
+        {
+          "label": "Epics",
+          "path": "/epics"
+        },
+        {
+          "label": "Progress",
+          "path": "/progress"
+        }
+      ],
+      "tour": {
+        "id": "work-a-ticket",
+        "step": 1
+      }
+    },
+    {
       "path": "/tickets",
       "title": "Tickets",
-      "what": "Every ticket as a board or a list. Filters are kept in the address. This page owns the full ticket list.",
-      "try": "Filter to Review to see what waits for a check, or filter by assignee to see what one agent holds.",
+      "what": "Every ticket, the backlog included, as a list grouped by project, then epic, or as a board. Each group shows its count and a progress bar and folds. Filters are kept in the address. This page owns the full ticket list.",
+      "try": "Switch Group by to Epic or Status, fold a group, or filter to Review to see what waits for a check. Click a ticket to open its drawer.",
       "related": [
         {
           "label": "Agents",
@@ -115,14 +139,14 @@
       ],
       "tour": {
         "id": "work-a-ticket",
-        "step": 1
+        "step": 2
       }
     },
     {
       "path": "/tickets/:id",
       "title": "Ticket",
-      "what": "One ticket: spec, acceptance criteria with evidence, history, commits and the link to its design page.",
-      "try": "Open the Acceptance tab, read each result, then use Open in to reach the design page.",
+      "what": "One ticket in a drawer over the page you came from: the stage stepper, every field to edit, folded context, spec, design and acceptance, notes, history and the Review actions. Open full page shows the whole ticket.",
+      "try": "Change a field and press Save changes, or move the ticket with the buttons at the foot. Esc or Back closes the drawer. Open full page reads the same ticket in full.",
       "related": [
         {
           "label": "Tickets",
@@ -139,7 +163,7 @@
       ],
       "tour": {
         "id": "work-a-ticket",
-        "step": 3
+        "step": 4
       }
     },
     {
@@ -163,7 +187,7 @@
       ],
       "tour": {
         "id": "work-a-ticket",
-        "step": 6
+        "step": 7
       }
     },
     {
@@ -183,7 +207,7 @@
       ],
       "tour": {
         "id": "work-a-ticket",
-        "step": 7
+        "step": 8
       }
     },
     {
@@ -203,7 +227,7 @@
       ],
       "tour": {
         "id": "work-a-ticket",
-        "step": 6
+        "step": 7
       }
     },
     {
@@ -223,7 +247,7 @@
       ],
       "tour": {
         "id": "work-a-ticket",
-        "step": 6
+        "step": 7
       }
     },
     {
