@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" role="img" aria-labelledby="t d">
+<title id="t">Y5AM OS data foundation: the end state</title>
+<desc id="d">The owner and agents reach one edge container, Caddy, at localhost 5050. The edge serves the static pages and forwards API calls to a FastAPI core container, which is also the back end for the front end. A worker container runs the same image with procrastinate. One Postgres container with pgvector is the source of truth for records, edges, full text, vectors and the event log. A second Postgres container with Apache AGE holds a disposable mirror of the edge table for Cypher queries. Files stay on disk behind a BlobStore interface. Meilisearch is a seam that does not run. A few Windows host adapters do the work that cannot run in a container and call the core through its OpenAPI. A nightly dump and a files copy feed Y-0038. Later, the same containers move to managed Postgres, a container host, object storage and an identity provider by changing configuration.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#006BC7"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5B70"/></marker></defs>
+<rect width="1200" height="880" fill="#F7F7F7"/>
+<text x="40" y="44" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="26" font-weight="500" fill="#021529">Y5AM OS data foundation: the end state</text>
+<text x="40" y="68" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="14" fill="#4A5B70">Five containers, a few host adapters, one contract between them. The Node gateway and the Node services retire along the way.</text>
+<rect x="400" y="86" width="400" height="48" rx="6" fill="#fff" stroke="#021529"/>
+<text x="600" y="108" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="middle" fill="#021529">Owner and agents</text>
+<text x="600" y="125" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#4A5B70">http://localhost:5050 and a path</text>
+<line x1="600" y1="134" x2="600" y2="158" stroke="#006BC7" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="160" width="1120" height="62" rx="6" fill="#0B2D4F" stroke="#0B2D4F"/>
+<text x="56" y="183" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#fff">Edge  ·  Caddy container  ·  127.0.0.1:5050, the one address</text>
+<text x="56" y="205" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#D9DEE5">Static pages and the shell from a read-only folder · Host check · timeouts · health checks · SSE pass-through</text>
+<line x1="430" y1="222" x2="430" y2="262" stroke="#006BC7" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1000" y1="222" x2="1000" y2="262" stroke="#006BC7" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="250" width="780" height="450" rx="8" fill="none" stroke="#0B2D4F" stroke-width="2"/>
+<text x="56" y="268" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#021529">docker compose  ·  127.0.0.1 only  ·  named volumes</text>
+<rect x="56" y="280" width="748" height="136" rx="6" fill="#fff" stroke="#006BC7" stroke-width="2"/>
+<text x="72" y="302" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#021529">core  ·  FastAPI and Pydantic  ·  modular monolith, one image</text>
+<rect x="72" y="312" width="172" height="30" rx="5" fill="#EEF4FA" stroke="#0B2D4F"/>
+<text x="158" y="332" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#021529">shell and team</text>
+<rect x="254" y="312" width="172" height="30" rx="5" fill="#EEF4FA" stroke="#0B2D4F"/>
+<text x="340" y="332" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#021529">tickets</text>
+<rect x="436" y="312" width="172" height="30" rx="5" fill="#EEF4FA" stroke="#0B2D4F"/>
+<text x="522" y="332" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#021529">media and refs</text>
+<rect x="618" y="312" width="172" height="30" rx="5" fill="#EEF4FA" stroke="#0B2D4F"/>
+<text x="704" y="332" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#021529">library and links</text>
+<rect x="72" y="350" width="172" height="30" rx="5" fill="#EEF4FA" stroke="#0B2D4F"/>
+<text x="158" y="370" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#021529">search</text>
+<rect x="254" y="350" width="172" height="30" rx="5" fill="#EEF4FA" stroke="#0B2D4F"/>
+<text x="340" y="370" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#021529">graph (GraphRepository)</text>
+<rect x="436" y="350" width="172" height="30" rx="5" fill="#EEF4FA" stroke="#0B2D4F"/>
+<text x="522" y="370" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#021529">events and SSE</text>
+<rect x="618" y="350" width="172" height="30" rx="5" fill="#EEF4FA" stroke="#0B2D4F"/>
+<text x="704" y="370" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#021529">ring and docs index</text>
+<text x="72" y="404" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#4A5B70">One router per module · token or identity as one dependency · OpenAPI committed · outbox row with each change</text>
+<line x1="236" y1="416" x2="236" y2="462" stroke="#006BC7" stroke-width="2" marker-end="url(#a)"/>
+<text x="246" y="444" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#4A5B70">DATABASE_URL</text>
+<line x1="522" y1="416" x2="522" y2="462" stroke="#006BC7" stroke-width="2" marker-end="url(#a)"/>
+<text x="532" y="444" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#4A5B70">BlobStore</text>
+<line x1="714" y1="416" x2="714" y2="462" stroke="#006BC7" stroke-width="2" marker-end="url(#a)"/>
+<text x="704" y="444" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="end" fill="#4A5B70">Cypher reads</text>
+<rect x="56" y="462" width="360" height="224" rx="6" fill="#fff" stroke="#006BC7" stroke-width="2"/>
+<text x="72" y="486" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#021529">pg  ·  Postgres 18 with pgvector</text>
+<text x="72" y="504" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#4A5B70">Source of truth, port 55432</text>
+<text x="72" y="530" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#021529">Records and relations: tickets,</text>
+<text x="72" y="552" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#021529">criteria, notes, history, media, refs</text>
+<text x="72" y="574" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#021529">Edges: the edge table, plain SQL</text>
+<text x="72" y="596" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#021529">Full text: tsvector and pg_trgm</text>
+<text x="72" y="618" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#021529">Vectors: pgvector, ranks fused by RRF</text>
+<text x="72" y="640" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#021529">Events: persistent log and outbox</text>
+<text x="72" y="662" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#021529">Volume y5_pgdata · pg_isready</text>
+<rect x="432" y="462" width="180" height="150" rx="6" fill="#fff" stroke="#021529"/>
+<text x="522" y="484" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="middle" fill="#021529">Files on disk</text>
+<text x="522" y="506" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#4A5B70">generations, ring pages,</text>
+<text x="522" y="523" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#4A5B70">refs shots, editor media</text>
+<text x="522" y="540" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#4A5B70">Postgres keeps key,</text>
+<text x="522" y="557" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#4A5B70">sha256 and kind</text>
+<text x="522" y="574" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#4A5B70">S3 adapter later:</text>
+<text x="522" y="591" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#4A5B70">R2 or Azure Blob</text>
+<rect x="624" y="462" width="180" height="150" rx="6" fill="#fff" stroke="#006BC7" stroke-width="2"/>
+<text x="714" y="484" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="500" text-anchor="middle" fill="#021529">graph  ·  Apache AGE</text>
+<text x="714" y="506" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#4A5B70">Postgres 18, port 55433</text>
+<text x="714" y="523" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#4A5B70">Mirror of the edge table,</text>
+<text x="714" y="540" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#4A5B70">rebuilt by the worker.</text>
+<text x="714" y="557" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#4A5B70">Disposable: no backup,</text>
+<text x="714" y="574" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#4A5B70">rebuilt after a restore</text>
+<rect x="432" y="624" width="180" height="62" rx="6" fill="#F7F7F7" stroke="#4A5B70" stroke-dasharray="6 4"/>
+<text x="522" y="647" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#4A5B70">Seam: Meilisearch</text>
+<text x="522" y="666" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#4A5B70">compose profile, off</text>
+<rect x="624" y="624" width="180" height="62" rx="6" fill="#fff" stroke="#021529"/>
+<text x="714" y="647" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#021529">worker  ·  procrastinate</text>
+<text x="714" y="666" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#4A5B70">jobs, backup, graph sync</text>
+<rect x="836" y="250" width="324" height="214" rx="8" fill="none" stroke="#0B2D4F" stroke-width="2"/>
+<text x="852" y="272" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="500" fill="#021529">Windows host adapters</text>
+<rect x="852" y="282" width="292" height="38" rx="5" fill="#fff" stroke="#021529"/>
+<text x="864" y="299" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="500" fill="#021529">Board adapter</text>
+<text x="864" y="314" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5B70">Outlook COM, headless runs</text>
+<rect x="852" y="326" width="292" height="38" rx="5" fill="#fff" stroke="#021529"/>
+<text x="864" y="343" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="500" fill="#021529">Studio runner</text>
+<text x="864" y="358" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5B70">codex exec, renders</text>
+<rect x="852" y="370" width="292" height="38" rx="5" fill="#fff" stroke="#021529"/>
+<text x="864" y="387" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="500" fill="#021529">Indexer</text>
+<text x="864" y="402" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5B70">workspace scan, posts edges</text>
+<rect x="852" y="414" width="292" height="38" rx="5" fill="#fff" stroke="#021529"/>
+<text x="864" y="431" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="500" fill="#021529">Editor</text>
+<text x="864" y="446" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5B70">stays until measured</text>
+<line x1="836" y1="330" x2="806" y2="330" stroke="#006BC7" stroke-width="2" marker-end="url(#a)"/>
+<text x="852" y="478" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5B70">Hold no data. Call the core by OpenAPI.</text>
+<rect x="836" y="490" width="324" height="210" rx="8" fill="none" stroke="#4A5B70" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="852" y="512" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="500" fill="#021529">Last step  ·  cloud, by configuration</text>
+<rect x="852" y="522" width="292" height="36" rx="5" fill="#fff" stroke="#4A5B70"/>
+<text x="864" y="538" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#021529">Postgres</text>
+<text x="864" y="551" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5B70">Neon, Supabase or Azure</text>
+<rect x="852" y="563" width="292" height="36" rx="5" fill="#fff" stroke="#4A5B70"/>
+<text x="864" y="579" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#021529">Graph (AGE)</text>
+<text x="864" y="592" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5B70">Azure, or a container</text>
+<rect x="852" y="604" width="292" height="36" rx="5" fill="#fff" stroke="#4A5B70"/>
+<text x="864" y="620" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#021529">Containers</text>
+<text x="864" y="633" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5B70">Container Apps, Cloud Run, Fly</text>
+<rect x="852" y="645" width="292" height="36" rx="5" fill="#fff" stroke="#4A5B70"/>
+<text x="864" y="661" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#021529">Blobs and identity</text>
+<text x="864" y="674" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5B70">R2 or Blob; Access or Entra ID</text>
+<line x1="820" y1="600" x2="836" y2="600" stroke="#4A5B70" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#g)"/>
+<rect x="40" y="716" width="1120" height="56" rx="6" fill="#EEF4FA" stroke="#006BC7"/>
+<text x="56" y="738" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="500" fill="#021529">Y-0038 nightly backup</text>
+<text x="56" y="758" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#4A5B70">pg_dump of pg to a dated file, media folders copied, backlog.json mirror committed, 14 days kept, restore proven into a scratch database.</text>
+<line x1="236" y1="686" x2="236" y2="714" stroke="#006BC7" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="790" width="1120" height="64" rx="6" fill="#fff" stroke="#4A5B70" stroke-dasharray="6 4"/>
+<text x="56" y="812" font-family="Outfit, IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="500" fill="#021529">Until the edge swap</text>
+<text x="56" y="832" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#4A5B70">The Node gateway sits where Caddy sits and the Node services sit where the core sits. Each domain moves one at a time behind the same paths,</text>
+<text x="56" y="848" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#4A5B70">so the pages do not change. Two languages coexist only while that move runs.</text>
+</svg>
