@@ -3,6 +3,9 @@ Updated: 2026-10-04
 # Free resources
 
 Look here before building a component, effect or icon from scratch. Check each item's licence.
+Everything taken from these sources is adapted to the brand kit before use: colours to the brand
+tokens, type to the brand fonts, motion to the style guide, the mark from the master files. Never
+ship a resource in its original look.
 
 | Need | Source | Licence notes |
 |---|---|---|

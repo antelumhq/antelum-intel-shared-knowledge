@@ -18,7 +18,7 @@ structured output so the answer can be acted on without rereading.
 | Critique a video, page or element from stills | Blind second score; our builder grades itself kindly | Critique |
 | Review a diff or a script before commit | A second reviewer from a different model | Review |
 | Generate concepts, names, alternative directions | Breaks our own house habits | Ideation |
-| Write image prompts or key art through Studio | GPT Image lives there | Image (owner yes before any batch) |
+| Generate raster PNG or JPG (key art, textures, photographic scenes) | GPT Image is the house raster generator; SVG stays with Claude, refined on Opus | Image (owner yes before any batch) |
 | Settle a disagreement between two agents | Tie-breaker with its reasons | Critique, with both versions attached |
 
 Not for: anything that writes to the repo, client data, credentials, or publishing.
@@ -66,6 +66,13 @@ codex exec --skip-git-repo-check --ephemeral -s read-only -C <project dir> \
 > concepts} that are striking but obey every rule (list the bans). For each: name, what the viewer
 > sees in one sentence, the motion in one sentence, where it is used, why it is not a template.
 > Rank by surprise times usefulness.
+
+## Brand adaptation
+
+Codex output is raw material. Before anything ships: colours snapped to the brand tokens, type
+replaced by the brand fonts, the mark replaced by the master SVG (image models cannot draw a logo
+exactly), invented numbers removed or tagged Illustrative, and anything against the charter
+(glow, glass, stray gradients) taken out.
 
 ## Working with the answer
 
