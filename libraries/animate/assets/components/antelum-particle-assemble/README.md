@@ -1,3 +1,7 @@
+# v3 note (2026-10-04)
+
+Final silhouette targets symbol W2 by default (proposal): `config.symbol` `'w2'` (default) | `'a2'` | `'v2'`. Requires antelum-lockup v4. v2 is superseded by v3.
+
 # Antelum particle assemble
 
 300 to 600 seeded points scatter and drift, then converge along curved quadratic paths into the symbol silhouette (points are sampled from the two symbol paths with a seeded rejection sampler), then hand off to the lockup (symbol cross-fades from the points, then name and tagline play). Deterministic: `seed` fixes every position. No glow; points are flat squares and discs with a short 1 px trail while moving.

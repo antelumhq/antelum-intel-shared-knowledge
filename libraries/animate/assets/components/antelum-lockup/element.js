@@ -1,4 +1,4 @@
-/* Antelum lockup v3, fitted to antelum_logo_full_300.png. Element contract: create({container,width,height,config}) -> {renderAt,setConfig,resize,dispose}.
+/* Antelum lockup v4 (symbols W2 default, A2, v2 via config.symbol; wordmark caps default, bold via config.wordmark), fitted to antelum_logo_full_300.png. Element contract: create({container,width,height,config}) -> {renderAt,setConfig,resize,dispose}.
    Pure function of scene-local seconds t: no timers, no unseeded random, no network. Fonts load from ../../fonts/ (Outfit, IBM Plex Sans).
    Charter: antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/DESIGN.md (no glow, no glass, no gradient except the arc's own horizon gradient).
    Geometry is in "master units" (1 unit = 1 pixel of the 300 px master PNG), scaled by K = 1.6 at 1080p. */
@@ -35,8 +35,41 @@
   var MX = 39.4, MY = 46, CX = 149.4;                    // symbol origin and centre axis in master units
   var WM = { fs: 66, ls: 1.0, base: 235.0 };             // wordmark: Outfit 600, +0.015em
   var TG = { fs: 10.4, lsEnd: 5.42, lsStart: 1.9, base: 255.9 }; // tagline: Plex 400 uppercase, 0.52em final, 0.18em at start
+  var CP = { fs: 36, ls: 15.12, cap: .7, gap: 30, tagDy: 24, tagGap: 14, w: 262 }; // caps wordmark: Outfit 300, 0.42em tracking (15.12 = .42 x 36)
   var K = 1.6;                                           // master unit to stage px at 1080p
   var ARC_X0 = MX + 0.7, ARC_X1 = MX + 218.3;
+
+  // Symbol A2 (PROPOSAL, owner-approved geometry, do not redraw): the horizon arc is the crossbar; the A shows only above it.
+  // Own viewBox 240 x 140; visible box is x 0..240, y 14..126 (apex to arc ends).
+  var A2 = {
+    body: 'M120 14L188 146H158L120 64L82 146H52Z',
+    arc: 'M6 126Q120 76 234 126Q120 90 6 126Z',
+    above: 'M0 0H240V126Q120 76 0 126Z',
+    w: 240, h: 112, oy: 14, ax0: 6, ax1: 234, rise: 124, s: .98
+  };
+  // Symbol W2 (PROPOSAL, owner-chosen, 84 degree apex, viewBox 280 x 140, path data copied exactly): the feet already rest on the horizon
+  // (arc minus a 3.5 gap), so no mask or clip is needed for the settled shape. A clip above the arc's top edge is used only while the A rises.
+  var W2 = {
+    body: 'M140 16L197.76 80.15L197.76 99.56L195.38 99.32L193.01 99.08L190.63 98.85L188.25 98.64L185.87 98.43L183.50 98.24L181.12 98.05L178.74 97.88L140 54.86L101.26 97.88L98.88 98.05L96.50 98.24L94.13 98.43L91.75 98.64L89.37 98.85L86.99 99.08L84.62 99.32L82.24 99.56L82.24 80.15Z',
+    arc: 'M0 118Q140 82 280 118Q140 96 0 118Z',
+    above: 'M0 0H280V118Q140 82 0 118Z',
+    w: 280, h: 102, oy: 16, ax0: 0, ax1: 280, rise: 112, s: .8, mask: false
+  };
+  A2.mask = true;
+  var SYMS = { w2: W2, a2: A2 };
+  var YA = MY + 3.3;                                      // apex top in master units, as v2
+  function symOf(name) { return name === 'v2' ? null : (SYMS[name] || W2); }
+  function symbolMarkupN(sy, ground, id, gx, gy) {
+    var dark = ground !== 'light';
+    return '<g transform="translate(' + gx.toFixed(3) + ',' + gy.toFixed(3) + ') scale(' + sy.s + ')">' +
+      '<defs><linearGradient id="' + id + 'b" gradientUnits="userSpaceOnUse" x1="' + sy.ax0 + '" y1="0" x2="' + sy.ax1 + '" y2="0"><stop offset=".08" stop-color="#006BC7"/><stop offset=".45" stop-color="#0C91F6"/><stop offset=".9" stop-color="#6FC3F7"/></linearGradient>' +
+      '<clipPath id="' + id + 'a"><path d="' + sy.above + '"/></clipPath>' +
+      '<clipPath id="' + id + 'c"><rect data-r="clip" x="0" y="0" width="0" height="200"/></clipPath>' +
+      (sy.mask ? '<mask id="' + id + 'm" maskUnits="userSpaceOnUse" x="0" y="0" width="' + sy.w + '" height="200"><rect width="' + sy.w + '" height="200" fill="#fff"/><path d="' + sy.arc + '" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"/></mask>' : '') + '</defs>' +
+      '<rect data-r="box" x="0" y="' + sy.oy + '" width="' + sy.w + '" height="' + sy.h + '" fill="none"/>' +
+      '<g clip-path="url(#' + id + 'a)"' + (sy.mask ? ' mask="url(#' + id + 'm)"' : '') + '><g data-r="apex"><path fill="' + (dark ? '#FFFFFF' : '#0B2D4F') + '" d="' + sy.body + '"/></g></g>' +
+      '<g clip-path="url(#' + id + 'c)"><path fill="url(#' + id + 'b)" d="' + sy.arc + '"/></g></g>';
+  }
 
   function symbolMarkup(ground, id) {
     var dark = ground !== 'light';
@@ -51,7 +84,10 @@
   window.AntelumLockup = {
     symbolMarkup: symbolMarkup,
     symbol: { apex: APEX, arc: ARC, w: VBW, h: VBH },
+    symbols: { v2: { apex: APEX, arc: ARC, w: VBW, h: VBH, oy: 0 }, a2: A2, w2: W2 },
     defaults: {
+      symbol: 'w2',            // w2 (proposal, 84 deg apex, default) | a2 (proposal) | v2 (the current master geometry)
+      wordmark: 'caps',        // caps (default: ANTELUM, Outfit 300, 0.42em) | bold (Antelum, Outfit 600 +0.015em)
       variant: 'stacked',      // stacked (default, centred, as the master) | horizontal
       ground: 'dark',          // dark | light
       size: 1,                 // 1 = stacked symbol 352 px wide at 1080p (1.6 x the master PNG)
@@ -73,23 +109,33 @@
 
       function build() {
         var dark = cfg.ground !== 'light', stacked = cfg.variant !== 'horizontal';
-        var P = dark ? { bg: '#021529', name: '#FFFFFF', tag: '#A9C2DA' } : { bg: '#F7F7F7', name: '#0B2D4F', tag: '#718398' };
+        var P = dark ? { bg: '#021529', name: '#FFFFFF', tag: '#A9C2DA' } : { bg: '#F7F7F7', name: '#0B2D4F', tag: '#4A5B70' };
         root.style.background = cfg.paint ? P.bg : 'transparent';
         stage.innerHTML = '';
-        var nx, tx, anchor, nb, tb, vb;
-        if (stacked) { nx = CX; tx = CX; anchor = 'middle'; nb = WM.base; tb = TG.base; vb = [14.4, 41, 270, 224]; }
-        else {
+        var nx, tx, anchor, nb, tb, vb, sy = symOf(cfg.symbol), a2 = !!sy, gx, gy, caps = cfg.wordmark !== 'bold';
+        var nfs = caps ? CP.fs : WM.fs, nls = caps ? CP.ls : WM.ls;
+        var sBot = sy ? YA + sy.h * sy.s : MY + 118.9;           // bottom of the symbol in master units
+        if (stacked) {
+          nx = CX; tx = CX; anchor = 'middle';
+          nb = caps ? sBot + CP.gap + CP.cap * nfs : sBot + (WM.base - (MY + 118.9));
+          tb = nb + (caps ? CP.tagDy : TG.base - WM.base);
+          vb = [14.4, 41, 270, tb + 14 - 41];
+          if (sy) { gx = CX - sy.w / 2 * sy.s; gy = YA - sy.oy * sy.s; }
+        } else {
           // horizontal: symbol left, name and tagline to its right, the pair centred on the symbol's mid line
-          var left = MX + VBW + 30; anchor = 'start'; nx = left; tx = left + 1;
-          nb = 121.1; tb = nb + (TG.base - WM.base); vb = [MX - 4, 41, VBW + 30 + 262 + 8, 128];
+          var symW = sy ? sy.w * sy.s : VBW, left = MX + symW + (caps ? 22 : 30) + (sy ? -sy.ax0 * sy.s : 0); anchor = 'start'; nx = left; tx = left + 1;
+          if (caps) { nb = 108 - (CP.cap * nfs + CP.tagGap + 7.3) / 2 + CP.cap * nfs; tb = nb + CP.tagGap + 7.3; }
+          else { nb = 121.1; tb = nb + (TG.base - WM.base); }
+          vb = [MX - 4, 41, symW + 30 + CP.w + 12, 128];
+          if (sy) { gx = MX - sy.ax0 * sy.s; gy = 108 - (sy.oy + sy.h / 2) * sy.s; }
         }
-        geo = { stacked: stacked, nx: nx, tx: tx, anchor: anchor };
+        geo = { stacked: stacked, nx: nx, tx: tx, anchor: anchor, a2: a2, sy: sy, nls: nls };
         var block = mk('div', 'width:' + (vb[2] * K) + 'px;height:' + (vb[3] * K) + 'px;flex:none;transform-origin:50% 50%', stage);
         var svg = sv('svg', { viewBox: vb.join(' '), 'aria-hidden': 'true' }, block);
         svg.style.cssText = 'display:block;width:100%;height:100%;overflow:visible';
-        svg.innerHTML = symbolMarkup(cfg.ground, id) +
-          '<defs><clipPath id="' + id + 'n"><rect x="0" y="' + (nb - 56) + '" width="1200" height="66"/></clipPath><clipPath id="' + id + 't"><rect x="0" y="' + (tb - 14) + '" width="1200" height="22"/></clipPath></defs>' +
-          '<g clip-path="url(#' + id + 'n)"><text data-r="name" x="' + nx + '" y="' + nb + '" text-anchor="' + anchor + '" fill="' + P.name + '" style="font:600 ' + WM.fs + 'px ' + OUTFIT + ';letter-spacing:' + WM.ls + 'px"></text></g>' +
+        svg.innerHTML = (a2 ? symbolMarkupN(sy, cfg.ground, id, gx, gy) : symbolMarkup(cfg.ground, id)) +
+          '<defs><clipPath id="' + id + 'n"><rect x="0" y="' + (nb - nfs * .85) + '" width="1200" height="' + (nfs * 1.0) + '"/></clipPath><clipPath id="' + id + 't"><rect x="0" y="' + (tb - 14) + '" width="1200" height="22"/></clipPath></defs>' +
+          '<g clip-path="url(#' + id + 'n)"><text data-r="name" x="' + nx + '" y="' + nb + '" text-anchor="' + anchor + '" fill="' + P.name + '" style="font:' + (caps ? '300 ' : '600 ') + nfs + 'px ' + OUTFIT + ';letter-spacing:' + nls + 'px' + (caps ? ';text-transform:uppercase' : '') + '"></text></g>' +
           '<g clip-path="url(#' + id + 't)"><text data-r="tag" x="' + tx + '" y="' + tb + '" text-anchor="' + anchor + '" fill="' + P.tag + '" style="font:400 ' + TG.fs + 'px ' + PLEX + ';text-transform:uppercase;letter-spacing:' + TG.lsEnd + 'px"></text></g>';
         var q = function (s) { return svg.querySelector('[data-r=' + s + ']'); };
         R = { block: block, sym: svg, box: q('box'), name: q('name'), tag: q('tag'), clip: q('clip'), apex: q('apex') };
@@ -107,7 +153,8 @@
         el: root,
         symbolRect: function () {
           var a = R.box.getBoundingClientRect(), b = root.getBoundingClientRect();
-          return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height };
+          // vw/vh: the box in the symbol's own units, so dependents scale by w / vw (a2 box starts at local y 14, v2 at 0)
+          return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height, vw: geo.sy ? geo.sy.w : VBW, vh: geo.sy ? geo.sy.h : VBH, symbol: cfg.symbol };
         },
         renderAt: function (t) {
           lastT = t;
@@ -117,8 +164,13 @@
           // the name rises from its mask; the tagline tracks out from tight to its final spacing.
           if (present) { arc = apex = 1; symO = eOut(S(tau, 0, .2)); nameP = eOut(S(tau, .12, .62)); nameSettle = .62; }
           else { arc = eP2(S(tau, 0, 1.0)); apex = eOut4(S(tau, .8, 1.9)); nameP = eOut(S(tau, 1.55, 2.15)); nameSettle = 2.15; }
-          R.clip.setAttribute('width', ((ARC_X1 - ARC_X0) * arc).toFixed(2));
-          R.apex.setAttribute('transform', 'translate(0,' + (92 * (1 - apex)).toFixed(2) + ')');
+          if (geo.sy) {
+            R.clip.setAttribute('width', (geo.sy.ax0 + (geo.sy.ax1 - geo.sy.ax0) * arc).toFixed(2));   // arc draws left to right
+            R.apex.setAttribute('transform', 'translate(0,' + (geo.sy.rise * (1 - apex)).toFixed(2) + ')'); // the A rises out of the horizon
+          } else {
+            R.clip.setAttribute('width', ((ARC_X1 - ARC_X0) * arc).toFixed(2));
+            R.apex.setAttribute('transform', 'translate(0,' + (92 * (1 - apex)).toFixed(2) + ')');
+          }
           R.sym.style.opacity = symO;
           R.name.setAttribute('transform', 'translate(0,' + (62 * (1 - nameP)).toFixed(2) + ')');
           // the tagline never shows without the name: it starts only after the name has fully settled
@@ -129,7 +181,7 @@
           R.tag.setAttribute('x', (geo.tx + (geo.anchor === 'middle' ? ls / 2 : 0)).toFixed(3));
           R.tag.setAttribute('transform', 'translate(0,' + (16 * (1 - eOut(S(tau, ts, ts + .45)))).toFixed(2) + ')');
           R.tag.style.opacity = tp > 0 ? 1 : 0;
-          R.name.setAttribute('x', (geo.nx + (geo.anchor === 'middle' ? WM.ls / 2 : 0)).toFixed(3));
+          R.name.setAttribute('x', (geo.nx + (geo.anchor === 'middle' ? geo.nls / 2 : 0)).toFixed(3));
           R.block.style.translate = cfg.holdMotion && tau > 2 ? '0 ' + (Math.sin(t * .7) * 3 * cfg.holdMotion).toFixed(3) + 'px' : '0 0';
         },
         setConfig: function (p) { Object.assign(cfg, p || {}); build(); layout(); api.renderAt(lastT); },

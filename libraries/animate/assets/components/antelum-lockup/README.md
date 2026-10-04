@@ -1,4 +1,6 @@
-# Antelum lockup (v3)
+# Antelum lockup (v4)
+
+**v4 (2026-10-04):** symbol W2 (proposal, owner-chosen, 84 degree apex, viewBox 280 x 140, path data copied exactly; feet rest on the arc minus a 3.5 gap, no mask needed). Default wordmark is ANTELUM in Outfit 300 at 0.42em, tagline Plex 400 uppercase at 0.52em, stacked centred. Config: `symbol` w2 (default) | a2 | v2; `wordmark` caps (default) | bold (Outfit 600 +0.015em, mixed case). Same motion as v3; the A rises out of the horizon. PNG master stands until the owner approves. v3 is superseded (symbol v2 + wordmark bold reproduces it). `symbolRect()` also returns `vw`, `vh`, `symbol`. The text below describes v3 and holds for v2/bold.
 
 Brand lockup fitted to the master PNG `antelum_logo_full_300.png`. Default is the **stacked, centred** lockup: symbol (apex on arc), "Antelum" under it, "Before the light" under the name. A horizontal variant keeps the symbol left and the name and tagline to its right. Symbol, wordmark and tagline keep the master's proportions (1 master pixel = 1.6 px at 1080p).
 
