@@ -15,7 +15,11 @@
 - [Clean model over speed](clean-model-over-speed.md) — the model wins; Gold keeps source values, no translation, no boolean conversion.
 - [Key naming and prefixes](key-naming-and-prefixes.md) — pk_/fk_/nk_, prefix only where ambiguous, schema is the one place a name lives.
 - [Fabric Spark lessons](fabric-spark-lessons.md) — try_cast, nullif trap, TIMESTAMP_NTZ, SQL endpoint lag, concurrent merge retry, IF EXISTS kind.
-- [Y5AM system map](y5am-system-map.md) — board, brain, console; one source of truth per fact; HTML pages build local.
+- [Y5AM system map](y5am-system-map.md) — board, brain, console, tracker (5069) and Progress; one source of truth per fact; HTML pages build local.
 - [Y5AM console and palette](y5am-console-and-palette.md) — palette, four-form recolour sweep, console template traps.
 - [Y5AM local model tools](y5am-local-model-tools.md) — local mail triage, DuckDB fact store, Ollama gotchas, browser MCP.
+- [Y5AM intel feed](y5am-intel-feed.md) — the knowledge repo feeds the brain, Knowledge tab, ring and Micro Apps; sync.mjs for skills and memory.
+- [Patch script traps](y5am-patch-script-traps.md) — function replacers, unique anchors, CRLF, restart before testing, kill by port.
+- [Console token](y5am-console-token.md) — x-rubric-token on every /api/ call; token file, hooks, 421 on foreign Host.
+- [Community kits](y5am-community-kits.md) — the three-part test, what was adopted or skipped, baselines for the next diff.
 - [This PC and the projects](C:/Users/ykamm/.claude/projects/C--antelumhq-antelum-website/memory/machine-layout.md) — where Antelum, LAI Studio and the OS live; work vs personal; calendar route; Claude desktop vs Code

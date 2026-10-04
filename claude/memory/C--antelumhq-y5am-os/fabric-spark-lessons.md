@@ -5,6 +5,8 @@ metadata:
   type: reference
 ---
 
+Lessons for client data platforms built on Microsoft Fabric and PySpark.
+
 A green local suite proves the transformation logic, not that the plan resolves in Fabric.
 
 - **Plain `cast` raises under ANSI mode** (Spark 4 default). An empty string cast to a number fails the whole table. Use `try_cast` on anything read from a mirror, and do not switch ANSI off. A null-safe pattern is trim, empty to null, then `try_cast`. Check both branches of a `coalesce`, since an empty string is non-null and bypasses the fallback.

@@ -84,3 +84,4 @@ node tools/mix.mjs --cut main --video renders/v5-silent.mp4 --out ../renders/ant
 (cd cut-15s && npx hyperframes render --crf 22 --output ../renders/v5-15s-silent.mp4)
 node tools/mix.mjs --cut 15s --video renders/v5-15s-silent.mp4 --out ../renders/antelum-intro-v5-15s.mp4 --report renders/loudness-15s.json
 ```
+- antelum-intro-v5-hyperframes-20261002-192251 | studio | Antelum generated (Y5AM Studio) | hyperframes / hyperframes

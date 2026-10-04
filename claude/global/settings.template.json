@@ -1,12 +1,30 @@
 {
   "model": "claude-sonnet-5-5",
+  "permissions": {
+    "allow": [
+      "Read(//c/antelumhq/**)",
+      "Write(//c/antelumhq/y5am-os/snapshots/**)",
+      "Edit(//c/antelumhq/y5am-os/snapshots/**)",
+      "Write(//c/antelumhq/y5am-os/rings/**)",
+      "Write(//c/antelumhq/y5am-os/console/crons/data/**)",
+      "Bash(curl -s http://localhost:*)",
+      "Bash(curl http://localhost:*)",
+      "Bash(curl -s -X POST http://localhost:*)",
+      "Bash(node C:/antelumhq/y5am-os/tools/*)",
+      "Bash(node C:/antelumhq/antelum-intel-shared-knowledge/claude/tools/*)",
+      "mcp__d1d995c8-8297-402f-bb5c-e697782a7f4a__search_threads",
+      "mcp__d1d995c8-8297-402f-bb5c-e697782a7f4a__get_thread",
+      "mcp__brain__brain_find",
+      "mcp__brain__brain_read"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -m 1 -X POST http://localhost:5050/api/agent-status -H \"Content-Type: application/json\" -d '{\"agent\":\"y5am\",\"status\":\"active\",\"task\":\"session started\"}' >/dev/null 2>&1 || true",
+            "command": "curl -s -m 1 -X POST http://localhost:5050/api/agent-status -H \"Content-Type: application/json\" -H \"x-rubric-token: $(cat C:/antelumhq/y5am-os/console/.rubric-token 2>/dev/null)\" -d '{\"agent\":\"y5am\",\"status\":\"active\",\"task\":\"session started\"}' >/dev/null 2>&1 || true",
             "timeout": 5,
             "async": true
           },
@@ -29,7 +47,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -m 1 -X POST http://localhost:5050/api/agent-status -H \"Content-Type: application/json\" -d '{\"agent\":\"y5am\",\"status\":\"idle\",\"task\":\"session ended\"}' >/dev/null 2>&1 || true",
+            "command": "curl -s -m 1 -X POST http://localhost:5050/api/agent-status -H \"Content-Type: application/json\" -H \"x-rubric-token: $(cat C:/antelumhq/y5am-os/console/.rubric-token 2>/dev/null)\" -d '{\"agent\":\"y5am\",\"status\":\"idle\",\"task\":\"session ended\"}' >/dev/null 2>&1 || true",
             "timeout": 5,
             "async": true
           }

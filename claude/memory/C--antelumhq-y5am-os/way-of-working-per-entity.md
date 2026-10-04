@@ -1,6 +1,6 @@
 ---
 name: way-of-working-per-entity
-description: The default ten-step frame for planning entity-shaped data-platform work, with human gates, MVP increments, and the rule that the human runs generated work.
+description: The default ten-step frame for planning entity-shaped data-platform work on a client engagement, with human gates, MVP increments, and the rule that the human runs generated work.
 metadata:
   type: feedback
 ---

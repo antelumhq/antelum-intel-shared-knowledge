@@ -1,6 +1,6 @@
 ---
 name: jira-markdown-mangling
-description: The Jira connector's markdown conversion corrupts identifiers with underscores and bold inside lists; use bare code spans, ADF through REST, and re-read after writing.
+description: For a client that uses Jira: the Jira connector's markdown conversion corrupts identifiers with underscores and bold inside lists; use bare code spans, ADF through REST, and re-read after writing.
 metadata:
   type: reference
 ---

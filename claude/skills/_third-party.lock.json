@@ -286,6 +286,15 @@
       "pluginName": "document-skills",
       "installedAt": "2026-10-02T10:08:30.368Z",
       "updatedAt": "2026-10-02T10:08:30.368Z"
+    },
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "skillFolderHash": "08f8aeb10beb9b8f70f90660f0a1634551304926",
+      "installedAt": "2026-10-02T19:26:24.279Z",
+      "updatedAt": "2026-10-02T19:26:24.279Z"
     }
   },
   "dismissed": {}
