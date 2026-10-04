@@ -51,12 +51,23 @@
 - Anything taken from outside (components, effects, icons, references, Codex images, community
   kits) is adapted to the brand kit before it ships: our colours, fonts, mark, spacing and motion
   rules. Nothing goes out in someone else's look.
+- Keep Y5AM live: every image, render, element, page or outside reference we produce or use lands
+  in Studio, Library or Refs the same day. `node tools/y5-register-work.mjs` registers items, its
+  `--scan` routine picks up new files every 15 minutes, and outside URLs go into
+  `y5am-os/references/queue.txt`.
 - Never ship the bans: centred title on a gradient, system fonts, one ease for everything, text
   that only fades, a logo dropped in the last frame.
 - Audio from free tools first (code-synthesised effects and beds, Kokoro, Chatterbox, ACE-Step);
   no non-commercial weights on client work.
 
 ## Y5AM OS
+- **Work runs through Y5AM, always.** Every task in any Claude session: a ticket in the tracker
+  (sprint-backlog, the `:5050` API), delegation to an agent from the Y5AM team roster
+  (`y5am-os/console/team/config.json`; the agent files in `~/.claude/agents/`), outputs registered in
+  Studio, Library or Refs (`librarian` agent, `tools/y5-register-work.mjs`), finished pages on the
+  ring, and the ticket updated with what shipped. Generic agents (general-purpose, Explore, Plan)
+  only for research or planning no roster agent covers; a new kind of specialist gets an agent
+  file and a roster entry in the same turn.
 - The board at `http://localhost:50000` is the long-term memory of everything built. Every
   finished HTML page is written into its ring folder with a `.json` beside it, never published to
   the cloud. The brain at `:5210` answers "where is X" before any grep.
