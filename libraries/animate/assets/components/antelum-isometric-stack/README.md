@@ -1,5 +1,7 @@
 # Antelum isometric stack
 
+**Loud piece (owner decision, 2026-10-04).** Kept on purpose as a bold, attention-grabbing element even though a strict charter read scores it lower on brand fit. Use at most once per film or page, for a hero moment, never as a background.
+
 Three isometric data layers (Raw, Cleaned, Ready) drop and stack with a power4.out deceleration (no bounce); each gets a label and a count that rolls up. Raw is scattered, Cleaned and Ready are aligned. The data-platform metaphor.
 
 Knobs: `labels`, `counts`, `unit`, `ground`, `illustrative`, `seed`, `holdMotion`.
