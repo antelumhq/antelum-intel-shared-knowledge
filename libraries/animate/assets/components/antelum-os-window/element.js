@@ -46,18 +46,19 @@
   function tw(n, fb) { try { var v = n.getComputedTextLength(); return v > 1 ? v : fb; } catch (e) { return fb; } }
   function camT(W, H, s, dx, dy) { return 'translate(' + (W / 2 + dx).toFixed(2) + ',' + (H / 2 + dy).toFixed(2) + ') scale(' + s.toFixed(5) + ') translate(' + (-W / 2) + ',' + (-H / 2) + ')'; }
 
-  /* Antelum OS window: a company operating system recreated in the brand with fictional demo data, drawn in pure SVG (no web components, no CSS
-     transitions, no timers). One read per screen: the active rail label (sky, 34 px or more); everything else is skeleton texture at reduced
-     contrast; one lifted paper card per screen carries at most one readable line of 3 words or fewer. Value ladder: back plane (window frame,
-     rail, hairlines in inverse-line), mid plane (navy cards), front plane (the lifted paper card). Screens sweep with a sky hairline.
-     Time t is act-local seconds; config.screens holds the schedule. 16:9 lays out a left rail; 9:16 has its own single-column layout with the rail as top tabs. */
+  /* Antelum OS window (round 5): a company operating system recreated in the brand with fictional demo data, drawn in pure SVG (no web
+     components, no CSS transitions, no timers). Four screens from four teams, each with one visible action: Board (operations: a ticket
+     moves from To do to Done and the dial ticks up), Agents (support: emails are sorted into rows), Ask (stock: a question gets a 3-word
+     answer with its source), Reports (projects and people: a weekly report assembles itself). One read per screen: the active rail label
+     (sky, 36 px); everything else is skeleton texture at reduced contrast; the lifted paper card carries one line of 3 to 4 words.
+     Value ladder: back (window frame, rail, inverse-line hairlines), mid (navy cards), front (the lifted paper card).
+     Time t is act-local seconds; config.screens holds the schedule. 16:9 has a left rail; 9:16 has its own single-column layout with top tabs. */
   window.AntelumOsWindow = {
     defaults: {
       name: 'Northwind Studio · Demo', tag: 'ILLUSTRATIVE · DEMO DATA', ground: 'dark', bg: false, sweep: 0.3,
       seamY: null, hold: 1,
       screens: [
-        { id: 'board', rail: 'Board', start: 0 }, { id: 'agents', rail: 'Agents', start: 4 }, { id: 'ask', rail: 'Ask', start: 6 },
-        { id: 'library', rail: 'Library', start: 8 }, { id: 'dash', rail: 'Dashboards', start: 10 }
+        { id: 'board', rail: 'Board', start: 0 }, { id: 'agents', rail: 'Agents', start: 3 }, { id: 'ask', rail: 'Ask', start: 6 }, { id: 'reports', rail: 'Reports', start: 9 }
       ],
       end: 12, theme: null
     },
@@ -69,180 +70,147 @@
       opts.container.appendChild(svg);
       var N = {}, L = {};
       function P() { return TH.PAL[cfg.ground === 'light' ? 'light' : 'dark']; }
-      var paper = TH.paper, inkT = TH.ink, SKY = null;
+      var paper = TH.paper, inkT = TH.ink;
       function txt(g, s, x, y, size, weight, fill, fam, anchor, ls) {
         var t = el('text', { x: x, y: y, 'font-family': fam || TH.stackT, 'font-weight': weight || 500, 'font-size': size, fill: fill }, g);
         if (anchor) t.setAttribute('text-anchor', anchor); if (ls) t.setAttribute('letter-spacing', ls); t.textContent = s; return t;
       }
       function bar(g, x, y, w, h, op, fill) { return el('rect', { x: x, y: y, width: w, height: h || 14, rx: 6, fill: fill || P().line, opacity: op == null ? 0.6 : op }, g); }
-      var SPARK = [0.2, 0.35, 0.3, 0.5, 0.45, 0.62, 0.58, 0.78, 0.7, 0.9];
-      function spark(g, x, y, w, h, stroke, sw) {
-        var d = 'M' + SPARK.map(function (v, i) { return (x + w * i / (SPARK.length - 1)).toFixed(1) + ' ' + (y + h * (1 - v)).toFixed(1); }).join('L');
-        return el('path', { d: d, fill: 'none', stroke: stroke, 'stroke-width': sw || 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, g);
-      }
-      function sparkP(p, pr) { p.setAttribute('stroke-dashoffset', (1 - pr).toFixed(4)); }
       function card(g, x, y, w, h, o) { return el('rect', { x: x, y: y, width: w, height: h, rx: 10, fill: (o && o.fill) || P().surface, stroke: (o && o.stroke) || P().line, 'stroke-width': 1 }, g); }
       function dotR(g, x, y, r, on) { return el('circle', { cx: x, cy: y, r: r, fill: on ? P().accent : P().line }, g); }
       // the lifted paper card: front plane, flat fill and a 1 px hairline, no shadow
       function lifted(g, w, h) { var gg = el('g', {}, g); el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 12, fill: paper, stroke: P().line, 'stroke-width': 1 }, gg); return gg; }
-      function place(g, cx, cy, s) { s *= (H > W ? 1.1 : 1.35); g.setAttribute('transform', 'translate(' + cx.toFixed(2) + ',' + cy.toFixed(2) + ') scale(' + s.toFixed(4) + ')'); }
+      function place(g, cx, cy, s) { g.setAttribute('transform', 'translate(' + cx.toFixed(2) + ',' + cy.toFixed(2) + ') scale(' + s.toFixed(4) + ')'); }
+      function show(g, on) { g.setAttribute('opacity', on ? 1 : 0); }
 
       function build() {
         while (svg.firstChild) svg.removeChild(svg.firstChild);
-        var p = P(), po = H > W, CYs = cfg.seamY == null ? (po ? 864 : 540) : cfg.seamY; SKY = p.accent;
+        var p = P(), po = H > W, CYs = cfg.seamY == null ? (po ? 864 : 540) : cfg.seamY;
         setA(svg, { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H });
         var defs = el('defs', {}, svg);
         if (cfg.bg) el('rect', { x: 0, y: 0, width: W, height: H, fill: p.bg }, svg);
         var wx = po ? 96 : 144, wy = po ? 330 : 130, ww = po ? 888 : 1632, wh = po ? 1060 : 760, th = po ? 64 : 56, tabs = po ? 84 : 0, rail = po ? 0 : 260;
         var cx0 = wx + (po ? 24 : rail + 36), cx1 = wx + ww - 24, cy0 = wy + th + (po ? tabs + 16 : 24), cy1 = wy + wh - 24;
-        L = { po: po, CY: CYs, wx: wx, wy: wy, ww: ww, wh: wh, cx0: cx0, cx1: cx1, cy0: cy0, cy1: cy1, cw: cx1 - cx0, ch: cy1 - cy0, rail: rail, th: th };
+        L = { po: po, CY: CYs, wx: wx, wy: wy, ww: ww, wh: wh, cx0: cx0, cx1: cx1, cy0: cy0, cy1: cy1, cw: cx1 - cx0, ch: cy1 - cy0, rail: rail, th: th, defs: defs };
         N.cam = el('g', {}, svg);
-        // back plane: window frame, title bar, rail (inverse-line hairlines, ink fill)
         N.frame = el('g', {}, N.cam);
         el('rect', { x: wx, y: wy, width: ww, height: wh, rx: 14, fill: p.bg, stroke: p.line, 'stroke-width': 1.5 }, N.frame);
         el('line', { x1: wx, x2: wx + ww, y1: wy + th, y2: wy + th, stroke: p.line, 'stroke-width': 1 }, N.frame);
         [0, 1, 2].forEach(function (i) { el('circle', { cx: wx + 28 + i * 26, cy: wy + th / 2, r: 7, fill: p.line }, N.frame); });
-        txt(N.frame, cfg.name, wx + ww - 28, wy + th / 2 + 10, po ? 28 : 28, 500, p.muted, null, 'end').setAttribute('opacity', 0.7);
+        txt(N.frame, cfg.name, wx + ww - 28, wy + th / 2 + 10, 28, 500, p.muted, null, 'end').setAttribute('opacity', 0.7);
         if (!po) el('line', { x1: wx + rail, x2: wx + rail, y1: wy + th, y2: wy + wh, stroke: p.line, 'stroke-width': 1 }, N.frame);
-        // rail (wide) or tabs (portrait): the active label is the one read
         N.rail = cfg.screens.map(function (s, i) {
-          var x, y;
-          if (po) { x = wx + 28 + [0, 130, 290, 390, 520][i] * 0 ; }
-          var g = el('g', {}, N.frame), act, idle;
-          if (po) { var xs = [0, 120, 270, 370, 500]; x = wx + 28 + xs[i] * 1.0; y = wy + th + 56; }
-          else { x = wx + 40; y = wy + th + 90 + i * 92; }
-          idle = txt(g, s.rail, x + (po ? 0 : 28), y, 28, 500, p.line);
-          act = txt(g, s.rail, x + (po ? 0 : 28), y, 36, 600, p.accent);
-          var mk = el('rect', { x: x - (po ? 0 : 0), y: po ? y + 14 : y - 20, width: po ? 36 : 10, height: po ? 5 : 10, fill: p.accent }, g);
-          if (!po) mk.setAttribute('x', x);
+          var g = el('g', {}, N.frame), x, y;
+          if (po) { var xs = [0, 150, 320, 440]; x = wx + 28 + xs[i]; y = wy + th + 56; } else { x = wx + 40; y = wy + th + 90 + i * 92; }
+          var idle = txt(g, s.rail, x + (po ? 0 : 28), y, 28, 500, p.line), act = txt(g, s.rail, x + (po ? 0 : 28), y, 36, 600, p.accent);
+          var mk = el('rect', { x: x, y: po ? y + 14 : y - 20, width: po ? 36 : 10, height: po ? 5 : 10, fill: p.accent }, g);
           return { idle: idle, act: act, mk: mk };
         });
-        // screens: each a group clipped for the sweep
         N.screens = [];
         cfg.screens.forEach(function (s, i) {
           var cp = el('clipPath', { id: id + 'c' + i }, defs), cr = el('rect', { x: wx + 1, y: cy0 - 12, width: ww - 2, height: cy1 - cy0 + 24 }, cp);
           var g = el('g', { 'clip-path': 'url(#' + id + 'c' + i + ')' }, N.cam), inner = el('g', {}, g);
-          var upd = SCREENS[s.id](inner, L, p);
-          N.screens.push({ g: g, cr: cr, upd: upd, s: s });
+          N.screens.push({ g: g, cr: cr, upd: SCREENS[s.id](inner, L, p), s: s });
         });
         N.sweepLine = el('line', { x1: wx + 2, x2: wx + ww - 2, y1: 0, y2: 0, stroke: p.accent, 'stroke-width': 3, opacity: 0 }, N.cam);
-        // persistent tag, bottom right
         N.tag = txt(N.cam, cfg.tag, wx + ww, wy + wh + (po ? 56 : 52), po ? 28 : 24, 500, p.muted, null, 'end', ((po ? 28 : 24) * 0.16).toFixed(2));
       }
 
-      // ---------- screens: each returns update(ts) with ts = seconds since that screen's start ----------
+      // ---------- screens: each returns update(ts), ts = seconds since the screen's start (negative while it pre-rolls under the sweep) ----------
       var SCREENS = {
+        // OPERATIONS. A ticket moves from To do to Done; the dial ticks up. Action 0.1 to 1.2, settled hold to 3.0.
         board: function (g, L, p) {
-          var po = L.po, ups = [];
-          // header: dial (progress), skeleton title, sparkline
-          var dx = L.cx0 + 60, dy = L.cy0 + 56, r = 46, circ = 2 * Math.PI * r;
+          var po = L.po, dx = L.cx0 + 60, dy = L.cy0 + 56, r = 46, circ = 2 * Math.PI * r;
           el('circle', { cx: dx, cy: dy, r: r, fill: 'none', stroke: p.line, 'stroke-width': 10 }, g);
           var arc = el('circle', { cx: dx, cy: dy, r: r, fill: 'none', stroke: p.accent, 'stroke-width': 10, 'stroke-dasharray': circ + ' ' + circ, 'stroke-dashoffset': circ, transform: 'rotate(-90 ' + dx + ' ' + dy + ')' }, g);
-          txt(g, '62%', dx, dy + 9, 28, 500, p.muted, null, 'middle').setAttribute('opacity', 0.8);
           bar(g, L.cx0 + 140, L.cy0 + 26, po ? 340 : 360, 16); bar(g, L.cx0 + 140, L.cy0 + 62, po ? 220 : 240, 12, 0.4);
-          var sp = spark(g, L.cx1 - (po ? 220 : 360), L.cy0 + 14, po ? 220 : 360, 80, p.accent, 4);
-          // columns / stack of mid-plane cards
-          var cards = [], n = po ? 1 : 3, colW = (L.cw - (n - 1) * 24) / n, perCol = po ? 4 : 3, ch = po ? 150 : 124, top = L.cy0 + 150;
-          for (var c = 0; c < n; c++) for (var k = 0; k < perCol; k++) {
-            var x = L.cx0 + c * (colW + 24), y = top + k * (ch + 22), gg = el('g', {}, g);
-            card(gg, x, y, colW, ch); bar(gg, x + 24, y + 30, colW * 0.55, 14); bar(gg, x + 24, y + 62, colW * 0.35, 12, 0.4); var dd = dotR(gg, x + colW - 36, y + 38, 9, c === 2 || (c === 0 && k === 0));
-            cards.push({ g: gg, d: dd, c: c, k: k, x: x, y: y, w: colW, h: ch });
-          }
-          // lifted ticket: moves from the first column's second card to the middle, crossing the seam
-          var lw = po ? 760 : 620, lh = po ? 190 : 160, lg = lifted(g, lw, lh); var tt = txt(lg, 'Clean customer emails', 0, 14, po ? 44 : 44, 600, inkT, null, 'middle');
-          var st = cards[po ? 1 : 1];
-          var fromX = st.x + st.w / 2, fromY = st.y + st.h / 2, toX = po ? L.cx0 + L.cw / 2 : L.cx0 + colW * 1.5 + 24, toY = L.CY;
+          var n = po ? 1 : 3, colW = (L.cw - (n - 1) * 24) / n, ch = po ? 130 : 124, top = L.cy0 + 150, cards = [], doneChecks = [];
+          var plan = po ? [[0, 0], [0, 1], [0, 2], [0, 3]] : [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [2, 0], [2, 1]];
+          plan.forEach(function (pc, i) {
+            var c = pc[0], k = pc[1], x = L.cx0 + c * (colW + 24), y = top + (po ? 40 : 40) + k * (ch + 20), gg = el('g', {}, g);
+            if (k === 0) bar(g, x + 2, top + 4, colW * 0.3, 14, 0.8, c === 2 ? p.accent : p.line);
+            card(gg, x, y, colW, ch); bar(gg, x + 24, y + 30, colW * 0.55, 14); bar(gg, x + 24, y + 62, colW * 0.35, 12, 0.4); dotR(gg, x + colW - 36, y + 38, 9, c === 2);
+            if (c === 2 || (po && k >= 2)) doneChecks.push(el('path', { d: 'M' + (x + colW - 70) + ' ' + (y + 38) + 'l8 8l16 -18', fill: 'none', stroke: p.accent, 'stroke-width': 4, 'stroke-linecap': 'round' }, gg));
+            cards.push({ g: gg, x: x, y: y, w: colW, h: ch, c: c, k: k });
+          });
+          var slot = cards[0], hole = el('rect', { x: slot.x, y: slot.y, width: slot.w, height: slot.h, rx: 10, fill: 'none', stroke: p.line, 'stroke-width': 2, 'stroke-dasharray': '8 8', opacity: 0 }, g);
+          var lw = 560, lh = 150, lg = lifted(g, lw, lh); txt(lg, 'Fix late delivery', -lw / 2 + 36, 14, 44, 600, inkT);
+          var lastDot = el('circle', { cx: lw / 2 - 40, cy: 0, r: 11, fill: p.line }, lg);
+          var fx = slot.x + slot.w / 2, fy = slot.y + slot.h / 2, s0 = slot.w / lw, tx = po ? L.cx0 + L.cw / 2 : L.cx0 + L.cw - 330, ty = L.CY;
           return function (ts) {
-            cards.forEach(function (cd, i) { var p0 = outE(S(ts, -0.5 + (i % 4) * 0.08 + cd.c * 0.1, 0.0 + (i % 4) * 0.08 + cd.c * 0.1)); cd.g.setAttribute('transform', 'translate(0,' + ((1 - p0) * 50).toFixed(1) + ')'); cd.g.setAttribute('opacity', p0 > 0 ? 1 : 0); });
-            var lp = outE(S(ts, 1.0, 1.5)), mv = outE(S(ts, 1.3, 1.8));
-            place(lg, mix(fromX, toX, mv), mix(fromY, toY, lp), mix(0.5, 1.0, lp)); lg.setAttribute('opacity', lp > 0 ? 1 : 0);
-            arc.setAttribute('stroke-dashoffset', (circ * (1 - 0.62 * E.io(S(ts, 2.0, 2.7)))).toFixed(2));
-            sparkP(sp, E.lin(S(ts, 2.4, 3.2)));
+            cards.forEach(function (cd, i) { var a = E.out(S(ts, -0.5 + (i % 4) * 0.08, 0.0 + (i % 4) * 0.08)); cd.g.setAttribute('transform', 'translate(0,' + ((1 - a) * 50).toFixed(1) + ')'); show(cd.g, a > 0); });
+            var up = E.out(S(ts, 0.1, 0.5)), mv = E.out(S(ts, 0.5, 1.1)), sc = mix(s0, 1.0, up);
+            place(lg, mix(fx, tx, mv), mix(fy, ty, E.out(S(ts, 0.3, 1.1))), sc); show(lg, ts > 0.05);
+            show(hole, ts > 0.3); lastDot.setAttribute('fill', ts > 1.1 ? p.accent : p.line);
+            doneChecks.forEach(function (c, i) { show(c, ts > 1.1 + i * 0.05); });
+            arc.setAttribute('stroke-dashoffset', (circ * (1 - mix(0.5, 0.62, E.io(S(ts, 0.7, 1.2))))).toFixed(2));
           };
-          function outE(x) { return E.out(x); }
         },
+        // SUPPORT. An agent sorts incoming customer emails into clean rows; the routine row "Support agent . daily". Sorted by 0.9, hold to 3.0.
         agents: function (g, L, p) {
-          var po = L.po, rows = [], rh = po ? 250 : 170, gap = po ? 34 : 30, top = L.cy0 + (po ? 20 : 30);
-          var names = [0, 1, 2];
-          for (var i = 0; i < 3; i++) {
-            var y = top + i * (rh + gap), gg = el('g', {}, g);
-            card(gg, L.cx0, y, L.cw, rh); el('circle', { cx: L.cx0 + 56, cy: y + rh / 2, r: 28, fill: p.line, opacity: 0.8 }, gg);
-            bar(gg, L.cx0 + 112, y + rh / 2 - 30, po ? 300 : 360, 16); bar(gg, L.cx0 + 112, y + rh / 2 + 6, po ? 200 : 240, 12, 0.4);
-            var tw_ = po ? 280 : 420, tx = L.cx1 - tw_ - (po ? 64 : 120), ty = y + rh / 2 - 6;
-            el('rect', { x: tx, y: ty, width: tw_, height: 12, rx: 6, fill: p.line, opacity: 0.6 }, gg); var fill = el('rect', { x: tx, y: ty, width: 0, height: 12, rx: 6, fill: p.accent }, gg);
-            var dd = dotR(gg, L.cx1 - 44, y + rh / 2, 11, false);
-            rows.push({ g: gg, y: y, rh: rh, fill: fill, tw: tw_, dd: dd, cx: L.cx0 + L.cw / 2 });
+          var po = L.po, n = 5, rw = po ? L.cw : 560, rh = po ? 84 : 84, sp = po ? 116 : 112, x0 = L.cx0, y0 = L.cy0 + (po ? 6 : 40), rows = [];
+          var offs = [[70, -40, 6], [-50, 30, -5], [90, 20, 4], [-30, -30, -6], [60, 40, 5]];
+          for (var i = 0; i < n; i++) {
+            var gg = el('g', {}, g), y = y0 + i * sp; card(gg, x0, y, rw, rh);
+            el('rect', { x: x0 + 20, y: y + 24, width: 44, height: 34, rx: 5, fill: 'none', stroke: p.muted, 'stroke-width': 2, opacity: 0.7 }, gg); el('path', { d: 'M' + (x0 + 20) + ' ' + (y + 26) + 'l22 16l22 -16', fill: 'none', stroke: p.muted, 'stroke-width': 2, opacity: 0.7 }, gg);
+            bar(gg, x0 + 90, y + 26, rw * 0.5, 14); bar(gg, x0 + 90, y + 52, rw * 0.3, 10, 0.4); var dd = dotR(gg, x0 + rw - 34, y + rh / 2, 9, false); var ck = el('path', { d: 'M' + (x0 + rw - 74) + ' ' + (y + rh / 2) + 'l8 8l16 -18', fill: 'none', stroke: p.accent, 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0 }, gg);
+            rows.push({ g: gg, y: y, dd: dd, ck: ck, o: offs[i], cx: x0 + rw / 2, cyy: y + rh / 2 });
           }
-          // streams between rows: dashed lines whose dashes travel (pure function of t)
-          var streams = [0, 1].map(function (i) { var yy = top + (i + 1) * rh + i * gap; return el('line', { x1: L.cx0 + 56, x2: L.cx0 + 56, y1: yy, y2: yy + gap, stroke: p.accent, 'stroke-width': 3, 'stroke-dasharray': '6 8' }, g); });
-          var lw = po ? 780 : 760, lh = po ? 200 : 170, lg = lifted(g, lw, lh);
-          txt(lg, 'Report agent · Mondays', -lw / 2 + 40, 14, 44, 600, inkT);
-          var chk = el('path', { d: 'M' + (lw / 2 - 90) + ' 0 L' + (lw / 2 - 66) + ' 24 L' + (lw / 2 - 30) + ' -22', fill: 'none', stroke: inkT, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, lg);
+          var lw = 560, lh = 160, lg = lifted(g, lw, lh); txt(lg, 'Support agent · daily', -lw / 2 + 36, 14, 44, 600, inkT);
+          var chk = el('path', { d: 'M' + (lw / 2 - 80) + ' 0 L' + (lw / 2 - 58) + ' 22 L' + (lw / 2 - 24) + ' -20', fill: 'none', stroke: inkT, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, lg);
+          var tx = po ? L.cx0 + L.cw / 2 : L.cx1 - 380, ty = L.CY, fx = po ? L.cx1 - 200 : L.cx1 - 200, fy = L.cy0 + 90;
           return function (ts) {
-            rows.forEach(function (r, i) { var a = E.out(S(ts, -0.5 + i * 0.12, 0.0 + i * 0.12)); r.g.setAttribute('transform', 'translate(0,' + ((1 - a) * 40).toFixed(1) + ')'); r.g.setAttribute('opacity', a > 0 ? 1 : 0); r.fill.setAttribute('width', (r.tw * E.io(S(ts, 0.4 + i * 0.15, 1.3 + i * 0.15))).toFixed(1)); r.dd.setAttribute('fill', ts > 0.6 + i * 0.15 ? p.accent : p.line); });
-            streams.forEach(function (s, i) { s.setAttribute('stroke-dashoffset', (-ts * 40).toFixed(1)); s.setAttribute('opacity', ts > 0.3 ? 1 : 0); });
-            var lp = E.out(S(ts, 0.0, 0.5)); var mid = rows[1];
-            place(lg, mix(mid.cx, L.cx0 + L.cw / 2, lp), mix(mid.y + mid.rh / 2, L.CY, lp), mix(0.8, 1.0, lp)); lg.setAttribute('opacity', lp > 0 ? 1 : 0);
-            chk.setAttribute('stroke-dashoffset', (1 - E.out(S(ts, 0.75, 1.1))).toFixed(3));
+            rows.forEach(function (r, i) {
+              var a = E.out(S(ts, -0.4 + i * 0.05, 0.0 + i * 0.05)), al = E.out(S(ts, 0.15 + i * 0.1, 0.75 + i * 0.1));
+              r.g.setAttribute('transform', 'translate(' + (r.o[0] * (1 - al)).toFixed(1) + ',' + (r.o[1] * (1 - al) + (1 - a) * 40).toFixed(1) + ') rotate(' + (r.o[2] * (1 - al)).toFixed(2) + ' ' + r.cx + ' ' + r.cyy + ')'); show(r.g, a > 0);
+              r.dd.setAttribute('fill', ts > 0.75 + i * 0.1 ? p.accent : p.line); r.ck.setAttribute('opacity', ts > 0.75 + i * 0.1 ? 1 : 0);
+            });
+            var lp = E.out(S(ts, 0.1, 0.7)); place(lg, mix(fx, tx, lp), mix(fy, ty, lp), mix(0.55, 1.15, lp)); show(lg, ts > 0.05);
+            chk.setAttribute('stroke-dashoffset', (1 - E.out(S(ts, 0.9, 1.2))).toFixed(3));
           };
         },
+        // STOCK. "Which items run low?" gets a 3-word answer with its source. Question types -0.2 to 0.5, answer opens 0.6 to 1.1, source 1.1 to 1.4.
         ask: function (g, L, p) {
           var po = L.po, fy = L.cy0 + 10, fh = po ? 110 : 96;
-          card(g, L.cx0, fy, L.cw, fh); var typed = el('rect', { x: L.cx0 + 32, y: fy + fh / 2 - 8, width: 0, height: 16, rx: 8, fill: p.muted, opacity: 0.8 }, g);
-          // older exchanges as skeleton texture
-          var lw0 = po ? 780 : 860, lh0 = po ? 260 : 230, chartY = L.CY + lh0 / 2 + 70, bars = [0, 1, 2].map(function (i) { var w0 = [1, 0.62, 0.4][i] * (po ? 400 : 700); var lb = txt(g, ['Mugs', 'Totes', 'Prints'][i], L.cx0 + 32, chartY + i * 56 + 22, 28, 500, p.muted); lb.setAttribute('opacity', 0.75); return { r: el('rect', { x: L.cx0 + 32 + 110, y: chartY + i * 56, width: 0, height: 26, rx: 6, fill: i === 0 ? p.accent : p.line, opacity: i === 0 ? 0.9 : 0.6 }, g), w: w0 }; });
-          var lw = po ? 780 : 860, lh = po ? 260 : 230, lg = el('g', {}, g);
-          var clipId = id + 'ask'; var cp = el('clipPath', { id: clipId }, g); var cpr = el('rect', { x: -lw / 2, y: 0, width: lw, height: 0 }, cp);
-          var inner = el('g', { 'clip-path': 'url(#' + clipId + ')' }, lg); el('rect', { x: -lw / 2, y: -lh / 2, width: lw, height: lh, rx: 12, fill: paper, stroke: p.line, 'stroke-width': 1 }, inner);
-          txt(inner, 'Mugs lead March.', 0, 22, po ? 60 : 72, 600, inkT, TH.stackD, 'middle');
-          var chip = el('g', {}, g); el('rect', { x: 0, y: 0, width: po ? 300 : 340, height: 64, rx: 8, fill: p.surface, stroke: p.line, 'stroke-width': 1 }, chip); bar(chip, 24, 26, po ? 200 : 240, 12, 0.6);
+          card(g, L.cx0, fy, L.cw, fh); var cpq = el('clipPath', { id: id + 'q' }, g), cq = el('rect', { x: L.cx0 + 24, y: fy, width: 0, height: fh }, cpq);
+          var q = txt(el('g', { 'clip-path': 'url(#' + id + 'q)' }, g), 'Which items run low?', L.cx0 + 32, fy + fh / 2 + 13, 38, 500, p.muted);
+          var lw = po ? 780 : 860, lh = po ? 260 : 230, lg = el('g', {}, g), cp = el('clipPath', { id: id + 'ask' }, g), cpr = el('rect', { x: -lw / 2, y: 0, width: lw, height: 0 }, cp);
+          var inner = el('g', { 'clip-path': 'url(#' + id + 'ask)' }, lg); el('rect', { x: -lw / 2, y: -lh / 2, width: lw, height: lh, rx: 12, fill: paper, stroke: p.line, 'stroke-width': 1 }, inner);
+          txt(inner, 'Mugs, totes, prints.', 0, 22, po ? 56 : 68, 600, inkT, TH.stackD, 'middle');
+          var chartY = L.CY + lh / 2 + 62, lvl = po ? 400 : 700, bars = [0, 1, 2].map(function (i) {
+            var v = [6, 9, 12][i], w0 = v / 20 * lvl, lb = txt(g, ['Mugs', 'Totes', 'Prints'][i], L.cx0 + 32, chartY + i * 52 + 22, 28, 500, p.muted); lb.setAttribute('opacity', 0.75);
+            var vl = txt(g, String(v), L.cx0 + 32 + 110 + w0 + 14, chartY + i * 52 + 22, 28, 500, p.muted); vl.setAttribute('opacity', 0.75);
+            return { r: el('rect', { x: L.cx0 + 32 + 110, y: chartY + i * 52, width: 0, height: 26, rx: 6, fill: p.accent, opacity: 0.9 }, g), w: w0, vl: vl, vx: L.cx0 + 32 + 110 + 14 };
+          });
+          var minX = L.cx0 + 32 + 110 + lvl * 15 / 20; el('line', { x1: minX, x2: minX, y1: chartY - 10, y2: chartY + 3 * 52 - 14, stroke: p.muted, 'stroke-width': 2, 'stroke-dasharray': '6 8', opacity: 0.7 }, g); txt(g, 'Min 15', minX + 12, chartY - 16, 28, 500, p.muted).setAttribute('opacity', 0.8);
+          var chip = el('g', {}, g); el('rect', { x: 0, y: 0, width: po ? 250 : 260, height: 60, rx: 8, fill: p.surface, stroke: p.line, 'stroke-width': 1 }, chip); txt(chip, 'Stock sheet', 24, 40, 28, 500, p.muted);
           return function (ts) {
-            typed.setAttribute('width', ((po ? 360 : 520) * E.lin(S(ts, -0.4, 0.3))).toFixed(1));
-            var o = E.out(S(ts, 0.5, 1.0)); lg.setAttribute('transform', 'translate(' + (L.cx0 + L.cw / 2) + ',' + L.CY + ')');
-            bars.forEach(function (b, i) { b.r.setAttribute('width', (b.w * E.out(S(ts, -0.2 + i * 0.12, 0.4 + i * 0.12))).toFixed(1)); });
+            cq.setAttribute('width', ((L.cw - 48) * E.lin(S(ts, -0.2, 0.5))).toFixed(1));
+            var o = E.out(S(ts, 0.6, 1.1)); lg.setAttribute('transform', 'translate(' + (L.cx0 + L.cw / 2) + ',' + L.CY + ')');
             cpr.setAttribute('y', (-lh / 2 * o).toFixed(1)); cpr.setAttribute('height', (lh * o).toFixed(1));
-            var cs = E.out(S(ts, 1.0, 1.4)); chip.setAttribute('transform', 'translate(' + (L.cx1 - (po ? 300 : 340) + 80 - 80 * cs).toFixed(1) + ',' + (chartY + 40) + ')'); chip.setAttribute('opacity', cs > 0 ? 1 : 0);
+            bars.forEach(function (b, i) { var gw = b.w * E.out(S(ts, 0.0 + i * 0.1, 0.6 + i * 0.1)); b.r.setAttribute('width', gw.toFixed(1)); b.vl.setAttribute('x', (b.vx + gw).toFixed(1)); });
+            var cs = E.out(S(ts, 1.1, 1.4)); chip.setAttribute('transform', 'translate(' + (L.cx1 - (po ? 250 : 260) + 60 - 60 * cs).toFixed(1) + ',' + (chartY + 20) + ')'); show(chip, cs > 0);
           };
         },
-        library: function (g, L, p) {
-          var po = L.po, cols = po ? 2 : 3, rows = po ? 3 : 2, gap = 24, cw = (L.cw - (cols - 1) * gap) / cols, chh = po ? 260 : 250, cells = [];
-          for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
-            var x = L.cx0 + c * (cw + gap), y = L.cy0 + 10 + r * (chh + gap), gg = el('g', {}, g);
-            var cd = card(gg, x, y, cw, chh); [0, 1, 2, 3].forEach(function (s) { if ((r * cols + c + s) % 3 === 0) el('circle', { cx: x + 44 + s * 52, cy: y + 50, r: 20, fill: p.line, opacity: 0.5 + s * 0.1 }, gg); else el('rect', { x: x + 24 + s * 52, y: y + 30 + ((r + s) % 2) * 8, width: 40, height: 40 - ((r + s) % 2) * 8, rx: (s % 2) * 14 + 4, fill: p.line, opacity: 0.5 + s * 0.1 }, gg); });
-            bar(gg, x + 24, y + 110, cw * 0.6, 14); bar(gg, x + 24, y + 144, cw * 0.4, 12, 0.4);
-            cells.push({ g: gg, cd: cd, x: x, y: y, w: cw, h: chh });
-          }
-          var lw = po ? 640 : 560, lh = po ? 340 : 310, lg = lifted(g, lw, lh);
-          txt(lg, 'Brand kit', -lw / 2 + 40, -lh / 2 + 76, 56, 600, inkT, TH.stackD);
-          var sw = [inkT, TH.navy, p.accent, paper]; sw.forEach(function (c, i) { el('rect', { x: -lw / 2 + 40 + i * 118, y: 0, width: 100, height: 100, rx: 10, fill: c, stroke: TH.inkLine, 'stroke-width': 1.5 }, lg); });
-          bar(lg, -lw / 2 + 40, lh / 2 - 60, 260, 14, 0.5, TH.line);
-          var st = cells[0];
+        // PROJECTS AND PEOPLE. A weekly report assembles itself from parts, then slides off before the act-end wipe (the wipe never bisects the card).
+        reports: function (g, L, p) {
+          var po = L.po, thumbs = [];
+          var cols = po ? 2 : 4, rowsN = 2, gap = 20, tw = (L.cw - (cols - 1) * gap) / cols, thh = po ? 180 : 190;
+          for (var r = 0; r < (po ? 3 : rowsN); r++) for (var c = 0; c < cols; c++) { var gg = el('g', {}, g), x = L.cx0 + c * (tw + gap), y = L.cy0 + 10 + r * (thh + gap); card(gg, x, y, tw, thh); bar(gg, x + 20, y + 24, tw * 0.5, 12); bar(gg, x + 20, y + 52, tw * 0.7, 10, 0.4); thumbs.push({ g: gg }); }
+          var lw = po ? 700 : 760, lh = po ? 600 : 520, lg = lifted(g, lw, lh), body = el('g', {}, lg), parts = [];
+          function part(build, fromX, fromY, rot, d) { var pg = el('g', {}, body); build(pg); parts.push({ g: pg, fx: fromX, fy: fromY, rot: rot, d: d }); }
+          var ix = -lw / 2 + 36, iw = lw - 72, top = -lh / 2 + 30;
+          part(function (pg) { txt(pg, 'Weekly team report', ix, top + 40, po ? 40 : 44, 600, inkT, TH.stackD); el('line', { x1: ix, x2: ix + iw, y1: top + 62, y2: top + 62, stroke: TH.line, 'stroke-width': 2 }, pg); }, -500, -200, -6, 0);
+          part(function (pg) { [['Alpha', 0.8], ['Bravo', 0.55], ['Delta', 0.35]].forEach(function (q, i) { txt(pg, q[0], ix, top + 120 + i * 44, 26, 500, TH.muted); el('rect', { x: ix + 120, y: top + 102 + i * 44, width: iw - 120, height: 16, rx: 8, fill: TH.line }, pg); el('rect', { x: ix + 120, y: top + 102 + i * 44, width: (iw - 120) * q[1], height: 16, rx: 8, fill: i === 0 ? TH.accent : TH.muted }, pg); }); }, 520, -150, 5, 0.1);
+          part(function (pg) { for (var i = 0; i < 4; i++) { bar(pg, ix, top + 250 + i * 34, iw * 0.55, 12, 0.7, TH.line); bar(pg, ix + iw * 0.6, top + 250 + i * 34, iw * 0.4, 12, 0.5, TH.line); } }, -520, 200, 4, 0.2);
+          part(function (pg) { ['AK', 'JM', 'LS', 'RT'].forEach(function (nm, i) { el('circle', { cx: ix + 28 + i * 74, cy: top + 410, r: 28, fill: i === 2 ? TH.accent : TH.line }, pg); txt(pg, nm, ix + 28 + i * 74, top + 418, 22, 600, i === 2 ? '#FFFFFF' : inkT, null, 'middle'); }); }, 500, 230, -5, 0.3);
+          part(function (pg) { bar(pg, ix, top + 470, iw * 0.7, 12, 0.6, TH.line); bar(pg, ix, top + 494, iw * 0.45, 10, 0.4, TH.line); }, 0, 380, 3, 0.4);
+          var ox = L.cx0 + L.cw / 2, oy = L.CY;
           return function (ts) {
-            cells.forEach(function (c, i) { var a = E.out(S(ts, -0.5 + i * 0.08, 0.0 + i * 0.08)); c.g.setAttribute('transform', 'translate(0,' + ((1 - a) * 40).toFixed(1) + ')'); c.g.setAttribute('opacity', a > 0 ? 1 : 0); });
-            var pu = S(ts, 0.1, 0.4); cells[3 % cells.length].cd.setAttribute('stroke', pu > 0 && pu < 1 ? p.accent : p.line);
-            var lp = E.out(S(ts, 0.3, 0.8)); place(lg, mix(st.x + st.w / 2, L.cx0 + L.cw / 2, lp), mix(st.y + st.h / 2, L.CY, lp), mix(0.6, 1.0, lp)); lg.setAttribute('opacity', lp > 0 ? 1 : 0);
-          };
-        },
-        dash: function (g, L, p) {
-          var po = L.po, n = 3, gap = 24, tiles = [];
-          var tw_ = po ? L.cw : (L.cw - 2 * gap) / 3, th_ = po ? 240 : 300;
-          for (var i = 0; i < n; i++) {
-            var x = po ? L.cx0 : L.cx0 + i * (tw_ + gap), y = po ? L.cy0 + 10 + i * (th_ + gap) : L.cy0 + 10, gg = el('g', {}, g);
-            card(gg, x, y, tw_, th_); bar(gg, x + 28, y + 30, 160, 14);
-            var num = i === 0 ? null : txt(gg, i === 1 ? '0' : '96%', x + 28, y + 150, 80, 600, p.muted, TH.stackD); if (num) num.setAttribute('opacity', 0.7);
-            var spp = spark(gg, x + 28, y + 190, tw_ - 56, 70, p.line, 4); if (i === 2) { for (var q = 0; q < 8; q++) el('rect', { x: x + 28 + q * ((tw_ - 56) / 8), y: y + 260 - [20, 34, 26, 48, 40, 56, 44, 62][q], width: (tw_ - 56) / 8 - 8, height: [20, 34, 26, 48, 40, 56, 44, 62][q], rx: 3, fill: p.line, opacity: 0.55 }, gg); }
-            tiles.push({ g: gg, x: x, y: y, w: tw_, h: th_, num: num, sp: spp });
-          }
-          var lw = po ? 760 : 640, lh = po ? 340 : 300, lg = lifted(g, lw, lh);
-          txt(lg, 'Revenue', -lw / 2 + 40, -lh / 2 + 70, 40, 600, inkT);
-          var big = txt(lg, '0.0k', -lw / 2 + 40, 40, 110, 600, inkT, TH.stackD);
-          var lsp = spark(lg, -lw / 2 + 40, 70, lw - 80, 70, inkT, 5);
-          var st = tiles[0];
-          return function (ts) {
-            tiles.forEach(function (c, i) { var a = E.out(S(ts, -0.5 + i * 0.1, 0.0 + i * 0.1)); c.g.setAttribute('transform', 'translate(0,' + ((1 - a) * 40).toFixed(1) + ')'); c.g.setAttribute('opacity', a > 0 ? 1 : 0); sparkP(c.sp, E.lin(S(ts, 0.2 + i * 0.1, 1.0 + i * 0.1))); });
-            var cnt = E.io(S(ts, 0.2, 0.9)); tiles[1].num.textContent = String(Math.round(312 * cnt));
-            var lp = E.out(S(ts, 0.1, 0.6)); place(lg, mix(st.x + st.w / 2, L.cx0 + L.cw / 2, lp), mix(st.y + st.h / 2, L.CY, lp), mix(0.6, 1.0, lp)); lg.setAttribute('opacity', lp > 0 ? 1 : 0);
-            big.textContent = (48.2 * cnt).toFixed(1) + 'k'; sparkP(lsp, E.lin(S(ts, 0.5, 1.3)));
+            thumbs.forEach(function (t, i) { var a = E.out(S(ts, -0.5 + i * 0.05, 0.0 + i * 0.05)); t.g.setAttribute('transform', 'translate(0,' + ((1 - a) * 40).toFixed(1) + ')'); show(t.g, a > 0); });
+            var pa = E.out(S(ts, -0.4, 0.1)), ex = E.in ? E['in'](S(ts, 2.3, 2.55)) : 0;
+            place(lg, ox, oy + 360 * ex, mix(0.9, 1.0, pa) * (1 - 0.3 * ex)); show(lg, pa > 0);
+            parts.forEach(function (pt) { var a = E.out(S(ts, -0.3 + pt.d, 0.5 + pt.d)); pt.g.setAttribute('transform', 'translate(' + (pt.fx * (1 - a)).toFixed(1) + ',' + (pt.fy * (1 - a)).toFixed(1) + ') rotate(' + (pt.rot * (1 - a)).toFixed(2) + ')'); show(pt.g, a > 0); });
           };
         }
       };
@@ -250,8 +218,7 @@
       var api = {
         el: svg,
         renderAt: function (t) {
-          lastT = t; var sc = cfg.screens, n = sc.length, po = L.po;
-          // which screen is current, and the sweep state at each boundary
+          lastT = t; var sc = cfg.screens, n = sc.length;
           var cur = 0; for (var i = 1; i < n; i++) if (t >= sc[i].start - cfg.sweep * 0.5) cur = i;
           var sweepY = -1, sweepOn = false;
           N.screens.forEach(function (s, i) {
@@ -263,7 +230,7 @@
           });
           if (sweepOn) setA(N.sweepLine, { y1: sweepY.toFixed(1), y2: sweepY.toFixed(1), opacity: 1 }); else N.sweepLine.setAttribute('opacity', 0);
           N.rail.forEach(function (r, i) { var a = i === cur; r.act.setAttribute('opacity', a ? 1 : 0); r.idle.setAttribute('opacity', a ? 0 : 0.8); r.mk.setAttribute('opacity', a ? 1 : 0); });
-          var k = Math.min(Math.max(t, 0), 12) * cfg.hold;
+          var k = Math.min(Math.max(t, 0), cfg.end) * cfg.hold;
           N.cam.setAttribute('transform', camT(W, H, 1 + 0.002 * k, 0, 0));
         },
         setConfig: function (p) { Object.assign(cfg, p || {}); if (p && p.theme) TH = resolveTheme(cfg.theme); build(); api.renderAt(lastT); },
