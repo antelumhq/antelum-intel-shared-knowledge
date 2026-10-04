@@ -9,7 +9,7 @@ Internal page. Antelum's public positioning ("Data and AI consultancy", the offe
 - **House**: follows the shared way of working, but nothing Antelum-specific yet.
 - **Generic**: installed as published. Useful, not yet ours.
 
-Rules that hold across every practice: client pages are French, short and plain; no invented metrics, testimonials or client names; every Antelum repository is private and commits as `antelum.contributor1`; finished pages go on the Y5AM ring; prose goes through `humanizer` then `stop-slop`.
+Rules that hold across every practice: client pages are in English unless the owner asks for another language, short and plain; no invented metrics, testimonials or client names; every Antelum repository is private and commits as `antelum.contributor1`; finished pages go on the Y5AM ring; prose goes through `humanizer` then `stop-slop`.
 
 ## 1. Brand and visual design
 

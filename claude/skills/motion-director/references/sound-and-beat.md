@@ -12,12 +12,16 @@ effects, picture. All three run on one timeline.
 | UI sound effects | Synthesised in code (Node or Web Audio, rendered offline to WAV) | Ours | Click, whoosh, thump, tick, chime. Zero cost, exact timing. Default. |
 | Music bed | Synthesised in code at a fixed BPM | Ours | Simple drums, bass and pad; good for 120 BPM UI films. Default. |
 | Richer music | ACE-Step 1.5 (`ACE-Step/Ace-Step1.5` on Hugging Face) | MIT | Local GPU or its public Space. Commercial use allowed. |
-| Voiceover, English | Kokoro 82M (`hexgrad/Kokoro-82M`) | Apache-2.0 | English. Runs on CPU. Optional local path already known to `media-use`. |
+| Voiceover, English and French | Kokoro 82M through `kokoro-onnx` (installed; models in `~/.cache/kokoro`: `kokoro-v1.0.onnx`, `voices-v1.0.bin`) | Apache-2.0 | CPU. Voices: `af_heart` (English), `ff_siwis` (French). `Kokoro(model, voices).create(text, voice=, lang="fr-fr")`. The PyTorch `kokoro` package does not install on this machine. |
 | Voiceover, French, Arabic, many others; voice cloning | Chatterbox (`ResembleAI/chatterbox`) | MIT | Clone only the owner's own voice, or a voice with written consent. Output carries an inaudible watermark. |
 | Voiceover, hosted | HeyGen free-usage path in `media-use`; Fish Audio if its free tier is still on | Their terms | Check the current terms before use. |
 
 Avoid for client or commercial work: MusicGen weights (`facebook/musicgen-*`, CC-BY-NC, non
 commercial). Stable Audio Open is gated; request access before relying on it.
+
+Installed on this machine: librosa 1.0 (beat detection), yt-dlp (reference downloads),
+kokoro-onnx (voice), HyperFrames `transcribe` (Whisper, word timings). faster-whisper is installed
+but blocked by Windows Application Control (its PyAV DLL); use `npx hyperframes transcribe`.
 
 ## Scoring to the beat
 

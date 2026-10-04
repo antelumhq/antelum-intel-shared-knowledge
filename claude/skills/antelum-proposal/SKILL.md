@@ -1,13 +1,13 @@
 ---
 name: antelum-proposal
-description: "Write an Antelum client proposal as a private French web page in the house format: En bref card, the problem with measured facts, price early, plan, what we need. Triggers: \"proposition\", \"proposal for\", \"devis\"."
+description: "Write an Antelum client proposal as a private web page (English by default) in the house format: En bref card, the problem with measured facts, price early, plan, what we need. Triggers: \"proposition\", \"proposal for\", \"devis\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-04
 
 # Antelum proposal
 
-Turns a client brief into the proposal page Antelum sends: one private, unlinked web page in French, in the Antelum charter. The reference is the accepted proposal kept in the website repo, which is the house format.
+Turns a client brief into the proposal page Antelum sends: one private, unlinked web page in English (another language when the owner asks), in the Antelum charter. The reference is the accepted proposal kept in the website repo, which is the house format.
 
 This skill writes proposals. It never changes Antelum's public offer, positioning or website.
 
@@ -36,7 +36,7 @@ The page always follows this order. Section titles are numbered.
 
 ## Rules
 
-- French, non-technical, short. Numerals, not words. Five items per list at most. No em dashes.
+- English unless the owner asks otherwise; non-technical, short. Numerals, not words. Five items per list at most. No em dashes.
 - The price shows early (in En bref) and in its own section. Prices appear only on this private page, never on antelum.com.
 - Every number about the client's current situation is measured, and the page says how.
 - No invented clients, testimonials or metrics. "Pourquoi nous" uses facts that can be checked.

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-04T00:05:14.921Z",
+  "updatedAt": "2026-10-04T13:02:37.510Z",
   "items": [
     {
       "category": "3D objects",
@@ -4119,15 +4119,8 @@
         "duration": 4,
         "holdMotion": 0.35
       },
-      "tags": [
-        "antelum",
-        "brand",
-        "outro",
-        "editable",
-        "16:9",
-        "9:16"
-      ],
-      "status": "Reusable",
+      "tags": [],
+      "status": "Superseded by antelum-outro-v2",
       "shareable": true,
       "links": [],
       "sha256": "ef0f3663a8d5903338891c976c780943c0665a96e7dd0445e0c169d6cc8fc6a3",
@@ -5093,6 +5086,312 @@
       "links": [],
       "sha256": "64d4b7a285879d287f5f8e1cd465724d104fcf0cfeadc8d9a286766238f7984a",
       "id": "asset-mut27jua"
+    },
+    {
+      "key": "antelum-lockup-v1",
+      "name": "Antelum lockup",
+      "category": "Graphics",
+      "description": "Symbol, Antelum in Outfit 500 beside or under it, and Before the light under the name with a mask rise plus a 1 px beam underline 0.3 s after the name settles. Horizontal or stacked, dark or light.",
+      "image": "assets/components/antelum-lockup/poster.png",
+      "html": "assets/components/antelum-lockup/index.html",
+      "element": "AntelumLockup",
+      "elementPath": "assets/components/antelum-lockup/element.js",
+      "config": {
+        "variant": "horizontal",
+        "ground": "dark",
+        "size": 1,
+        "at": 0.2
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "lockup",
+        "logo",
+        "editable",
+        "16:9",
+        "9:16"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "75549a6dfe31d13663f081455126a452d1e03f050faafbba4fdb7eba8c1f87a2",
+      "id": "asset-muttzbrl"
+    },
+    {
+      "key": "antelum-particle-assemble-v1",
+      "name": "Antelum particle assemble",
+      "category": "Motion",
+      "description": "300 to 600 seeded points scatter, converge along curved paths into the symbol silhouette, then hand off to the lockup.",
+      "image": "assets/components/antelum-particle-assemble/poster.png",
+      "html": "assets/components/antelum-particle-assemble/index.html",
+      "element": "AntelumParticleAssemble",
+      "elementPath": "assets/components/antelum-particle-assemble/element.js",
+      "config": {
+        "count": 480,
+        "seed": 7
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "particles",
+        "logo",
+        "editable",
+        "16:9",
+        "9:16"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "c8851a89ee1e0ee3ba7e822a56181893aa289b73e9bc5f2239df17aefbbf660e",
+      "id": "asset-muttzbui"
+    },
+    {
+      "key": "antelum-kinetic-headline-v1",
+      "name": "Antelum kinetic headline",
+      "category": "Hero text",
+      "description": "Word-by-word masked slam reveal with a decelerating scale punch; the key word turns sky or action and a beam underline sweeps under it.",
+      "image": "assets/components/antelum-kinetic-headline/poster.png",
+      "html": "assets/components/antelum-kinetic-headline/index.html",
+      "element": "AntelumKineticHeadline",
+      "elementPath": "assets/components/antelum-kinetic-headline/element.js",
+      "config": {
+        "text": "Your data,\nfinally clear"
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "headline",
+        "text",
+        "editable",
+        "16:9",
+        "9:16"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "e2b2a53b898e2796d07d465796162dd5ecbd2cd0f074b39bebce514a165e3e8d",
+      "id": "asset-muttzbx4"
+    },
+    {
+      "key": "antelum-odometer-v1",
+      "name": "Antelum odometer",
+      "category": "Hero text",
+      "description": "Rolling digit counter with staggered vertical strips, locale grouping (en-US default), prefix, suffix and an Illustrative tag option.",
+      "image": "assets/components/antelum-odometer/poster.png",
+      "html": "assets/components/antelum-odometer/index.html",
+      "element": "AntelumOdometer",
+      "elementPath": "assets/components/antelum-odometer/element.js",
+      "config": {
+        "value": 1248,
+        "locale": "en-US"
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "counter",
+        "number",
+        "editable",
+        "16:9",
+        "9:16"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "61d4394544f6b86c99a55a0fe8522ff41fc4f4891923704771e0fd7e4294378e",
+      "id": "asset-muttzbzx"
+    },
+    {
+      "key": "antelum-contour-ripple-v1",
+      "name": "Antelum contour ripple",
+      "category": "Backgrounds",
+      "description": "Low-contrast topographic contour lines with a slow displacement wave and three-layer parallax, safe behind text.",
+      "image": "assets/components/antelum-contour-ripple/poster.png",
+      "html": "assets/components/antelum-contour-ripple/index.html",
+      "element": "AntelumContourRipple",
+      "elementPath": "assets/components/antelum-contour-ripple/element.js",
+      "config": {
+        "ground": "dark",
+        "seed": 11
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "background",
+        "contours",
+        "editable",
+        "16:9",
+        "9:16"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "60ace4eb94b16b87eb28e8f3f855c6203eb8ae0b5e439b76bc1dd7200a1256a7",
+      "id": "asset-muttzc2p"
+    },
+    {
+      "key": "antelum-data-streams-v1",
+      "name": "Antelum data streams",
+      "category": "Infographics",
+      "description": "Four to eight curved streams from source chips into a hub, packets travelling along the paths, strokes thickening as volume grows.",
+      "image": "assets/components/antelum-data-streams/poster.png",
+      "html": "assets/components/antelum-data-streams/index.html",
+      "element": "AntelumDataStreams",
+      "elementPath": "assets/components/antelum-data-streams/element.js",
+      "config": {
+        "hub": "Platform"
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "streams",
+        "data",
+        "editable",
+        "16:9",
+        "9:16"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "d6b4ed7fd1db2d133dc6b9a31a6df0d62cf5edde9e7fd713c6d307db95045f31",
+      "id": "asset-muttzc5e"
+    },
+    {
+      "key": "antelum-dot-matrix-v1",
+      "name": "Antelum dot matrix",
+      "category": "Hero text",
+      "description": "A large numeral or short word drawn from a dot grid that lights in a diagonal wave, then settles.",
+      "image": "assets/components/antelum-dot-matrix/poster.png",
+      "html": "assets/components/antelum-dot-matrix/index.html",
+      "element": "AntelumDotMatrix",
+      "elementPath": "assets/components/antelum-dot-matrix/element.js",
+      "config": {
+        "text": "Ready"
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "dots",
+        "numeral",
+        "editable",
+        "16:9",
+        "9:16"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "4fa179285b524742140915da4b2d29c2c557583b15b8254e2a65e6a08e6c1980",
+      "id": "asset-muttzc84"
+    },
+    {
+      "key": "antelum-beam-scan-v1",
+      "name": "Antelum beam scan",
+      "category": "Motion",
+      "description": "A 1 px beam sweeps across a card and reveals the clean After layer under the messy Before layer.",
+      "image": "assets/components/antelum-beam-scan/poster.png",
+      "html": "assets/components/antelum-beam-scan/index.html",
+      "element": "AntelumBeamScan",
+      "elementPath": "assets/components/antelum-beam-scan/element.js",
+      "config": {
+        "at": 0.5,
+        "dur": 1.9
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "before-after",
+        "cleanup",
+        "editable",
+        "16:9",
+        "9:16"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "528b3ced7bf89acece3dd45712e463b398f07825967e517e5b545c9b9e10cf7d",
+      "id": "asset-muttzcbe"
+    },
+    {
+      "key": "antelum-isometric-stack-v1",
+      "name": "Antelum isometric stack",
+      "category": "Infographics",
+      "description": "Three isometric layers (Raw, Cleaned, Ready) drop and stack with deceleration, each with a rolling count. The data-platform metaphor.",
+      "image": "assets/components/antelum-isometric-stack/poster.png",
+      "html": "assets/components/antelum-isometric-stack/index.html",
+      "element": "AntelumIsometricStack",
+      "elementPath": "assets/components/antelum-isometric-stack/element.js",
+      "config": {},
+      "tags": [
+        "antelum",
+        "brand",
+        "isometric",
+        "platform",
+        "editable",
+        "16:9",
+        "9:16"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "9e36dab152d8593886011cb64747be188fe672c76e0c412214b0990bd1dcedfd",
+      "id": "asset-muttzce5"
+    },
+    {
+      "key": "antelum-tile-flip-transition-v1",
+      "name": "Antelum tile flip transition",
+      "category": "Motion",
+      "description": "0.56 s transition: the frame splits into tiles that flip in a diagonal wave to reveal the next scene. Incoming and outgoing layers like shape-wipe.",
+      "image": "assets/components/antelum-tile-flip-transition/poster.png",
+      "html": "assets/components/antelum-tile-flip-transition/index.html",
+      "element": "AntelumTileFlipTransition",
+      "elementPath": "assets/components/antelum-tile-flip-transition/element.js",
+      "config": {
+        "at": 0.5,
+        "dur": 0.56
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "transition",
+        "tiles",
+        "editable",
+        "16:9",
+        "9:16"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "411f0474371aa0f9c3dfda5075019c0c791e5c2d42e5bda7a312aea8804e04a4",
+      "id": "asset-muttzchg"
+    },
+    {
+      "key": "antelum-outro-v2",
+      "name": "Antelum outro v2",
+      "category": "Layouts",
+      "description": "Ink outro v2: horizon curve, then the lockup (name beside or under the symbol, tagline with its own reveal and beam underline), then the url.",
+      "image": "assets/components/antelum-outro/poster.png",
+      "html": "assets/components/antelum-outro/index.html",
+      "element": "AntelumOutro",
+      "elementPath": "assets/components/antelum-outro/element.js",
+      "config": {
+        "line": "Before the light",
+        "url": "antelum.com",
+        "duration": 5,
+        "holdMotion": 0.35
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "outro",
+        "lockup",
+        "editable",
+        "16:9",
+        "9:16"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "525dd62c6534e168f9842de8dcbecec394dfd42286c2c8232e8771af38dbbb98",
+      "id": "asset-muttzckb"
     }
   ]
 }
