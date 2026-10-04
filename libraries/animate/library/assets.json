@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-04T14:49:57.748Z",
+  "updatedAt": "2026-10-04T19:33:14.850Z",
   "items": [
     {
       "category": "3D objects",
@@ -6136,6 +6136,91 @@
       "links": [],
       "sha256": "0e512cbd316bc600425881aea43a4790c28a40923d64f04c2d3eaaa414d78cea",
       "id": "asset-mutxtdvn"
+    },
+    {
+      "key": "antelum-answer-unfold-v1",
+      "name": "Antelum answer unfold",
+      "category": "Infographics",
+      "description": "A large answer is cut along a seam; its halves part like flat bands and the evidence (source, rule) rises through the opening on successive cues. Core tier theme contract. Sample numbers are Illustrative.",
+      "image": "assets/components/antelum-answer-unfold/poster.png",
+      "html": "assets/components/antelum-answer-unfold/index.html",
+      "element": "AntelumAnswerUnfold",
+      "elementPath": "assets/components/antelum-answer-unfold/element.js",
+      "config": {
+        "ground": "dark",
+        "openAt": 1.1
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "infographic",
+        "16:9",
+        "9:16",
+        "editable",
+        "n-0014"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "tier": "Core",
+      "links": [],
+      "sha256": "bdc394aa8442e710effe4fd7c98f1b961791cce83ff6a09a71e9793c00400d12",
+      "id": "asset-muu7xorr"
+    },
+    {
+      "key": "antelum-missing-piece-v1",
+      "name": "Antelum missing piece",
+      "category": "Infographics",
+      "description": "Ordered record bands around one paper-coloured void; the proposed answer slides along its lane and stops at the void boundary, then a masked label names what is missing. Core tier theme contract. Sample numbers are Illustrative.",
+      "image": "assets/components/antelum-missing-piece/poster.png",
+      "html": "assets/components/antelum-missing-piece/index.html",
+      "element": "AntelumMissingPiece",
+      "elementPath": "assets/components/antelum-missing-piece/element.js",
+      "config": {
+        "ground": "dark"
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "infographic",
+        "16:9",
+        "9:16",
+        "editable",
+        "n-0014"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "tier": "Core",
+      "links": [],
+      "sha256": "4c8266dc3c0ae178894d02d15987b626cef59841df5335b3194723e15e239405",
+      "id": "asset-muu7xow6"
+    },
+    {
+      "key": "antelum-rule-loom-v1",
+      "name": "Antelum rule loom",
+      "category": "Infographics",
+      "description": "Three spellings of one field are drawn on threads through a rule slot and leave in one aligned format; an unresolved value stops at the slot and is kept in a labelled exception lane. Core tier theme contract. Sample numbers are Illustrative.",
+      "image": "assets/components/antelum-rule-loom/poster.png",
+      "html": "assets/components/antelum-rule-loom/index.html",
+      "element": "AntelumRuleLoom",
+      "elementPath": "assets/components/antelum-rule-loom/element.js",
+      "config": {
+        "ground": "dark"
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "infographic",
+        "16:9",
+        "9:16",
+        "editable",
+        "n-0014"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "tier": "Core",
+      "links": [],
+      "sha256": "aa319c10e887a728bb4eba1a5851d2bace60bce68fdce0d63eb3d1cc4afa0928",
+      "id": "asset-muu7xp0i"
     }
   ]
 }
