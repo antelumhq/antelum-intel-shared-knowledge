@@ -10,3 +10,5 @@ Hero numbers must come from the script and its source.
 - Both aspects: 1920x1080 and 1080x1920, chosen from the container shape.
 - Fonts: `../../fonts/` (local woff2).
 - Posters: `poster.png` (16:9) and `poster-portrait.png` (9:16), real rendered frames.
+
+- Theme (Core tier): `config.theme = { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }`, Antelum values by default. Fonts must be local files.

@@ -7,3 +7,5 @@ One 1 px beam ring, scale 0.4 to 1.6 over 0.4 s power3.out, opacity 0.8 to 0, no
 - Video sizes, not web sizes: type floors 28 px (36 px in 9:16) for chips, buttons and fields, 22 px for chart labels.
 - Built for N-0012 (Antelum brand film, 15 s, 120 BPM); first used in `C:/antelumhq/y5am-os/artifacts/work/n-0012-antelum-brand-film/`. Poster is a frame from the final render.
 - Charter: `antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/DESIGN.md`.
+
+- Theme (Core tier): `config.theme = { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }`, Antelum values by default. Fonts must be local files.

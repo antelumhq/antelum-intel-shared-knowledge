@@ -31,3 +31,15 @@ The Huly examples use editable task, calendar, discussion, workspace and complet
 For parallax, preserve independent foreground, subject and background layers, their source images and a deterministic camera path. Expose depth or movement amplitude without inventing hidden scene content. Recompose the layer positions and crop for each aspect ratio instead of stretching the finished video. Keep the layer source and native-generation provenance with the reusable component; preview and render from the same scene-local clock.
 
 Keep the extracted package together: library, assets and skills. The package library is library/index.html; assets contains portable GLBs, local preview engines, SVGs, transparent artwork, the counter helper and the eight-reel template. Copying only the skill folder installs its instructions but does not install the browsable asset library. Copernicus font software is not redistributed. Use an installed licensed copy when available, otherwise the documented serif fallback; do not show a font upload control in the gallery. Outfit and included engine dependencies retain their notices. Private music, voice tracks and source captures stay in the private project catalog. Replace the community browser placeholder with an actual capture before presenting it as evidence.
+
+## Tiers and themes (2026-10-04)
+
+Every `antelum-` entry in `library/assets.json` carries a `tier` field, shown as a badge on each card and a filter chip in the sidebar.
+
+| Tier | Meaning | Elements |
+|---|---|---|
+| Core | Brand-neutral by design, themeable through tokens, safe for client work | bar-grow, odometer, button, card, cursor, click-ripple, check-mark, morph-container, shape-wipe, tile-flip, data-streams, beam-scan, kinetic-headline, contour-ripple, source-chip |
+| Antelum | Brand-only: carries the lockup, logo, tagline or Antelum sound | lockup, particle-assemble, title-card, outro, logo-light-reveal, intro films and beds, motion-blocks, SFX, music, diagram-build |
+| Loud | Deliberate hero pieces, used sparingly | dot-matrix, isometric-stack |
+
+Core elements accept `config.theme = { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }`. Antelum values are the defaults, so omitting `theme` changes nothing. `fontDisplay` and `fontText` must be local fonts the host already loads. Optional extras (`white`, `inkMuted`, `inkLine`, `beam`, `accentHover`, `success`, `wash`) are derived from the core keys when a custom theme leaves them out. The theme is read when the element is created; remount to change it. Proof: `y5am-os/artifacts/work/antelum-motion-report/theme-demo.html` (Antelum against a fictional "Demo client"). Themeable versions: bar-grow v3, odometer v3, tile-flip v3, data-streams v3, beam-scan v3, kinetic-headline v3, contour-ripple v3, button v2, card v2, cursor v2, click-ripple v2, check-mark v2, morph-container v2, shape-wipe v2, source-chip v2.

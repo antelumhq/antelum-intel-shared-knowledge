@@ -33,7 +33,7 @@ Blue is the only accent. Do not add orange, purple or any other colour for varie
 - **Light stays at the edge.** No glows around text, no bloom, no lens flares. The reel guide's "white outer glow" on split plates becomes a 1px `#45627E` hairline border.
 - **Contours** (`pattern-contours.svg`) may drift very slowly behind light infographic scenes at low opacity, never behind subtitles.
 - **No scattered triangles.** The apex belongs to the logo.
-- **Motion**: ease with `cubic-bezier(.2,.7,.2,1)` or GSAP `power2.out`. Keep moving blur for transitions, but keep resting frames crisp and calm. No endlessly pulsing gradients.
+- **Motion**: ease with `cubic-bezier(.2,.7,.2,1)` or GSAP `power2.out`. Moving blur on motion only (transitions), never at rest: owner decision 2026-10-04. Resting frames stay crisp and calm. No endlessly pulsing gradients.
 
 ## Logo
 

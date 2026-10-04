@@ -13,3 +13,5 @@ Flat bars grow from a 1 px baseline (stagger 0.08 s, 0.5 s power3.out) with coun
 - `highlights: [{i,at}]` highlights several bars (the falling bars in N-0012 S4); `highlight` still works.
 - Value labels no longer count: they appear once the bar lands and show the final value, so a still never shows a mid-count number.
 - Registered as `antelum-bar-grow-v2`; v1 stays in the library, marked superseded.
+
+- Theme (Core tier): `config.theme = { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }`, Antelum values by default. Fonts must be local files.

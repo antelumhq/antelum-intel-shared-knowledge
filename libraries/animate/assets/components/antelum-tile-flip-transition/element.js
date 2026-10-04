@@ -2,6 +2,24 @@
    Pure function of scene-local seconds t: no timers, no unseeded random, no network. Fonts load from ../../fonts/ (Outfit, IBM Plex Sans).
    Charter: antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/DESIGN.md (no glow, no glass, no gradient except the horizon curve and the logo's own). */
 (function () {
+  /* Theme: config.theme = { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }. Antelum values are the defaults.
+     Optional extras: white, inkMuted, inkLine, beam, accentHover, success, wash (derived from the core keys when a custom theme omits them). */
+  var ANT_THEME = { ink: '#021529', navy: '#0B2D4F', paper: '#F7F7F7', accent: '#006BC7', accent2: '#6FC3F7', muted: '#4A5B70', line: '#D9DEE5', fontDisplay: 'Outfit', fontText: 'IBM Plex Sans' };
+  var ANT_X = { white: '#FFFFFF', inkMuted: '#A9C2DA', inkLine: '#45627E', beam: '#0C91F6', accentHover: '#0055A3', success: '#176B4B', wash: '#EEF4FA' };
+  function resolveTheme(user) {
+    user = user || {}; var T = {}, k, same = true;
+    function rgb(c) { return [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); }); }
+    function mx(a, b, p) { var A = rgb(a), B = rgb(b); return '#' + A.map(function (v, i) { var h = Math.round(v + (B[i] - v) * p).toString(16); return h.length < 2 ? '0' + h : h; }).join(''); }
+    for (k in ANT_THEME) { T[k] = user[k] || ANT_THEME[k]; if (k.indexOf('font') !== 0 && T[k] !== ANT_THEME[k]) same = false; }
+    var D = { white: '#FFFFFF', inkMuted: mx(T.paper, T.ink, .35), inkLine: mx(T.navy, T.paper, .3), beam: T.accent, accentHover: mx(T.accent, T.ink, .2), success: '#176B4B', wash: mx(T.paper, T.accent, .06) };
+    for (k in ANT_X) T[k] = user[k] || (same ? ANT_X[k] : D[k]);
+    T.stackD = "'" + T.fontDisplay + "',system-ui,sans-serif"; T.stackT = "'" + T.fontText + "',system-ui,sans-serif";
+    T.PAL = {
+      dark: { bg: T.ink, text: T.white, accent: T.accent2, muted: T.inkMuted, line: T.inkLine, surface: T.navy, beam: T.beam, pop: T.white, dim: T.navy, mid: T.inkLine },
+      light: { bg: T.paper, text: T.ink, accent: T.accent, muted: T.muted, line: T.line, surface: T.white, beam: T.beam, pop: T.ink, dim: T.line, mid: T.inkMuted }
+    };
+    return T;
+  }
   var SCRIPT_BASE = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/[^/]*$/, '') : '';
   function ensureFonts() {
     if (document.getElementById('antelum-fonts')) return;
@@ -22,10 +40,6 @@
   var eIOx = function (p) { return p <= 0 ? 0 : p >= 1 ? 1 : p < .5 ? Math.pow(2, 20 * p - 10) / 2 : (2 - Math.pow(2, -20 * p + 10)) / 2; };
   var lerp = function (a, b, p) { return a + (b - a) * p; };
   function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-  var PAL = {
-    dark: { bg: '#021529', text: '#FFFFFF', accent: '#6FC3F7', muted: '#A9C2DA', line: '#45627E', surface: '#0B2D4F', beam: '#0C91F6', pop: '#FFFFFF', dim: '#0B2D4F', mid: '#45627E' },
-    light: { bg: '#F7F7F7', text: '#021529', accent: '#006BC7', muted: '#4A5B70', line: '#D9DEE5', surface: '#FFFFFF', beam: '#0C91F6', pop: '#021529', dim: '#D9DEE5', mid: '#A9C2DA' }
-  };
   function hex(c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; }
   function mix(a, b, p) { var x = hex(a), y = hex(b); return 'rgb(' + Math.round(lerp(x[0], y[0], p)) + ',' + Math.round(lerp(x[1], y[1], p)) + ',' + Math.round(lerp(x[2], y[2], p)) + ')'; }
   function mk(tag, css, parent, html) { var e = document.createElement(tag); if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; }
@@ -44,12 +58,12 @@
     cv.width = Math.max(1, Math.round(w * dpr)); cv.height = Math.max(1, Math.round(h * dpr));
     return { cv: cv, ctx: cv.getContext('2d'), dpr: dpr };
   }
-  var OUTFIT = "Outfit,system-ui,sans-serif", PLEX = "'IBM Plex Sans',system-ui,sans-serif";
 
   window.AntelumTileFlipTransition = {
-    defaults: { at: 0.5, dur: 0.56, tile: 0, cols: 6, rows: 4, incoming: null, outgoing: null, W: 1920, H: 1080, gapColor: '#0B2D4F', edgeColor: '#0C91F6', outText: 'Raw', inText: 'Ready' },
+    defaults: { at: 0.5, dur: 0.56, tile: 0, cols: 6, rows: 4, incoming: null, outgoing: null, W: 1920, H: 1080, gapColor: null, edgeColor: null, outText: 'Raw', inText: 'Ready' },
     create: function (opts) {
       var cfg = Object.assign({}, this.defaults, opts.config || {});
+      var TH = resolveTheme(cfg.theme), PAL = TH.PAL, OUTFIT = TH.stackD, PLEX = TH.stackT; cfg.gapColor = cfg.gapColor || TH.navy; cfg.edgeColor = cfg.edgeColor || TH.beam;
       ensureFonts();
       var cw = opts.width || opts.container.clientWidth, ch = opts.height || opts.container.clientHeight, lastT = 0, stage = null, root = null, svg, gap, edge, L = null;
       var standalone = !(cfg.incoming && cfg.outgoing), grid = null;
@@ -64,10 +78,10 @@
       function setup() {
         if (root) root.remove();
         if (standalone) {
-          root = mkRoot(opts.container, '#021529'); stage = mkStage(root, '#021529'); L = fitStage(stage, cw, ch);
+          root = mkRoot(opts.container, TH.ink); stage = mkStage(root, TH.ink); L = fitStage(stage, cw, ch);
           cfg.W = L.W; cfg.H = L.H;
-          cfg.outgoing = demoScene(stage, '#021529', '#FFFFFF', cfg.outText, '#A9C2DA', '#45627E');
-          cfg.incoming = demoScene(stage, '#F7F7F7', '#021529', cfg.inText, '#4A5B70', '#0C91F6');
+          cfg.outgoing = demoScene(stage, TH.ink, TH.white, cfg.outText, TH.inkMuted, TH.inkLine);
+          cfg.incoming = demoScene(stage, TH.paper, TH.ink, cfg.inText, TH.muted, TH.beam);
           cfg.incoming.style.visibility = 'hidden';
           svg = sv('svg', { viewBox: '0 0 ' + cfg.W + ' ' + cfg.H, preserveAspectRatio: 'none', style: 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:30' }, stage);
         } else {

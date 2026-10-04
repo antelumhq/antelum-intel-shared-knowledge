@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-04T13:38:41.519Z",
+  "updatedAt": "2026-10-04T13:49:07.992Z",
   "items": [
     {
       "category": "3D objects",
@@ -4102,7 +4102,8 @@
       "shareable": true,
       "links": [],
       "sha256": "b303e2e3ef7abc1565ab2016f10f95eef018aff34b2c86ebc1f09c6ff955fd0a",
-      "id": "asset-muqvxpdy"
+      "id": "asset-muqvxpdy",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-outro-v1",
@@ -4124,7 +4125,8 @@
       "shareable": true,
       "links": [],
       "sha256": "ef0f3663a8d5903338891c976c780943c0665a96e7dd0445e0c169d6cc8fc6a3",
-      "id": "asset-muqvxpjk"
+      "id": "asset-muqvxpjk",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-intro-v1",
@@ -4147,7 +4149,8 @@
       "shareable": false,
       "links": [],
       "sha256": "0c2d3635fb42313a04a97dfba3029f82a4e2402ea017102b54d4a29f54aa55bb",
-      "id": "asset-mur72kkv"
+      "id": "asset-mur72kkv",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-intro-bed-v1",
@@ -4166,7 +4169,8 @@
       "shareable": true,
       "links": [],
       "sha256": "7eff16de700450b806878d5d89dd55f513774097968c510b104c1f263b49ef75",
-      "id": "asset-mur72kot"
+      "id": "asset-mur72kot",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-logo-light-reveal",
@@ -4188,7 +4192,8 @@
       "links": [],
       "status": "Reusable",
       "sha256": "b2cad514c4f07c044d1c01f61156e48afc35e9a37c9fc45648007355d5d018cd",
-      "id": "asset-mur7vi98"
+      "id": "asset-mur7vi98",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-intro-bed-v2",
@@ -4207,7 +4212,8 @@
       "links": [],
       "status": "Reusable",
       "sha256": "c0bbe5c956e5dd6d9ff5572fbd06dda6ada3b61f7192076eaf3d1d10b4c40781",
-      "id": "asset-mur7vic8"
+      "id": "asset-mur7vic8",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-intro-v2",
@@ -4229,7 +4235,8 @@
       "links": [],
       "status": "Reusable",
       "sha256": "815213295448390ce9be00938ec392496f09b7dafcce658b1ae198380891d7d8",
-      "id": "asset-mur7vpk0"
+      "id": "asset-mur7vpk0",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-motion-blocks",
@@ -4248,7 +4255,8 @@
       "links": [],
       "status": "Reusable",
       "sha256": "47e9caafcba59f7c3ad2f025512aca5ad0beb2761dee1be4ec44e3dde5afbcc0",
-      "id": "asset-mur7vptb"
+      "id": "asset-mur7vptb",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-mesh-gradient-bg",
@@ -4270,7 +4278,8 @@
       "links": [],
       "status": "Retired 2026-10-04: breaks the charter (glass, gradient wash)",
       "sha256": "b216a7b51ab6715af2f91e6ae2d1464dae2c5b86f258a9c7491656139ceab428",
-      "id": "asset-mur9byn6"
+      "id": "asset-mur9byn6",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-glass-card",
@@ -4291,7 +4300,8 @@
       "links": [],
       "status": "Retired 2026-10-04: breaks the charter (glass, gradient wash)",
       "sha256": "4c7cef8ed5ea65c6901069f686fd12abfb27e19ec6a0d300e23b7f4a84fb0b17",
-      "id": "asset-mur9byrc"
+      "id": "asset-mur9byrc",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-gradient-text-trail",
@@ -4313,7 +4323,8 @@
       "links": [],
       "status": "Reusable",
       "sha256": "ba164d63da2e5c0915bea7e56a17bd638a5789a83c5dab1fa9d9aa481b2b90b7",
-      "id": "asset-mur9byvi"
+      "id": "asset-mur9byvi",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-intro-bed-v3",
@@ -4332,7 +4343,8 @@
       "links": [],
       "status": "Reusable",
       "sha256": "247609cbc47d7bd1ad56ab6c6e6dc150ec01d23755daf50ed5f533e29dffb798",
-      "id": "asset-mur9bz05"
+      "id": "asset-mur9bz05",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-intro-v3",
@@ -4355,7 +4367,8 @@
       "links": [],
       "status": "Reusable",
       "sha256": "e4a67cc45bad305594352216894352161dba184ed25efb15a4870a17c2988407",
-      "id": "asset-mur9bz3v"
+      "id": "asset-mur9bz3v",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-v4-diagram-build",
@@ -4376,7 +4389,8 @@
       "links": [],
       "status": "Reusable",
       "sha256": "428275dfbec202aad2ecb9f7edb690a1924701f6fad58bbbfdfe2831125bb856",
-      "id": "asset-muraqx9a"
+      "id": "asset-muraqx9a",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-air-swell",
@@ -4395,7 +4409,8 @@
       "links": [],
       "status": "Reusable",
       "sha256": "fc8b9bba861e0b961ba2e11d95d887c41323de47163a05753426ada8eb38c74c",
-      "id": "asset-muraqxcz"
+      "id": "asset-muraqxcz",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-low-tone",
@@ -4414,7 +4429,8 @@
       "links": [],
       "status": "Reusable",
       "sha256": "ec4ed8c38863ce025f5380bf399141fb7045d762e515e7dc5489217a74bb829a",
-      "id": "asset-muraqxgq"
+      "id": "asset-muraqxgq",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-sub-swell",
@@ -4433,7 +4449,8 @@
       "links": [],
       "status": "Reusable",
       "sha256": "43a5b86e2f8b386630b2253c222cb2f022510e82c226b39ba90a4c20e2368bc4",
-      "id": "asset-muraqxko"
+      "id": "asset-muraqxko",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-pulse-hit",
@@ -4453,7 +4470,8 @@
       "links": [],
       "status": "Reusable",
       "sha256": "954c1092e93aa7dc42afcc1c529436133ebc215661432f7a1bdfe927ceba8452",
-      "id": "asset-muraqxp2"
+      "id": "asset-muraqxp2",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-intro-bed-v4",
@@ -4473,7 +4491,8 @@
       "links": [],
       "status": "Reusable",
       "sha256": "6036a499e159da372d9d48ea85eadad8a98ca34bcc61f4749650ffbe1777bb0b",
-      "id": "asset-muraqxt5"
+      "id": "asset-muraqxt5",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-cobalt-no-piano",
@@ -4493,7 +4512,8 @@
       "status": "Reusable with credit",
       "links": [],
       "sha256": "8d677042511e655a775feef2e35af062c5bc158594d873722586b950598d4706",
-      "id": "asset-muraqxxm"
+      "id": "asset-muraqxxm",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-inspired-macleod",
@@ -4515,7 +4535,8 @@
       "status": "Reusable with credit",
       "links": [],
       "sha256": "40b1af74145cedac77814d060155ad4658e04efa14d1b649decedc98fbb25f69",
-      "id": "asset-murbqz9w"
+      "id": "asset-murbqz9w",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-v5-tick",
@@ -4535,7 +4556,8 @@
       "status": "Reusable",
       "links": [],
       "sha256": "5d2e179903eff53d87876540c939a94eb992ef6bbf5c7c4e309041858712a305",
-      "id": "asset-murbqzeh"
+      "id": "asset-murbqzeh",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-v5-accent",
@@ -4555,7 +4577,8 @@
       "status": "Reusable",
       "links": [],
       "sha256": "c873dabcabd330a81afa23e0bec804f2a8d0726292e0e6b3d331dda3988c6f40",
-      "id": "asset-murbqzkc"
+      "id": "asset-murbqzkc",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-v5-riser",
@@ -4575,7 +4598,8 @@
       "status": "Reusable",
       "links": [],
       "sha256": "729dc7bb032efd8746efcb48c63245d6d2bd99a9b9f191145b064d2ea276e4b7",
-      "id": "asset-murbqzpm"
+      "id": "asset-murbqzpm",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-v5-hit",
@@ -4595,7 +4619,8 @@
       "status": "Reusable",
       "links": [],
       "sha256": "a6d6f85817328e400f3d2a4a0530f35ef7a1ff2e1f0532db7d28f1496e348f3c",
-      "id": "asset-murbqzu3"
+      "id": "asset-murbqzu3",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-v5-word",
@@ -4615,7 +4640,8 @@
       "status": "Reusable",
       "links": [],
       "sha256": "ea6664c0642e0c5667d9a054d1972ccbcfe34d9e2d9507499cdd5c735bad7d74",
-      "id": "asset-murbqzzy"
+      "id": "asset-murbqzzy",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-v5-rise",
@@ -4635,7 +4661,8 @@
       "status": "Reusable",
       "links": [],
       "sha256": "6838f87b30999209425b89c36b072c71134122a518ab3a5d799a34269d270e86",
-      "id": "asset-murbr05w"
+      "id": "asset-murbr05w",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-v5-pop",
@@ -4655,7 +4682,8 @@
       "status": "Reusable",
       "links": [],
       "sha256": "d4e512e73a8c0a4614792c694693fceec626063fc2dbf4b011b5aa8e6bd65d9f",
-      "id": "asset-murbr0c1"
+      "id": "asset-murbr0c1",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-v5-whoosh",
@@ -4675,7 +4703,8 @@
       "status": "Reusable",
       "links": [],
       "sha256": "53db20a053ff5bc6a51adb98c27b5396713e671749cbf60a6ae1406dced86783",
-      "id": "asset-murbr0hk"
+      "id": "asset-murbr0hk",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-v5-shimmer",
@@ -4695,7 +4724,8 @@
       "status": "Reusable",
       "links": [],
       "sha256": "1ffdeca1f15eebfd66e3b67a51006be21bd11a68008063ea9a7f36d180c7fd74",
-      "id": "asset-murbr0nb"
+      "id": "asset-murbr0nb",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-v5-blip",
@@ -4715,7 +4745,8 @@
       "status": "Reusable",
       "links": [],
       "sha256": "dfbe780ef5366d6bf2a2579dcd393c00e65880a24286df3ca9e58943d9f43fcc",
-      "id": "asset-murbr0st"
+      "id": "asset-murbr0st",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-v5-move",
@@ -4735,7 +4766,8 @@
       "status": "Reusable",
       "links": [],
       "sha256": "28f4e5bff3380ee25bbe18eac08bd411d14d4efe24edddfbc0fd3100a301eeb1",
-      "id": "asset-murbr0xc"
+      "id": "asset-murbr0xc",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-sfx-v5-confirm",
@@ -4755,7 +4787,8 @@
       "status": "Reusable",
       "links": [],
       "sha256": "20df58b6d52501498edf0bac912403ea1fa14452bc27a036f5068675812af13d",
-      "id": "asset-murbr11h"
+      "id": "asset-murbr11h",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-button-v1",
@@ -4782,11 +4815,11 @@
         "9:16",
         "n-0012"
       ],
-      "status": "Reusable",
+      "status": "Superseded by antelum-button-v2",
       "shareable": true,
       "links": [],
-      "sha256": "f8d8a5f3a92d106f9f78003079ee224cd2e03da747faf1eed76b0d4652b98ae1",
-      "id": "asset-musd8lby"
+      "id": "asset-musd8lby",
+      "tier": "Core"
     },
     {
       "key": "antelum-cursor-v1",
@@ -4819,11 +4852,11 @@
         "9:16",
         "n-0012"
       ],
-      "status": "Reusable",
+      "status": "Superseded by antelum-cursor-v2",
       "shareable": true,
       "links": [],
-      "sha256": "ac641dbb0493f71010178d6c5e8118f2aad1319c00f4127f28bcd909fe65197e",
-      "id": "asset-musd8lf8"
+      "id": "asset-musd8lf8",
+      "tier": "Core"
     },
     {
       "key": "antelum-click-ripple-v1",
@@ -4851,11 +4884,11 @@
         "9:16",
         "n-0012"
       ],
-      "status": "Reusable",
+      "status": "Superseded by antelum-click-ripple-v2",
       "shareable": true,
       "links": [],
-      "sha256": "d23ec01aa079465f612e8d52629972f237844769ddbb151c8f1e55d62ee229c8",
-      "id": "asset-musd8li0"
+      "id": "asset-musd8li0",
+      "tier": "Core"
     },
     {
       "key": "antelum-card-v1",
@@ -4879,11 +4912,11 @@
         "9:16",
         "n-0012"
       ],
-      "status": "Reusable",
+      "status": "Superseded by antelum-card-v2",
       "shareable": true,
       "links": [],
-      "sha256": "717869af81bce48b8ed8b343393ac61c0a2aa8f47110b058065fb6a4dd1f7763",
-      "id": "asset-musd8lks"
+      "id": "asset-musd8lks",
+      "tier": "Core"
     },
     {
       "key": "antelum-morph-container-v1",
@@ -4919,11 +4952,11 @@
         "9:16",
         "n-0012"
       ],
-      "status": "Reusable",
+      "status": "Superseded by antelum-morph-container-v2",
       "shareable": true,
       "links": [],
-      "sha256": "6f9428da498c333048d5e19296e557a7c36bb781ab746716165de09eb365a69d",
-      "id": "asset-musd8lnk"
+      "id": "asset-musd8lnk",
+      "tier": "Core"
     },
     {
       "key": "antelum-bar-grow-v1",
@@ -4952,7 +4985,8 @@
       "shareable": true,
       "links": [],
       "sha256": "3257bdcf38e00d14b685bcb8d797dc280cab4ce3fc5b850c71e76e290bfe5e02",
-      "id": "asset-musd8lqd"
+      "id": "asset-musd8lqd",
+      "tier": "Core"
     },
     {
       "key": "antelum-check-mark-v1",
@@ -4978,11 +5012,11 @@
         "9:16",
         "n-0012"
       ],
-      "status": "Reusable",
+      "status": "Superseded by antelum-check-mark-v2",
       "shareable": true,
       "links": [],
-      "sha256": "02d6cec420cc9ab89d0e791d746a6fa0403dc7bb639415f010d38140abf1b483",
-      "id": "asset-musd8lt5"
+      "id": "asset-musd8lt5",
+      "tier": "Core"
     },
     {
       "key": "antelum-shape-wipe-v1",
@@ -5005,11 +5039,11 @@
         "9:16",
         "n-0012"
       ],
-      "status": "Reusable",
+      "status": "Superseded by antelum-shape-wipe-v2",
       "shareable": true,
       "links": [],
-      "sha256": "e4767ffef3ae9a003e9e8e8c94c30a9d40fd336d5dcead68884f976c01c282cb",
-      "id": "asset-musd8lvx"
+      "id": "asset-musd8lvx",
+      "tier": "Core"
     },
     {
       "key": "antelum-source-chip-v1",
@@ -5033,11 +5067,11 @@
         "9:16",
         "n-0012"
       ],
-      "status": "Reusable",
+      "status": "Superseded by antelum-source-chip-v2",
       "shareable": true,
       "links": [],
-      "sha256": "c304caa9c6e31c94367f8ffb1d2c9336c75a3066634c5f93bdd87f18d71b069c",
-      "id": "asset-musd8lyp"
+      "id": "asset-musd8lyp",
+      "tier": "Core"
     },
     {
       "key": "antelum-bar-grow-v2",
@@ -5081,11 +5115,11 @@
         "n-0012",
         "v2"
       ],
-      "status": "Reusable",
+      "status": "Superseded by antelum-bar-grow-v3",
       "shareable": true,
       "links": [],
-      "sha256": "64d4b7a285879d287f5f8e1cd465724d104fcf0cfeadc8d9a286766238f7984a",
-      "id": "asset-mut27jua"
+      "id": "asset-mut27jua",
+      "tier": "Core"
     },
     {
       "key": "antelum-lockup-v2",
@@ -5107,7 +5141,8 @@
       "shareable": true,
       "links": [],
       "sha256": "75549a6dfe31d13663f081455126a452d1e03f050faafbba4fdb7eba8c1f87a2",
-      "id": "asset-muttzbrl"
+      "id": "asset-muttzbrl",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-particle-assemble-v2",
@@ -5127,7 +5162,8 @@
       "shareable": true,
       "links": [],
       "sha256": "c8851a89ee1e0ee3ba7e822a56181893aa289b73e9bc5f2239df17aefbbf660e",
-      "id": "asset-muttzbui"
+      "id": "asset-muttzbui",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-kinetic-headline-v2",
@@ -5142,11 +5178,11 @@
         "text": "Your data,\nfinally clear"
       },
       "tags": [],
-      "status": "Superseded by antelum-kinetic-headline-v2",
+      "status": "Superseded by antelum-kinetic-headline-v3",
       "shareable": true,
       "links": [],
-      "sha256": "e2b2a53b898e2796d07d465796162dd5ecbd2cd0f074b39bebce514a165e3e8d",
-      "id": "asset-muttzbx4"
+      "id": "asset-muttzbx4",
+      "tier": "Core"
     },
     {
       "key": "antelum-odometer-v2",
@@ -5163,11 +5199,11 @@
         "label": "Records processed"
       },
       "tags": [],
-      "status": "Superseded by antelum-odometer-v2",
+      "status": "Superseded by antelum-odometer-v3",
       "shareable": true,
       "links": [],
-      "sha256": "61d4394544f6b86c99a55a0fe8522ff41fc4f4891923704771e0fd7e4294378e",
-      "id": "asset-muttzbzx"
+      "id": "asset-muttzbzx",
+      "tier": "Core"
     },
     {
       "key": "antelum-contour-ripple-v2",
@@ -5183,11 +5219,11 @@
         "seed": 11
       },
       "tags": [],
-      "status": "Superseded by antelum-contour-ripple-v2",
+      "status": "Superseded by antelum-contour-ripple-v3",
       "shareable": true,
       "links": [],
-      "sha256": "60ace4eb94b16b87eb28e8f3f855c6203eb8ae0b5e439b76bc1dd7200a1256a7",
-      "id": "asset-muttzc2p"
+      "id": "asset-muttzc2p",
+      "tier": "Core"
     },
     {
       "key": "antelum-data-streams-v2",
@@ -5202,11 +5238,11 @@
         "hub": "Platform"
       },
       "tags": [],
-      "status": "Superseded by antelum-data-streams-v2",
+      "status": "Superseded by antelum-data-streams-v3",
       "shareable": true,
       "links": [],
-      "sha256": "d6b4ed7fd1db2d133dc6b9a31a6df0d62cf5edde9e7fd713c6d307db95045f31",
-      "id": "asset-muttzc5e"
+      "id": "asset-muttzc5e",
+      "tier": "Core"
     },
     {
       "key": "antelum-dot-matrix-v2",
@@ -5225,7 +5261,8 @@
       "shareable": true,
       "links": [],
       "sha256": "4fa179285b524742140915da4b2d29c2c557583b15b8254e2a65e6a08e6c1980",
-      "id": "asset-muttzc84"
+      "id": "asset-muttzc84",
+      "tier": "Loud"
     },
     {
       "key": "antelum-beam-scan-v2",
@@ -5241,11 +5278,11 @@
         "dur": 1.9
       },
       "tags": [],
-      "status": "Superseded by antelum-beam-scan-v2",
+      "status": "Superseded by antelum-beam-scan-v3",
       "shareable": true,
       "links": [],
-      "sha256": "528b3ced7bf89acece3dd45712e463b398f07825967e517e5b545c9b9e10cf7d",
-      "id": "asset-muttzcbe"
+      "id": "asset-muttzcbe",
+      "tier": "Core"
     },
     {
       "key": "antelum-isometric-stack-v2",
@@ -5262,7 +5299,8 @@
       "shareable": true,
       "links": [],
       "sha256": "9e36dab152d8593886011cb64747be188fe672c76e0c412214b0990bd1dcedfd",
-      "id": "asset-muttzce5"
+      "id": "asset-muttzce5",
+      "tier": "Loud"
     },
     {
       "key": "antelum-tile-flip-transition-v2",
@@ -5280,11 +5318,11 @@
         "rows": 4
       },
       "tags": [],
-      "status": "Superseded by antelum-tile-flip-transition-v2",
+      "status": "Superseded by antelum-tile-flip-transition-v3",
       "shareable": true,
       "links": [],
-      "sha256": "411f0474371aa0f9c3dfda5075019c0c791e5c2d42e5bda7a312aea8804e04a4",
-      "id": "asset-muttzchg"
+      "id": "asset-muttzchg",
+      "tier": "Core"
     },
     {
       "key": "antelum-outro-v2",
@@ -5314,7 +5352,8 @@
       "shareable": true,
       "links": [],
       "sha256": "525dd62c6534e168f9842de8dcbecec394dfd42286c2c8232e8771af38dbbb98",
-      "id": "asset-muttzckb"
+      "id": "asset-muttzckb",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-lockup-v1",
@@ -5323,7 +5362,8 @@
       "status": "Superseded by antelum-lockup-v2",
       "links": [],
       "tags": [],
-      "id": "asset-mutulqlo"
+      "id": "asset-mutulqlo",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-particle-assemble-v1",
@@ -5332,7 +5372,8 @@
       "status": "Superseded by antelum-particle-assemble-v2",
       "links": [],
       "tags": [],
-      "id": "asset-mutulqr9"
+      "id": "asset-mutulqr9",
+      "tier": "Antelum"
     },
     {
       "key": "antelum-kinetic-headline-v1",
@@ -5341,7 +5382,8 @@
       "status": "Superseded by antelum-kinetic-headline-v2",
       "links": [],
       "tags": [],
-      "id": "asset-mutulqx3"
+      "id": "asset-mutulqx3",
+      "tier": "Core"
     },
     {
       "key": "antelum-odometer-v1",
@@ -5350,7 +5392,8 @@
       "status": "Superseded by antelum-odometer-v2",
       "links": [],
       "tags": [],
-      "id": "asset-mutulr2o"
+      "id": "asset-mutulr2o",
+      "tier": "Core"
     },
     {
       "key": "antelum-contour-ripple-v1",
@@ -5359,7 +5402,8 @@
       "status": "Superseded by antelum-contour-ripple-v2",
       "links": [],
       "tags": [],
-      "id": "asset-mutulr7q"
+      "id": "asset-mutulr7q",
+      "tier": "Core"
     },
     {
       "key": "antelum-data-streams-v1",
@@ -5368,7 +5412,8 @@
       "status": "Superseded by antelum-data-streams-v2",
       "links": [],
       "tags": [],
-      "id": "asset-mutulrdf"
+      "id": "asset-mutulrdf",
+      "tier": "Core"
     },
     {
       "key": "antelum-dot-matrix-v1",
@@ -5377,7 +5422,8 @@
       "status": "Superseded by antelum-dot-matrix-v2",
       "links": [],
       "tags": [],
-      "id": "asset-mutulri7"
+      "id": "asset-mutulri7",
+      "tier": "Loud"
     },
     {
       "key": "antelum-beam-scan-v1",
@@ -5386,7 +5432,8 @@
       "status": "Superseded by antelum-beam-scan-v2",
       "links": [],
       "tags": [],
-      "id": "asset-mutulrnk"
+      "id": "asset-mutulrnk",
+      "tier": "Core"
     },
     {
       "key": "antelum-isometric-stack-v1",
@@ -5395,7 +5442,8 @@
       "status": "Superseded by antelum-isometric-stack-v2",
       "links": [],
       "tags": [],
-      "id": "asset-mutulrsw"
+      "id": "asset-mutulrsw",
+      "tier": "Loud"
     },
     {
       "key": "antelum-tile-flip-transition-v1",
@@ -5404,7 +5452,8 @@
       "status": "Superseded by antelum-tile-flip-transition-v2",
       "links": [],
       "tags": [],
-      "id": "asset-mutulry2"
+      "id": "asset-mutulry2",
+      "tier": "Core"
     },
     {
       "key": "antelum-lockup-v3",
@@ -5430,7 +5479,480 @@
       "shareable": true,
       "links": [],
       "sha256": "2381c14c26875e2b560150eb62ee3006e128d9b0912b89f42939ed60afa9dd37",
-      "id": "asset-mutv9qen"
+      "id": "asset-mutv9qen",
+      "tier": "Antelum"
+    },
+    {
+      "key": "antelum-bar-grow-v3",
+      "name": "Antelum bar grow v3",
+      "category": "Infographics",
+      "description": "Flat bars grow from a 1 px baseline (stagger 0.08 s, 0.5 s power3.out), several bars can be highlighted, labels show final values after landing, optional second data state and one Illustrative tag. Video label sizes 22 px or more. v3: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default.",
+      "image": "assets/components/antelum-bar-grow/poster.png",
+      "element": "AntelumBarGrow",
+      "elementPath": "assets/components/antelum-bar-grow/element.js",
+      "config": {
+        "x": 100,
+        "y": 100,
+        "w": 700,
+        "h": 340,
+        "values": [
+          58,
+          64,
+          70,
+          66,
+          48
+        ],
+        "growAt": 0.2,
+        "dark": true,
+        "highlights": [
+          {
+            "i": 3,
+            "at": 1.2
+          },
+          {
+            "i": 4,
+            "at": 1.2
+          }
+        ]
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "bar-grow",
+        "16:9",
+        "9:16",
+        "n-0012",
+        "themeable",
+        "v3"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "64d4b7a285879d287f5f8e1cd465724d104fcf0cfeadc8d9a286766238f7984a",
+      "id": "asset-mutvn5sj82",
+      "tier": "Core"
+    },
+    {
+      "key": "antelum-odometer-v3",
+      "name": "Antelum odometer v3",
+      "category": "Hero text",
+      "description": " v3: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default.",
+      "image": "assets/components/antelum-odometer/poster.png",
+      "html": "assets/components/antelum-odometer/index.html",
+      "element": "AntelumOdometer",
+      "elementPath": "assets/components/antelum-odometer/element.js",
+      "config": {
+        "value": 1248,
+        "locale": "en-US",
+        "label": "Records processed"
+      },
+      "tags": [
+        "themeable",
+        "v3"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "ca11d4f13fe44dc477fea6a351afeced1c2159ab4d132e3b123394b123cf3238",
+      "id": "asset-mutvn5sk82",
+      "tier": "Core"
+    },
+    {
+      "key": "antelum-button-v2",
+      "name": "Antelum button v2",
+      "category": "Graphics",
+      "description": "Primary and on-dark button, 96 px video size. Hover 180 ms, press scale 0.97 in 0.1 s and settle 0.2 s with no overshoot, rise 8 px, optional hard-cut label swaps. v2: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default.",
+      "image": "assets/components/antelum-button/poster.png",
+      "element": "AntelumButton",
+      "elementPath": "assets/components/antelum-button/element.js",
+      "config": {
+        "label": "Parlons de votre projet.",
+        "w": 560,
+        "h": 96,
+        "fontSize": 40,
+        "variant": "dark",
+        "riseAt": 0.2,
+        "pressAt": 1.8
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "button",
+        "16:9",
+        "9:16",
+        "n-0012",
+        "themeable",
+        "v2"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "f8d8a5f3a92d106f9f78003079ee224cd2e03da747faf1eed76b0d4652b98ae1",
+      "id": "asset-mutvn5sk61",
+      "tier": "Core"
+    },
+    {
+      "key": "antelum-card-v2",
+      "name": "Antelum card v2",
+      "category": "Layouts",
+      "description": "Light, dark or raised card (single shadow), rises 8 px in 0.3 s power3.out, exposes a body node, can hand over to the morph container. v2: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default.",
+      "image": "assets/components/antelum-card/poster.png",
+      "element": "AntelumCard",
+      "elementPath": "assets/components/antelum-card/element.js",
+      "config": {
+        "variant": "dark",
+        "w": 400,
+        "h": 300,
+        "riseAt": 0.1
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "card",
+        "16:9",
+        "9:16",
+        "n-0012",
+        "themeable",
+        "v2"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "717869af81bce48b8ed8b343393ac61c0a2aa8f47110b058065fb6a4dd1f7763",
+      "id": "asset-mutvn5sl41",
+      "tier": "Core"
+    },
+    {
+      "key": "antelum-cursor-v2",
+      "name": "Antelum cursor v2",
+      "category": "Graphics",
+      "description": "Plain pointer that follows waypoints on power2.inOut arcs, dwells where two waypoints share a position, shrinks 10 percent on press. v2: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default.",
+      "image": "assets/components/antelum-cursor/poster.png",
+      "element": "AntelumCursor",
+      "elementPath": "assets/components/antelum-cursor/element.js",
+      "config": {
+        "waypoints": [
+          {
+            "t": 0,
+            "x": 100,
+            "y": 100
+          },
+          {
+            "t": 0.8,
+            "x": 600,
+            "y": 400
+          }
+        ],
+        "size": 44
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "cursor",
+        "16:9",
+        "9:16",
+        "n-0012",
+        "themeable",
+        "v2"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "ac641dbb0493f71010178d6c5e8118f2aad1319c00f4127f28bcd909fe65197e",
+      "id": "asset-mutvn5sl61",
+      "tier": "Core"
+    },
+    {
+      "key": "antelum-click-ripple-v2",
+      "name": "Antelum click ripple v2",
+      "category": "Motion",
+      "description": "One 1 px beam ring, scale 0.4 to 1.6 over 0.4 s power3.out, opacity 0.8 to 0, no fill, no glow. Several hits supported. v2: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default.",
+      "image": "assets/components/antelum-click-ripple/poster.png",
+      "element": "AntelumClickRipple",
+      "elementPath": "assets/components/antelum-click-ripple/element.js",
+      "config": {
+        "hits": [
+          {
+            "t": 0.2,
+            "x": 400,
+            "y": 300
+          }
+        ],
+        "radius": 64
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "click-ripple",
+        "16:9",
+        "9:16",
+        "n-0012",
+        "themeable",
+        "v2"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "d23ec01aa079465f612e8d52629972f237844769ddbb151c8f1e55d62ee229c8",
+      "id": "asset-mutvn5sl121",
+      "tier": "Core"
+    },
+    {
+      "key": "antelum-check-mark-v2",
+      "name": "Antelum check mark v2",
+      "category": "Graphics",
+      "description": "1.5 px outline circle draws in 0.3 s, tick in 0.25 s, then the written label rises in a mask. Success green on light, sky on dark. v2: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default.",
+      "image": "assets/components/antelum-check-mark/poster.png",
+      "element": "AntelumCheckMark",
+      "elementPath": "assets/components/antelum-check-mark/element.js",
+      "config": {
+        "x": 100,
+        "y": 100,
+        "size": 88,
+        "label": "� jour",
+        "labelSize": 56,
+        "at": 0.2
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "check-mark",
+        "16:9",
+        "9:16",
+        "n-0012",
+        "themeable",
+        "v2"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "02d6cec420cc9ab89d0e791d746a6fa0403dc7bb639415f010d38140abf1b483",
+      "id": "asset-mutvn5sl101",
+      "tier": "Core"
+    },
+    {
+      "key": "antelum-morph-container-v2",
+      "name": "Antelum morph container v2",
+      "category": "Motion",
+      "description": "One card that changes size, radius and fill in 0.4 s expo.inOut; content layers swap at peak velocity; 6 px moving blur at the peak only. v2: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default.",
+      "image": "assets/components/antelum-morph-container/poster.png",
+      "element": "AntelumMorphContainer",
+      "elementPath": "assets/components/antelum-morph-container/element.js",
+      "config": {
+        "at": 0.5,
+        "dur": 0.4,
+        "from": {
+          "x": 100,
+          "y": 100,
+          "w": 300,
+          "h": 200,
+          "r": 12
+        },
+        "to": {
+          "x": 100,
+          "y": 100,
+          "w": 800,
+          "h": 500,
+          "r": 12
+        }
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "morph-container",
+        "16:9",
+        "9:16",
+        "n-0012",
+        "themeable",
+        "v2"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "6f9428da498c333048d5e19296e557a7c36bb781ab746716165de09eb365a69d",
+      "id": "asset-mutvn5sm151",
+      "tier": "Core"
+    },
+    {
+      "key": "antelum-shape-wipe-v2",
+      "name": "Antelum shape wipe v2",
+      "category": "Motion",
+      "description": "0.4 s designed transition ending on the cut: bar wipe or iris from a node centre revealing the incoming layer through a clip-path, 1 px beam edge, moving blur on the outgoing layer only. v2: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default.",
+      "image": "assets/components/antelum-shape-wipe/poster.png",
+      "element": "AntelumShapeWipe",
+      "elementPath": "assets/components/antelum-shape-wipe/element.js",
+      "config": {
+        "kind": "bar",
+        "at": 0.2,
+        "dur": 0.4
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "shape-wipe",
+        "16:9",
+        "9:16",
+        "n-0012",
+        "themeable",
+        "v2"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "e4767ffef3ae9a003e9e8e8c94c30a9d40fd336d5dcead68884f976c01c282cb",
+      "id": "asset-mutvn5sm101",
+      "tier": "Core"
+    },
+    {
+      "key": "antelum-tile-flip-transition-v3",
+      "name": "Antelum tile flip transition v3",
+      "category": "Motion",
+      "description": " v3: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default.",
+      "image": "assets/components/antelum-tile-flip-transition/poster.png",
+      "html": "assets/components/antelum-tile-flip-transition/index.html",
+      "element": "AntelumTileFlipTransition",
+      "elementPath": "assets/components/antelum-tile-flip-transition/element.js",
+      "config": {
+        "at": 0.5,
+        "dur": 0.56,
+        "cols": 6,
+        "rows": 4
+      },
+      "tags": [
+        "themeable",
+        "v3"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "d121cfe58d7a0ad103630e046fab838d9c0db3a001ee0a765ff1eb8f04abc170",
+      "id": "asset-mutvn5sn202",
+      "tier": "Core"
+    },
+    {
+      "key": "antelum-data-streams-v3",
+      "name": "Antelum data streams v3",
+      "category": "Infographics",
+      "description": " v3: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default. Craft pass: even source pitch, streams that cannot cross, labelled hub panel, one packet size.",
+      "image": "assets/components/antelum-data-streams/poster.png",
+      "html": "assets/components/antelum-data-streams/index.html",
+      "element": "AntelumDataStreams",
+      "elementPath": "assets/components/antelum-data-streams/element.js",
+      "config": {
+        "hub": "Platform"
+      },
+      "tags": [
+        "themeable",
+        "v3"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "9a53b0580bd557d2dc88cc4a9d34a5af28462faf23c6338c8906d6df72d8b288",
+      "id": "asset-mutvn5sn122",
+      "tier": "Core"
+    },
+    {
+      "key": "antelum-beam-scan-v3",
+      "name": "Antelum beam scan v3",
+      "category": "Motion",
+      "description": " v3: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default. Craft pass: one column grid, fixed row height, labels outside the card, crisp 1 px beam snapped to whole pixels.",
+      "image": "assets/components/antelum-beam-scan/poster.png",
+      "html": "assets/components/antelum-beam-scan/index.html",
+      "element": "AntelumBeamScan",
+      "elementPath": "assets/components/antelum-beam-scan/element.js",
+      "config": {
+        "at": 0.5,
+        "dur": 1.9
+      },
+      "tags": [
+        "themeable",
+        "v3"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "37a756cd4bd99437b670a28047ff870d69bb383be2a9fdd224af098b90d25f94",
+      "id": "asset-mutvn5sn92",
+      "tier": "Core"
+    },
+    {
+      "key": "antelum-kinetic-headline-v3",
+      "name": "Antelum kinetic headline v3",
+      "category": "Hero text",
+      "description": " v3: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default.",
+      "image": "assets/components/antelum-kinetic-headline/poster.png",
+      "html": "assets/components/antelum-kinetic-headline/index.html",
+      "element": "AntelumKineticHeadline",
+      "elementPath": "assets/components/antelum-kinetic-headline/element.js",
+      "config": {
+        "text": "Your data,\nfinally clear"
+      },
+      "tags": [
+        "themeable",
+        "v3"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "87c677c5086fcce7f959b97e9f5a6a0cb61b04b49bc6b3fe6b9cbaa5d7c6bc64",
+      "id": "asset-mutvn5sn162",
+      "tier": "Core"
+    },
+    {
+      "key": "antelum-contour-ripple-v3",
+      "name": "Antelum contour ripple v3",
+      "category": "Backgrounds",
+      "description": " v3: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default.",
+      "image": "assets/components/antelum-contour-ripple/poster.png",
+      "html": "assets/components/antelum-contour-ripple/index.html",
+      "element": "AntelumContourRipple",
+      "elementPath": "assets/components/antelum-contour-ripple/element.js",
+      "config": {
+        "ground": "wash",
+        "seed": 11
+      },
+      "tags": [
+        "themeable",
+        "v3"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "d92d943ef4975e8deef7f4c8249917a3711ac1cb29362ceeceb51ea915f9c3b6",
+      "id": "asset-mutvn5sn142",
+      "tier": "Core"
+    },
+    {
+      "key": "antelum-source-chip-v2",
+      "name": "Antelum source chip v2",
+      "category": "Graphics",
+      "description": "Navy label chip with a hairline that slams in then follows keyframes (eases io, out, in, lin). Ending on a short out segment from 4 px off the slot decelerates into the slot and never passes it. v2: themeable through config.theme { ink, navy, paper, accent, accent2, muted, line, fontDisplay, fontText }, Antelum values by default.",
+      "image": "assets/components/antelum-source-chip/poster.png",
+      "element": "AntelumSourceChip",
+      "elementPath": "assets/components/antelum-source-chip/element.js",
+      "config": {
+        "label": "Tableur",
+        "w": 220,
+        "h": 80,
+        "fontSize": 38
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "source-chip",
+        "16:9",
+        "9:16",
+        "n-0012",
+        "themeable",
+        "v2"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "c304caa9c6e31c94367f8ffb1d2c9336c75a3066634c5f93bdd87f18d71b069c",
+      "id": "asset-mutvn5sn111",
+      "tier": "Core"
     }
   ]
 }
