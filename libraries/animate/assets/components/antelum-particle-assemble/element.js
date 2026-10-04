@@ -46,8 +46,8 @@
   }
   var OUTFIT = "Outfit,system-ui,sans-serif", PLEX = "'IBM Plex Sans',system-ui,sans-serif";
 
-  var APEX_P = 'M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z';
-  var ARC_P = 'M12 132Q120 62 228 132Q120 87 12 132Z';
+  var APEX_P = 'M110.0 3.3 L163.8 90.5 L133.3 84.9 L110.0 45.8 L86.7 84.9 L56.2 90.5Z'; // symbol v2, viewBox 220 x 124
+  var ARC_P = 'M2.7 118.9C61.0 74.7 159.0 74.7 217.3 118.9C150.0 89.4 70.0 89.4 2.7 118.9Z';
 
   window.AntelumParticleAssemble = {
     defaults: { count: 240, seed: 7, size: 1.3, convergeAt: 0.6, handoffAt: 3.1, ground: 'dark', variant: 'horizontal', tagline: 'Before the light', lockup: true },
@@ -63,7 +63,7 @@
       function sample() {
         var N = Math.max(100, Math.min(600, cfg.count | 0)), r = rng(cfg.seed), off = document.createElement('canvas').getContext('2d');
         var pa = new Path2D(APEX_P), pr = new Path2D(ARC_P), out = [], i, x, y, nApex = Math.round(N * .6), nArc = N - nApex;
-        function pick(path, n, kind) { var c = 0; while (c < n) { x = 12 + r() * 216; y = 16 + r() * 116; if (off.isPointInPath(path, x, y)) { out.push({ vx: x, vy: y, kind: kind }); c++; } } }
+        function pick(path, n, kind) { var c = 0; while (c < n) { x = 2 + r() * 216; y = 3 + r() * 117; if (off.isPointInPath(path, x, y)) { out.push({ vx: x, vy: y, kind: kind }); c++; } } }
         pick(pa, nApex, 0); pick(pr, nArc, 1);
         var amb = Math.round(N * .1);
         for (i = 0; i < out.length; i++) {
@@ -83,7 +83,7 @@
         var dpr = cvs.dpr; cvs.cv.width = Math.round(cw * dpr); cvs.cv.height = Math.round(ch * dpr);
         var por = ch > cw; u = Math.min(cw / (por ? 1080 : 1920), ch / (por ? 1920 : 1080));
         lock.resize(cw, ch);
-        var r = lock.symbolRect(), k = r.w / 240;
+        var r = lock.symbolRect(), k = r.w / 220;
         tgt = { x: r.x, y: r.y, k: k };
       }
       function posAt(p, t, wantP) {

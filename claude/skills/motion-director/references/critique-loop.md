@@ -27,6 +27,7 @@ this loop on every draft, for videos, decks, charts and pages alike.
 3. Fix the lowest axis first. Change one thing per axis per round.
 4. Re-render and rescore. Stop when every applicable axis is 8 or more (mark the others n/a).
 5. Three rounds at most; then show the owner the scores and the stills and ask.
-6. Optional second opinion: give Codex the stills and the rubric and compare its scores.
+6. For motion code (elements, web motion), also check it against `~/.claude/skills/review-animations/SKILL.md`; its bar is high and approval is earned.
+7. Optional second opinion: give Codex the stills and the rubric and compare its scores.
 
 Report the final table with the delivery.

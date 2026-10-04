@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-04T13:20:20.897Z",
+  "updatedAt": "2026-10-04T13:38:41.519Z",
   "items": [
     {
       "category": "3D objects",
@@ -5103,7 +5103,7 @@
         "at": 0.2
       },
       "tags": [],
-      "status": "Superseded by antelum-lockup-v2",
+      "status": "Superseded by antelum-lockup-v3",
       "shareable": true,
       "links": [],
       "sha256": "75549a6dfe31d13663f081455126a452d1e03f050faafbba4fdb7eba8c1f87a2",
@@ -5405,6 +5405,32 @@
       "links": [],
       "tags": [],
       "id": "asset-mutulry2"
+    },
+    {
+      "key": "antelum-lockup-v3",
+      "name": "Antelum lockup v3",
+      "category": "Graphics",
+      "description": "Stacked centred lockup fitted to the master PNG: v2 symbol (solid apex on the arc), Outfit 600 wordmark, Plex 400 tagline at 0.52em. Arc draws, apex rises and settles, name rises, tagline tracks out. Horizontal variant kept.",
+      "image": "assets/components/antelum-lockup/poster.png",
+      "html": "assets/components/antelum-lockup/index.html",
+      "element": "AntelumLockup",
+      "elementPath": "assets/components/antelum-lockup/element.js",
+      "config": {
+        "variant": "stacked",
+        "ground": "dark",
+        "size": 1,
+        "at": 0.2
+      },
+      "tags": [
+        "logo",
+        "lockup",
+        "brand"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "2381c14c26875e2b560150eb62ee3006e128d9b0912b89f42939ed60afa9dd37",
+      "id": "asset-mutv9qen"
     }
   ]
 }

@@ -34,6 +34,11 @@ The inventory of reusable pieces, each with its look and its motion:
 Each entry links to its element in the `animate` library when one exists. New pieces are built to
 this spec and registered back.
 
+## icon-system.md
+
+The icon language: source library (Lucide for Antelum), grid, stroke, sizes for UI and for video,
+colour, naming, motion. Missing icons come from the `better-icons` CLI, never drawn by a model.
+
 ## Inputs to collect
 
 What the product is, what it does, the logo, colours, fonts, UI screenshots, and the direction for
