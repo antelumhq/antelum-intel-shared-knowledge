@@ -9,13 +9,9 @@
     if (document.getElementById('antelum-fonts')) return;
     var st = document.createElement('style');
     st.id = 'antelum-fonts';
-    // Outfit ships in the package (assets/fonts). Plex loads from Google Fonts; system-ui is the fallback.
-    st.textContent = "@font-face{font-family:'Outfit';font-weight:300 700;font-display:swap;src:url('" + SCRIPT_BASE + "../../fonts/outfit.woff2') format('woff2')}";
+    // Outfit and IBM Plex Sans 400/500/600 ship in the package (assets/fonts), loaded locally; no network at render time.
+    st.textContent = "@font-face{font-family:'Outfit';font-weight:300 700;font-display:swap;src:url('" + SCRIPT_BASE + "../../fonts/outfit.woff2') format('woff2')}" + "@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url('" + SCRIPT_BASE + "../../fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2')}" + "@font-face{font-family:'IBM Plex Sans';font-weight:500;font-display:swap;src:url('" + SCRIPT_BASE + "../../fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2')}" + "@font-face{font-family:'IBM Plex Sans';font-weight:600;font-display:swap;src:url('" + SCRIPT_BASE + "../../fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2')}";
     document.head.appendChild(st);
-    var lk = document.createElement('link');
-    lk.id = 'antelum-fonts-plex'; lk.rel = 'stylesheet';
-    lk.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap';
-    document.head.appendChild(lk);
   }
 
   var clamp01 = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };

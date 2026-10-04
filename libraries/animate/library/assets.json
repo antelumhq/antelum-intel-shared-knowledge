@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-02T18:56:43.781Z",
+  "updatedAt": "2026-10-04T00:05:14.921Z",
   "items": [
     {
       "category": "3D objects",
@@ -4275,7 +4275,7 @@
       ],
       "shareable": true,
       "links": [],
-      "status": "Reusable",
+      "status": "Retired 2026-10-04: breaks the charter (glass, gradient wash)",
       "sha256": "b216a7b51ab6715af2f91e6ae2d1464dae2c5b86f258a9c7491656139ceab428",
       "id": "asset-mur9byn6"
     },
@@ -4296,7 +4296,7 @@
       ],
       "shareable": true,
       "links": [],
-      "status": "Reusable",
+      "status": "Retired 2026-10-04: breaks the charter (glass, gradient wash)",
       "sha256": "4c7cef8ed5ea65c6901069f686fd12abfb27e19ec6a0d300e23b7f4a84fb0b17",
       "id": "asset-mur9byrc"
     },
@@ -4763,6 +4763,336 @@
       "links": [],
       "sha256": "20df58b6d52501498edf0bac912403ea1fa14452bc27a036f5068675812af13d",
       "id": "asset-murbr11h"
+    },
+    {
+      "key": "antelum-button-v1",
+      "name": "Antelum button",
+      "category": "Graphics",
+      "description": "Primary and on-dark button, 96 px video size. Hover 180 ms, press scale 0.97 in 0.1 s and settle 0.2 s with no overshoot, rise 8 px, optional hard-cut label swaps.",
+      "image": "assets/components/antelum-button/poster.png",
+      "element": "AntelumButton",
+      "elementPath": "assets/components/antelum-button/element.js",
+      "config": {
+        "label": "Parlons de votre projet.",
+        "w": 560,
+        "h": 96,
+        "fontSize": 40,
+        "variant": "dark",
+        "riseAt": 0.2,
+        "pressAt": 1.8
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "button",
+        "16:9",
+        "9:16",
+        "n-0012"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "f8d8a5f3a92d106f9f78003079ee224cd2e03da747faf1eed76b0d4652b98ae1",
+      "id": "asset-musd8lby"
+    },
+    {
+      "key": "antelum-cursor-v1",
+      "name": "Antelum cursor",
+      "category": "Graphics",
+      "description": "Plain pointer that follows waypoints on power2.inOut arcs, dwells where two waypoints share a position, shrinks 10 percent on press.",
+      "image": "assets/components/antelum-cursor/poster.png",
+      "element": "AntelumCursor",
+      "elementPath": "assets/components/antelum-cursor/element.js",
+      "config": {
+        "waypoints": [
+          {
+            "t": 0,
+            "x": 100,
+            "y": 100
+          },
+          {
+            "t": 0.8,
+            "x": 600,
+            "y": 400
+          }
+        ],
+        "size": 44
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "cursor",
+        "16:9",
+        "9:16",
+        "n-0012"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "ac641dbb0493f71010178d6c5e8118f2aad1319c00f4127f28bcd909fe65197e",
+      "id": "asset-musd8lf8"
+    },
+    {
+      "key": "antelum-click-ripple-v1",
+      "name": "Antelum click ripple",
+      "category": "Motion",
+      "description": "One 1 px beam ring, scale 0.4 to 1.6 over 0.4 s power3.out, opacity 0.8 to 0, no fill, no glow. Several hits supported.",
+      "image": "assets/components/antelum-click-ripple/poster.png",
+      "element": "AntelumClickRipple",
+      "elementPath": "assets/components/antelum-click-ripple/element.js",
+      "config": {
+        "hits": [
+          {
+            "t": 0.2,
+            "x": 400,
+            "y": 300
+          }
+        ],
+        "radius": 64
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "click-ripple",
+        "16:9",
+        "9:16",
+        "n-0012"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "d23ec01aa079465f612e8d52629972f237844769ddbb151c8f1e55d62ee229c8",
+      "id": "asset-musd8li0"
+    },
+    {
+      "key": "antelum-card-v1",
+      "name": "Antelum card",
+      "category": "Layouts",
+      "description": "Light, dark or raised card (single shadow), rises 8 px in 0.3 s power3.out, exposes a body node, can hand over to the morph container.",
+      "image": "assets/components/antelum-card/poster.png",
+      "element": "AntelumCard",
+      "elementPath": "assets/components/antelum-card/element.js",
+      "config": {
+        "variant": "dark",
+        "w": 400,
+        "h": 300,
+        "riseAt": 0.1
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "card",
+        "16:9",
+        "9:16",
+        "n-0012"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "717869af81bce48b8ed8b343393ac61c0a2aa8f47110b058065fb6a4dd1f7763",
+      "id": "asset-musd8lks"
+    },
+    {
+      "key": "antelum-morph-container-v1",
+      "name": "Antelum morph container",
+      "category": "Motion",
+      "description": "One card that changes size, radius and fill in 0.4 s expo.inOut; content layers swap at peak velocity; 6 px moving blur at the peak only.",
+      "image": "assets/components/antelum-morph-container/poster.png",
+      "element": "AntelumMorphContainer",
+      "elementPath": "assets/components/antelum-morph-container/element.js",
+      "config": {
+        "at": 0.5,
+        "dur": 0.4,
+        "from": {
+          "x": 100,
+          "y": 100,
+          "w": 300,
+          "h": 200,
+          "r": 12
+        },
+        "to": {
+          "x": 100,
+          "y": 100,
+          "w": 800,
+          "h": 500,
+          "r": 12
+        }
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "morph-container",
+        "16:9",
+        "9:16",
+        "n-0012"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "6f9428da498c333048d5e19296e557a7c36bb781ab746716165de09eb365a69d",
+      "id": "asset-musd8lnk"
+    },
+    {
+      "key": "antelum-bar-grow-v1",
+      "name": "Antelum bar grow",
+      "category": "Infographics",
+      "description": "Flat bars grow from a 1 px baseline (stagger 0.08 s, 0.5 s power3.out) with counting value labels, one highlighted bar, an optional second data state and one Illustrative tag. Video label sizes 22 px or more.",
+      "image": "assets/components/antelum-bar-grow/poster.png",
+      "element": "AntelumBarGrow",
+      "elementPath": "assets/components/antelum-bar-grow/element.js",
+      "config": {
+        "x": 100,
+        "y": 100,
+        "w": 700,
+        "h": 340,
+        "values": [
+          38,
+          52,
+          47,
+          71,
+          64
+        ],
+        "growAt": 0.2
+      },
+      "tags": [],
+      "status": "Superseded by antelum-bar-grow-v2",
+      "shareable": true,
+      "links": [],
+      "sha256": "3257bdcf38e00d14b685bcb8d797dc280cab4ce3fc5b850c71e76e290bfe5e02",
+      "id": "asset-musd8lqd"
+    },
+    {
+      "key": "antelum-check-mark-v1",
+      "name": "Antelum check mark",
+      "category": "Graphics",
+      "description": "1.5 px outline circle draws in 0.3 s, tick in 0.25 s, then the written label rises in a mask. Success green on light, sky on dark.",
+      "image": "assets/components/antelum-check-mark/poster.png",
+      "element": "AntelumCheckMark",
+      "elementPath": "assets/components/antelum-check-mark/element.js",
+      "config": {
+        "x": 100,
+        "y": 100,
+        "size": 88,
+        "label": "� jour",
+        "labelSize": 56,
+        "at": 0.2
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "check-mark",
+        "16:9",
+        "9:16",
+        "n-0012"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "02d6cec420cc9ab89d0e791d746a6fa0403dc7bb639415f010d38140abf1b483",
+      "id": "asset-musd8lt5"
+    },
+    {
+      "key": "antelum-shape-wipe-v1",
+      "name": "Antelum shape wipe",
+      "category": "Motion",
+      "description": "0.4 s designed transition ending on the cut: bar wipe or iris from a node centre revealing the incoming layer through a clip-path, 1 px beam edge, moving blur on the outgoing layer only.",
+      "image": "assets/components/antelum-shape-wipe/poster.png",
+      "element": "AntelumShapeWipe",
+      "elementPath": "assets/components/antelum-shape-wipe/element.js",
+      "config": {
+        "kind": "bar",
+        "at": 0.2,
+        "dur": 0.4
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "shape-wipe",
+        "16:9",
+        "9:16",
+        "n-0012"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "e4767ffef3ae9a003e9e8e8c94c30a9d40fd336d5dcead68884f976c01c282cb",
+      "id": "asset-musd8lvx"
+    },
+    {
+      "key": "antelum-source-chip-v1",
+      "name": "Antelum source chip",
+      "category": "Graphics",
+      "description": "Navy label chip with a hairline that slams in then follows keyframes (eases io, out, in, lin). Ending on a short out segment from 4 px off the slot decelerates into the slot and never passes it.",
+      "image": "assets/components/antelum-source-chip/poster.png",
+      "element": "AntelumSourceChip",
+      "elementPath": "assets/components/antelum-source-chip/element.js",
+      "config": {
+        "label": "Tableur",
+        "w": 220,
+        "h": 80,
+        "fontSize": 38
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "source-chip",
+        "16:9",
+        "9:16",
+        "n-0012"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "c304caa9c6e31c94367f8ffb1d2c9336c75a3066634c5f93bdd87f18d71b069c",
+      "id": "asset-musd8lyp"
+    },
+    {
+      "key": "antelum-bar-grow-v2",
+      "name": "Antelum bar grow v2",
+      "category": "Infographics",
+      "description": "Flat bars grow from a 1 px baseline (stagger 0.08 s, 0.5 s power3.out), several bars can be highlighted, labels show final values after landing, optional second data state and one Illustrative tag. Video label sizes 22 px or more.",
+      "image": "assets/components/antelum-bar-grow/poster.png",
+      "element": "AntelumBarGrow",
+      "elementPath": "assets/components/antelum-bar-grow/element.js",
+      "config": {
+        "x": 100,
+        "y": 100,
+        "w": 700,
+        "h": 340,
+        "values": [
+          58,
+          64,
+          70,
+          66,
+          48
+        ],
+        "growAt": 0.2,
+        "dark": true,
+        "highlights": [
+          {
+            "i": 3,
+            "at": 1.2
+          },
+          {
+            "i": 4,
+            "at": 1.2
+          }
+        ]
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "bar-grow",
+        "16:9",
+        "9:16",
+        "n-0012",
+        "v2"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "64d4b7a285879d287f5f8e1cd465724d104fcf0cfeadc8d9a286766238f7984a",
+      "id": "asset-mut27jua"
     }
   ]
 }

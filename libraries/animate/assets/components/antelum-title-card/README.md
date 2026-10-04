@@ -1,6 +1,6 @@
 # Antelum title card
 
-Ink ground. The horizon curve draws itself left to right, the reversed symbol fades in, then the title and subtitle rise 8px into place. Fonts: Outfit (shipped in `assets/fonts`) and IBM Plex Sans (Google Fonts, system-ui fallback). Charter: `antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/DESIGN.md`.
+Ink ground. The horizon curve draws itself left to right, the reversed symbol fades in, then the title and subtitle rise 8px into place. Fonts: Outfit (shipped in `assets/fonts`) and IBM Plex Sans 400, 500 and 600 (local woff2 in `assets/fonts`, no network). Charter: `antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/DESIGN.md`.
 
 - Global: `window.AntelumTitleCard`, script `element.js`, preview `index.html`.
 - Knobs: `title`, `subtitle`, `duration` (seconds, default 4), `holdMotion` (0 to 1, a few pixels of slow curve drift after the reveal; 0 for stills).
