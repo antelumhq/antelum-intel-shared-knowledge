@@ -50,7 +50,7 @@ Look before you build. In this order:
 - Colours: ink `#021529`, navy `#0B2D4F`, slate `#4A5B70`, paper `#F7F7F7`, action `#006BC7`
   (text and links on light), beam `#0C91F6` (decoration only), sky `#6FC3F7`. Fonts: Outfit for
   display, IBM Plex Sans for text. No glow, no glass, no gradient except the horizon.
-- The mark is W2c (see `logo-spec.md`). Never draw the logo in an image; the master SVG files are
+- The mark is W2c, approved 2026-10-04 (see `logo-spec.md`). Never draw the logo in an image; the master SVG files are
   the only source. Images you generate are raw material: the logo, fonts and colours are replaced
   with the brand ones before anything ships.
 - Anything taken from outside (components, effects, icons, references) is adapted to the brand kit
@@ -66,3 +66,4 @@ builder's notes are right.
 ## Language
 
 English by default. Another language only when the owner asks.
+- Never delete anything in Y5AM. If an item looks stale, superseded or duplicated, flag it for review with a reason (`node C:/antelumhq/y5am-os/tools/y5-register-work.mjs --flag`, once W-0007 lands); the owner deletes from the UI.

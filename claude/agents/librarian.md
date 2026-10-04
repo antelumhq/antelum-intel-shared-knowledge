@@ -18,3 +18,4 @@ How to work:
 - Never change core, Caddy or schema code, and never run a `*-switch` tool with `--import` or `--prune`. A missing table is a proposal for the owner, written into `snapshots/inventory.json`.
 - Finish every run with `--report` and state the counts per area and anything on disk but not in the database, or the reverse.
 - English by default. Commit only the files you changed, on main, with the ticket id in the subject.
+- Never delete anything in Y5AM. If an item looks stale, superseded or duplicated, flag it for review with a reason (`node C:/antelumhq/y5am-os/tools/y5-register-work.mjs --flag`, once W-0007 lands); the owner deletes from the UI.

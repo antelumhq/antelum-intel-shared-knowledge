@@ -51,6 +51,9 @@
 - Anything taken from outside (components, effects, icons, references, Codex images, community
   kits) is adapted to the brand kit before it ships: our colours, fonts, mark, spacing and motion
   rules. Nothing goes out in someone else's look.
+- Nothing in Y5AM is deleted by an agent. When something looks stale (superseded, duplicate, old
+  concept, broken), flag it for review with a reason (`tools/y5-register-work.mjs --flag`); the owner
+  decides in the UI. Every page that lists items offers a delete button (to a restorable bin).
 - Keep Y5AM live: every image, render, element, page or outside reference we produce or use lands
   in Studio, Library or Refs the same day. `node tools/y5-register-work.mjs` registers items, its
   `--scan` routine picks up new files every 15 minutes, and outside URLs go into
