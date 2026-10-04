@@ -51,7 +51,7 @@
       lines: ['Margin fell', '4 points.'], accentLine: 1,
       evidence: [{ label: 'Source', text: 'Invoices, March to May' }, { label: 'Rule', text: 'Margin = (revenue − cost) ÷ revenue' }],
       tag: 'Illustrative', ground: 'dark', bg: true,
-      inAt: 0, lineGap: 0.18, openAt: 1.1, openDur: 0.5, cueGap: 0.4, hold: 1, theme: null
+      inAt: 0, lineGap: 0.18, openAt: 1.1, openDur: 0.5, cueGap: 0.4, cueStart: null, hold: 1, theme: null
     },
     create: function (opts) {
       ensureFonts();
@@ -123,7 +123,7 @@
           setA(N.e2, { y1: (cy + h / 2).toFixed(2), y2: (cy + h / 2).toFixed(2), opacity: e > 0 ? 1 : 0 });
           setA(N.rule, { x2: (edge + (W - 2 * edge) * E.io(S(t, op + 0.25, op + 0.75))).toFixed(2) });
           N.rows.forEach(function (r, i) {
-            var c = op + cfg.openDur * 0.3 + i * cfg.cueGap, p = E.out(S(t, c, c + 0.45));
+            var c = op + (cfg.cueStart == null ? cfg.openDur * 0.3 : cfg.cueStart) + i * cfg.cueGap, p = E.out(S(t, c, c + 0.45));
             r.inner.setAttribute('transform', 'translate(0,' + ((1 - p) * 90).toFixed(2) + ')');
           });
           var tp = E.out(S(t, op + 0.5, op + 0.9));
