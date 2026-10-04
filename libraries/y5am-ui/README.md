@@ -5,11 +5,11 @@ Six framework-free Web Components for the Y5AM OS board (:50000) and console (:5
 | Element | Module | What it does |
 |---|---|---|
 | `<y5-kpi>` | `y5-kpi.js` | Label, value, delta. The number rolls per digit; the delta arrow and tone follow the sign. |
-| `<y5-status>` | `y5-status.js` | Pill: `ok`, `running`, `waiting`, `failed`, `idle`. Running sweeps a thin segment along the lower edge. Text label always shown. |
+| `<y5-status>` | `y5-status.js` | Pill: `ok`, `running`, `waiting`, `failed`, `idle`. Running sweeps a thin segment along the lower edge three times, then rests as a hairline. Status colour sits on the icon only, beside the written label. Text label always shown. |
 | `<y5-progress>` | `y5-progress.js` | `bar` or `ring`, animates to the value, optional label. |
 | `<y5-toast>` | `y5-toast.js` | Corner stack, auto-dismiss, pauses on hover and focus, `role="status"`. |
 | `<y5-skeleton>` | `y5-skeleton.js` | Placeholder lines or block with a slow sheen; content replaces it in place. |
-| `<y5-sparkline>` | `y5-sparkline.js` | SVG line that draws in, blends to new data, marks the last point. |
+| `<y5-sparkline>` | `y5-sparkline.js` | Hairline grid, brand-blue line that opens left to right, cross-fades to new data, marker on the last point. |
 
 ## Use
 
@@ -68,7 +68,7 @@ Fonts are not loaded by the kit; the host page loads them locally (files in `lib
 
 ## Rules the kit keeps
 
-- Transform and opacity only, with sanctioned exceptions: the ring arc and the sparkline draw use SVG `stroke-dashoffset` (line draw), and the sparkline blend rewrites path points. None changes layout.
+- Transform and opacity only, no exceptions: the ring turns two half-arcs, the sparkline opens a scaled mask and cross-fades stacked lines. Retargeting everywhere (KPI and status ticks start from the current pose, toasts FLIP from the current position). WAAPI animations finish when reduced motion is switched on and pause while the tab is hidden. Delta tones are blue and ink, never red or green.
 - Interruptible: digits, bars, arcs and toast neighbours use CSS transitions or measured FLIP, so a new value retargets from the current position; the sparkline blend restarts from the current drawn shape.
 - `prefers-reduced-motion: reduce`: values jump to their end state, the running segment is a still bar, the sheen stops, toasts keep a 120 ms opacity fade. Auto-dismiss still works.
 - No glow, glass or gradient. Icons are Lucide paths at 1.5 px stroke (Antelum set where it has them: check, clock, triangle-alert, info, circle-check, x; arrow-up, arrow-down and minus come from the full Lucide set).

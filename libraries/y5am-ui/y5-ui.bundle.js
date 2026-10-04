@@ -44,7 +44,7 @@ const BASE_CSS = `
   --_ease-count:var(--y5-ease-count,cubic-bezier(.87,0,.13,1));
   --_ease-draw:var(--y5-ease-draw,cubic-bezier(.45,0,.55,1));
   --_dur-fast:var(--y5-dur-fast,180ms);--_dur-reveal:var(--y5-dur-reveal,300ms);
-  --_dur-count:var(--y5-dur-count,500ms);--_dur-draw:var(--y5-dur-draw,900ms);
+  --_dur-count:var(--y5-dur-count,500ms);--_dur-upd:var(--y5-dur-upd,300ms);--_dur-draw:var(--y5-dur-draw,900ms);
   display:block;box-sizing:border-box;font-family:var(--_font-t);color:var(--_fg);
 }
 :host([ground="dark"]){${internal(true)}}
@@ -68,6 +68,7 @@ let installed = false;
 function installTheme() {
   if (installed || typeof document === 'undefined') return;
   installed = true;
+  hook();
   const s = document.createElement('style');
   s.id = 'y5-tokens';
   s.textContent = GLOBAL_CSS;
@@ -76,6 +77,64 @@ function installTheme() {
 
 /** True while the user asks for reduced motion. Read at call time so a change applies at once. */
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Live animation registry. WAAPI animations started through play() are finished the moment the user
+ * asks for reduced motion, and every running animation in the document (shadow trees included) is
+ * paused while the tab is hidden and resumed when it returns.
+ */
+const live = new Set();
+const roots = new Set();
+const everyAnimation = () => {
+  const out = document.getAnimations ? document.getAnimations() : [];
+  roots.forEach((r) => { if (!r.host.isConnected) roots.delete(r); else out.push(...r.getAnimations()); });
+  return out;
+};
+let hookedMotion = false;
+function hook() {
+  if (hookedMotion || typeof document === 'undefined') return;
+  hookedMotion = true;
+  if (typeof matchMedia !== 'undefined') {
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) => {
+      if (e.matches) [...live].forEach((a) => { try { a.finish(); } catch { a.cancel(); } });
+    });
+  }
+  let held = [];
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      held = everyAnimation().filter((a) => a.playState === 'running');
+      held.forEach((a) => a.pause());
+    } else { held.forEach((a) => { if (a.playState === 'paused') a.play(); }); held = []; }
+  });
+}
+
+/** Animate with WAAPI. Returns null (and does nothing) under reduced motion. */
+function play(el, frames, opts) {
+  hook();
+  if (reduced() || document.hidden) return null;
+  const a = el.animate(frames, opts);
+  live.add(a);
+  const done = () => live.delete(a);
+  a.addEventListener('finish', done); a.addEventListener('cancel', done);
+  return a;
+}
+
+/**
+ * Retargeting tick: start from the pose the element is in right now (mid-animation or at rest),
+ * not from a fixed pose, so a change that lands during a tick continues smoothly.
+ * @param {Animation|null} prev the previous tick on this element.
+ * @param {Keyframe} rest pose to land on, e.g. {transform:'none',opacity:1}.
+ * @param {Keyframe} kick pose to start from when nothing is running.
+ */
+function tick(el, prev, kick, rest, opts) {
+  let from = kick;
+  if (prev && (prev.playState === 'running' || prev.playState === 'paused')) {
+    const cs = getComputedStyle(el);
+    from = { transform: cs.transform === 'none' ? 'none' : cs.transform, opacity: cs.opacity };
+  }
+  prev?.cancel();
+  return play(el, [from, rest], opts);
+}
 
 /** Read a time token (ms) from an element, with a fallback. */
 function ms(el, name, fb) {
@@ -86,6 +145,7 @@ function ms(el, name, fb) {
 
 /** Build a constructable stylesheet for a component (falls back to a <style> node). */
 function mount(root, css) {
+  if (root.host) roots.add(root);
   const text = BASE_CSS + css;
   try {
     const sh = new CSSStyleSheet();
@@ -118,10 +178,12 @@ const icon = (name, size = 16) =>
 const ODO_CSS = `
 .odo{display:inline-flex;font-variant-numeric:tabular-nums;line-height:1.1;height:1.1em;overflow:hidden;vertical-align:top}
 .odo .col{display:inline-block;height:1.1em;overflow:hidden}
-.odo .strip{display:flex;flex-direction:column;transition:transform var(--_dur-count) var(--_ease-count)}
+.odo .strip{display:flex;flex-direction:column;transition:transform var(--_dur-upd) var(--_ease-count)}
+.odo.intro .strip{transition-duration:var(--_dur-count)}
 .odo .strip i{font-style:normal;height:1.1em;display:block}
 .odo .ch{display:inline-block;white-space:pre}
-.odo.still .strip{transition:none}`;
+.odo.still .strip{transition:none}
+@media (prefers-reduced-motion:reduce){.odo .strip{transition:none}}`;
 
 /**
  * Odometer: each digit is a 0-9 strip moved with translateY (transform only).
@@ -162,7 +224,12 @@ class Odometer {
     const go = () => next.forEach((it) => { if (it.dig) it.strip.style.transform = `translateY(${-it.d * 10}%)`; });
     if (reduced()) { this.el.classList.add('still'); go(); return; }
     this.el.classList.remove('still');
-    if (fresh.length && intro) { void this.el.offsetWidth; requestAnimationFrame(go); return; }
+    if (fresh.length && intro) {
+      this.el.classList.add('intro'); void this.el.offsetWidth;
+      requestAnimationFrame(go);
+      setTimeout(() => this.el.classList.remove('intro'), 700);
+      return;
+    }
     fresh.forEach((it) => { it.strip.style.transition = 'none'; });
     go();
     void this.el.offsetWidth;
@@ -170,10 +237,10 @@ class Odometer {
   }
 }
 
-return {THEME,BASE_CSS,installTheme,reduced,ms,mount,icon,ODO_CSS,Odometer};
+return {THEME,BASE_CSS,installTheme,reduced,play,tick,ms,mount,icon,ODO_CSS,Odometer};
 })();
 ;(function(){
-const {installTheme,mount,icon,ODO_CSS,Odometer,reduced,ms}=__core;
+const {installTheme,mount,icon,ODO_CSS,Odometer,tick,ms}=__core;
 
 const CSS = ODO_CSS + `
 .kpi{height:100%;align-content:start;display:grid;gap:6px;padding:16px 18px;background:var(--_surface);border:1px solid var(--_rule);min-width:0}
@@ -187,8 +254,8 @@ const CSS = ODO_CSS + `
 .arrows .ic.up{transform:translateY(5px)}
 .arrows .ic.down{transform:translateY(-5px)}
 .delta[data-sign="up"] .ic.up,.delta[data-sign="down"] .ic.down,.delta[data-sign="flat"] .ic.flat{opacity:1;transform:translateY(0)}
-.delta[data-tone="good"]{color:var(--_ok)}
-.delta[data-tone="bad"]{color:var(--_bad)}
+.delta[data-tone="good"]{color:var(--_pop)}
+.delta[data-tone="bad"]{color:var(--_fg);font-weight:600}
 @media (prefers-reduced-motion:reduce){.arrows .ic,.arrows .ic.up,.arrows .ic.down{transform:none;transition:none}}
 .vs{white-space:nowrap;font-weight:400;color:var(--_fg-2)}
 .delta[hidden]{display:none}
@@ -275,12 +342,9 @@ class Y5Kpi extends HTMLElement {
     delta.dataset.tone = tone;
     dtxt.textContent = shown;
     vs.textContent = get('delta-label');
-    if (changed && this._lastDelta !== null && !delta.hidden && !reduced()) {
-      this._tick?.cancel();
-      this._tick = delta.animate(
-        [{ transform: 'translateY(6px)', opacity: 0.35 }, { transform: 'translateY(0)', opacity: 1 }],
-        { duration: ms(this, '--y5-dur-fast', 180), easing: 'cubic-bezier(.2,.7,.2,1)' },
-      );
+    if (changed && this._lastDelta !== null && !delta.hidden) {
+      this._tick = tick(delta, this._tick, { transform: 'translateY(6px)', opacity: 0.35 }, { transform: 'none', opacity: 1 },
+        { duration: ms(this, '--y5-dur-fast', 180), easing: 'cubic-bezier(.2,.7,.2,1)' });
     }
     this._lastDelta = shown;
     const dir = sign === 'up' ? 'up' : sign === 'down' ? 'down' : 'unchanged';
@@ -293,7 +357,7 @@ if (!customElements.get('y5-kpi')) customElements.define('y5-kpi', Y5Kpi);
 
 })();
 ;(function(){
-const {installTheme,mount,icon,reduced,ms}=__core;
+const {installTheme,mount,icon,tick,ms}=__core;
 
 const STATES = {
   ok: { label: 'OK', icon: 'check', tone: '--_ok' },
@@ -306,22 +370,25 @@ const STATES = {
 const CSS = `
 :host{display:inline-block}
 .pill{--tone:var(--_fg-2);position:relative;display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px 0 10px;
-  border:1px solid var(--tone);border-radius:var(--y5-r-pill,999px);color:var(--tone);background:var(--_surface);overflow:hidden;
+  border:1px solid var(--_rule);border-radius:var(--y5-r-pill,999px);color:var(--_fg);background:var(--_surface);overflow:hidden;
   font:500 13px/1 var(--_font-t);white-space:nowrap}
 .pill[data-state="ok"]{--tone:var(--_ok)}
 .pill[data-state="running"]{--tone:var(--_pop)}
 .pill[data-state="waiting"]{--tone:var(--_warn)}
 .pill[data-state="failed"]{--tone:var(--_bad)}
-.mark{position:relative;width:16px;height:16px;flex:none}
+.mark{position:relative;width:16px;height:16px;flex:none;color:var(--tone)}
 .mark .ic{position:absolute;inset:0;opacity:0;transform:translateY(4px);transition:opacity var(--_dur-fast) var(--_ease-ui),transform var(--_dur-fast) var(--_ease-ui)}
 .mark .dot{position:absolute;left:4px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--tone);opacity:0;transition:opacity var(--_dur-fast) var(--_ease-ui)}
 .pill[data-state="ok"] .ic.check,.pill[data-state="waiting"] .ic.clock,.pill[data-state="failed"] .ic.triangle-alert,.pill[data-state="idle"] .ic.minus{opacity:1;transform:none}
 .pill[data-state="running"] .dot{opacity:1}
 .track{position:absolute;left:0;right:0;bottom:0;height:2px;overflow:hidden;opacity:0;transition:opacity var(--_dur-fast) var(--_ease-ui)}
 .pill[data-state="running"] .track{opacity:1}
-.seg{width:100%;height:100%;background:var(--tone);transform:translateX(-100%);animation:run 2.4s var(--_ease-draw) infinite}
+.seg{width:100%;height:100%;background:var(--tone);transform:translateX(-100%)}
+/* Bounded: three sweeps, then the segment settles to a still, full-width hairline. */
+.pill[data-state="running"] .seg{animation:run 2.4s var(--_ease-draw) 3,settle var(--_dur-reveal) var(--_ease-ui) 7.2s forwards}
 @keyframes run{0%{transform:translateX(-100%) scaleX(.3)}100%{transform:translateX(100%) scaleX(.3)}}
-@media (prefers-reduced-motion:reduce){.mark .ic{transform:none;transition:none}.seg{animation:none;transform:none;opacity:.55}}
+@keyframes settle{from{transform:none;opacity:0}to{transform:none;opacity:.45}}
+@media (prefers-reduced-motion:reduce){.mark .ic{transform:none}.mark .ic,.mark .dot,.track{transition:none}.seg{animation:none;transform:none;opacity:.55}}
 `;
 
 /**
@@ -354,9 +421,8 @@ class Y5Status extends HTMLElement {
     this.pill.dataset.state = st;
     this.txt.textContent = this.getAttribute('label') || STATES[st].label;
     this.txt.setAttribute('aria-live', this.hasAttribute('announce') ? 'polite' : 'off');
-    if (this._prev && this._prev !== st && !reduced()) {
-      this._tick?.cancel();
-      this._tick = this.pill.animate([{ transform: 'translateY(4px)', opacity: 0.4 }, { transform: 'none', opacity: 1 }],
+    if (this._prev && this._prev !== st) {
+      this._tick = tick(this.pill, this._tick, { transform: 'translateY(4px)', opacity: 0.4 }, { transform: 'none', opacity: 1 },
         { duration: ms(this, '--y5-dur-fast', 180), easing: 'cubic-bezier(.2,.7,.2,1)' });
     }
     this._prev = st;
@@ -367,7 +433,7 @@ if (!customElements.get('y5-status')) customElements.define('y5-status', Y5Statu
 
 })();
 ;(function(){
-const {installTheme,mount,ODO_CSS,Odometer}=__core;
+const {installTheme,mount,ODO_CSS,Odometer,reduced,ms}=__core;
 
 const CSS = ODO_CSS + `
 :host{display:block}
@@ -377,19 +443,24 @@ const CSS = ODO_CSS + `
 .label{color:var(--_fg-2)}
 .pct{display:inline-flex;align-items:baseline;font:500 14px/1.1 var(--_font-t);color:var(--_fg)}
 .bar{height:8px;background:var(--_sunk);border:1px solid var(--_rule);overflow:hidden;position:relative}
-.fill{position:absolute;inset:0;background:var(--tone);transform-origin:0 50%;transform:scaleX(0);transition:transform var(--_dur-count) var(--_ease-count)}
+.fill{position:absolute;inset:0;background:var(--tone);transform-origin:0 50%;transform:scaleX(0);transition:transform var(--_dur-upd) var(--_ease-count)}
+.intro .fill{transition-duration:var(--_dur-count)}
+/* Ring: two half-clips; a half-ring arc in each is rotated (transform only) from script. */
 .ring{position:relative;width:var(--size,72px);height:var(--size,72px)}
-.ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:3}
-.ring .trk{stroke:var(--_rule)}
-.ring .arc{stroke:var(--tone);stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset var(--_dur-count) var(--_ease-count)}
+.ring .trk,.ring .hf{position:absolute;border-radius:50%;border:3px solid transparent;width:var(--size,72px);height:var(--size,72px)}
+.ring .trk{inset:0;border-color:var(--_rule)}
+.ring .clip{position:absolute;top:0;height:100%;width:50%;overflow:hidden}
+.ring .clip.r{left:50%}
+.ring .clip.l{left:0}
+.ring .clip.r .hf{left:-100%;top:0}
+.ring .clip.l .hf{left:0;top:0}
+.ring .hf{border-top-color:var(--tone);border-right-color:var(--tone);transform:rotate(-135deg)}
 .ring .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .ring .pct{font:500 calc(var(--size,72px)*.26)/1.1 var(--_font-d)}
 .ring .rl{margin-top:6px;font:500 13px/1.3 var(--_font-t);color:var(--_fg-2);text-align:center}
 .wrap{--tone:var(--_pop)}
-.wrap[data-done="true"]{--tone:var(--_ok)}
-.still .fill,.still .arc{transition:none}
-@media (prefers-reduced-motion:reduce){.fill,.ring .arc{transition:none}}
+.still .fill{transition:none}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
 `;
 
 /**
@@ -408,7 +479,6 @@ class Y5Progress extends HTMLElement {
     this._first = true;
   }
 
-  connectedCallback() { installTheme(); this.render(); }
   attributeChangedCallback() { if (this.isConnected) this.render(); }
 
   get value() { return +this.getAttribute('value') || 0; }
@@ -420,13 +490,59 @@ class Y5Progress extends HTMLElement {
     const pctHtml = '<span class="pct"><span class="n"></span><span>%</span></span>';
     const tmp = document.createElement('div');
     tmp.innerHTML = (variant === 'ring'
-      ? `<div class="wrap" role="progressbar"><div class="ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="trk" cx="18" cy="18" r="15.9155"/><circle class="arc" cx="18" cy="18" r="15.9155" pathLength="100"/></svg><div class="mid" aria-hidden="true">${pctHtml}</div></div><div class="rl"></div></div>`
+      ? `<div class="wrap" role="progressbar"><div class="ring" aria-hidden="false"><i class="trk"></i><div class="clip r"><i class="hf"></i></div><div class="clip l"><i class="hf"></i></div><div class="mid" aria-hidden="true">${pctHtml}</div></div><div class="rl"></div></div>`
       : `<div class="wrap" role="progressbar"><div class="head"><span class="label"></span>${pctHtml}</div><div class="bar"><div class="fill"></div></div></div>`);
     root.append(tmp.firstElementChild);
     this.n = root.querySelector('.n');
     this.odo = new Odometer(this.n);
     this._variant = variant;
     this._first = true;
+  }
+
+  /** Ring arc: rotate two half-ring clips (transform only). Time-driven, retargets from the current angle. */
+  paintRing(deg) {
+    const [r, l] = this.shadowRoot.querySelectorAll('.hf');
+    if (!r) return;
+    r.style.transform = `rotate(${Math.min(180, Math.max(0, deg)) - 135}deg)`;
+    l.style.transform = `rotate(${Math.min(360, Math.max(180, deg)) - 135}deg)`;
+  }
+
+  sweep(to, first) {
+    cancelAnimationFrame(this.raf);
+    this.to = to;
+    if (reduced() || document.hidden) { this.ang = to; this.paintRing(to); return; }
+    const from = first ? 0 : (this.ang ?? 0);
+    this.ang = from;
+    if (first) this.paintRing(0);
+    if (from === to) return;
+    const dur = first ? ms(this, '--y5-dur-count', 500) : ms(this, '--y5-dur-upd', 300);
+    const t0 = performance.now();
+    const step = (now) => {
+      if (reduced() || document.hidden) { this.ang = to; this.paintRing(to); return; }
+      const t = Math.min(1, (now - t0) / dur);
+      const k = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+      this.ang = from + (to - from) * k;
+      this.paintRing(this.ang);
+      if (t < 1) this.raf = requestAnimationFrame(step); else this.ang = to;
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+
+  connectedCallback() {
+    installTheme();
+    this.vis = () => { if (document.hidden && this.to != null) { cancelAnimationFrame(this.raf); this.ang = this.to; this.paintRing(this.to); } };
+    document.addEventListener('visibilitychange', this.vis);
+    this.rm = matchMedia('(prefers-reduced-motion: reduce)');
+    this.rmf = () => { if (this.rm.matches) this.vis2(); };
+    this.vis2 = () => { if (this.to != null) { cancelAnimationFrame(this.raf); this.ang = this.to; this.paintRing(this.to); } };
+    this.rm.addEventListener?.('change', this.rmf);
+    this.render();
+  }
+
+  disconnectedCallback() {
+    cancelAnimationFrame(this.raf);
+    document.removeEventListener('visibilitychange', this.vis);
+    this.rm?.removeEventListener?.('change', this.rmf);
   }
 
   render() {
@@ -448,12 +564,16 @@ class Y5Progress extends HTMLElement {
     pctEl.hidden = this.hasAttribute('hide-value');
     if (variant === 'ring') root.querySelector('.rl').textContent = label;
     else root.querySelector('.label').textContent = label;
-    const set = () => {
-      if (variant === 'ring') root.querySelector('.arc').style.strokeDashoffset = String(100 - pct);
-      else root.querySelector('.fill').style.transform = `scaleX(${pct / 100})`;
-    };
     this.odo.set(String(Math.round(pct)), { intro: this._first });
-    if (this._first) { void wrap.offsetWidth; requestAnimationFrame(set); this._first = false; } else set();
+    const first = this._first;
+    this._first = false;
+    if (variant === 'ring') this.sweep(pct * 3.6, first);
+    else {
+      const fill = root.querySelector('.fill');
+      const set = () => { fill.style.transform = `scaleX(${pct / 100})`; };
+      wrap.classList.toggle('still', reduced());
+      if (first) { wrap.classList.add('intro'); void wrap.offsetWidth; requestAnimationFrame(set); setTimeout(() => wrap.classList.remove('intro'), 700); } else set();
+    }
   }
 }
 if (!customElements.get('y5-progress')) customElements.define('y5-progress', Y5Progress);
@@ -461,7 +581,7 @@ if (!customElements.get('y5-progress')) customElements.define('y5-progress', Y5P
 
 })();
 ;(function(){
-const {installTheme,mount,icon,reduced,ms}=__core;
+const {installTheme,mount,icon,reduced,ms,play}=__core;
 
 const TONES = {
   info: { icon: 'info', c: '--_pop', name: 'Information' },
@@ -477,20 +597,22 @@ const CSS = `
 :host([position="top-left"]){inset:16px auto auto 16px}
 :host([inline]){position:static;width:auto;max-width:none}
 .stack{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.slot{display:block;pointer-events:none}
 .t{--tone:var(--_pop);pointer-events:auto;position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;
-  padding:14px 6px 14px 16px;background:var(--_surface);color:var(--_fg);border:1px solid var(--_rule);border-left:3px solid var(--tone);
+  padding:14px 6px 14px 16px;background:var(--_surface);color:var(--_fg);border:1px solid var(--_rule);
   overflow:hidden;opacity:0;transform:translateY(var(--from,8px));
   transition:opacity var(--_dur-reveal) var(--_ease-ui),transform var(--_dur-reveal) var(--_ease-ui)}
 .t.in{opacity:1;transform:none}
 .t.out{opacity:0;transform:translateY(var(--from,8px));transition-duration:var(--_dur-fast),var(--_dur-fast)}
-.t .ic{color:var(--tone);margin-top:1px}
+.t:focus-within{outline:0}
+.t>.ic{color:var(--tone);margin-top:1px}
 .title{font:500 15px/1.3 var(--_font-d)}
 .msg{font:400 14px/1.45 var(--_font-t);color:var(--_fg-2);margin-top:2px}
 .x{appearance:none;background:none;border:0;color:var(--_fg-2);width:44px;height:44px;margin:-14px 0 -14px 0;display:grid;place-items:center;cursor:pointer;font:inherit}
 .x:focus-visible{outline:2px solid var(--_pop);outline-offset:-4px}
 @media (hover:hover) and (pointer:fine){.x:hover{color:var(--_fg)}}
 .x:active .ic{transform:scale(.92)}
-.life{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--tone);transform-origin:0 50%;opacity:.7}
+.life{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--_pop);transform-origin:0 50%;opacity:.7}
 @media (prefers-reduced-motion:reduce){
   .t{transform:none!important;transition:opacity 120ms linear}
   .t.out{transition-duration:90ms}
@@ -520,17 +642,21 @@ class Y5Toast extends HTMLElement {
 
   get top() { return (this.getAttribute('position') || '').startsWith('top'); }
 
-  /** Run a DOM change and slide the surviving toasts from where they were to where they are now. */
+  /**
+   * Run a DOM change and slide the surviving slots from where they were to where they are now (FLIP).
+   * Running slides are cancelled after their visual position is read, so overlapping changes
+   * retarget from the current pose instead of stacking offsets.
+   */
   flip(change, skip) {
     const kids = [...this.stack.children].filter((k) => k !== skip);
     const before = new Map(kids.map((k) => [k, k.getBoundingClientRect().top]));
+    kids.forEach((k) => { k._flip?.cancel(); k._flip = null; });
     change();
-    if (reduced()) return;
     kids.forEach((k) => {
       if (!k.isConnected) return;
       const d = before.get(k) - k.getBoundingClientRect().top;
       if (!d) return;
-      k.animate([{ transform: `translateY(${d}px)` }, { transform: 'translateY(0)' }],
+      k._flip = play(k, [{ transform: `translateY(${d}px)` }, { transform: 'translateY(0)' }],
         { duration: ms(this, '--y5-dur-reveal', 300), easing: 'cubic-bezier(.2,.7,.2,1)' });
     });
   }
@@ -550,13 +676,16 @@ class Y5Toast extends HTMLElement {
     const m = el.querySelector('.msg');
     message ? (m.textContent = message) : m.remove();
     el.querySelector('.x').addEventListener('click', () => dismiss());
-    const rec = { el, anim: null };
+    const slot = document.createElement('div');
+    slot.className = 'slot';
+    slot.append(el);
+    const rec = { el, slot, anim: null, returnTo: null };
     this.items.set(id, rec);
 
     // Keep the stack short: drop the oldest beyond five.
     if (this.items.size > 5) this.dismiss(this.items.keys().next().value);
 
-    this.flip(() => (this.top ? this.stack.prepend(el) : this.stack.append(el)), el);
+    this.flip(() => (this.top ? this.stack.prepend(slot) : this.stack.append(slot)), slot);
     void el.offsetWidth;
     rec.raf = requestAnimationFrame(() => el.classList.add('in'));
 
@@ -565,12 +694,15 @@ class Y5Toast extends HTMLElement {
       rec.anim = bar.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: dur, easing: 'linear', fill: 'forwards' });
       rec.anim.onfinish = () => dismiss();
       const pause = () => rec.anim?.pause();
-      const play = () => { if (!el.matches(':hover') && !el.matches(':focus-within')) rec.anim?.play(); };
+      const resume = () => { if (!document.hidden && !el.matches(':hover') && !el.matches(':focus-within')) rec.anim?.play(); };
       el.addEventListener('pointerenter', pause);
-      el.addEventListener('pointerleave', play);
+      el.addEventListener('pointerleave', resume);
       el.addEventListener('focusin', pause);
-      el.addEventListener('focusout', play);
+      el.addEventListener('focusout', resume);
     }
+    // Remember where focus came from so a dismissed toast can give it back.
+    el.addEventListener('focusin', (e) => { const f = e.relatedTarget; if (f && !this.contains(f) && f !== this) rec.returnTo = f; });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Escape') dismiss(); });
     const dismiss = () => this.dismiss(id);
     return { id, dismiss };
   }
@@ -582,7 +714,8 @@ class Y5Toast extends HTMLElement {
     cancelAnimationFrame(rec.raf);
     rec.anim && (rec.anim.onfinish = null);
     rec.anim?.cancel();
-    const { el } = rec;
+    const { el, slot } = rec;
+    this.restoreFocus(rec);
     el.classList.remove('in');
     el.classList.add('out');
     el.style.pointerEvents = 'none';
@@ -590,10 +723,22 @@ class Y5Toast extends HTMLElement {
     const remove = () => {
       if (gone) return;
       gone = true;
-      this.flip(() => el.remove(), el);
+      this.flip(() => slot.remove(), slot);
     };
     if (reduced()) setTimeout(remove, 100);
     else { el.addEventListener('transitionend', (e) => { if (e.propertyName === 'opacity') remove(); }); setTimeout(remove, ms(this, '--y5-dur-fast', 180) + 120); }
+  }
+
+  /** If the dismissed toast holds focus, hand it back: the element it came from, else a neighbour's close button. */
+  restoreFocus(rec) {
+    if (!rec.el.contains(this.shadowRoot.activeElement)) return;
+    const back = rec.returnTo && rec.returnTo.isConnected ? rec.returnTo : null;
+    const next = [...this.items.values()].map((r) => r.el.querySelector('.x')).filter(Boolean).pop();
+    const to = back || next;
+    if (to) { to.focus?.({ preventScroll: true }); return; }
+    const b = document.body;   /* nothing left to return to: park focus at the top of the page */
+    if (!b.hasAttribute('tabindex')) { b.setAttribute('tabindex', '-1'); b.addEventListener('blur', () => b.removeAttribute('tabindex'), { once: true }); }
+    b.focus({ preventScroll: true });
   }
 
   clear() { [...this.items.keys()].forEach((id) => this.dismiss(id)); }
@@ -616,22 +761,24 @@ const CSS = `
 :host{display:block}
 .wrap{display:grid}
 .wrap>*{grid-area:1/1;min-width:0}
-.ph{display:grid;align-content:start;gap:var(--y5-skel-gap,10px);opacity:0;pointer-events:none;
-  transition:opacity var(--_dur-fast) var(--_ease-ui)}
+.ph{display:grid;align-content:start;gap:var(--y5-skel-gap,10px);pointer-events:none;
+  opacity:0;visibility:hidden;transition:opacity var(--_dur-fast) var(--_ease-ui),visibility 0s linear var(--_dur-fast)}
 .item{position:relative;overflow:hidden;height:var(--y5-skel-line,12px);background:color-mix(in srgb,var(--_fg) 10%,transparent)}
 .item.block{height:var(--h,120px)}
-.item::after{content:"";position:absolute;inset:0;width:55%;background:color-mix(in srgb,var(--_fg) 9%,transparent);
-  transform:translateX(-100%);animation:sheen 2.4s var(--_ease-draw) infinite}
+.item::after{content:"";position:absolute;inset:0;width:55%;background:color-mix(in srgb,var(--_fg) 9%,transparent);transform:translateX(-100%)}
+/* The sheen runs while loading, pauses off screen and stops after six passes in total. */
+:host([loading]) .item::after{animation:sheen 2.4s var(--_ease-draw) 6}
+:host(:not([data-vis])) .item::after{animation-play-state:paused}
 @keyframes sheen{0%{transform:translateX(-100%)}100%{transform:translateX(190%)}}
-.real{opacity:1;transition:opacity var(--_dur-reveal) var(--_ease-ui),transform var(--_dur-reveal) var(--_ease-ui)}
-:host([loading]) .ph{opacity:1;transition-duration:var(--_dur-reveal)}
-:host([loading]) .real{opacity:0;transform:translateY(4px);visibility:hidden;transition:none}
-:host(:not([loading])) .ph{visibility:hidden;transition:opacity var(--_dur-fast) var(--_ease-ui),visibility 0s linear var(--_dur-fast)}
-
-:host(:not([loading])) .item::after{animation:none}
+/* Both layers transition both ways: reversing mid-fade continues from the current opacity. Visibility switches separately. */
+.real{opacity:1;transform:none;visibility:visible;transition:opacity var(--_dur-reveal) var(--_ease-ui),transform var(--_dur-reveal) var(--_ease-ui),visibility 0s}
+:host([loading]) .ph{opacity:1;visibility:visible;transition:opacity var(--_dur-reveal) var(--_ease-ui),visibility 0s}
+:host([loading]) .real{opacity:0;transform:translateY(4px);visibility:hidden;
+  transition:opacity var(--_dur-fast) var(--_ease-ui),transform var(--_dur-fast) var(--_ease-ui),visibility 0s linear var(--_dur-fast)}
 @media (prefers-reduced-motion:reduce){
-  .item::after{animation:none;display:none}
-  :host([loading]) .real{transform:none}.real{transition-duration:90ms}
+  .item::after{animation:none!important;display:none}
+  :host([loading]) .real,.real{transform:none}
+  .real,:host([loading]) .ph{transition:opacity 90ms linear,visibility 0s}
 }
 `;
 
@@ -652,7 +799,13 @@ class Y5Skeleton extends HTMLElement {
     this.ph = this.shadowRoot.querySelector('.ph');
   }
 
-  connectedCallback() { installTheme(); this.render(); }
+  connectedCallback() {
+    installTheme(); this.render();
+    this.io = new IntersectionObserver(([e]) => this.toggleAttribute('data-vis', e.isIntersecting));
+    this.io.observe(this);
+  }
+
+  disconnectedCallback() { this.io?.disconnect(); }
   attributeChangedCallback(n) { if (this.isConnected) { n === 'loading' ? this.status() : this.render(); } }
 
   status() {
@@ -679,37 +832,35 @@ if (!customElements.get('y5-skeleton')) customElements.define('y5-skeleton', Y5S
 
 })();
 ;(function(){
-const {installTheme,mount,reduced,ms}=__core;
+const {installTheme,mount,reduced,ms,play}=__core;
 
 const CSS = `
 :host{display:block;width:100%}
 svg{display:block;width:100%;overflow:visible}
-.line{fill:none;stroke:var(--_pop);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.base{stroke:var(--_rule);stroke-width:1}
-.pos{will-change:transform}
-.dot{fill:var(--_pop);stroke:var(--_surface);stroke-width:2;transform-box:fill-box;transform-origin:center;transition:transform var(--_dur-fast) var(--_ease-ui),opacity var(--_dur-fast) var(--_ease-ui)}
-.dot.hide{opacity:0;transform:scale(.4)}
+.grid line{stroke:var(--_rule);stroke-width:1;vector-effect:non-scaling-stroke;shape-rendering:crispEdges}
+.grid .base{stroke:var(--_fg-2);opacity:.5}
+.line{fill:none;stroke:var(--_pop);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.reveal{transform-box:fill-box;transform-origin:0 50%}
+.pos{transition:transform var(--_dur-reveal) var(--_ease-ui)}
+.pos.snap{transition:none}
+.dot{fill:var(--_pop);stroke:var(--_surface);stroke-width:2;transition:opacity var(--_dur-fast) var(--_ease-ui)}
+.dot.hide{opacity:0}
+.ring{fill:none;stroke:var(--_pop);stroke-width:1;opacity:.35;transition:opacity var(--_dur-fast) var(--_ease-ui)}
+.ring.hide{opacity:0}
+@media (prefers-reduced-motion:reduce){.pos,.dot,.ring{transition:none}}
 `;
 
-const outCubic = (t) => 1 - (1 - t) ** 3;
-const lerp = (a, b, t) => a + (b - a) * t;
-
-/** Resample a point list to n points along its index so two shapes can be blended. */
-function resample(pts, n) {
-  if (pts.length === n) return pts;
-  if (pts.length === 1) return Array.from({ length: n }, () => pts[0]);
-  return Array.from({ length: n }, (_, i) => {
-    const f = (i / (n - 1)) * (pts.length - 1);
-    const k = Math.min(pts.length - 2, Math.floor(f));
-    const t = f - k;
-    return { x: lerp(pts[k].x, pts[k + 1].x, t), y: lerp(pts[k].y, pts[k + 1].y, t) };
-  });
-}
+const NS = 'http://www.w3.org/2000/svg';
+const MAXLAYERS = 4;
+const parse = (v) => (Array.isArray(v) ? v : String(v ?? '').split(',')).map(Number).filter((n) => !Number.isNaN(n));
 
 /**
  * <y5-sparkline data="3,5,4,8,6,9" label="Runs per day" height="48">
- * Draws in once when first visible, blends smoothly to new data (interruptible), marks the last point.
- * Set `el.data = [..]` or the data attribute. `el.redraw()` replays the draw-in.
+ * Hairline grid and baseline, a 2px brand-blue line, and a marker on the last point.
+ * The line is revealed left to right once when first visible (a scaled mask, transform only).
+ * New data cross-fades over the old line (opacity) while the marker slides to its new place
+ * (transform); a second update mid-fade stacks on top and continues, nothing snaps.
+ * Set `el.data = [..]` or the data attribute. `el.redraw()` replays the reveal.
  */
 class Y5Sparkline extends HTMLElement {
   static observedAttributes = ['data', 'label', 'height', 'min', 'max'];
@@ -718,36 +869,43 @@ class Y5Sparkline extends HTMLElement {
     super();
     this.attachShadow({ mode: 'open' });
     mount(this.shadowRoot, CSS);
-    this.shadowRoot.innerHTML += '<svg role="img"><line class="base"/><path class="line" pathLength="1"/><g class="pos"><circle class="dot hide" r="4"/></g></svg>';
+    this.uid = 'y5m' + Math.random().toString(36).slice(2, 8);
+    this.shadowRoot.innerHTML += `<svg role="img"><defs><mask id="${this.uid}" maskUnits="userSpaceOnUse"><rect class="reveal" fill="#fff"/></mask></defs>` +
+      '<g class="grid"><line class="g1"/><line class="g2"/><line class="base"/></g>' +
+      `<g class="lines" mask="url(#${this.uid})"></g><g class="pos snap"><circle class="ring hide" r="7"/><circle class="dot hide" r="4"/></g></svg>`;
     const q = (s) => this.shadowRoot.querySelector(s);
-    this.svg = q('svg'); this.path = q('.line'); this.base = q('.base'); this.pos = q('.pos'); this.dot = q('.dot');
+    this.svg = q('svg'); this.lines = q('.lines'); this.pos = q('.pos'); this.dot = q('.dot'); this.ring = q('.ring');
+    this.rev = q('.reveal'); this.gl = [q('.g1'), q('.g2'), q('.base')];
     this.vals = [];
-    this.cur = null;
     this.w = 0;
     this.drawn = false;
-    this.raf = 0;
+    this.layers = [];
   }
 
   get data() { return this.vals; }
-  set data(v) { this.vals = (Array.isArray(v) ? v : String(v).split(',')).map(Number).filter((n) => !Number.isNaN(n)); this.update(); }
+  set data(v) { this.vals = parse(v); this.update(); }
 
   connectedCallback() {
     installTheme();
-    if (this.hasAttribute('data')) this.vals = this.getAttribute('data').split(',').map(Number).filter((n) => !Number.isNaN(n));
+    if (this.hasAttribute('data')) this.vals = parse(this.getAttribute('data'));
     this.ro = new ResizeObserver(([e]) => {
       const w = Math.round(e.contentRect.width);
-      if (w && w !== this.w) { this.w = w; this.layout(true); }
+      if (w && w !== this.w) { this.w = w; this.layout(); }
     });
     this.ro.observe(this);
     this.io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !this.drawn) { this.drawn = true; this.intro(); } });
     this.io.observe(this);
   }
 
-  disconnectedCallback() { this.path.getAnimations().forEach((a) => a.cancel()); this.ro?.disconnect(); this.io?.disconnect(); cancelAnimationFrame(this.raf); }
+  disconnectedCallback() {
+    this.ro?.disconnect(); this.io?.disconnect();
+    this.layers.forEach((l) => l.anim?.cancel());
+    this.introAnim?.cancel();
+  }
 
   attributeChangedCallback(n, _o, v) {
     if (!this.isConnected) return;
-    if (n === 'data') { this.vals = (v || '').split(',').map(Number).filter((x) => !Number.isNaN(x)); this.update(); } else this.layout(true);
+    if (n === 'data') { this.vals = parse(v); this.update(); } else this.layout();
   }
 
   get h() { return +this.getAttribute('height') || 48; }
@@ -756,32 +914,55 @@ class Y5Sparkline extends HTMLElement {
   target() {
     const v = this.vals;
     if (!v.length || !this.w) return [];
-    const pad = 5;
+    const pad = 6;
     const lo = this.hasAttribute('min') ? +this.getAttribute('min') : Math.min(...v);
     const hi = this.hasAttribute('max') ? +this.getAttribute('max') : Math.max(...v);
     const span = hi - lo || 1;
     return v.map((n, i) => ({
       x: pad + (v.length === 1 ? (this.w - 2 * pad) / 2 : (i * (this.w - 2 * pad)) / (v.length - 1)),
-      y: pad + (1 - (n - lo) / span) * (this.h - 2 * pad - (hi === lo ? 0 : 0)),
+      y: pad + (1 - Math.min(1, Math.max(0, (n - lo) / span))) * (this.h - 2 * pad),
     }));
   }
 
-  paint(pts) {
-    this.path.setAttribute('d', pts.length ? 'M' + pts.map((p) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' L') : '');
+  dstr(pts) { return pts.length ? 'M' + pts.map((p) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' L') : ''; }
+
+  /** Marker position: slides with a transition; `snap` skips it (first paint, resize). */
+  place(pts, snap) {
     const last = pts[pts.length - 1];
+    this.pos.classList.toggle('snap', !!snap || reduced());
     if (last) this.pos.style.transform = `translate(${last.x.toFixed(2)}px,${last.y.toFixed(2)}px)`;
+    const on = !!last && (this.drawn || reduced()) && !this.introAnim;
+    this.dot.classList.toggle('hide', !on);
+    this.ring.classList.toggle('hide', !on);
   }
 
-  /** Size change or attribute change: snap, no tween. */
+  newLayer(d) {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('class', 'line');
+    p.setAttribute('d', d);
+    this.lines.append(p);
+    return p;
+  }
+
+  /** Size or attribute change: rebuild static geometry, no tween. */
   layout() {
-    this.svg.setAttribute('viewBox', `0 0 ${this.w || 1} ${this.h}`);
-    this.svg.setAttribute('height', this.h);
-    this.base.setAttribute('x1', 0); this.base.setAttribute('x2', this.w); this.base.setAttribute('y1', this.h - 0.5); this.base.setAttribute('y2', this.h - 0.5);
-    cancelAnimationFrame(this.raf);
-    this.cur = this.target();
-    this.paint(this.cur);
+    const { w, h } = this;
+    this.svg.setAttribute('viewBox', `0 0 ${w || 1} ${h}`);
+    this.svg.setAttribute('height', h);
+    this.rev.setAttribute('x', -4); this.rev.setAttribute('y', -8);
+    this.rev.setAttribute('width', (w || 1) + 8); this.rev.setAttribute('height', h + 16);
+    [0.5, (h - 0.5) / 2, h - 0.5].forEach((y, i) => {
+      const l = this.gl[i];
+      l.setAttribute('x1', 0); l.setAttribute('x2', w); l.setAttribute('y1', y); l.setAttribute('y2', y);
+    });
+    this.clearLayers();
+    const pts = this.target();
+    if (pts.length) this.layers = [{ p: this.newLayer(this.dstr(pts)), anim: null }];
+    this.place(pts, true);
     this.aria();
   }
+
+  clearLayers() { this.layers.forEach((l) => { l.anim?.cancel(); l.p.remove(); }); this.layers = []; }
 
   aria() {
     const v = this.vals;
@@ -790,41 +971,49 @@ class Y5Sparkline extends HTMLElement {
     this.svg.setAttribute('aria-label', `${this.getAttribute('label') || 'Trend'}${v.length ? `: latest ${last}${trend ? ', trend ' + trend + ' over ' + v.length + ' points' : ''}` : ': no data'}`);
   }
 
-  /** First reveal: the line draws left to right, then the last point lands. */
+  /** First reveal: the mask opens left to right (scaleX), then the last point lands. */
   intro() {
-    if (reduced() || !this.vals.length) { this.dot.classList.remove('hide'); return; }
-    const d = ms(this, '--y5-dur-draw', 900);
-    this.path.style.strokeDasharray = '1';
-    this.dot.classList.add('hide');
-    this.path.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: d, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'backwards' })
-      .onfinish = () => this.dot.classList.remove('hide');
+    this.introAnim?.cancel();
+    this.dot.classList.add('hide'); this.ring.classList.add('hide');
+    const a = reduced() || !this.vals.length ? null : play(this.rev, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      { duration: ms(this, '--y5-dur-draw', 900), easing: 'cubic-bezier(.45,0,.55,1)', fill: 'backwards' });
+    this.introAnim = a;
+    if (!a) { this.place(this.target(), true); return; }
+    a.onfinish = () => { this.introAnim = null; this.place(this.target(), true); };
+    a.oncancel = () => { if (this.introAnim === a) { this.introAnim = null; this.place(this.target(), true); } };
   }
 
   redraw() { this.drawn = true; this.intro(); }
 
-  /** New data: blend the current drawn shape into the new one. Starts from wherever the last blend got to. */
+  /** New data: a new line fades in over the old one, the marker slides. Interrupting stacks, never snaps. */
   update() {
     this.aria();
     const to = this.target();
-    if (!to.length) { cancelAnimationFrame(this.raf); this.cur = []; this.paint([]); return; }
-    if (!this.cur || !this.cur.length || reduced() || !this.drawn) { this.cur = to; this.paint(to); this.drawn || (this.dot.classList.add('hide')); return; }
-    cancelAnimationFrame(this.raf);
-    const n = Math.max(this.cur.length, to.length);
-    const a = resample(this.cur, n);
-    const b = resample(to, n);
-    const dur = ms(this, '--y5-dur-reveal', 300);
-    const t0 = performance.now();
-    this.dot.style.transform = 'scale(1.35)';
-    const step = (now) => {
-      const t = Math.min(1, (now - t0) / dur);
-      const k = outCubic(t);
-      const pts = a.map((p, i) => ({ x: lerp(p.x, b[i].x, k), y: lerp(p.y, b[i].y, k) }));
-      this.cur = pts;
-      this.paint(pts);
-      if (t < 1) this.raf = requestAnimationFrame(step);
-      else { this.cur = to; this.paint(to); this.dot.style.transform = ''; }
+    if (!to.length) { this.introAnim?.cancel(); this.introAnim = null; this.clearLayers(); this.place([], true); return; }
+    const d = this.dstr(to);
+    if (!this.layers.length || reduced() || !this.drawn || document.hidden || this.introAnim) {
+      this.clearLayers();
+      this.layers = [{ p: this.newLayer(d), anim: null }];
+      this.place(to, !this.drawn);
+      return;
+    }
+    const layer = { p: this.newLayer(d), anim: null };
+    this.layers.push(layer);
+    while (this.layers.length > MAXLAYERS) {
+      const o = this.layers.shift(); o.anim?.cancel(); o.p.remove();
+      const n = this.layers[0]; n.anim?.cancel(); n.anim = null; n.p.style.opacity = '';   /* the next one up becomes the base */
+    }
+    layer.p.style.opacity = '0';
+    const settle = () => {
+      if (!this.layers.includes(layer)) return;
+      layer.p.style.opacity = '';
+      layer.anim = null;
+      const i = this.layers.indexOf(layer);
+      this.layers.splice(0, i).forEach((o) => { o.anim?.cancel(); o.p.remove(); });
     };
-    this.raf = requestAnimationFrame(step);
+    layer.anim = play(layer.p, [{ opacity: 0 }, { opacity: 1 }], { duration: ms(this, '--y5-dur-reveal', 300), easing: 'cubic-bezier(.2,.7,.2,1)' });
+    if (layer.anim) layer.anim.onfinish = settle; else settle();
+    this.place(to, false);
   }
 }
 if (!customElements.get('y5-sparkline')) customElements.define('y5-sparkline', Y5Sparkline);

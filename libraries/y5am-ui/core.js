@@ -41,7 +41,7 @@ export const BASE_CSS = `
   --_ease-count:var(--y5-ease-count,cubic-bezier(.87,0,.13,1));
   --_ease-draw:var(--y5-ease-draw,cubic-bezier(.45,0,.55,1));
   --_dur-fast:var(--y5-dur-fast,180ms);--_dur-reveal:var(--y5-dur-reveal,300ms);
-  --_dur-count:var(--y5-dur-count,500ms);--_dur-draw:var(--y5-dur-draw,900ms);
+  --_dur-count:var(--y5-dur-count,500ms);--_dur-upd:var(--y5-dur-upd,300ms);--_dur-draw:var(--y5-dur-draw,900ms);
   display:block;box-sizing:border-box;font-family:var(--_font-t);color:var(--_fg);
 }
 :host([ground="dark"]){${internal(true)}}
@@ -65,6 +65,7 @@ let installed = false;
 export function installTheme() {
   if (installed || typeof document === 'undefined') return;
   installed = true;
+  hook();
   const s = document.createElement('style');
   s.id = 'y5-tokens';
   s.textContent = GLOBAL_CSS;
@@ -73,6 +74,64 @@ export function installTheme() {
 
 /** True while the user asks for reduced motion. Read at call time so a change applies at once. */
 export const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Live animation registry. WAAPI animations started through play() are finished the moment the user
+ * asks for reduced motion, and every running animation in the document (shadow trees included) is
+ * paused while the tab is hidden and resumed when it returns.
+ */
+const live = new Set();
+const roots = new Set();
+const everyAnimation = () => {
+  const out = document.getAnimations ? document.getAnimations() : [];
+  roots.forEach((r) => { if (!r.host.isConnected) roots.delete(r); else out.push(...r.getAnimations()); });
+  return out;
+};
+let hookedMotion = false;
+function hook() {
+  if (hookedMotion || typeof document === 'undefined') return;
+  hookedMotion = true;
+  if (typeof matchMedia !== 'undefined') {
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) => {
+      if (e.matches) [...live].forEach((a) => { try { a.finish(); } catch { a.cancel(); } });
+    });
+  }
+  let held = [];
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      held = everyAnimation().filter((a) => a.playState === 'running');
+      held.forEach((a) => a.pause());
+    } else { held.forEach((a) => { if (a.playState === 'paused') a.play(); }); held = []; }
+  });
+}
+
+/** Animate with WAAPI. Returns null (and does nothing) under reduced motion. */
+export function play(el, frames, opts) {
+  hook();
+  if (reduced() || document.hidden) return null;
+  const a = el.animate(frames, opts);
+  live.add(a);
+  const done = () => live.delete(a);
+  a.addEventListener('finish', done); a.addEventListener('cancel', done);
+  return a;
+}
+
+/**
+ * Retargeting tick: start from the pose the element is in right now (mid-animation or at rest),
+ * not from a fixed pose, so a change that lands during a tick continues smoothly.
+ * @param {Animation|null} prev the previous tick on this element.
+ * @param {Keyframe} rest pose to land on, e.g. {transform:'none',opacity:1}.
+ * @param {Keyframe} kick pose to start from when nothing is running.
+ */
+export function tick(el, prev, kick, rest, opts) {
+  let from = kick;
+  if (prev && (prev.playState === 'running' || prev.playState === 'paused')) {
+    const cs = getComputedStyle(el);
+    from = { transform: cs.transform === 'none' ? 'none' : cs.transform, opacity: cs.opacity };
+  }
+  prev?.cancel();
+  return play(el, [from, rest], opts);
+}
 
 /** Read a time token (ms) from an element, with a fallback. */
 export function ms(el, name, fb) {
@@ -83,6 +142,7 @@ export function ms(el, name, fb) {
 
 /** Build a constructable stylesheet for a component (falls back to a <style> node). */
 export function mount(root, css) {
+  if (root.host) roots.add(root);
   const text = BASE_CSS + css;
   try {
     const sh = new CSSStyleSheet();
@@ -115,10 +175,12 @@ export const icon = (name, size = 16) =>
 export const ODO_CSS = `
 .odo{display:inline-flex;font-variant-numeric:tabular-nums;line-height:1.1;height:1.1em;overflow:hidden;vertical-align:top}
 .odo .col{display:inline-block;height:1.1em;overflow:hidden}
-.odo .strip{display:flex;flex-direction:column;transition:transform var(--_dur-count) var(--_ease-count)}
+.odo .strip{display:flex;flex-direction:column;transition:transform var(--_dur-upd) var(--_ease-count)}
+.odo.intro .strip{transition-duration:var(--_dur-count)}
 .odo .strip i{font-style:normal;height:1.1em;display:block}
 .odo .ch{display:inline-block;white-space:pre}
-.odo.still .strip{transition:none}`;
+.odo.still .strip{transition:none}
+@media (prefers-reduced-motion:reduce){.odo .strip{transition:none}}`;
 
 /**
  * Odometer: each digit is a 0-9 strip moved with translateY (transform only).
@@ -159,7 +221,12 @@ export class Odometer {
     const go = () => next.forEach((it) => { if (it.dig) it.strip.style.transform = `translateY(${-it.d * 10}%)`; });
     if (reduced()) { this.el.classList.add('still'); go(); return; }
     this.el.classList.remove('still');
-    if (fresh.length && intro) { void this.el.offsetWidth; requestAnimationFrame(go); return; }
+    if (fresh.length && intro) {
+      this.el.classList.add('intro'); void this.el.offsetWidth;
+      requestAnimationFrame(go);
+      setTimeout(() => this.el.classList.remove('intro'), 700);
+      return;
+    }
     fresh.forEach((it) => { it.strip.style.transition = 'none'; });
     go();
     void this.el.offsetWidth;

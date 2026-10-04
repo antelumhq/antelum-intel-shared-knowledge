@@ -1,1 +1,1 @@
-Checked with Playwright at 375, 768 and 1440 px: no horizontal overflow and no console errors.
+Checked with Playwright at 375, 768 and 1440 px, light and dark: no horizontal overflow and no console errors. Hidden tab pauses all animation; reduced motion leaves none running. Codex rescore: kpi 9/7, status 9/8, progress 9/8, toast 9/8, skeleton 9/8, sparkline 9/7.

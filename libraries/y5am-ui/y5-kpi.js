@@ -1,4 +1,4 @@
-import { installTheme, mount, icon, ODO_CSS, Odometer, reduced, ms } from './core.js';
+import { installTheme, mount, icon, ODO_CSS, Odometer, tick, ms } from './core.js';
 
 const CSS = ODO_CSS + `
 .kpi{height:100%;align-content:start;display:grid;gap:6px;padding:16px 18px;background:var(--_surface);border:1px solid var(--_rule);min-width:0}
@@ -12,8 +12,8 @@ const CSS = ODO_CSS + `
 .arrows .ic.up{transform:translateY(5px)}
 .arrows .ic.down{transform:translateY(-5px)}
 .delta[data-sign="up"] .ic.up,.delta[data-sign="down"] .ic.down,.delta[data-sign="flat"] .ic.flat{opacity:1;transform:translateY(0)}
-.delta[data-tone="good"]{color:var(--_ok)}
-.delta[data-tone="bad"]{color:var(--_bad)}
+.delta[data-tone="good"]{color:var(--_pop)}
+.delta[data-tone="bad"]{color:var(--_fg);font-weight:600}
 @media (prefers-reduced-motion:reduce){.arrows .ic,.arrows .ic.up,.arrows .ic.down{transform:none;transition:none}}
 .vs{white-space:nowrap;font-weight:400;color:var(--_fg-2)}
 .delta[hidden]{display:none}
@@ -100,12 +100,9 @@ export class Y5Kpi extends HTMLElement {
     delta.dataset.tone = tone;
     dtxt.textContent = shown;
     vs.textContent = get('delta-label');
-    if (changed && this._lastDelta !== null && !delta.hidden && !reduced()) {
-      this._tick?.cancel();
-      this._tick = delta.animate(
-        [{ transform: 'translateY(6px)', opacity: 0.35 }, { transform: 'translateY(0)', opacity: 1 }],
-        { duration: ms(this, '--y5-dur-fast', 180), easing: 'cubic-bezier(.2,.7,.2,1)' },
-      );
+    if (changed && this._lastDelta !== null && !delta.hidden) {
+      this._tick = tick(delta, this._tick, { transform: 'translateY(6px)', opacity: 0.35 }, { transform: 'none', opacity: 1 },
+        { duration: ms(this, '--y5-dur-fast', 180), easing: 'cubic-bezier(.2,.7,.2,1)' });
     }
     this._lastDelta = shown;
     const dir = sign === 'up' ? 'up' : sign === 'down' ? 'down' : 'unchanged';
