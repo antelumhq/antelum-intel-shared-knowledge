@@ -66,6 +66,8 @@ explorer, a snapshot, a one-off tool. When you build one:
 `C:/antelumhq/y5am-os/artifacts/work/`, personal ones to `artifacts/personal/`, each with its sidecar JSON.
 An HTML artifact that never lands on the ring is one nobody finds again.
 
+Before a page lands on the ring, run `node C:/antelumhq/y5am-os/tools/width-guard.mjs <page>` and check it at 390 px: nothing may run past the right edge. A wide table, diagram or code block scrolls inside its own box or shrinks to fit, and a large diagram gets an "Open full size" link. Decks keep their fixed, scaled frames.
+
 Always give the page a favicon.
 
 ## Lessons

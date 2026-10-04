@@ -57,7 +57,7 @@ Glows, text shadows, `backdrop-filter`, purple or lavender palettes, radial-grad
 2. Pick sections from the pattern board; open a reference only for a pattern the board lacks, and read the cited class or function rather than the whole file.
 3. Build on `antelum.css` tokens (or the client's `DESIGN.md` tokens). No hex values in component CSS.
 4. Run `C:/antelumhq/antelum-intel-shared-knowledge/practices/ui-ux/review-checklist.md`. At minimum check before showing: one horizon curve, only Outfit and Plex Sans, no beam-coloured text on light, no glow or blur, reduced motion works, no horizontal scroll at 390px, every placeholder labelled.
-5. Finished internal pages go to the ring folder with their sidecar JSON. Client-facing copy goes through `humanizer`.
+5. Finished internal pages go to the ring folder with their sidecar JSON. Before a page lands on the ring, run `node C:/antelumhq/y5am-os/tools/width-guard.mjs <page>` and check it at 390 px: nothing may run past the right edge. A wide table, diagram or code block scrolls inside its own box or shrinks to fit, and a large diagram gets an "Open full size" link. Decks keep their fixed, scaled frames. Client-facing copy goes through `humanizer`.
 6. A published page that borrows from the design-systems library carries its CC BY 4.0 credit line (wording in `claude/INVENTORY.md` of the knowledge repo).
 
 ## Icons
