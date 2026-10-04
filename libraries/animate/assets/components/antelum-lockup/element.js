@@ -95,6 +95,7 @@
       name: 'Antelum',
       tagline: 'Before the light',
       symbolMode: 'draw',      // draw | present (symbol already formed elsewhere, fades in) | seam (v6: a full-width 2 px seam line morphs into the tapered horizon arc, then the apex rises; arc ends sit on seamY)
+      tagDelay: 0,             // seconds added before the tagline reveal (film timing)
       seamY: null,             // seam mode: host y in px where the arc's end line (the horizon) sits; null = centred as usual
       paint: true,             // paint the ground colour behind the lockup
       fit: true,               // scale with the container (false = natural px, for nesting)
@@ -194,7 +195,7 @@
           R.sym.style.opacity = symO;
           R.name.setAttribute('transform', 'translate(0,' + (62 * (1 - nameP)).toFixed(2) + ')');
           // the tagline never shows without the name: it starts only after the name has fully settled
-          var ts = nameSettle + .15, tp = nameP >= 1 ? eOut(S(tau, ts, ts + 1.0)) : 0;
+          var ts = nameSettle + .15 + (cfg.tagDelay || 0), tp = nameP >= 1 ? eOut(S(tau, ts, ts + 1.0)) : 0;
           var ls = lerp(TG.lsStart, TG.lsEnd, tp);
           R.tag.style.letterSpacing = ls.toFixed(3) + 'px';
           // keep the ink centred while the tracking opens (the trailing space is not ink)

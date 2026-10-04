@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-04T19:47:56.440Z",
+  "updatedAt": "2026-10-04T21:13:47.758Z",
   "items": [
     {
       "category": "3D objects",
@@ -6362,6 +6362,54 @@
       "tier": "Core",
       "links": [],
       "id": "asset-muu7xp0i"
+    },
+    {
+      "key": "antelum-source-tile-v1",
+      "name": "Antelum source tiles",
+      "category": "Graphics",
+      "description": "The five places a business keeps its data (CRM, Invoices, Email, Spreadsheet, Stock) drawn as flat mini-documents with mini-content, rotated, scaled and cropped; value ladder back (ink), mid (navy), front (paper). Pure SVG, Core tier theme.",
+      "image": "assets/components/antelum-source-tile/poster.png",
+      "html": "assets/components/antelum-source-tile/index.html",
+      "element": "AntelumSourceTile",
+      "elementPath": "assets/components/antelum-source-tile/element.js",
+      "config": {},
+      "tags": [
+        "antelum",
+        "brand",
+        "16:9",
+        "9:16",
+        "n-0014"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "tier": "Core",
+      "links": [],
+      "sha256": "6b7662c4b7e68ace1575f911719a219668634c45f9fad986e07cba44d8e90678",
+      "id": "asset-muubizyo"
+    },
+    {
+      "key": "antelum-os-window-v1",
+      "name": "Antelum OS window",
+      "category": "Layouts",
+      "description": "A company operating system recreated in the brand with fictional demo data in pure SVG (render-safe, no web components): Board, Agents, Ask, Library, Dashboards with sky-hairline sweeps, one lifted paper card per screen, the active rail label as the one read; own single-column 9:16 layout. Core tier theme.",
+      "image": "assets/components/antelum-os-window/poster.png",
+      "html": "assets/components/antelum-os-window/index.html",
+      "element": "AntelumOsWindow",
+      "elementPath": "assets/components/antelum-os-window/element.js",
+      "config": {},
+      "tags": [
+        "antelum",
+        "brand",
+        "16:9",
+        "9:16",
+        "n-0014"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "tier": "Core",
+      "links": [],
+      "sha256": "fa703552260033160d7e2c7f5d932668f149855d14dd3183dd7775a9793e8cd8",
+      "id": "asset-muubj01a"
     }
   ]
 }

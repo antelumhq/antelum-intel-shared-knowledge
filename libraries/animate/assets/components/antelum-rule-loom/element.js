@@ -76,10 +76,10 @@
         var box = function (name, x, y, w, h) { var c = el('clipPath', { id: id + name }, defs); el('rect', { x: x, y: y, width: w, height: h }, c); return 'url(#' + id + name + ')'; };
         // threads (warp)
         N.thr = []; for (i = 0; i < nIn; i++) N.thr.push(el('line', { x1: edge, x2: edge, y1: ys[i] + fs * 0.3, y2: ys[i] + fs * 0.3, stroke: P.line, 'stroke-width': 2, opacity: cfg.seamRow === i ? 0 : (cfg.threadOpacity == null ? 1 : cfg.threadOpacity) }, N.cam));
-        N.thrEx = el('line', { x1: edge, x2: edge, y1: yEx + fs * 0.3, y2: yEx + fs * 0.3, stroke: P.accent, 'stroke-width': 2, 'stroke-dasharray': '10 10' }, N.cam);
+        N.thrEx = el('line', { x1: edge, x2: edge, y1: yEx + fs * 0.3, y2: yEx + fs * 0.3, stroke: P.accent, 'stroke-width': 2, 'stroke-dasharray': '10 10', opacity: cfg.exception ? 1 : 0 }, N.cam);
         N.mark = []; for (i = 0; i < nIn; i++) N.mark.push(el('line', { x1: L.xOut, x2: L.xOut, y1: ys[i] + fs * 0.3, y2: ys[i] + fs * 0.3, stroke: P.accent, 'stroke-width': 4 }, N.cam));
         // rows: clip box per row
-        N.rows = []; var rowsAll = ys.concat([yEx]);
+        N.rows = []; var rowsAll = cfg.exception ? ys.concat([yEx]) : ys;
         for (i = 0; i < rowsAll.length; i++) {
           var isEx = i === nIn, y = rowsAll[i];
           var g = el('g', { 'clip-path': box('r' + i, 0, y - fs * 0.95, W, fs * 1.35) }, N.cam), inner = el('g', {}, g), r = { inner: inner, ex: isEx };
