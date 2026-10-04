@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Antelum seam wipe (element preview)</title>
+<!-- Preview harness. Poster mode: index.html?bare=1&t=SECONDS&aspect=wide|portrait renders one frame full size. The wipe runs 0.4 s from at=1.0. -->
+<style>
+body{margin:0;background:#021529;color:#fff;font:14px 'IBM Plex Sans',system-ui,sans-serif}
+.s{position:relative;width:min(100vw,960px);aspect-ratio:16/9;background:#021529;overflow:hidden;margin:20px}
+body[data-aspect=portrait] .s{width:min(100vw,405px);aspect-ratio:9/16}
+body.bare .s{width:100vw;height:100vh;aspect-ratio:auto;margin:0}
+.p{margin:0 20px 20px}.p input{width:300px}
+</style></head><body data-aspect="wide">
+<script src="../antelum-missing-piece/element.js"></script>
+<script src="../antelum-answer-unfold/element.js"></script>
+<script src="element.js"></script>
+<script>
+var Q=new URLSearchParams(location.search),bare=Q.get('bare')==='1';
+if(bare){document.body.classList.add('bare');}
+if(Q.get('aspect')==='portrait')document.body.dataset.aspect='portrait';
+var stage=document.createElement('div');stage.className='s';document.body.append(stage);
+var W=stage.clientWidth,H=stage.clientHeight,AT=1.0,Y=H*(H>W?.45:.5);
+function seam(host){var d=document.createElement('div');d.style.cssText='position:absolute;left:0;right:0;top:'+(Y-1)+'px;height:2px;background:#6FC3F7';host.append(d);}
+var wipe=AntelumSeamWipe.create({container:stage,width:W,height:H,config:{at:AT,seamY:Y}});
+function bgOf(host){host.style.background='#021529';seam(host);}
+/* outgoing: the missing-piece scene (two instances, one per half); incoming: the answer-unfold scene, pre-rolled */
+var outs=[wipe.top,wipe.bottom].map(function(h){bgOf(h);return AntelumMissingPiece.create({container:h,width:W,height:H,config:{bg:false,showTrack:false,inAt:-3,voidAt:-2,chipAt:-2,chipDur:.5,labelAt:-1}});});
+bgOf(wipe.incoming);
+var inn=AntelumAnswerUnfold.create({container:wipe.incoming,width:W,height:H,config:{bg:false,inAt:AT-.5,openAt:AT+1.0,cueStart:.25,cueGap:.25,fs:H>W?150:190}});
+var T=parseFloat(Q.get('t')||'0');
+function draw(t){T=t;wipe.renderAt(t);outs.forEach(function(o){o.renderAt(t+3)});inn.renderAt(t);}
+Promise.all([document.fonts.load('500 40px Outfit'),document.fonts.load('400 40px "IBM Plex Sans"')]).catch(function(){}).then(function(){draw(T);window.__ready=true;});
+draw(T);
+if(!bare){var r=document.createElement('input');r.type='range';r.min=0;r.max=3;r.step=.01;r.value=T;r.oninput=function(){draw(+r.value)};var d=document.createElement('div');d.className='p';d.append('Time ',r);document.body.append(d);}
+</script></body></html>

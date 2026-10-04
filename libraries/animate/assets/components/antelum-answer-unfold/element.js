@@ -48,10 +48,10 @@
 
   window.AntelumAnswerUnfold = {
     defaults: {
-      lines: ['Margin fell', '4 points.'], accentLine: 1,
-      evidence: [{ label: 'Source', text: 'Invoices, March to May' }, { label: 'Rule', text: 'Margin = (revenue − cost) ÷ revenue' }],
+      lines: ['Q2 margin', 'fell 4 points.'], accentLine: 1,
+      evidence: [{ label: 'Source', text: 'Invoices, April to June' }, { label: 'Rule', text: 'Margin = (revenue − cost) ÷ revenue' }],
       tag: 'Illustrative', ground: 'dark', bg: true,
-      inAt: 0, lineGap: 0.18, openAt: 1.1, openDur: 0.5, cueGap: 0.4, cueStart: null, hold: 1, theme: null
+      inAt: 0, lineGap: 0.18, openAt: 1.1, openDur: 0.5, cueGap: 0.4, cueStart: null, markAt: null, evSpacing: null, fs: null, G: null, hold: 1, theme: null
     },
     create: function (opts) {
       ensureFonts();
@@ -64,8 +64,8 @@
       function build() {
         while (svg.firstChild) svg.removeChild(svg.firstChild);
         var P = pal(), po = H > W;
-        L.po = po; L.edge = po ? 96 : 144; L.fs = po ? 168 : 210; L.cy = H * (po ? 0.45 : 0.5); L.G = po ? 780 : 400;
-        L.evFs = po ? 44 : 48; L.lbFs = po ? 32 : 30; L.tagFs = po ? 28 : 24;
+        L.po = po; L.edge = po ? 96 : 144; L.fs = cfg.fs || (po ? 168 : 210); L.cy = H * (po ? 0.45 : 0.5); L.G = cfg.G || (po ? 780 : 400);
+        L.evFs = po ? 46 : 48; L.lbFs = po ? 34 : 30; L.tagFs = po ? 28 : 24;
         setA(svg, { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H });
         var defs = el('defs', {}, svg), fs = L.fs, cy = L.cy, edge = L.edge;
         if (cfg.bg) el('rect', { x: 0, y: 0, width: W, height: H, fill: P.bg }, svg);
@@ -76,16 +76,16 @@
         N.ev = el('g', { 'clip-path': 'url(#' + id + 'e)' }, N.cam);
         N.rule = el('line', { x1: edge, x2: edge, y1: cy, y2: cy, stroke: P.line, 'stroke-width': 1 }, N.ev);
         N.rows = cfg.evidence.map(function (r, i) {
-          var n = cfg.evidence.length, spacing = po ? 300 : 170;
+          var n = cfg.evidence.length, spacing = cfg.evSpacing || (po ? 300 : 170), hb = Math.min(po ? 280 : 200, spacing * 0.95);
           var ym = cy + (i - (n - 1) / 2) * spacing;
           var cp = el('clipPath', { id: id + 'r' + i }, defs);
-          el('rect', { x: 0, y: ym - (po ? 140 : 100), width: W, height: po ? 280 : 200 }, cp);
+          el('rect', { x: 0, y: ym - hb / 2, width: W, height: hb }, cp);
           var g = el('g', { 'clip-path': 'url(#' + id + 'r' + i + ')' }, N.ev), inner = el('g', {}, g);
-          var lb = el('text', { x: edge, y: po ? ym - 36 : ym + 16, 'font-family': TH.stackT, 'font-weight': 600, 'font-size': L.lbFs, 'letter-spacing': (L.lbFs * 0.16).toFixed(2), fill: P.accent }, inner);
+          var lb = el('text', { x: edge + 28, y: po ? ym - 36 : ym + 16, 'font-family': TH.stackT, 'font-weight': 600, 'font-size': L.lbFs, 'letter-spacing': (L.lbFs * 0.16).toFixed(2), fill: P.accent }, inner);
           lb.textContent = String(r.label).toUpperCase();
-          var tx = el('text', { x: po ? edge : edge + 300, y: po ? ym + 40 : ym + 16, 'font-family': TH.stackT, 'font-weight': 400, 'font-size': L.evFs, fill: P.text }, inner);
+          var tx = el('text', { x: po ? edge + 28 : edge + 300, y: po ? ym + 40 : ym + 16, 'font-family': TH.stackT, 'font-weight': 400, 'font-size': L.evFs, fill: P.text }, inner);
           tx.textContent = r.text;
-          el('rect', { x: edge - 36, y: (po ? ym - 36 : ym + 16) - 20, width: 12, height: 12, fill: P.accent }, inner);
+          el('rect', { x: edge, y: (po ? ym - 36 : ym + 16) - 20, width: 12, height: 12, fill: P.accent }, inner);
           return { inner: inner, ym: ym };
         });
         // answer lines: upper rises up, lower drops
@@ -98,6 +98,9 @@
           var t = el('text', { x: edge, y: upper ? cy - fs * 0.24 : cy + fs * 0.9, 'font-family': TH.stackD, 'font-weight': 500, 'font-size': fs, 'letter-spacing': (-0.03 * fs).toFixed(2), fill: i === cfg.accentLine ? P.accent : P.text }, g);
           t.textContent = s; return t;
         });
+        var last = N.lineT[N.lineT.length - 1];
+        N.mark = el('line', { x1: edge, x2: edge, y1: cy + fs * 0.9 + fs * 0.27, y2: cy + fs * 0.9 + fs * 0.27, stroke: P.accent, 'stroke-width': 4 }, N.lo);
+        N.markW = 0; N.markT = last;
         N.e1 = el('line', { x1: 0, x2: W, y1: cy, y2: cy, stroke: P.accent, 'stroke-width': 2 }, N.cam);
         N.e2 = el('line', { x1: 0, x2: W, y1: cy, y2: cy, stroke: P.accent, 'stroke-width': 2, opacity: 0 }, N.cam);
         N.seam = el('line', { x1: 0, x2: 0, y1: cy, y2: cy, stroke: P.accent, 'stroke-width': 2 }, N.cam);
@@ -126,6 +129,7 @@
             var c = op + (cfg.cueStart == null ? cfg.openDur * 0.3 : cfg.cueStart) + i * cfg.cueGap, p = E.out(S(t, c, c + 0.45));
             r.inner.setAttribute('transform', 'translate(0,' + ((1 - p) * 90).toFixed(2) + ')');
           });
+          if (cfg.markAt != null) { if (!N.markW || N.markW < 2) N.markW = tw(N.markT, 600); setA(N.mark, { x2: (edge + N.markW * E.io(S(t, cfg.markAt, cfg.markAt + 0.5))).toFixed(2) }); }
           var tp = E.out(S(t, op + 0.5, op + 0.9));
           N.tagG.setAttribute('transform', 'translate(0,' + ((1 - tp) * 60).toFixed(2) + ')');
           var k = Math.min(Math.max(t, 0), 8) * cfg.hold;

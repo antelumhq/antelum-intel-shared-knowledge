@@ -1,4 +1,4 @@
-/* Antelum lockup v5 (symbols W2 default, A2, v2 via config.symbol; wordmark caps default, bold via config.wordmark), fitted to antelum_logo_full_300.png. Element contract: create({container,width,height,config}) -> {renderAt,setConfig,resize,dispose}.
+/* Antelum lockup v6 (symbols W2 default, A2, v2 via config.symbol; wordmark caps default, bold via config.wordmark), fitted to antelum_logo_full_300.png. Element contract: create({container,width,height,config}) -> {renderAt,setConfig,resize,dispose}.
    Pure function of scene-local seconds t: no timers, no unseeded random, no network. Fonts load from ../../fonts/ (Outfit, IBM Plex Sans).
    Charter: antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/DESIGN.md (no glow, no glass, no gradient except the arc's own horizon gradient).
    Geometry is in "master units" (1 unit = 1 pixel of the 300 px master PNG), scaled by K = 1.6 at 1080p. */
@@ -39,7 +39,7 @@
   var K = 1.6;                                           // master unit to stage px at 1080p
   var ARC_X0 = MX + 0.7, ARC_X1 = MX + 218.3;
 
-  // Symbol A2 (PROPOSAL, owner-approved geometry, do not redraw): the horizon arc is the crossbar; the A shows only above it.
+  // Symbol A2 (history: the A2 proposal, superseded by the approved W2c; kept for old configs, do not redraw): the horizon arc is the crossbar; the A shows only above it.
   // Own viewBox 240 x 140; visible box is x 0..240, y 14..126 (apex to arc ends).
   var A2 = {
     body: 'M120 14L188 146H158L120 64L82 146H52Z',
@@ -47,7 +47,7 @@
     above: 'M0 0H240V126Q120 76 0 126Z',
     w: 240, h: 112, oy: 14, ax0: 6, ax1: 234, rise: 124, s: .98
   };
-  // Symbol W2c body (PROPOSAL, owner-chosen refinement of W2, 84 degree apex, viewBox 280 x 140, path data copied exactly): the feet already rest on the horizon
+  // Symbol W2c body (APPROVED by the owner on 2026-10-04, the master mark, 84 degree apex, viewBox 280 x 140, path data identical to motion/w2c-body-path.txt): the feet already rest on the horizon
   // (arc minus a 3.5 gap), so no mask or clip is needed for the settled shape. A clip above the arc's top edge is used only while the A rises.
   var W2 = {
     body: 'M140 16L201.73 84.56L207.52 100.69L204.64 100.34L201.76 100.00L198.89 99.68L196.01 99.38L193.13 99.09L190.25 98.82L187.37 98.56L184.50 98.32L181.62 98.09L178.74 97.88L140 54.86L101.26 97.88L98.38 98.09L95.50 98.32L92.63 98.56L89.75 98.82L86.87 99.09L83.99 99.38L81.11 99.68L78.24 100.00L75.36 100.34L72.48 100.69L78.27 84.56Z',
@@ -62,13 +62,13 @@
   function symbolMarkupN(sy, ground, id, gx, gy) {
     var dark = ground !== 'light';
     return '<g transform="translate(' + gx.toFixed(3) + ',' + gy.toFixed(3) + ') scale(' + sy.s + ')">' +
-      '<defs><linearGradient id="' + id + 'b" gradientUnits="userSpaceOnUse" x1="' + sy.ax0 + '" y1="0" x2="' + sy.ax1 + '" y2="0"><stop offset=".08" stop-color="#006BC7"/><stop offset=".45" stop-color="#0C91F6"/><stop offset=".9" stop-color="#6FC3F7"/></linearGradient>' +
+      '<defs><linearGradient id="' + id + 'b" gradientUnits="userSpaceOnUse" x1="' + sy.ax0 + '" y1="0" x2="' + sy.ax1 + '" y2="0"><stop data-r="s0" offset=".08" stop-color="#006BC7"/><stop data-r="s1" offset=".45" stop-color="#0C91F6"/><stop data-r="s2" offset=".9" stop-color="#6FC3F7"/></linearGradient>' +
       '<clipPath id="' + id + 'a"><path d="' + sy.above + '"/></clipPath>' +
       '<clipPath id="' + id + 'c"><rect data-r="clip" x="0" y="0" width="0" height="200"/></clipPath>' +
       (sy.mask ? '<mask id="' + id + 'm" maskUnits="userSpaceOnUse" x="0" y="0" width="' + sy.w + '" height="200"><rect width="' + sy.w + '" height="200" fill="#fff"/><path d="' + sy.arc + '" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"/></mask>' : '') + '</defs>' +
       '<rect data-r="box" x="0" y="' + sy.oy + '" width="' + sy.w + '" height="' + sy.h + '" fill="none"/>' +
       '<g clip-path="url(#' + id + 'a)"' + (sy.mask ? ' mask="url(#' + id + 'm)"' : '') + '><g data-r="apex"><path fill="' + (dark ? '#FFFFFF' : '#0B2D4F') + '" d="' + sy.body + '"/></g></g>' +
-      '<g clip-path="url(#' + id + 'c)"><path fill="url(#' + id + 'b)" d="' + sy.arc + '"/></g></g>';
+      '<g clip-path="url(#' + id + 'c)"><path data-r="arcp" fill="url(#' + id + 'b)" d="' + sy.arc + '"/></g></g>';
   }
 
   function symbolMarkup(ground, id) {
@@ -86,7 +86,7 @@
     symbol: { apex: APEX, arc: ARC, w: VBW, h: VBH },
     symbols: { v2: { apex: APEX, arc: ARC, w: VBW, h: VBH, oy: 0 }, a2: A2, w2: W2 },
     defaults: {
-      symbol: 'w2',            // w2 (proposal, W2c 84 deg apex, default) | a2 (proposal) | v2 (the current master geometry)
+      symbol: 'w2',            // w2 (the approved W2c master, 84 deg apex, default) | a2 (history) | v2 (the old master geometry)
       wordmark: 'caps',        // caps (default: ANTELUM, Outfit 300, 0.42em) | bold (Antelum, Outfit 600 +0.015em)
       variant: 'stacked',      // stacked (default, centred, as the master) | horizontal
       ground: 'dark',          // dark | light
@@ -94,7 +94,8 @@
       at: 0,                   // start time in host seconds
       name: 'Antelum',
       tagline: 'Before the light',
-      symbolMode: 'draw',      // draw | present (symbol already formed elsewhere, fades in)
+      symbolMode: 'draw',      // draw | present (symbol already formed elsewhere, fades in) | seam (v6: a full-width 2 px seam line morphs into the tapered horizon arc, then the apex rises; arc ends sit on seamY)
+      seamY: null,             // seam mode: host y in px where the arc's end line (the horizon) sits; null = centred as usual
       paint: true,             // paint the ground colour behind the lockup
       fit: true,               // scale with the container (false = natural px, for nesting)
       holdMotion: 0
@@ -138,7 +139,7 @@
           '<g clip-path="url(#' + id + 'n)"><text data-r="name" x="' + nx + '" y="' + nb + '" text-anchor="' + anchor + '" fill="' + P.name + '" style="font:' + (caps ? '300 ' : '600 ') + nfs + 'px ' + OUTFIT + ';letter-spacing:' + nls + 'px' + (caps ? ';text-transform:uppercase' : '') + '"></text></g>' +
           '<g clip-path="url(#' + id + 't)"><text data-r="tag" x="' + tx + '" y="' + tb + '" text-anchor="' + anchor + '" fill="' + P.tag + '" style="font:400 ' + TG.fs + 'px ' + PLEX + ';text-transform:uppercase;letter-spacing:' + TG.lsEnd + 'px"></text></g>';
         var q = function (s) { return svg.querySelector('[data-r=' + s + ']'); };
-        R = { block: block, sym: svg, box: q('box'), name: q('name'), tag: q('tag'), clip: q('clip'), apex: q('apex') };
+        R = { block: block, sym: svg, box: q('box'), name: q('name'), tag: q('tag'), clip: q('clip'), apex: q('apex'), arcp: q('arcp'), st: [q('s0'), q('s1'), q('s2')] };
         R.name.textContent = cfg.name; R.tag.textContent = cfg.tagline;
       }
 
@@ -146,11 +147,26 @@
         cw = w || cw; ch = h || ch;
         var por = ch > cw, W = por ? 1080 : 1920, H = por ? 1920 : 1080;
         var k = (cfg.fit ? Math.min(cw / W, ch / H) : 1) * cfg.size * (por && geo.stacked ? 1.35 : 1);
-        R.block.style.transform = 'scale(' + k + ')';
+        R.block.style.transform = 'scale(' + k + ')'; geo.k = k;
       }
 
+      function hexMix(a, b, p) { var A = [1, 3, 5].map(function (i) { return parseInt(a.substr(i, 2), 16); }), B = [1, 3, 5].map(function (i) { return parseInt(b.substr(i, 2), 16); }); return '#' + A.map(function (v, i) { var h = Math.round(v + (B[i] - v) * p).toString(16); return h.length < 2 ? '0' + h : h; }).join(''); }
+      var STOPS = ['#006BC7', '#0C91F6', '#6FC3F7'];
+      // Seam mode: a 2 px full-width line (sky) becomes the 7-unit tapered horizon arc. r = ends retract to the symbol width, m = bulge, g = colour to the gradient.
+      function seamShape(r, m, g) {
+        var sy = geo.sy, k = (geo.k || 1), half = (cw / 2) / (K * k * sy.s), yE = sy.oy + sy.h, hw = 1 / (K * k * sy.s), N = 56, cx = sy.w / 2;
+        var xa = lerp(cx - 1.6 * half, sy.ax0, r), xb = lerp(cx + 1.6 * half, sy.ax1, r), T = [], B = [];
+        for (var i = 0; i <= N; i++) {
+          var x = xa + (xb - xa) * i / N, ins = x >= sy.ax0 - 1e-6 && x <= sy.ax1 + 1e-6, u = (x - sy.ax0) / (sy.ax1 - sy.ax0), b = ins ? 4 * u * (1 - u) : 0, L = ins ? (1 - m) : 1;
+          T.push(x.toFixed(2) + ' ' + (yE - 18 * m * b - hw * L).toFixed(3)); B.push(x.toFixed(2) + ' ' + (yE - 11 * m * b + hw * L).toFixed(3));
+        }
+        R.arcp.setAttribute('d', 'M' + T.join('L') + 'L' + B.reverse().join('L') + 'Z');
+        for (var j = 0; j < 3; j++) R.st[j].setAttribute('stop-color', hexMix('#6FC3F7', STOPS[j], g));
+      }
       var api = {
         el: root,
+        // aligns the horizon (the arc's end line) to host y (px); call after create when the element sits over a seam drawn elsewhere
+        alignArc: function (y) { stage.style.transform = ''; var a = R.box.getBoundingClientRect(), b = root.getBoundingClientRect(); stage.style.transform = 'translateY(' + (y - (a.bottom - b.top)).toFixed(2) + 'px)'; },
         symbolRect: function () {
           var a = R.box.getBoundingClientRect(), b = root.getBoundingClientRect();
           // vw/vh: the box in the symbol's own units, so dependents scale by w / vw (a2 box starts at local y 14, v2 at 0)
@@ -162,11 +178,15 @@
           var arc, apex, symO = 1, nameP, nameSettle;
           // Arc draws left to right; the apex then rises out of the arc and decelerates to rest (no overshoot);
           // the name rises from its mask; the tagline tracks out from tight to its final spacing.
-          if (present) { arc = apex = 1; symO = eOut(S(tau, 0, .2)); nameP = eOut(S(tau, .12, .62)); nameSettle = .62; }
+          var seam = cfg.symbolMode === 'seam' && geo.sy;
+          if (seam) { arc = 1; apex = eOut4(S(tau, .8, 1.9)); nameP = eOut(S(tau, 1.55, 2.15)); nameSettle = 2.15; var rr = eP2(S(tau, 0, .9)); seamShape(rr, rr * rr, S(tau, .35, .95)); R.clip.setAttribute('x', '-6000'); R.clip.setAttribute('y', '-600'); R.clip.setAttribute('height', '1200'); R.clip.setAttribute('width', '12000'); }
+          else if (present) { arc = apex = 1; symO = eOut(S(tau, 0, .2)); nameP = eOut(S(tau, .12, .62)); nameSettle = .62; }
           else { arc = eP2(S(tau, 0, 1.0)); apex = eOut4(S(tau, .8, 1.9)); nameP = eOut(S(tau, 1.55, 2.15)); nameSettle = 2.15; }
-          if (geo.sy) {
+          if (geo.sy && !seam) {
             R.clip.setAttribute('width', (geo.sy.ax0 + (geo.sy.ax1 - geo.sy.ax0) * arc).toFixed(2));   // arc draws left to right
             R.apex.setAttribute('transform', 'translate(0,' + (geo.sy.rise * (1 - apex)).toFixed(2) + ')'); // the A rises out of the horizon
+          } else if (seam) {
+            R.apex.setAttribute('transform', 'translate(0,' + (geo.sy.rise * (1 - apex)).toFixed(2) + ')');
           } else {
             R.clip.setAttribute('width', ((ARC_X1 - ARC_X0) * arc).toFixed(2));
             R.apex.setAttribute('transform', 'translate(0,' + (92 * (1 - apex)).toFixed(2) + ')');
@@ -188,7 +208,7 @@
         resize: function (w, h) { layout(w, h); api.renderAt(lastT); },
         dispose: function () { root.remove(); }
       };
-      build(); layout(cw, ch); api.renderAt(0);
+      build(); layout(cw, ch); if (cfg.seamY != null) api.alignArc(cfg.seamY); api.renderAt(0);
       whenFonts(function () { api.renderAt(lastT); });
       return api;
     }

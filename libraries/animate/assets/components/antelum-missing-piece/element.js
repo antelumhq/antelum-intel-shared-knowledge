@@ -50,7 +50,7 @@
     defaults: {
       records: [['Mar 04', 'INV-1042', '€ 1,840', 'Paid', 'North'], ['Mar 05', 'INV-1043', '€ 2,310', 'Open', 'South']],
       answer: 'Q3 margin', missing: 'Missing', missingSub: 'Q3 supplier costs', tag: 'Illustrative', ground: 'dark', bg: true,
-      inAt: 0, voidAt: 0.55, chipAt: 0.95, chipDur: 1.1, labelAt: 2.15, hold: 1, theme: null
+      inAt: 0, voidAt: 0.55, chipAt: 0.95, chipDur: 1.1, labelAt: 2.15, showTrack: true, subDelay: 0, hold: 1, theme: null
     },
     create: function (opts) {
       ensureFonts();
@@ -72,7 +72,7 @@
         if (cfg.bg) el('rect', { x: 0, y: 0, width: W, height: H, fill: P.bg }, svg);
         N.cam = el('g', {}, svg);
         // lane track
-        N.track = el('line', { x1: edge, x2: edge, y1: L.laneMid, y2: L.laneMid, stroke: P.line, 'stroke-width': 2, 'stroke-dasharray': '10 10' }, N.cam);
+        N.track = el('line', { x1: edge, x2: edge, y1: L.laneMid, y2: L.laneMid, stroke: P.line, 'stroke-width': 2, 'stroke-dasharray': '10 10', opacity: cfg.showTrack === false ? 0 : 1 }, N.cam);
         // record bands (rows 0 and 2)
         N.bands = [0, 2].map(function (r, k) {
           var y = top + r * (bh + gap);
@@ -93,7 +93,8 @@
         var gl = el('g', { 'clip-path': 'url(#' + id + 'm)' }, gv); N.lab = el('g', {}, gl);
         var big = po ? 80 : 104, sm = po ? 38 : 42;
         var m1 = el('text', { x: vx + 36, y: vy + bh / 2 - 2, 'font-family': TH.stackD, 'font-weight': 500, 'font-size': big, 'letter-spacing': (-0.02 * big).toFixed(2), fill: P.voidText }, N.lab); m1.textContent = cfg.missing;
-        var m2 = el('text', { x: vx + 38, y: vy + bh / 2 + sm + 14, 'font-family': TH.stackT, 'font-weight': 500, 'font-size': sm, fill: P.voidText }, N.lab); m2.textContent = cfg.missingSub;
+        N.lab2 = el('g', {}, gl);
+        var m2 = el('text', { x: vx + 38, y: vy + bh / 2 + sm + 14, 'font-family': TH.stackT, 'font-weight': 500, 'font-size': sm, fill: P.voidText }, N.lab2); m2.textContent = cfg.missingSub;
         // answer chip
         var cpc = el('clipPath', { id: id + 'c' }, defs); el('rect', { x: edge - 4, y: vy, width: vx - edge + 4, height: bh }, cpc);
         var gc = el('g', { 'clip-path': 'url(#' + id + 'c)' }, N.cam); N.chip = el('g', {}, gc);
@@ -122,9 +123,11 @@
           var stopX = L.vx - 8 - L.chipW, startX = L.edge + 16;
           var cp = E.out(S(t, cfg.chipAt, cfg.chipAt + cfg.chipDur));
           var enter = E.out(S(t, cfg.chipAt, cfg.chipAt + 0.3));
-          N.chip.setAttribute('transform', 'translate(' + mix(startX - 40, stopX, cp).toFixed(2) + ',' + ((1 - enter) * 110).toFixed(2) + ')');
+          N.chip.setAttribute('transform', 'translate(' + mix(startX - 40, stopX, cp).toFixed(2) + ',' + ((1 - enter) * (L.bh + 40)).toFixed(2) + ')');
           var lp = E.out(S(t, cfg.labelAt, cfg.labelAt + 0.5));
           N.lab.setAttribute('transform', 'translate(0,' + ((1 - lp) * (L.bh + 20)).toFixed(2) + ')');
+          var lp2 = E.out(S(t, cfg.labelAt + cfg.subDelay, cfg.labelAt + cfg.subDelay + 0.5));
+          N.lab2.setAttribute('transform', 'translate(0,' + ((1 - lp2) * (L.bh + 20)).toFixed(2) + ')');
           var tg = E.out(S(t, cfg.labelAt + 0.2, cfg.labelAt + 0.6));
           N.tagG.setAttribute('transform', 'translate(0,' + ((1 - tg) * 60).toFixed(2) + ')');
           var k = Math.min(Math.max(t, 0), 8) * cfg.hold;

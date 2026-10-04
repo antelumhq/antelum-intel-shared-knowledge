@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-04T19:33:14.850Z",
+  "updatedAt": "2026-10-04T19:47:56.440Z",
   "items": [
     {
       "category": "3D objects",
@@ -5466,7 +5466,7 @@
       "key": "antelum-lockup-v4",
       "name": "Antelum lockup v4",
       "category": "Graphics",
-      "description": "Superseded by antelum-lockup-v5. PROPOSAL symbol W2 (84 degree apex, feet rest on the horizon arc): the arc draws, the A rises out of the horizon and settles, the name rises from a mask, the tagline tracks out to 0.52em. Default wordmark ANTELUM in Outfit 300 at 0.42em, stacked centred; wordmark bold keeps Outfit 600. config.symbol w2 (default) | a2 | v2. Horizontal variant kept.",
+      "description": "Superseded by antelum-lockup-v5. Symbol W2 (84 degree apex, feet rest on the horizon arc): the arc draws, the A rises out of the horizon and settles, the name rises from a mask, the tagline tracks out to 0.52em. Default wordmark ANTELUM in Outfit 300 at 0.42em, stacked centred; wordmark bold keeps Outfit 600. config.symbol w2 (default) | a2 | v2. Horizontal variant kept.",
       "image": "assets/components/antelum-lockup/poster.png",
       "html": "assets/components/antelum-lockup/index.html",
       "element": "AntelumLockup",
@@ -5484,10 +5484,9 @@
         "lockup",
         "brand",
         "w2",
-        "a2",
-        "proposal"
+        "a2"
       ],
-      "status": "Superseded by antelum-lockup-v5",
+      "status": "Superseded by antelum-lockup-v6",
       "shareable": true,
       "links": [],
       "sha256": "0d40892ac922fcfa340a0922c8ae0ca9d1b13b1ec8608928286bc9e5cc6a113c",
@@ -6048,11 +6047,11 @@
       "id": "asset-mutwlnmw"
     },
     {
-      "key": "antelum-lockup-v5",
-      "name": "Antelum lockup v5",
+      "key": "antelum-lockup-v6",
+      "name": "Antelum lockup v6",
       "category": "Graphics",
-      "description": "PROPOSAL symbol W2 (84 degree apex, feet rest on the horizon arc): the arc draws, the A rises out of the horizon and settles, the name rises from a mask, the tagline tracks out to 0.52em. Default wordmark ANTELUM in Outfit 300 at 0.42em, stacked centred; wordmark bold keeps Outfit 600. config.symbol w2 (default) | a2 | v2. Horizontal variant kept. v5: symbol body W2c (84 degree apex, feet on the horizon, short outer cut leaning with the leg). Same motion as v4.",
-      "image": "assets/components/antelum-lockup/poster.png",
+      "description": "Antelum lockup with the approved W2c symbol (84 degree apex, feet on the horizon, apex path identical to motion/w2c-body-path.txt). Draw mode: the arc draws, the A rises out of the horizon, the name rises under the symbol, the tagline tracks out to 0.52em. v6 adds symbolMode 'seam' (+ seamY / alignArc): a 2 px full-width sky seam line morphs into the 7-unit tapered gradient arc, then the A rises. Stacked or horizontal, wordmark caps or bold.",
+      "image": "assets/components/antelum-lockup/poster-v6.png",
       "html": "assets/components/antelum-lockup/index.html",
       "element": "AntelumLockup",
       "elementPath": "assets/components/antelum-lockup/element.js",
@@ -6069,10 +6068,9 @@
         "lockup",
         "brand",
         "w2",
-        "a2",
-        "proposal"
+        "seam"
       ],
-      "status": "Reusable (symbol W2c is a proposal)",
+      "status": "Reusable",
       "shareable": true,
       "links": [],
       "tier": "Antelum",
@@ -6159,7 +6157,7 @@
         "editable",
         "n-0014"
       ],
-      "status": "Reusable",
+      "status": "Superseded by antelum-answer-unfold-v2",
       "shareable": true,
       "tier": "Core",
       "links": [],
@@ -6167,11 +6165,11 @@
       "id": "asset-muu7xorr"
     },
     {
-      "key": "antelum-missing-piece-v1",
+      "key": "antelum-missing-piece-v2",
       "name": "Antelum missing piece",
       "category": "Infographics",
-      "description": "Ordered record bands around one paper-coloured void; the proposed answer slides along its lane and stops at the void boundary, then a masked label names what is missing. Core tier theme contract. Sample numbers are Illustrative.",
-      "image": "assets/components/antelum-missing-piece/poster.png",
+      "description": "Ordered record bands around one paper-coloured void; the proposed answer slides along its lane and stops at the void boundary, then a masked label names what is missing. Core tier theme contract. Sample numbers are Illustrative. v2: showTrack knob so a film seam can be the lane.",
+      "image": "assets/components/antelum-missing-piece/poster-v2.png",
       "html": "assets/components/antelum-missing-piece/index.html",
       "element": "AntelumMissingPiece",
       "elementPath": "assets/components/antelum-missing-piece/element.js",
@@ -6195,11 +6193,11 @@
       "id": "asset-muu7xow6"
     },
     {
-      "key": "antelum-rule-loom-v1",
+      "key": "antelum-rule-loom-v2",
       "name": "Antelum rule loom",
       "category": "Infographics",
-      "description": "Three spellings of one field are drawn on threads through a rule slot and leave in one aligned format; an unresolved value stops at the slot and is kept in a labelled exception lane. Core tier theme contract. Sample numbers are Illustrative.",
-      "image": "assets/components/antelum-rule-loom/poster.png",
+      "description": "Three spellings of one field are drawn on threads through a rule slot and leave in one aligned format; an unresolved value stops at the slot and is kept in a labelled exception lane. Core tier theme contract. Sample numbers are Illustrative. v2: knobs rowY0, pitch, exGap (rows can sit on a film seam); unambiguous sample spellings (4 Mar 2024, Mar 4 ’24, 2024.03.04).",
+      "image": "assets/components/antelum-rule-loom/poster-v2.png",
       "html": "assets/components/antelum-rule-loom/index.html",
       "element": "AntelumRuleLoom",
       "elementPath": "assets/components/antelum-rule-loom/element.js",
@@ -6220,6 +6218,149 @@
       "tier": "Core",
       "links": [],
       "sha256": "aa319c10e887a728bb4eba1a5851d2bace60bce68fdce0d63eb3d1cc4afa0928",
+      "id": "asset-muu7xp0i"
+    },
+    {
+      "key": "antelum-lockup-v5",
+      "name": "Antelum lockup v5",
+      "category": "Graphics",
+      "description": "Symbol W2 (84 degree apex, feet rest on the horizon arc): the arc draws, the A rises out of the horizon and settles, the name rises from a mask, the tagline tracks out to 0.52em. Default wordmark ANTELUM in Outfit 300 at 0.42em, stacked centred; wordmark bold keeps Outfit 600. config.symbol w2 (default) | a2 | v2. Horizontal variant kept. v5: symbol body W2c (84 degree apex, feet on the horizon, short outer cut leaning with the leg). Same motion as v4. Superseded by v6 (adds symbolMode seam); W2c is the owner-approved master (2026-10-04).",
+      "image": "assets/components/antelum-lockup/poster.png",
+      "html": "assets/components/antelum-lockup/index.html",
+      "element": "AntelumLockup",
+      "elementPath": "assets/components/antelum-lockup/element.js",
+      "config": {
+        "symbol": "w2",
+        "wordmark": "caps",
+        "variant": "stacked",
+        "ground": "dark",
+        "size": 1,
+        "at": 0.2
+      },
+      "tags": [
+        "logo",
+        "lockup",
+        "brand",
+        "w2",
+        "a2"
+      ],
+      "status": "Superseded by antelum-lockup-v6",
+      "shareable": true,
+      "links": [],
+      "tier": "Antelum",
+      "sha256": "0f9c5f06c30a472abbc211d3913a22919ccf63ae428c20319ba27847c55e682b",
+      "id": "asset-mutxtdjs"
+    },
+    {
+      "key": "antelum-answer-unfold-v2",
+      "name": "Antelum answer unfold",
+      "category": "Infographics",
+      "description": "A large answer is cut along a seam; its halves part like flat bands and the evidence (source, rule) rises through the opening on successive cues. Core tier theme contract. Sample numbers are Illustrative. v2: knobs fs, G, cueStart; evidence bullets and labels respect the 144 px edge; sample answer is a complete period (Q2 margin fell 4 points, source Invoices, April to June).",
+      "image": "assets/components/antelum-answer-unfold/poster-v2.png",
+      "html": "assets/components/antelum-answer-unfold/index.html",
+      "element": "AntelumAnswerUnfold",
+      "elementPath": "assets/components/antelum-answer-unfold/element.js",
+      "config": {
+        "ground": "dark",
+        "openAt": 1.1
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "infographic",
+        "16:9",
+        "9:16",
+        "editable",
+        "n-0014"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "tier": "Core",
+      "links": [],
+      "sha256": "9e608951ae6e5cede1c9e1f584c0f24c3290f14ae07146abb9171de129366498",
+      "id": "asset-muu8gkxi"
+    },
+    {
+      "key": "antelum-seam-wipe-v1",
+      "name": "Antelum seam wipe",
+      "category": "Motion",
+      "description": "Scene transition along a horizontal seam: the outgoing layer splits into two halves that part (expo.inOut 0.4 s, 8 px moving blur only in motion) and reveal the pre-rolled incoming layer, which pushes in. Core tier.",
+      "image": "assets/components/antelum-seam-wipe/poster.png",
+      "html": "assets/components/antelum-seam-wipe/index.html",
+      "element": "AntelumSeamWipe",
+      "elementPath": "assets/components/antelum-seam-wipe/element.js",
+      "config": {
+        "at": 1,
+        "dur": 0.4
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "transition",
+        "seam",
+        "16:9",
+        "9:16",
+        "n-0014"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "tier": "Core",
+      "links": [],
+      "sha256": "b0b010967587325bbf7dd51124102ca1ffcfedbe2a432528a4f173eb8719c1f0",
+      "id": "asset-muu8gl6c"
+    },
+    {
+      "key": "antelum-missing-piece-v1",
+      "name": "Antelum missing piece",
+      "category": "Infographics",
+      "description": "Ordered record bands around one paper-coloured void; the proposed answer slides along its lane and stops at the void boundary, then a masked label names what is missing. Core tier theme contract. Sample numbers are Illustrative.",
+      "image": "assets/components/antelum-missing-piece/poster.png",
+      "html": "assets/components/antelum-missing-piece/index.html",
+      "element": "AntelumMissingPiece",
+      "elementPath": "assets/components/antelum-missing-piece/element.js",
+      "config": {
+        "ground": "dark"
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "infographic",
+        "16:9",
+        "9:16",
+        "editable",
+        "n-0014"
+      ],
+      "status": "Superseded by antelum-missing-piece-v2",
+      "shareable": true,
+      "tier": "Core",
+      "links": [],
+      "id": "asset-muu7xow6"
+    },
+    {
+      "key": "antelum-rule-loom-v1",
+      "name": "Antelum rule loom",
+      "category": "Infographics",
+      "description": "Three spellings of one field are drawn on threads through a rule slot and leave in one aligned format; an unresolved value stops at the slot and is kept in a labelled exception lane. Core tier theme contract. Sample numbers are Illustrative.",
+      "image": "assets/components/antelum-rule-loom/poster.png",
+      "html": "assets/components/antelum-rule-loom/index.html",
+      "element": "AntelumRuleLoom",
+      "elementPath": "assets/components/antelum-rule-loom/element.js",
+      "config": {
+        "ground": "dark"
+      },
+      "tags": [
+        "antelum",
+        "brand",
+        "infographic",
+        "16:9",
+        "9:16",
+        "editable",
+        "n-0014"
+      ],
+      "status": "Superseded by antelum-rule-loom-v2",
+      "shareable": true,
+      "tier": "Core",
+      "links": [],
       "id": "asset-muu7xp0i"
     }
   ]

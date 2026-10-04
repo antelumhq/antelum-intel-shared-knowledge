@@ -48,9 +48,9 @@
 
   window.AntelumRuleLoom = {
     defaults: {
-      rule: 'Rule · ISO date', inputs: ['4 Mar 2024', '03/04/24', '2024.03.04'], output: '2024-03-04',
+      rule: 'Rule · ISO date', inputs: ['4 Mar 2024', 'Mar 4 ’24', '2024.03.04'], output: '2024-03-04',
       exception: '31/02/24', exceptionLabel: 'Held for review', tag: 'Illustrative', ground: 'dark', bg: true,
-      inAt: 0, slotAt: 0.15, travelAt: 1.0, travelGap: 0.3, travelDur: 0.85, exceptionAt: 1.95, labelAt: 2.75, hold: 1, theme: null
+      inAt: 0, slotAt: 0.15, travelAt: 1.0, travelGap: 0.3, travelDur: 0.85, exceptionAt: 1.95, labelAt: 2.75, pitch: null, seamRow: null, threadOpacity: null, rowY0: null, exGap: null, hold: 1, theme: null
     },
     create: function (opts) {
       ensureFonts();
@@ -64,10 +64,10 @@
         while (svg.firstChild) svg.removeChild(svg.firstChild);
         var P = pal(), po = H > W;
         setA(svg, { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H });
-        var edge = po ? 96 : 144, fs = po ? 66 : 124, pitch = po ? 150 : 195, slotL = po ? 460 : 800, slotW = po ? 110 : 180;
-        var y0 = H * (po ? 0.42 : 0.5) - (po ? 150 : 250), nIn = cfg.inputs.length;
+        var edge = po ? 96 : 144, fs = po ? 66 : 124, pitch = cfg.pitch || (po ? 150 : 195), slotL = po ? 460 : 800, slotW = po ? 110 : 180;
+        var y0 = cfg.rowY0 != null ? cfg.rowY0 : H * (po ? 0.42 : 0.5) - (po ? 150 : 250), nIn = cfg.inputs.length;
         var ys = []; for (var i = 0; i < nIn; i++) ys.push(y0 + i * pitch);
-        var yEx = ys[nIn - 1] + (po ? 230 : 270), lbFs = po ? 34 : 34, tagFs = po ? 28 : 24;
+        var yEx = ys[nIn - 1] + (cfg.exGap || (po ? 230 : 270)), lbFs = po ? 34 : 34, tagFs = po ? 28 : 24;
         var slotTop = ys[0] - fs - (po ? 76 : 90), slotBot = ys[nIn - 1] + fs * 0.45;
         Object.assign(L, { po: po, edge: edge, fs: fs, ys: ys, yEx: yEx, slotL: slotL, slotW: slotW, slotR: slotL + slotW, xOut: slotL + slotW + (po ? 40 : 56), slotTop: slotTop, slotBot: slotBot });
         var defs = el('defs', {}, svg);
@@ -75,7 +75,7 @@
         N.cam = el('g', {}, svg);
         var box = function (name, x, y, w, h) { var c = el('clipPath', { id: id + name }, defs); el('rect', { x: x, y: y, width: w, height: h }, c); return 'url(#' + id + name + ')'; };
         // threads (warp)
-        N.thr = []; for (i = 0; i < nIn; i++) N.thr.push(el('line', { x1: edge, x2: edge, y1: ys[i] + fs * 0.3, y2: ys[i] + fs * 0.3, stroke: P.line, 'stroke-width': 2 }, N.cam));
+        N.thr = []; for (i = 0; i < nIn; i++) N.thr.push(el('line', { x1: edge, x2: edge, y1: ys[i] + fs * 0.3, y2: ys[i] + fs * 0.3, stroke: P.line, 'stroke-width': 2, opacity: cfg.seamRow === i ? 0 : (cfg.threadOpacity == null ? 1 : cfg.threadOpacity) }, N.cam));
         N.thrEx = el('line', { x1: edge, x2: edge, y1: yEx + fs * 0.3, y2: yEx + fs * 0.3, stroke: P.accent, 'stroke-width': 2, 'stroke-dasharray': '10 10' }, N.cam);
         N.mark = []; for (i = 0; i < nIn; i++) N.mark.push(el('line', { x1: L.xOut, x2: L.xOut, y1: ys[i] + fs * 0.3, y2: ys[i] + fs * 0.3, stroke: P.accent, 'stroke-width': 4 }, N.cam));
         // rows: clip box per row
@@ -112,7 +112,7 @@
       }
       function measure() {
         // string lengths: measured once fonts are loaded, estimated before
-        var ready = true; try { ready = document.fonts.status === 'loaded'; } catch (e) {}
+        var ready = true; try { ready = document.fonts.check('500 20px Outfit'); } catch (e) {}
         if (L.lin && L.ready) return; var est = function (s) { return s.length * L.fs * 0.5; };
         L.lin = N.rows.map(function (r) { return tw(r.inT, est(r.inT.textContent)); });
         L.lout = N.rows[0].outT ? tw(N.rows[0].outT, est(cfg.output)) : est(cfg.output);
