@@ -1,0 +1,1 @@
+Checked with Playwright at 375, 768 and 1440 px: no horizontal overflow and no console errors.
