@@ -3,7 +3,7 @@ name: storyboards
 description: "Plan a video as a storyboard in the local Y5AM Storyboards app: stills, pinned comments, shot timing, a grey-box animatic, then the final video. Triggers: \"storyboard this video\", \"plan the video\", \"read my storyboard comments\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-03
 
 > **On this machine.** The app lives in `C:/antelumhq/antelum-intel-shared-knowledge/libraries/storyboards/` (members-only licence: own and client work only; never share the app). Start it from there with `node server.mjs`; the owner starts it, not the agent. For any Antelum video, read `~/.claude/skills/animate/references/antelum-brand.md` first: Outfit and IBM Plex Sans, ink, navy and paper, blue accent only, one horizon, no glows. Client videos follow the client brand. Keep `AGENT_CMD` empty unless the owner turns it on.
 
@@ -12,6 +12,13 @@ Updated: 2026-10-02
 A local app (`node server.mjs`, default http://127.0.0.1:5303/) that shows a video as a board of stills, one per shot. The user clicks a still to pin a comment, writes overall notes about the whole video, and drags shot times on the timeline. Everything lives on disk, so you can read it directly.
 
 Find the app folder first: it holds `server.mjs`, `env.local` and `projects/`. If you don't know where it is, ask once.
+
+## Director harness (read first)
+
+Before building, pick the `motion-director` tier (S, M or L) and run its harness: the brand files
+first, the bans always, a reference and a grid for M and L, sound scored to `beats.json` for films,
+and the critique loop (8 or more on every applicable axis, three rounds at most). This skill owns
+the build and its house limits; `motion-director` owns the direction.
 
 ## Where things live
 

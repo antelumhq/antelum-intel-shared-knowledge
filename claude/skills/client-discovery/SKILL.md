@@ -3,7 +3,7 @@ name: client-discovery
 description: "Research a prospective client before a proposal: frame the need, measure their current site and tools, map 5-8 peers, list gaps by practice. Writes the client's discovery brief and facts file. Triggers: \"discovery\", \"research this client\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-04
 
 # Client discovery
 
@@ -48,7 +48,7 @@ Rank gaps by the client's benefit, not by what is easiest to sell. Mark which ga
 
 In `C:/antelumhq/antelum-website/docs/clients/<client>/`:
 
-- `discovery.md`: the brief. Sections: Le besoin, Ce qui existe (measured), Les pairs, Les écarts, Questions pour le client, Sources. French, short, tables where they help.
+- `discovery.md`: the brief. Sections: The need, What exists (measured), Peers, Gaps, Questions for the client, Sources. English unless the owner asks otherwise, short, tables where they help.
 - `project-knowledge.md`: append the measured facts and the peers, dated, with sources. Create the file if it is new.
 
 Then tell the owner the three findings that matter most and the questions to ask the client.

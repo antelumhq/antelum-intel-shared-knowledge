@@ -3,11 +3,18 @@ name: master-slides
 description: "Build single-file HTML decks with paper typography and isometric/cinematic graphics from a brief, with scroll-snap slides and animations. Triggers: \"master-slides\", \"build slides\", \"create deck\", \"make a presentation\", \"/tweak [N]\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-03
 
 # Master Slides
 
 Builds single-file HTML presentations from a brief: paper typography, cinematic graphics, configurable branding. The deck opens in a browser with no build step. Not for MARP decks, lesson visualisations or cinematic marketing sites (`cinematic-sites`).
+
+## Director harness (read first)
+
+Before building, pick the `motion-director` tier (S, M or L) and run its harness: the brand files
+first, the bans always, a reference and a grid for M and L, sound scored to `beats.json` for films,
+and the critique loop (8 or more on every applicable axis, three rounds at most). This skill owns
+the build and its house limits; `motion-director` owns the direction.
 
 ## Inputs
 

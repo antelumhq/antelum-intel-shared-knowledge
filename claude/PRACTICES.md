@@ -9,7 +9,7 @@ Internal page. Antelum's public positioning ("Data and AI consultancy", the offe
 - **House**: follows the shared way of working, but nothing Antelum-specific yet.
 - **Generic**: installed as published. Useful, not yet ours.
 
-Rules that hold across every practice: client pages are French, short and plain; no invented metrics, testimonials or client names; every Antelum repository is private and commits as `antelum.contributor1`; finished pages go on the Y5AM ring; prose goes through `humanizer` then `stop-slop`.
+Rules that hold across every practice: client pages are in English unless the owner asks for another language, short and plain; no invented metrics, testimonials or client names; every Antelum repository is private and commits as `antelum.contributor1`; finished pages go on the Y5AM ring; prose goes through `humanizer` then `stop-slop`.
 
 ## 1. Brand and visual design
 
@@ -122,6 +122,8 @@ What Y5AM can deliver: decks, explainer videos and social clips for Antelum and 
 | `hyperframes*`, `media-use`, `product-launch-video` | Generic |
 | `docs`, `docx`, `pptx`, `pdf`, `xlsx`, `google-workspace` | Generic |
 | `storyboards`, `video-editor` (`libraries/storyboards`, `libraries/editor`) | Members-only, internal |
+| `codex-partner`: Codex CLI as an independent second brain (blind critique, code review, ideation), read-only with structured output | House |
+| `motion-director` (method page `practices/content/motion-direction.md`): the director harness in front of every video, deck, chart and page (studio rules, brand files, reference grammar, beat grid, free audio, critique loop) | Antelum |
 | Agent `content-producer` | Antelum |
 | `render-studio` (`libraries/render-studio`): Instagram carousels for Antelum's own marketing; needs FAL_KEY and OPENROUTER_API_KEY | Antelum |
 | `carousel` (`kits/antelum-carousel`): Antelum social carousels, 1080x1350 PNGs rendered locally from a content JSON | Antelum |

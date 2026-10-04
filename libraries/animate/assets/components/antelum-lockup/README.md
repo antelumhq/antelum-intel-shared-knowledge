@@ -1,0 +1,18 @@
+# Antelum lockup (v3)
+
+Brand lockup fitted to the master PNG `antelum_logo_full_300.png`. Default is the **stacked, centred** lockup: symbol (apex on arc), "Antelum" under it, "Before the light" under the name. A horizontal variant keeps the symbol left and the name and tagline to its right. Symbol, wordmark and tagline keep the master's proportions (1 master pixel = 1.6 px at 1080p).
+
+- Symbol: v2 paths (`antelum-symbol-v2.svg` in the brand kit), straight-edged apex, crescent arc with the action to beam to sky horizon gradient. Apex white on dark, navy on light.
+- Name: Outfit 600, +0.015em (navy on light, white on dark).
+- Tagline: IBM Plex Sans 400, uppercase, 0.52em tracking (logo setting, not the 0.16em UI eyebrow), size 0.158 of the wordmark size. #718398 (control token) on light, #A9C2DA on dark.
+- Motion from `at`: arc draws left to right (0 to 1.0 s), apex rises out of the arc and decelerates to rest, no overshoot (0.8 to 1.9 s), name rises from a mask (1.55 to 2.15 s), tagline opens from 0.18em to 0.52em tracking after the name has settled (2.3 to 3.3 s). The tagline never shows without the name (gated in code).
+
+Knobs: `variant` stacked|horizontal, `ground` dark|light, `size`, `at`, `name`, `tagline`, `symbolMode` draw|present, `paint`, `fit`, `holdMotion` (0 default).
+API: `symbolRect()` returns the 220 x 124 symbol box in container px; `AntelumLockup.symbol` exposes the v2 paths (viewBox 220 x 124) for dependents.
+
+- Global: `window.AntelumLockup`, script `element.js`, preview `index.html` (`?bare=1&t=6&ground=light&aspect=portrait`).
+- Mount: `const p = window.AntelumLockup.create({container, width, height, config:{}}); p.renderAt(t);`
+- Both aspects: 1920x1080 and 1080x1920 (stacked is scaled 1.35x in portrait).
+- Fonts: `../../fonts/` (local woff2).
+- Posters: `poster.png` (16:9) and `poster-portrait.png` (9:16), real rendered settled frames on dark.
+- v2 (old reconstruction, glow-faded apex, horizontal default, Plex 500 0.16em tagline) is superseded.

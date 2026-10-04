@@ -21,3 +21,5 @@ Where to work:
 - The pattern board on the ring (`antelum-pattern-board.html`) shows approved sections.
 
 Before handing back, check the page against `practices/ui-ux/review-checklist.md` in the knowledge repo and take a screenshot. Never change the public website (`antelum-website/site/`) unless the brief says so. No invented clients, metrics or testimonials.
+- Formats: SVG first for anything vector; raster PNG or JPG from Codex (GPT Image); hand any SVG correction or refinement to an Opus pass.
+- Icons: follow the brand `icon-system.md`; fetch missing ones with `better-icons` (Lucide first) and restyle, never draw them.

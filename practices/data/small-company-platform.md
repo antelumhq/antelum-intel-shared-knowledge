@@ -34,7 +34,7 @@ Pick the smallest store that fits, and write the choice and its reason in the pr
 
 - One dashboard per company, built from the serve layer only. Every number states its source and freshness.
 - Sample or illustrative data is labelled on screen until real data replaces it.
-- Entity pages (from `entity-docs`) explain each table in plain French for the owner.
+- Entity pages (from `entity-docs`) explain each table in plain English for the owner.
 
 ## Act
 

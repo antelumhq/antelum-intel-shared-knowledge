@@ -27,7 +27,7 @@ Check at 375, 768 and 1440 px, with the keyboard only, and with reduced motion s
 - [ ] Content stays readable without JavaScript.
 
 ## 4. Content
-- [ ] Client-facing text in French, plain and short; English or Dutch only where the page is.
+- [ ] Client-facing text in English, plain and short; another language only where the owner asked for it.
 - [ ] No invented clients, testimonials, logos or metrics. Illustrative charts say "Illustratif" on screen.
 - [ ] No internal methods, AI use or prices on public pages (prices only on private proposal pages).
 - [ ] Copy went through `humanizer` then `stop-slop`.

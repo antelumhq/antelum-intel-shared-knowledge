@@ -35,7 +35,7 @@ What this makes easy, what it makes harder, and when we would revisit it
 - One decision per record. Short is the point: one screen.
 - Write the revisit trigger. A decision without one never gets revisited.
 - Replace, don't edit: a changed decision gets a new record that points back.
-- Client documents are in French unless the client works in another language.
+- Client documents are in English unless the owner asks for another language.
 - Use `challenge-me` or `devil` on a draft before it is accepted, and `grilling` when the client is in the room.
 
 ## Diagrams

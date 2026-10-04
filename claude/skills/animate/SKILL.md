@@ -3,7 +3,7 @@ name: animate
 description: "Build HyperFrames (HTML to MP4) videos from the Antelum elements library: reels, motion graphics, 3D, infographics; register new elements back. Triggers: \"/animate\", \"make a reel\", \"motion graphics\", \"register this asset\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-03
 
 # Animate
 
@@ -22,6 +22,13 @@ Build organised HyperFrames videos from reusable elements, and leave the library
 | Checking your work | [evals.md](references/evals.md) | acceptance prompts with observable checks |
 
 Read only the file for the job in hand.
+
+## Director harness (read first)
+
+Before building, pick the `motion-director` tier (S, M or L) and run its harness: the brand files
+first, the bans always, a reference and a grid for M and L, sound scored to `beats.json` for films,
+and the critique loop (8 or more on every applicable axis, three rounds at most). This skill owns
+the build and its house limits; `motion-director` owns the direction.
 
 ## Universal rules (never skipped)
 

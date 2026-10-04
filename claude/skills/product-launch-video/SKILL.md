@@ -3,7 +3,7 @@ name: product-launch-video
 description: "Turn a product or marketing URL, script or brief into a launch/promo video: SaaS promos, feature reveals, demos, site tours. Default for any commercial URL. Unclear -> /hyperframes."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-03
 
 > **First, keep this skill fresh — confirm with the user before running:** `npx hyperframes skills update product-launch-video`. A fast no-op when everything is current; otherwise it refreshes this skill plus the core domain skills it depends on before you rely on them.
 

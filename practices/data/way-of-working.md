@@ -44,4 +44,4 @@ An **entity** is one business thing the client wants to see clearly: customers, 
 | Checking the result | `code-verifier` and `model-reviewer` agents |
 | The entity's pages | `entity-docs`, `entity-reporter` agent |
 | Tickets, if the client uses a tracker | `entity-tickets`, `ticket-writer` agent |
-| Telling the client what changed | `announcement`, in plain French |
+| Telling the client what changed | `announcement`, in plain English |

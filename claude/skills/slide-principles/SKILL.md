@@ -3,11 +3,18 @@ name: slide-principles
 description: "Apply 15 research-backed principles (message, attention, memory, cognitive load, data storytelling) when building or critiquing slides and decks. Triggers: \"build slides\", \"make a deck\", \"pitch deck\", \"fix my slides\", \"slide principles\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-03
 
 # Slide Principles
 
 The message-and-cognition layer for slides: what a slide says, how it gets seen, how it sticks, how it respects the brain's limits, and how its data argues. Use it on top of any visual style or brand; it does not replace a design system. The full rules, with reasons and sources, are in [references/principles.md](references/principles.md).
+
+## Director harness (read first)
+
+Before building, pick the `motion-director` tier (S, M or L) and run its harness: the brand files
+first, the bans always, a reference and a grid for M and L, sound scored to `beats.json` for films,
+and the critique loop (8 or more on every applicable axis, three rounds at most). This skill owns
+the build and its house limits; `motion-director` owns the direction.
 
 ## The 5 jobs
 
