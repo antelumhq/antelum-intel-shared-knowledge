@@ -1,4 +1,4 @@
-/* Antelum lockup v4 (symbols W2 default, A2, v2 via config.symbol; wordmark caps default, bold via config.wordmark), fitted to antelum_logo_full_300.png. Element contract: create({container,width,height,config}) -> {renderAt,setConfig,resize,dispose}.
+/* Antelum lockup v5 (symbols W2 default, A2, v2 via config.symbol; wordmark caps default, bold via config.wordmark), fitted to antelum_logo_full_300.png. Element contract: create({container,width,height,config}) -> {renderAt,setConfig,resize,dispose}.
    Pure function of scene-local seconds t: no timers, no unseeded random, no network. Fonts load from ../../fonts/ (Outfit, IBM Plex Sans).
    Charter: antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/DESIGN.md (no glow, no glass, no gradient except the arc's own horizon gradient).
    Geometry is in "master units" (1 unit = 1 pixel of the 300 px master PNG), scaled by K = 1.6 at 1080p. */
@@ -47,10 +47,10 @@
     above: 'M0 0H240V126Q120 76 0 126Z',
     w: 240, h: 112, oy: 14, ax0: 6, ax1: 234, rise: 124, s: .98
   };
-  // Symbol W2 (PROPOSAL, owner-chosen, 84 degree apex, viewBox 280 x 140, path data copied exactly): the feet already rest on the horizon
+  // Symbol W2c body (PROPOSAL, owner-chosen refinement of W2, 84 degree apex, viewBox 280 x 140, path data copied exactly): the feet already rest on the horizon
   // (arc minus a 3.5 gap), so no mask or clip is needed for the settled shape. A clip above the arc's top edge is used only while the A rises.
   var W2 = {
-    body: 'M140 16L197.76 80.15L197.76 99.56L195.38 99.32L193.01 99.08L190.63 98.85L188.25 98.64L185.87 98.43L183.50 98.24L181.12 98.05L178.74 97.88L140 54.86L101.26 97.88L98.88 98.05L96.50 98.24L94.13 98.43L91.75 98.64L89.37 98.85L86.99 99.08L84.62 99.32L82.24 99.56L82.24 80.15Z',
+    body: 'M140 16L201.73 84.56L207.52 100.69L204.64 100.34L201.76 100.00L198.89 99.68L196.01 99.38L193.13 99.09L190.25 98.82L187.37 98.56L184.50 98.32L181.62 98.09L178.74 97.88L140 54.86L101.26 97.88L98.38 98.09L95.50 98.32L92.63 98.56L89.75 98.82L86.87 99.09L83.99 99.38L81.11 99.68L78.24 100.00L75.36 100.34L72.48 100.69L78.27 84.56Z',
     arc: 'M0 118Q140 82 280 118Q140 96 0 118Z',
     above: 'M0 0H280V118Q140 82 0 118Z',
     w: 280, h: 102, oy: 16, ax0: 0, ax1: 280, rise: 112, s: .8, mask: false
@@ -86,7 +86,7 @@
     symbol: { apex: APEX, arc: ARC, w: VBW, h: VBH },
     symbols: { v2: { apex: APEX, arc: ARC, w: VBW, h: VBH, oy: 0 }, a2: A2, w2: W2 },
     defaults: {
-      symbol: 'w2',            // w2 (proposal, 84 deg apex, default) | a2 (proposal) | v2 (the current master geometry)
+      symbol: 'w2',            // w2 (proposal, W2c 84 deg apex, default) | a2 (proposal) | v2 (the current master geometry)
       wordmark: 'caps',        // caps (default: ANTELUM, Outfit 300, 0.42em) | bold (Antelum, Outfit 600 +0.015em)
       variant: 'stacked',      // stacked (default, centred, as the master) | horizontal
       ground: 'dark',          // dark | light

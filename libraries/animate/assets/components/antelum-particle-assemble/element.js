@@ -1,4 +1,4 @@
-/* Antelum particle assemble v3 (final silhouette targets symbol W2 by default; config.symbol 'w2' | 'a2' | 'v2'). Element contract: create({container,width,height,config}) -> {renderAt,setConfig,resize,dispose}.
+/* Antelum particle assemble v4 (final silhouette targets symbol W2 by default; config.symbol 'w2' | 'a2' | 'v2'). Element contract: create({container,width,height,config}) -> {renderAt,setConfig,resize,dispose}.
    Pure function of scene-local seconds t: no timers, no unseeded random, no network. Fonts load from ../../fonts/ (Outfit, IBM Plex Sans).
    Charter: antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/DESIGN.md (no glow, no glass, no gradient except the horizon curve and the logo's own). */
 (function () {

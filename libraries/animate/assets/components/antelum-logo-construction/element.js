@@ -1,5 +1,5 @@
-/* Antelum logo construction v1: construction plate for symbol A2 (PROPOSAL; the master PNG stays the master until the owner approves).
-   Symbols: w2 (default, 84 degree apex, viewBox 280 x 140) or a2.
+/* Antelum logo construction v2: construction plate for symbol A2 (PROPOSAL; the master PNG stays the master until the owner approves).
+   Symbols: w2 (default, body W2c: 84 degree apex, feet on the horizon, short outer cut leaning with the leg, viewBox 280 x 140) or a2.
    Element contract: create({container,width,height,config}) -> {renderAt,setConfig,resize,dispose}. Pure function of scene-local seconds t.
    No timers, no random, no network. Fonts load from ../../fonts/ (IBM Plex Sans). Charter: no glow, no glass, no gradient except the arc's own horizon gradient.
    A2 geometry (viewBox 240 x 140, owner-approved, not redrawn): body M120 14L188 146H158L120 64L82 146H52Z clipped above the arc's top edge
@@ -29,10 +29,10 @@
 
   // ---- geometry per symbol and the figures derived from it (computed, never typed) ----
   var DEF = {
-    w2: { body: 'M140 16L197.76 80.15L197.76 99.56L195.38 99.32L193.01 99.08L190.63 98.85L188.25 98.64L185.87 98.43L183.50 98.24L181.12 98.05L178.74 97.88L140 54.86L101.26 97.88L98.88 98.05L96.50 98.24L94.13 98.43L91.75 98.64L89.37 98.85L86.99 99.08L84.62 99.32L82.24 99.56L82.24 80.15Z',
+    w2: { body: 'M140 16L201.73 84.56L207.52 100.69L204.64 100.34L201.76 100.00L198.89 99.68L196.01 99.38L193.13 99.09L190.25 98.82L187.37 98.56L184.50 98.32L181.62 98.09L178.74 97.88L140 54.86L101.26 97.88L98.38 98.09L95.50 98.32L92.63 98.56L89.75 98.82L86.87 99.09L83.99 99.38L81.11 99.68L78.24 100.00L75.36 100.34L72.48 100.69L78.27 84.56Z',
       arc: 'M0 118Q140 82 280 118Q140 96 0 118Z', above: null, mask: false,
-      P0: [0, 118], P1: [140, 82], P2: [280, 118], apex: [140, 16], foot: [197.76, 80.15], w: 280, oy: 16, h: 102,
-      gapLead: [[214, 93.5], [196.5, 101.2]], gapLabel: [216, 92], dimX: 288, k: [3.6, 3.3] },
+      P0: [0, 118], P1: [140, 82], P2: [280, 118], apex: [140, 16], foot: [201.73, 84.56], w: 280, oy: 16, h: 102,
+      gapLead: [[218, 93.5], [201, 101.2]], gapLabel: [220, 92], dimX: 288, k: [3.6, 3.3] },
     a2: { body: 'M120 14L188 146H158L120 64L82 146H52Z', arc: 'M6 126Q120 76 234 126Q120 90 6 126Z', above: 'M0 0H240V126Q120 76 0 126Z', mask: true,
       P0: [6, 126], P1: [120, 76], P2: [234, 126], apex: [120, 14], foot: [188, 146], w: 240, oy: 14, h: 112,
       gapLead: [[196, 95], [160.5, 102.4]], gapLabel: [198, 94], dimX: 244, k: [4, 3.6] }

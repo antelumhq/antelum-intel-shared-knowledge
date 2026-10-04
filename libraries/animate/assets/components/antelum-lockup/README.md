@@ -1,3 +1,5 @@
+**v5 (2026-10-04):** symbol body is now W2c (owner-picked refinement of W2: 84 degree apex, feet resting on the horizon, short outer cut leaning with the leg; path copied exactly from `motion/concepts/w2-refine-4.svg`). Arc and gradient unchanged; `symbol: 'w2'` keeps its name. v4 is superseded.
+
 # Antelum lockup (v4)
 
 **v4 (2026-10-04):** symbol W2 (proposal, owner-chosen, 84 degree apex, viewBox 280 x 140, path data copied exactly; feet rest on the arc minus a 3.5 gap, no mask needed). Default wordmark is ANTELUM in Outfit 300 at 0.42em, tagline Plex 400 uppercase at 0.52em, stacked centred. Config: `symbol` w2 (default) | a2 | v2; `wordmark` caps (default) | bold (Outfit 600 +0.015em, mixed case). Same motion as v3; the A rises out of the horizon. PNG master stands until the owner approves. v3 is superseded (symbol v2 + wordmark bold reproduces it). `symbolRect()` also returns `vw`, `vh`, `symbol`. The text below describes v3 and holds for v2/bold.

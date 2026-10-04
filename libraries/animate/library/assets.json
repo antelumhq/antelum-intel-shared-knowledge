@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-04T14:17:18.536Z",
+  "updatedAt": "2026-10-04T14:49:57.748Z",
   "items": [
     {
       "category": "3D objects",
@@ -5148,7 +5148,7 @@
       "key": "antelum-particle-assemble-v3",
       "name": "Antelum particle assemble v3",
       "category": "Motion",
-      "description": "Particles converge into the Antelum symbol, resolve to a crisp silhouette and hand off to the lockup. v3: config.symbol w2 (default, proposal) | a2 | v2 targets the final silhouette.",
+      "description": "Superseded by antelum-particle-assemble-v4. Particles converge into the Antelum symbol, resolve to a crisp silhouette and hand off to the lockup. v3: config.symbol w2 (default, proposal) | a2 | v2 targets the final silhouette.",
       "image": "assets/components/antelum-particle-assemble/poster.png",
       "html": "assets/components/antelum-particle-assemble/index.html",
       "element": "AntelumParticleAssemble",
@@ -5165,7 +5165,7 @@
         "w2",
         "proposal"
       ],
-      "status": "Reusable (symbol W2 is a proposal)",
+      "status": "Superseded by antelum-particle-assemble-v4",
       "shareable": true,
       "links": [],
       "sha256": "6e191341e731575c3a679bf1ee45a85236f5a6336667139bef6a6892db42bcff",
@@ -5466,7 +5466,7 @@
       "key": "antelum-lockup-v4",
       "name": "Antelum lockup v4",
       "category": "Graphics",
-      "description": "PROPOSAL symbol W2 (84 degree apex, feet rest on the horizon arc): the arc draws, the A rises out of the horizon and settles, the name rises from a mask, the tagline tracks out to 0.52em. Default wordmark ANTELUM in Outfit 300 at 0.42em, stacked centred; wordmark bold keeps Outfit 600. config.symbol w2 (default) | a2 | v2. Horizontal variant kept.",
+      "description": "Superseded by antelum-lockup-v5. PROPOSAL symbol W2 (84 degree apex, feet rest on the horizon arc): the arc draws, the A rises out of the horizon and settles, the name rises from a mask, the tagline tracks out to 0.52em. Default wordmark ANTELUM in Outfit 300 at 0.42em, stacked centred; wordmark bold keeps Outfit 600. config.symbol w2 (default) | a2 | v2. Horizontal variant kept.",
       "image": "assets/components/antelum-lockup/poster.png",
       "html": "assets/components/antelum-lockup/index.html",
       "element": "AntelumLockup",
@@ -5487,7 +5487,7 @@
         "a2",
         "proposal"
       ],
-      "status": "Reusable (symbol W2 is a proposal; PNG master stands until approved)",
+      "status": "Superseded by antelum-lockup-v5",
       "shareable": true,
       "links": [],
       "sha256": "0d40892ac922fcfa340a0922c8ae0ca9d1b13b1ec8608928286bc9e5cc6a113c",
@@ -5971,7 +5971,7 @@
       "name": "Antelum logo construction",
       "category": "Graphics",
       "tier": "Antelum",
-      "description": "Construction plate for symbol W2 (proposal; a2 selectable): square grid, centre axis, the circle the arc belongs to (R 553.4), leg lines at 42 degrees (apex 84), horizon baseline, ticks and labels draw in; the A fills from the apex, the arc draws, guides settle to 30%. 6 s, config symbol, ground dark|light, showLabels, at.",
+      "description": "Superseded by antelum-logo-construction-v2. Construction plate for symbol W2 (proposal; a2 selectable): square grid, centre axis, the circle the arc belongs to (R 553.4), leg lines at 42 degrees (apex 84), horizon baseline, ticks and labels draw in; the A fills from the apex, the arc draws, guides settle to 30%. 6 s, config symbol, ground dark|light, showLabels, at.",
       "image": "assets/components/antelum-logo-construction/poster.png",
       "html": "assets/components/antelum-logo-construction/index.html",
       "element": "AntelumLogoConstruction",
@@ -5990,7 +5990,7 @@
         "proposal",
         "diagram"
       ],
-      "status": "Reusable (symbol W2 is a proposal)",
+      "status": "Superseded by antelum-logo-construction-v2",
       "shareable": true,
       "links": [],
       "sha256": "891cd1007ba54f86bb72e98254c0b220a845da654f36a58294eee50236c2b8b2",
@@ -6046,6 +6046,96 @@
       "shareable": true,
       "links": [],
       "id": "asset-mutwlnmw"
+    },
+    {
+      "key": "antelum-lockup-v5",
+      "name": "Antelum lockup v5",
+      "category": "Graphics",
+      "description": "PROPOSAL symbol W2 (84 degree apex, feet rest on the horizon arc): the arc draws, the A rises out of the horizon and settles, the name rises from a mask, the tagline tracks out to 0.52em. Default wordmark ANTELUM in Outfit 300 at 0.42em, stacked centred; wordmark bold keeps Outfit 600. config.symbol w2 (default) | a2 | v2. Horizontal variant kept. v5: symbol body W2c (84 degree apex, feet on the horizon, short outer cut leaning with the leg). Same motion as v4.",
+      "image": "assets/components/antelum-lockup/poster.png",
+      "html": "assets/components/antelum-lockup/index.html",
+      "element": "AntelumLockup",
+      "elementPath": "assets/components/antelum-lockup/element.js",
+      "config": {
+        "symbol": "w2",
+        "wordmark": "caps",
+        "variant": "stacked",
+        "ground": "dark",
+        "size": 1,
+        "at": 0.2
+      },
+      "tags": [
+        "logo",
+        "lockup",
+        "brand",
+        "w2",
+        "a2",
+        "proposal"
+      ],
+      "status": "Reusable (symbol W2c is a proposal)",
+      "shareable": true,
+      "links": [],
+      "tier": "Antelum",
+      "sha256": "0f9c5f06c30a472abbc211d3913a22919ccf63ae428c20319ba27847c55e682b",
+      "id": "asset-mutxtdjs"
+    },
+    {
+      "key": "antelum-particle-assemble-v4",
+      "name": "Antelum particle assemble v4",
+      "category": "Motion",
+      "description": "Particles converge into the Antelum symbol, resolve to a crisp silhouette and hand off to the lockup. v4: silhouette follows lockup v5 W2c body.",
+      "image": "assets/components/antelum-particle-assemble/poster.png",
+      "html": "assets/components/antelum-particle-assemble/index.html",
+      "element": "AntelumParticleAssemble",
+      "elementPath": "assets/components/antelum-particle-assemble/element.js",
+      "config": {
+        "symbol": "w2",
+        "count": 240,
+        "seed": 7
+      },
+      "tags": [
+        "logo",
+        "particles",
+        "brand",
+        "w2",
+        "proposal"
+      ],
+      "status": "Reusable (symbol W2c is a proposal)",
+      "shareable": true,
+      "links": [],
+      "tier": "Antelum",
+      "sha256": "7d39d480b2d6371ffdc0a2300f049684b9d80264fd37d284b0aa33f1705ea878",
+      "id": "asset-mutxtdpg"
+    },
+    {
+      "key": "antelum-logo-construction-v2",
+      "name": "Antelum logo construction v2",
+      "category": "Graphics",
+      "tier": "Antelum",
+      "description": "Construction plate for symbol W2 (proposal; a2 selectable): square grid, centre axis, the circle the arc belongs to (R 553.4), leg lines at 42 degrees (apex 84), horizon baseline, ticks and labels draw in; the A fills from the apex, the arc draws, guides settle to 30%. 6 s, config symbol, ground dark|light, showLabels, at. v2: body W2c, leg half-angle 42.0, apex 84.0, circle R 553.4.",
+      "image": "assets/components/antelum-logo-construction/poster.png",
+      "html": "assets/components/antelum-logo-construction/index.html",
+      "element": "AntelumLogoConstruction",
+      "elementPath": "assets/components/antelum-logo-construction/element.js",
+      "config": {
+        "symbol": "w2",
+        "ground": "dark",
+        "showLabels": true,
+        "at": 0
+      },
+      "tags": [
+        "logo",
+        "construction",
+        "brand",
+        "w2",
+        "proposal",
+        "diagram"
+      ],
+      "status": "Reusable (symbol W2c is a proposal)",
+      "shareable": true,
+      "links": [],
+      "sha256": "0e512cbd316bc600425881aea43a4790c28a40923d64f04c2d3eaaa414d78cea",
+      "id": "asset-mutxtdvn"
     }
   ]
 }

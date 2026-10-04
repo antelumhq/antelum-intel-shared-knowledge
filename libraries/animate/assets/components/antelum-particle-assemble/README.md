@@ -1,3 +1,7 @@
+# v4 note (2026-10-04)
+
+Silhouette follows the lockup v5 W2c body (84 degree apex, feet on the horizon, leaning outer cut). Requires antelum-lockup v5. v3 is superseded.
+
 # v3 note (2026-10-04)
 
 Final silhouette targets symbol W2 by default (proposal): `config.symbol` `'w2'` (default) | `'a2'` | `'v2'`. Requires antelum-lockup v4. v2 is superseded by v3.
