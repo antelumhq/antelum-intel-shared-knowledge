@@ -47,11 +47,12 @@
   var OUTFIT = "Outfit,system-ui,sans-serif", PLEX = "'IBM Plex Sans',system-ui,sans-serif";
 
   window.AntelumContourRipple = {
-    defaults: { ground: 'dark', seed: 11, speed: 1, intensity: 1, layers: 3, paint: true },
+    defaults: { ground: 'dark', /* dark | light | wash */ seed: 11, speed: 1, intensity: 1, layers: 3, paint: true },
     create: function (opts) {
       var cfg = Object.assign({}, this.defaults, opts.config || {});
       var cw = opts.width || opts.container.clientWidth, ch = opts.height || opts.container.clientHeight, lastT = 0;
-      var root = mkRoot(opts.container, PAL[cfg.ground === 'light' ? 'light' : 'dark'].bg);
+      var gnd = function () { return cfg.ground === 'wash' ? 'light' : (cfg.ground === 'light' ? 'light' : 'dark'); }, bgOf = function () { return cfg.ground === 'wash' ? '#EEF4FA' : PAL[gnd()].bg; };
+      var root = mkRoot(opts.container, bgOf());
       var cvs = mkCanvas(root, cw, ch), layers = [];
 
       function seedLayers() {
@@ -59,7 +60,7 @@
         for (var j = 0; j < 3; j++) {
           var r = rng(cfg.seed * 31 + j * 977), g = [], k;
           for (k = 0; k < 6; k++) g.push({ x: r() * 1.3 - .1, y: r() * 1.1 - .05, s: .12 + r() * .2 + j * .02, a: .55 + r() * .45, fx: .05 + r() * .09, fy: .04 + r() * .08, px: r() * 6.28, py: r() * 6.28, rx: .04 + r() * .06 });
-          layers.push({ g: g, levels: [7, 8, 9][j], alpha: [.24, .34, .48][j], lw: [1, 1, 1.25][j], par: [.6, 1, 1.7][j], wave: r() * 6.28, ang: r() * 3.1 });
+          layers.push({ g: g, levels: [4, 4, 5][j], alpha: [.13, .19, .26][j], lw: [1, 1, 1.25][j], par: [.6, 1, 1.7][j], wave: r() * 6.28, ang: r() * 3.1 });
         }
       }
       seedLayers();
@@ -89,7 +90,7 @@
         el: root,
         renderAt: function (t) {
           lastT = t;
-          var ctx = cvs.ctx, P = PAL[cfg.ground === 'light' ? 'light' : 'dark'], dk = cfg.ground !== 'light';
+          var ctx = cvs.ctx, P = { bg: bgOf() }, dk = gnd() === 'dark'; root.style.background = cfg.paint ? P.bg : 'transparent';
           ctx.setTransform(cvs.dpr, 0, 0, cvs.dpr, 0, 0);
           if (cfg.paint) { ctx.fillStyle = P.bg; ctx.fillRect(0, 0, cw, ch); } else ctx.clearRect(0, 0, cw, ch);
           var cell = Math.max(14, Math.max(cw, ch) / 96), gw = Math.ceil(cw / cell) + 1, gh = Math.ceil(ch / cell) + 1, md = Math.max(cw, ch);
@@ -98,7 +99,7 @@
             var L = layers[li], drift = t * cfg.speed * .004 * L.par;
             for (j = 0; j < gh; j++) for (i = 0; i < gw; i++) v[j * gw + i] = field(L, (i * cell) / md + drift, (j * cell) / md, t);
             ctx.strokeStyle = dk ? '#45627E' : '#0B2D4F';
-            ctx.globalAlpha = L.alpha * (dk ? 1 : .32) * cfg.intensity; ctx.lineWidth = L.lw;
+            ctx.globalAlpha = L.alpha * (dk ? 1 : .6) * cfg.intensity; ctx.lineWidth = L.lw;
             ctx.beginPath();
             for (l = 1; l <= L.levels; l++) {
               var lv = l * (1.25 / (L.levels + 1));

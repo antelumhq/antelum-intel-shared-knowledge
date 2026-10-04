@@ -50,27 +50,27 @@
   var ARC_P = 'M12 132Q120 62 228 132Q120 87 12 132Z';
 
   window.AntelumParticleAssemble = {
-    defaults: { count: 480, seed: 7, size: 1.3, convergeAt: 0.9, handoffAt: 3.1, ground: 'dark', variant: 'horizontal', tagline: 'Before the light', lockup: true },
+    defaults: { count: 240, seed: 7, size: 1.3, convergeAt: 0.6, handoffAt: 3.1, ground: 'dark', variant: 'horizontal', tagline: 'Before the light', lockup: true },
     create: function (opts) {
       var cfg = Object.assign({}, this.defaults, opts.config || {});
       ensureFonts();
       var cw = opts.width || opts.container.clientWidth, ch = opts.height || opts.container.clientHeight, lastT = 0;
       var root = mkRoot(opts.container, PAL[cfg.ground === 'light' ? 'light' : 'dark'].bg);
       var lockHost = mk('div', 'position:absolute;inset:0', root);
-      var lock = window.AntelumLockup.create({ container: lockHost, width: cw, height: ch, config: { variant: cfg.variant, ground: cfg.ground, size: cfg.size, at: cfg.handoffAt - .05, symbolMode: 'present', paint: false, holdMotion: 0, tagline: cfg.tagline } });
+      var lock = window.AntelumLockup.create({ container: lockHost, width: cw, height: ch, config: { variant: cfg.variant, ground: cfg.ground, size: cfg.size, at: cfg.handoffAt - 1.1, symbolMode: 'present', paint: false, holdMotion: 0, tagline: cfg.tagline } });
       var cvs = mkCanvas(root, cw, ch), pts = [], u = 1, tgt = null;
 
       function sample() {
-        var N = Math.max(300, Math.min(600, cfg.count | 0)), r = rng(cfg.seed), off = document.createElement('canvas').getContext('2d');
+        var N = Math.max(100, Math.min(600, cfg.count | 0)), r = rng(cfg.seed), off = document.createElement('canvas').getContext('2d');
         var pa = new Path2D(APEX_P), pr = new Path2D(ARC_P), out = [], i, x, y, nApex = Math.round(N * .6), nArc = N - nApex;
         function pick(path, n, kind) { var c = 0; while (c < n) { x = 12 + r() * 216; y = 16 + r() * 116; if (off.isPointInPath(path, x, y)) { out.push({ vx: x, vy: y, kind: kind }); c++; } } }
         pick(pa, nApex, 0); pick(pr, nArc, 1);
-        var amb = Math.round(N * .15);
+        var amb = Math.round(N * .1);
         for (i = 0; i < out.length; i++) {
           var p = out[i];
           p.sx = r() * 1.3 - .15; p.sy = r() * 1.3 - .15;               // scatter origin, container fraction
           p.A = (6 + r() * 14); p.ph = r() * 6.28; p.w = .6 + r() * .8; // drift
-          p.d0 = r() * .5; p.del = r() * .7; p.dur = 1.15 + r() * .35;  // appear, converge delay, converge duration
+          p.d0 = r() * .5; p.del = r() * .4; p.dur = 1.0 + r() * .3;  // appear, converge delay, converge duration
           p.cv = (r() - .5) * 1.1; p.sz = .8 + r() * .7; p.tone = r();
         }
         for (i = 0; i < amb; i++) out.push({ amb: true, sx: r(), sy: r(), A: 8 + r() * 14, ph: r() * 6.28, w: .5 + r() * .7, d0: r() * .6, sz: .7 + r() * .6, fade: 1.3 + r() * 1.1 });
@@ -118,14 +118,20 @@
             posAt(p, t, A);
             ctx.fillStyle = p.kind === 0 ? (p.tone < .55 ? cWhite : cSky) : (p.tone < .5 ? cBeam : cSky);
             if (A.e > 0 && A.e < .995) {
-              posAt(p, t - .06, B); ctx.globalAlpha = a * .45; ctx.strokeStyle = ctx.fillStyle;
+              posAt(p, t - .03, B); ctx.globalAlpha = a * .35; ctx.strokeStyle = ctx.fillStyle;
               ctx.beginPath(); ctx.moveTo(B.x, B.y); ctx.lineTo(A.x, A.y); ctx.stroke();
             }
             ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(A.x, A.y, rr * p.sz * (1 - .25 * A.e), 0, 6.2832); ctx.fill();
           }
+          // crisp symbol silhouette: the landed points resolve into the flat symbol, then hand off to the lockup
+          var sil = eOut(S(t, 2.2, 2.8)) * hand;
+          if (sil > 0.01) {
+            ctx.save(); ctx.translate(tgt.x, tgt.y); ctx.scale(tgt.k, tgt.k);
+            ctx.globalAlpha = sil; ctx.fillStyle = cWhite; ctx.fill(new Path2D(APEX_P)); ctx.fillStyle = cBeam; ctx.fill(new Path2D(ARC_P)); ctx.restore();
+          }
           ctx.globalAlpha = 1;
         },
-        setConfig: function (c) { Object.assign(cfg, c || {}); lock.setConfig({ variant: cfg.variant, ground: cfg.ground, size: cfg.size, at: cfg.handoffAt - .05, tagline: cfg.tagline }); layout(); api.renderAt(lastT); },
+        setConfig: function (c) { Object.assign(cfg, c || {}); lock.setConfig({ variant: cfg.variant, ground: cfg.ground, size: cfg.size, at: cfg.handoffAt - 1.1, tagline: cfg.tagline }); layout(); api.renderAt(lastT); },
         resize: function (w, h) { layout(w, h); api.renderAt(lastT); },
         dispose: function () { lock.dispose(); root.remove(); }
       };

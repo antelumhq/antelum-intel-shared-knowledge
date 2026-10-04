@@ -47,7 +47,7 @@
   var OUTFIT = "Outfit,system-ui,sans-serif", PLEX = "'IBM Plex Sans',system-ui,sans-serif";
 
   window.AntelumDotMatrix = {
-    defaults: { text: 'Ready', ground: 'dark', pitch: 24, waveAt: 0.25, waveDur: 1.5, holdMotion: 0.6 },
+    defaults: { text: 'Ready', ground: 'dark', pitch: 14, waveAt: 0.25, waveDur: 1.5, holdMotion: 0.6 },
     create: function (opts) {
       var cfg = Object.assign({}, this.defaults, opts.config || {});
       ensureFonts();
@@ -62,16 +62,16 @@
         var p = cfg.pitch * u, cols = Math.floor(cw / p), rows = Math.floor(ch / p), SS = 4;
         var oc = document.createElement('canvas'); oc.width = cols * SS; oc.height = rows * SS;
         var c = oc.getContext('2d'); c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-        c.font = '600 100px Outfit,sans-serif';
+        c.font = '500 100px Outfit,sans-serif';
         var m = c.measureText(cfg.text), fsz = Math.min(100 * (.8 * cols * SS) / Math.max(1, m.width), .62 * rows * SS * 1.3);
-        c.font = '600 ' + fsz + 'px Outfit,sans-serif';
+        c.font = '500 ' + fsz + 'px Outfit,sans-serif';
         c.fillText(cfg.text, cols * SS / 2, rows * SS / 2 + fsz * .36);
         var d = c.getImageData(0, 0, oc.width, oc.height).data, lit = new Float32Array(cols * rows), i, j, a, x, y;
         for (j = 0; j < rows; j++) for (i = 0; i < cols; i++) {
           a = 0; for (y = 0; y < SS; y++) for (x = 0; x < SS; x++) a += d[((j * SS + y) * oc.width + i * SS + x) * 4 + 3];
           lit[j * cols + i] = a / (255 * SS * SS) > .5 ? 1 : 0;
         }
-        G = { p: p, cols: cols, rows: rows, lit: lit, ox: (cw - cols * p) / 2, oy: (ch - rows * p) / 2 };
+        G = { fpx: fsz * p / SS, tx: (cw - cols * p) / 2 + cols * p / 2, ty: (ch - rows * p) / 2 + (rows * SS / 2 + fsz * .36) / SS * p, p: p, cols: cols, rows: rows, lit: lit, ox: (cw - cols * p) / 2, oy: (ch - rows * p) / 2 };
       }
 
       var api = {
@@ -80,20 +80,16 @@
           lastT = t; if (!G) return;
           var ctx = cvs.ctx, P = PAL[cfg.ground === 'light' ? 'light' : 'dark'], i, j, r0 = G.p * .3;
           ctx.setTransform(cvs.dpr, 0, 0, cvs.dpr, 0, 0); ctx.fillStyle = P.bg; ctx.fillRect(0, 0, cw, ch);
-          var tt2 = (t - 2.6) % 3.6, hm = +cfg.holdMotion || 0;
+          var hm = +cfg.holdMotion || 0, solid = eOut(S(t, 2.4, 3.1)), da = 1 - solid; // dots resolve into the solid Outfit 500 word for the hold
           for (j = 0; j < G.rows; j++) for (i = 0; i < G.cols; i++) {
-            var diag = (i / G.cols + j / G.rows) / 2, tau = t - (cfg.waveAt + diag * cfg.waveDur), on = G.lit[j * G.cols + i] > 0, r = r0 * .62, col = P.dim;
-            if (tau > 0) {
-              var k = S(tau, 0, .6);
-              if (on) {
-                var e = eOut(S(tau, 0, .5));
-                r = lerp(r0 * 1.9, r0 * 1.05, e) * (tau < .0001 ? 1 : 1); col = mix(P.pop, P.accent, e);
-                r = lerp(r0 * .62, r, 1);
-              } else col = mix(P.dim, P.mid, Math.sin(Math.PI * k) * .9);
-            }
-            if (!on && t > 2.6 && hm > 0) { var k2 = S(tt2 - diag * 1.4, 0, .6); col = mix(P.dim, P.mid, Math.sin(Math.PI * k2) * .5 * hm); }
-            ctx.fillStyle = col; ctx.beginPath(); ctx.arc(G.ox + (i + .5) * G.p, G.oy + (j + .5) * G.p, r, 0, 6.2832); ctx.fill();
+            if (G.lit[j * G.cols + i] <= 0) continue; // no background field: only the glyph dots exist
+            var diag = (i / G.cols + j / G.rows) / 2, tau = t - (cfg.waveAt + diag * cfg.waveDur);
+            if (tau <= 0) continue;
+            var e = eOut(S(tau, 0, .5)), r = lerp(r0 * 2.2, r0 * 1.25, e), col = mix(P.pop, P.accent, e);
+            if (t > 2.6 && hm > 0) { var k2 = S(((t - 2.6) % 3.6) - diag * 1.4, 0, .6); col = mix(P.accent, P.pop, Math.sin(Math.PI * k2) * .6 * hm); }
+            ctx.globalAlpha = da; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(G.ox + (i + .5) * G.p, G.oy + (j + .5) * G.p, r, 0, 6.2832); ctx.fill();
           }
+          ctx.globalAlpha = solid; ctx.fillStyle = P.accent; ctx.textAlign = 'center'; ctx.font = '500 ' + G.fpx + 'px Outfit,sans-serif'; if (solid > 0) ctx.fillText(cfg.text, G.tx, G.ty); ctx.globalAlpha = 1;
         },
         setConfig: function (p) { Object.assign(cfg, p || {}); layout(); api.renderAt(lastT); },
         resize: function (w, h) { layout(w, h); api.renderAt(lastT); },

@@ -53,13 +53,13 @@
       ensureFonts();
       var cw = opts.width || opts.container.clientWidth, ch = opts.height || opts.container.clientHeight, lastT = 0, L = null, R = null;
       var root = mkRoot(opts.container, '#000'), stage = mkStage(root, '#000');
-      function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+      function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
 
       function build() {
         var P = PAL[cfg.ground === 'light' ? 'light' : 'dark'], por = L.por, W = L.W, H = L.H, dark = cfg.ground !== 'light';
         root.style.background = stage.style.background = P.bg; stage.innerHTML = '';
         var svg = sv('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, style: 'position:absolute;left:0;top:0' }, stage);
-        var hw = por ? 270 : 300, hh = hw * Math.tan(Math.PI / 6), th = 40, dy = por ? 250 : 190, cx = por ? 340 : 700, base = por ? 1300 : 790, lx = por ? 700 : 1160, r = rng(cfg.seed);
+        var hw = por ? 220 : 300, hh = hw * Math.tan(Math.PI / 6), th = 40, dy = por ? 250 : 190, cx = por ? 270 : 700, base = por ? 1300 : 790, lx = por ? 560 : 1160, lf = por ? 64 : 76, cf = por ? 50 : 58, r = rng(cfg.seed);
         var tops = [P.line, P.muted, P.accent], layers = [], i, j;
         for (i = 0; i < 3; i++) {
           var g = sv('g', {}, svg), cy = base - i * dy;
@@ -75,14 +75,14 @@
             sv('path', { d: 'M' + pt(u0, v + ang) + 'L' + pt(u1, v - ang), stroke: i === 2 ? P.accent : P.muted, 'stroke-width': 3, 'stroke-linecap': 'butt', opacity: i === 0 ? .55 : .85 }, g);
           }
           var lead = sv('line', { x1: cx + hw + 24, y1: cy, x2: lx - 24, y2: cy, stroke: P.line, 'stroke-width': 1 }, svg);
-          var lab = sv('text', { x: lx, y: cy - 6, fill: P.text, 'font-family': OUTFIT, 'font-weight': 500, 'font-size': 52 }, svg); lab.textContent = cfg.labels[i];
-          var cnt = sv('text', { x: lx, y: cy + 46, fill: P.accent, 'font-family': OUTFIT, 'font-weight': 500, 'font-size': 44 }, svg);
+          var lab = sv('text', { x: lx, y: cy - 6, fill: P.text, 'font-family': OUTFIT, 'font-weight': 500, 'font-size': lf }, svg); lab.textContent = cfg.labels[i];
+          var cnt = sv('text', { x: lx, y: cy + 58, fill: P.accent, 'font-family': OUTFIT, 'font-weight': 500, 'font-size': cf }, svg);
           layers.push({ g: g, cy: cy, lead: lead, lab: lab, cnt: cnt, n: cfg.counts[i] });
         }
         if (cfg.illustrative) {
           var tag = sv('g', { transform: 'translate(' + (por ? 96 : 144) + ',' + (H - 96) + ')' }, svg);
-          sv('rect', { x: 0, y: -34, width: 190, height: 50, rx: 8, fill: 'none', stroke: P.line }, tag);
-          var tt = sv('text', { x: 95, y: 0, 'text-anchor': 'middle', fill: P.muted, 'font-family': PLEX, 'font-weight': 500, 'font-size': 26 }, tag); tt.textContent = 'ILLUSTRATIVE';
+          sv('rect', { x: 0, y: -44, width: 300, height: 66, rx: 8, fill: 'none', stroke: P.line }, tag);
+          var tt = sv('text', { x: 150, y: -1, 'text-anchor': 'middle', fill: P.muted, 'font-family': PLEX, 'font-weight': 500, 'font-size': 32 }, tag); tt.textContent = 'ILLUSTRATIVE';
         }
         R = { layers: layers };
       }
@@ -98,7 +98,7 @@
             var lp = eOut(S(t, s0 + .6, s0 + 1)); o.lead.style.opacity = lp; o.lab.style.opacity = lp;
             var cp = S(t, s0 + .7, s0 + 1.3), cv = eIOx(cp);
             o.cnt.style.opacity = lp; o.cnt.textContent = fmt(o.n * cv) + ' ' + cfg.unit;
-            var ty = o.cy + fl; o.lab.setAttribute('y', ty - 6); o.cnt.setAttribute('y', ty + 46); o.lead.setAttribute('y1', ty); o.lead.setAttribute('y2', ty);
+            var ty = o.cy + fl; o.lab.setAttribute('y', ty - 6); o.cnt.setAttribute('y', ty + 58); o.lead.setAttribute('y1', ty); o.lead.setAttribute('y2', ty);
           });
         },
         setConfig: function (c) { Object.assign(cfg, c || {}); build(); api.renderAt(lastT); },

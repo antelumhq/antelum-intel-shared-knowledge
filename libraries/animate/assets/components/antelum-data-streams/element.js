@@ -65,15 +65,15 @@
         // hub (above the stream ends)
         var gHub = sv('g', {}, svg);
         sv('circle', { cx: hub.x, cy: hub.y, r: hub.r, fill: P.surface, stroke: P.accent, 'stroke-width': 2 }, gHub);
-        var ht = sv('text', { x: hub.x, y: hub.y + 14, 'text-anchor': 'middle', fill: P.text, 'font-family': OUTFIT, 'font-weight': 500, 'font-size': 44 }, gHub); ht.textContent = cfg.hub;
-        var chips = [], cwid = por ? 400 : 320, chh = 76, cols = por ? 2 : 1, rowsN = Math.ceil(n / cols);
+        var ht = sv('text', { x: hub.x, y: hub.y + 14, 'text-anchor': 'middle', fill: P.text, 'font-family': OUTFIT, 'font-weight': 500, 'font-size': 52 }, gHub); ht.textContent = cfg.hub;
+        var chips = [], cwid = por ? 440 : 440, chh = 96, cols = por ? 2 : 1, rowsN = Math.ceil(n / cols);
         for (i = 0; i < n; i++) {
           var cx, cy;
           if (por) { var col = i % 2, row = Math.floor(i / 2); cx = col === 0 ? 300 : 780; cy = 330 + row * 170; }
-          else { cx = 300; cy = 130 + i * ((H - 340) / (n - 1)); }
+          else { cx = 320; cy = 130 + i * ((H - 340) / (n - 1)); }
           var g = sv('g', {}, gChips);
           sv('rect', { x: -cwid / 2, y: -chh / 2, width: cwid, height: chh, rx: 8, fill: P.surface, stroke: P.line, 'stroke-width': 1 }, g);
-          var tx = sv('text', { x: 0, y: 11, 'text-anchor': 'middle', fill: P.text, 'font-family': PLEX, 'font-weight': 500, 'font-size': 32 }, g); tx.textContent = cfg.sources[i];
+          var tx = sv('text', { x: 0, y: 14, 'text-anchor': 'middle', fill: P.text, 'font-family': PLEX, 'font-weight': 500, 'font-size': 40 }, g); tx.textContent = cfg.sources[i];
           var ax = por ? cx : cx + cwid / 2, ay = por ? cy + chh / 2 : cy;
           var ang = Math.atan2(cy - hub.y, cx - hub.x), ex = hub.x + (hub.r - 30) * Math.cos(ang), ey = hub.y + (hub.r - 30) * Math.sin(ang);
           if (por) ex = hub.x + (cx - hub.x) * .35;
@@ -88,8 +88,8 @@
         var tag = null;
         if (cfg.illustrative) {
           tag = sv('g', { transform: 'translate(' + (por ? 96 : 144) + ',' + (H - 96) + ')' }, svg);
-          sv('rect', { x: 0, y: -34, width: 190, height: 50, rx: 8, fill: 'none', stroke: P.line }, tag);
-          var tt = sv('text', { x: 95, y: 0, 'text-anchor': 'middle', fill: P.muted, 'font-family': PLEX, 'font-weight': 500, 'font-size': 26 }, tag); tt.textContent = 'ILLUSTRATIVE';
+          sv('rect', { x: 0, y: -44, width: 300, height: 66, rx: 8, fill: 'none', stroke: P.line }, tag);
+          var tt = sv('text', { x: 150, y: -1, 'text-anchor': 'middle', fill: P.muted, 'font-family': PLEX, 'font-weight': 500, 'font-size': 32 }, tag); tt.textContent = 'ILLUSTRATIVE';
         }
         R = { P: P, chips: chips, hub: hub, gHub: gHub };
       }

@@ -46,10 +46,10 @@
   }
   var OUTFIT = "Outfit,system-ui,sans-serif", PLEX = "'IBM Plex Sans',system-ui,sans-serif";
 
-  var BEFORE = [['durand inc', '12/03/26', '1200 USD'], ['DURAND, INC.', '2026-3-12', '1,200.00'], ['Martin & sons', 'N/A', '850$'], ['martin and sons', '12 Mar', '850'], ['Lefevre', '—', '2 40O'], ['Petit LLC ', '03-04-2026', '-']];
-  var AFTER = [['Durand Inc.', '03/12/2026', '$1,200'], ['Martin & Sons', '03/15/2026', '$850'], ['Lefevre Ltd', '03/18/2026', '$2,400'], ['Petit LLC', '04/03/2026', '$310'], ['Moreau Co.', '04/09/2026', '$975'], ['Bernard Ltd', '04/11/2026', '$1,540']];
+  var BEFORE = [['rec 0412', '12/3/26', '1200 usd'], ['REC0413', 'Mar 15', '850$'], ['rec-0414', 'N/A', '2 40O'], ['REC 415 ', '03-04-2026', '-']];
+  var AFTER = [['REC-0412', '2026-03-12', '$1,200.00'], ['REC-0413', '2026-03-15', '$850.00'], ['REC-0414', '2026-03-18', '$2,400.00'], ['REC-0415', '2026-04-03', '$310.00']];
   window.AntelumBeamScan = {
-    defaults: { before: BEFORE, after: AFTER, head: ['Client', 'Date', 'Amount'], beforeLabel: 'Before', afterLabel: 'After', ground: 'dark', at: 0.5, dur: 1.9, illustrative: true, holdMotion: 1 },
+    defaults: { before: BEFORE, after: AFTER, head: ['Record', 'Date', 'Amount'], beforeLabel: 'Before', afterLabel: 'After', ground: 'dark', at: 0.5, dur: 1.9, illustrative: true, holdMotion: 1 },
     create: function (opts) {
       var cfg = Object.assign({}, this.defaults, opts.config || {});
       ensureFonts();
@@ -59,27 +59,27 @@
       function build() {
         var P = PAL[cfg.ground === 'light' ? 'light' : 'dark'], por = L.por;
         root.style.background = stage.style.background = P.bg; stage.innerHTML = '';
-        var CW = por ? 920 : 1360, CH = por ? 1080 : 760, CX = (L.W - CW) / 2, CY = (L.H - CH) / 2 - (cfg.illustrative ? 20 : 0), rowH = por ? 120 : 92, top = 150, cols = por ? [48, 450, 700] : [56, 600, 1020];
+        var CW = por ? 920 : 1360, CH = por ? 1000 : 650, CX = (L.W - CW) / 2, CY = (L.H - CH) / 2 - (cfg.illustrative ? 30 : 0), rowH = por ? 150 : 120, top = 160, cols = por ? [40, 330, 620] : [56, 560, 1000], fs = por ? 40 : 46;
         var card = mk('div', 'position:absolute;left:' + CX + 'px;top:' + CY + 'px;width:' + CW + 'px;height:' + CH + 'px;background:' + P.surface + ';border:1px solid ' + P.line + ';border-radius:12px;overflow:hidden', stage);
         function layer(rows, clean, label, labelRight) {
           var l = mk('div', 'position:absolute;inset:0;background:' + P.surface, card), cells = [];
-          var tg = mk('div', 'position:absolute;top:36px;' + (labelRight ? 'right:' : 'left:') + cols[0] + 'px;font:500 28px/1 ' + PLEX + ';letter-spacing:.16em;text-transform:uppercase;color:' + (clean ? P.accent : P.muted), l); tg.textContent = label;
-          cfg.head.forEach(function (h, c) { var e = mk('div', 'position:absolute;top:' + (top - 50) + 'px;left:' + cols[c] + 'px;font:500 28px/1 ' + PLEX + ';color:' + P.muted, l); e.textContent = h; });
+          var tg = mk('div', 'position:absolute;top:36px;' + (labelRight ? 'right:' : 'left:') + cols[0] + 'px;font:500 32px/1 ' + PLEX + ';letter-spacing:.16em;text-transform:uppercase;color:' + (clean ? P.accent : P.muted), l); tg.textContent = label;
+          cfg.head.forEach(function (h, c) { var e = mk('div', 'position:absolute;top:' + (top - 58) + 'px;left:' + cols[c] + 'px;font:500 36px/1 ' + PLEX + ';color:' + P.muted, l); e.textContent = h; });
           mk('div', 'position:absolute;left:' + cols[0] + 'px;right:' + cols[0] + 'px;top:' + (top - 8) + 'px;height:1px;background:' + P.line, l);
           rows.forEach(function (row, i) {
             row.forEach(function (v, c) {
               var bad = !clean && (v === 'N/A' || v === '—' || v === '-' || v === '2 40O');
               var tilt = !clean ? ((i * 7 + c * 3) % 5 - 2) * 3 : 0;
-              var e = mk('div', 'position:absolute;top:' + (top + 20 + i * rowH + tilt) + 'px;left:' + (cols[c] + (!clean ? ((i + c) % 3 - 1) * 6 : 0)) + 'px;font:' + (clean ? 500 : 400) + ' 34px/1.2 ' + PLEX + ';white-space:pre;color:' + (clean ? (c === 2 ? P.accent : P.text) : (bad ? (cfg.ground === 'light' ? '#B42318' : '#FFB4AB') : P.muted)) + (clean ? '' : ';opacity:.85'), l);
+              var e = mk('div', 'position:absolute;top:' + (top + 20 + i * rowH + tilt) + 'px;left:' + (cols[c] + (!clean ? ((i + c) % 3 - 1) * 6 : 0)) + 'px;font:' + (clean ? 500 : 400) + ' ' + fs + 'px/1.2 ' + PLEX + ';white-space:pre;color:' + (clean ? (c === 2 ? P.accent : P.text) : (bad ? (cfg.ground === 'light' ? '#B42318' : '#FFB4AB') : P.muted)) + (clean ? '' : ';opacity:.85'), l);
               e.textContent = v;
-              if (clean) { var u = mk('div', 'position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:' + P.accent + ';opacity:0', e); cells.push({ u: u, x: cols[c] + 60 }); }
+              if (clean) { var u = mk('div', 'position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:' + P.accent + ';opacity:0', e); cells.push({ u: u, x: cols[c] + 90 }); }
             });
           });
           return { l: l, cells: cells };
         }
         var after = layer(cfg.after, true, cfg.afterLabel, false), before = layer(cfg.before, false, cfg.beforeLabel, true);
         var beam = mk('div', 'position:absolute;top:' + (CY - 28) + 'px;width:1px;height:' + (CH + 56) + 'px;background:' + P.beam + ';opacity:0', stage);
-        if (cfg.illustrative) { var tg = mk('div', 'position:absolute;left:' + CX + 'px;top:' + (CY + CH + 28) + 'px;font:500 26px/1 ' + PLEX + ';letter-spacing:.08em;text-transform:uppercase;color:' + P.muted + ';border:1px solid ' + P.line + ';border-radius:8px;padding:12px 16px', stage); tg.textContent = 'Illustrative'; }
+        if (cfg.illustrative) { var tg = mk('div', 'position:absolute;left:' + CX + 'px;top:' + (CY + CH + 28) + 'px;font:500 32px/1 ' + PLEX + ';letter-spacing:.08em;text-transform:uppercase;color:' + P.muted + ';border:1px solid ' + P.line + ';border-radius:8px;padding:12px 16px', stage); tg.textContent = 'Illustrative'; }
         // time at which the beam passes each cell
         after.cells.forEach(function (c) {
           var target = c.x / CW, lo = 0, hi = 1, m, k;

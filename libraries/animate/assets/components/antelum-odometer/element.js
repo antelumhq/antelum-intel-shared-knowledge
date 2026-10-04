@@ -47,7 +47,7 @@
   var OUTFIT = "Outfit,system-ui,sans-serif", PLEX = "'IBM Plex Sans',system-ui,sans-serif";
 
   window.AntelumOdometer = {
-    defaults: { value: 1248, decimals: 0, locale: 'en-US', prefix: '', suffix: '', label: '', illustrative: false, ground: 'dark', at: 0.2, stagger: 0.09, dur: 1.15, holdMotion: 0.3 },
+    defaults: { value: 1248, decimals: 0, locale: 'en-US', prefix: '', suffix: '', label: 'Records processed', illustrative: true, ground: 'dark', at: 0.2, stagger: 0.06, dur: 0.9, holdMotion: 0.3 },
     create: function (opts) {
       var cfg = Object.assign({}, this.defaults, opts.config || {});
       ensureFonts();
@@ -81,8 +81,8 @@
         }
         if (dp) { var de = mk('span', 'display:block;width:.2em;text-align:center', row); de.textContent = fr ? ',' : '.'; for (i = 0; i < dp.length; i++) digit(dp[i]); }
         if (cfg.suffix) { var se = mk('span', 'display:block;margin-left:.08em', row); se.textContent = cfg.suffix; R.extras.push({ el: se, a: .5 }); }
-        if (cfg.label) { var lb = mk('div', 'font:400 40px/1.3 ' + PLEX + ';color:' + P.muted + ';margin-top:8px', col); lb.textContent = cfg.label; R.extras.push({ el: lb, a: .9 }); }
-        if (cfg.illustrative) { var il = mk('div', 'margin-top:28px;font:500 26px/1 ' + PLEX + ';letter-spacing:.08em;text-transform:uppercase;color:' + P.muted + ';border:1px solid ' + P.line + ';border-radius:8px;padding:12px 16px', col); il.textContent = 'Illustrative'; R.extras.push({ el: il, a: 1.1 }); }
+        if (cfg.label) { var lb = mk('div', 'font:500 44px/1.3 ' + PLEX + ';color:' + P.muted + ';margin-top:12px;letter-spacing:.02em', col); lb.textContent = cfg.label; R.extras.push({ el: lb, a: .9 }); }
+        if (cfg.illustrative) { var il = mk('div', 'margin-top:28px;font:500 32px/1 ' + PLEX + ';letter-spacing:.08em;text-transform:uppercase;color:' + P.muted + ';border:1px solid ' + P.line + ';border-radius:8px;padding:12px 16px', col); il.textContent = 'Illustrative'; R.extras.push({ el: il, a: 1.1 }); }
       }
       function layout(w, h) {
         cw = w || cw; ch = h || ch; L = fitStage(stage, cw, ch);

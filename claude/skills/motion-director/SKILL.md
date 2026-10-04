@@ -94,6 +94,10 @@ with its identity tools, cost stated first.
 
 ## Second opinions with ChatGPT
 
+Use Codex freely for internal work through the `codex-partner` skill: blind critique of every
+contact sheet, review of element code before commit, and ideation when a concept feels safe.
+Read-only, structured output, short prompts.
+
 Codex CLI runs on the owner's ChatGPT plan. Use it for key art and stills (GPT Image, through the
 Y5AM Studio Create panel) and as an independent critic: give it the rendered stills and the rubric
 and compare its scores with yours. Never batch Codex image generations without the owner's yes.

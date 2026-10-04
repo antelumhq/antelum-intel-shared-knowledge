@@ -59,7 +59,7 @@
         root.style.background = stage.style.background = P.bg;
         stage.innerHTML = '';
         var box = mk('div', 'position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center', stage);
-        var inner = mk('div', 'display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;column-gap:0;row-gap:.16em;font:500 148px/1.06 ' + OUTFIT + ';letter-spacing:-.035em;color:' + P.text, box);
+        var inner = mk('div', 'display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;column-gap:0;row-gap:0;font:500 148px/.98 ' + OUTFIT + ';letter-spacing:-.035em;color:' + P.text, box);
         R = { box: box, inner: inner, words: [], P: P };
         var flat = String(cfg.text).split('\n'), wi = 0, key = cfg.keyWord;
         var total = flat.join(' ').split(/\s+/).filter(Boolean).length;
@@ -70,7 +70,7 @@
             var wEl = mk('span', 'position:relative;display:inline-block;margin-right:.26em;transform-origin:0 70%', inner);
             var m = mk('span', 'display:block;overflow:hidden;padding:.12em .04em .16em 0;margin:-.12em 0 -.16em', wEl);
             var t = mk('span', 'display:block;transform-origin:0 100%;color:' + P.text, m); t.textContent = w;
-            var ul = mk('i', 'position:absolute;left:0;bottom:-.02em;height:.05em;width:100%;background:' + P.beam + ';transform-origin:0 50%;transform:scaleX(0)', wEl);
+            var ul = mk('i', 'position:absolute;left:0;bottom:.07em;height:.04em;width:100%;background:' + P.beam + ';transform-origin:0 50%;transform:scaleX(0)', wEl);
             R.words.push({ w: wEl, t: t, ul: ul, key: wi === key }); wi++;
           });
           if (li < flat.length - 1) mk('div', 'flex-basis:100%;height:0', inner);

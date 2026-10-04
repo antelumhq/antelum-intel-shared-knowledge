@@ -47,7 +47,7 @@
   var OUTFIT = "Outfit,system-ui,sans-serif", PLEX = "'IBM Plex Sans',system-ui,sans-serif";
 
   window.AntelumTileFlipTransition = {
-    defaults: { at: 0.5, dur: 0.56, tile: 160, incoming: null, outgoing: null, W: 1920, H: 1080, gapColor: '#0B2D4F', edgeColor: '#0C91F6', outText: 'Raw', inText: 'Ready' },
+    defaults: { at: 0.5, dur: 0.56, tile: 0, cols: 6, rows: 4, incoming: null, outgoing: null, W: 1920, H: 1080, gapColor: '#0B2D4F', edgeColor: '#0C91F6', outText: 'Raw', inText: 'Ready' },
     create: function (opts) {
       var cfg = Object.assign({}, this.defaults, opts.config || {});
       ensureFonts();
@@ -58,7 +58,7 @@
         var s = mk('div', 'position:absolute;inset:0;background:' + bg + ';display:flex;flex-direction:column;justify-content:center;padding:0 144px;box-sizing:border-box', parent);
         mk('div', 'font:500 220px/1 ' + OUTFIT + ';letter-spacing:-.035em;color:' + fg, s).textContent = word;
         mk('div', 'height:1px;width:420px;margin:36px 0 28px;background:' + sw, s);
-        mk('div', 'font:500 34px/1.3 ' + PLEX + ';letter-spacing:.16em;text-transform:uppercase;color:' + sub, s).textContent = word === cfg.outText ? 'Before cleanup' : 'After cleanup';
+        mk('div', 'font:500 40px/1.3 ' + PLEX + ';letter-spacing:.16em;text-transform:uppercase;color:' + sub, s).textContent = word === cfg.outText ? 'Before cleanup' : 'After cleanup';
         return s;
       }
       function setup() {
@@ -75,8 +75,8 @@
           svg = sv('svg', { viewBox: '0 0 ' + cfg.W + ' ' + cfg.H, preserveAspectRatio: 'none', style: 'position:absolute;left:0;top:0;width:100%;height:100%' }, root);
         }
         gap = sv('path', { fill: cfg.gapColor, 'fill-rule': 'evenodd' }, svg);
-        edge = sv('path', { fill: 'none', stroke: cfg.edgeColor, 'stroke-width': 1 }, svg);
-        var cols = Math.max(2, Math.round(cfg.W / cfg.tile)), rows = Math.max(2, Math.round(cfg.H / cfg.tile));
+        edge = sv('path', { fill: 'none', stroke: 'none' }, svg);
+        var cols = cfg.tile ? Math.max(2, Math.round(cfg.W / cfg.tile)) : cfg.cols, rows = cfg.tile ? Math.max(2, Math.round(cfg.H / cfg.tile)) : cfg.rows;
         grid = { cols: cols, rows: rows, tw: cfg.W / cols, th: cfg.H / rows };
       }
       function rect(x, y, w, h) { return 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'h' + w.toFixed(1) + 'v' + h.toFixed(1) + 'h' + (-w).toFixed(1) + 'z'; }
@@ -97,12 +97,12 @@
             if (q < .5) { f = 1 - eIn2(q * 2); } else { f = eOut(q * 2 - 1); }
             vw = w * f; vh = h * (.86 + .14 * f); vx = x0 + (w - vw) / 2; vy = y0 + (h - vh) / 2;
             if (q < .5) outP += rect(vx, vy, vw, vh); else inP += rect(vx, vy, vw, vh);
-            gapP += rect(x0, y0, w, h) + rect(vx, vy, vw, vh); edgeP += rect(vx, vy, vw, vh);
+            gapP += rect(x0, y0, w, h) + rect(vx, vy, vw, vh); 
           }
           inc.style.visibility = 'visible'; out.style.visibility = 'visible';
           out.style.clipPath = outP ? "path('" + outP + "')" : 'inset(0 100% 0 0)';
           inc.style.clipPath = inP ? "path('" + inP + "')" : 'inset(0 100% 0 0)';
-          gap.setAttribute('d', gapP); edge.setAttribute('d', edgeP);
+          gap.setAttribute('d', gapP); // no tile outlines
         },
         setConfig: function (p) { Object.assign(cfg, p || {}); if (standalone) setup(); api.renderAt(lastT); },
         resize: function (w, h) { cw = w || cw; ch = h || ch; if (standalone) setup(); api.renderAt(lastT); },

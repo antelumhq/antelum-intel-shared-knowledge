@@ -93,9 +93,9 @@
         var nm = mk('div', 'overflow:hidden;padding:.1em .06em .2em 0;margin:-.1em 0 -.2em', col);
         var name = mk('span', 'display:block;font:500 128px/1 ' + OUTFIT + ';letter-spacing:-.03em;color:' + P.text + ';transform:translateY(115%)', nm);
         name.textContent = cfg.name;
-        var tw = mk('div', 'position:relative;margin-top:30px;padding-bottom:16px', col);
+        var tw = mk('div', 'position:relative;margin-top:30px;padding-bottom:18px', col);
         var tm = mk('div', 'overflow:hidden;padding:.1em 0', tw);
-        var tag = mk('span', 'display:block;font:500 34px/1.3 ' + PLEX + ';text-transform:uppercase;letter-spacing:.16em;margin-right:-.16em;white-space:nowrap;color:' + P.accent + ';transform:translateY(120%)', tm);
+        var tag = mk('span', 'display:block;font:500 42px/1.3 ' + PLEX + ';text-transform:uppercase;letter-spacing:.16em;margin-right:-.16em;white-space:nowrap;color:' + P.accent + ';transform:translateY(120%)', tm);
         tag.textContent = cfg.tagline;
         var ul = mk('div', 'position:absolute;left:0;bottom:0;height:1px;width:100%;background:' + P.beam + ';transform-origin:0 50%;transform:scaleX(0)', tw);
         R = { block: block, sym: sym, name: name, tag: tag, ul: ul, clip: sym.querySelector('[data-r=clip]'), apex: sym.querySelector('[data-r=apex]') };
