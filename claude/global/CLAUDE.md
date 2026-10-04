@@ -68,6 +68,9 @@
   ring, and the ticket updated with what shipped. Generic agents (general-purpose, Explore, Plan)
   only for research or planning no roster agent covers; a new kind of specialist gets an agent
   file and a roster entry in the same turn.
+- Before delegating, the ticket is In Progress with the agent as assignee (one per agent, WIP 1),
+  and the delegation description starts with the ticket id (`U-0044: ...`), so the Agents page shows
+  who works on what; the ticket moves to Review with its evidence when the agent reports back.
 - The board at `http://localhost:50000` is the long-term memory of everything built. Every
   finished HTML page is written into its ring folder with a `.json` beside it, never published to
   the cloud. The brain at `:5210` answers "where is X" before any grep.
