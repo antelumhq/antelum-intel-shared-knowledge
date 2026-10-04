@@ -31,6 +31,9 @@ const SET = [
   ['Report / chart', 'chart-column'], ['Growth', 'trending-up'], ['Layers / platform', 'layers'],
   ['Workflow', 'workflow'], ['Version / branch', 'git-branch'], ['Server', 'server'], ['Code', 'code'],
   ['Settings', 'settings'], ['Link', 'link'], ['Price / quote', 'receipt'], ['Language', 'languages'],
+  ['Type: image', 'image'], ['Type: video', 'film'], ['Type: audio', 'audio-lines'], ['Type: element', 'shapes'], ['Type: design system', 'swatch-book'],
+  ['Type: ring page', 'orbit'], ['Type: reference', 'bookmark'], ['Delete to the bin', 'trash-2'], ['Restore', 'rotate-ccw'], ['Flagged for review', 'flag'],
+  ['Gallery / grid', 'layout-grid'], ['Play', 'play'],
 ];
 
 const icons = fs.readdirSync(path.join(SRC, 'icons')).filter(f => f.endsWith('.svg'));

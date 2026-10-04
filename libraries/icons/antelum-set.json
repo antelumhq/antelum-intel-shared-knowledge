@@ -182,5 +182,53 @@
   {
     "meaning": "Language",
     "icon": "languages"
+  },
+  {
+    "meaning": "Type: image",
+    "icon": "image"
+  },
+  {
+    "meaning": "Type: video",
+    "icon": "film"
+  },
+  {
+    "meaning": "Type: audio",
+    "icon": "audio-lines"
+  },
+  {
+    "meaning": "Type: element",
+    "icon": "shapes"
+  },
+  {
+    "meaning": "Type: design system",
+    "icon": "swatch-book"
+  },
+  {
+    "meaning": "Type: ring page",
+    "icon": "orbit"
+  },
+  {
+    "meaning": "Type: reference",
+    "icon": "bookmark"
+  },
+  {
+    "meaning": "Delete to the bin",
+    "icon": "trash-2"
+  },
+  {
+    "meaning": "Restore",
+    "icon": "rotate-ccw"
+  },
+  {
+    "meaning": "Flagged for review",
+    "icon": "flag"
+  },
+  {
+    "meaning": "Gallery / grid",
+    "icon": "layout-grid"
+  },
+  {
+    "meaning": "Play",
+    "icon": "play"
   }
 ]
