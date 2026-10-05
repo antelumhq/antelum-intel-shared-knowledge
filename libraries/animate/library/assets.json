@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-05T05:42:40.299Z",
+  "updatedAt": "2026-10-05T06:02:55.582Z",
   "items": [
     {
       "category": "3D objects",
@@ -6430,6 +6430,26 @@
       "status": "Reusable",
       "sha256": "2dc18fc52a2d277ac3f5d559413935b179fd8be840736aaa92fb544ee10a3cdd",
       "id": "asset-muutpf3e"
+    },
+    {
+      "key": "antelum-os-window-v3",
+      "name": "Antelum OS window v3",
+      "category": "Motion",
+      "description": "Company OS, purposeful cards, named report list, parallax per screen, larger 9:16 stock bars, handoff and voice cues (N-0014 round 7). Supersedes v2.",
+      "image": "assets/components/antelum-os-window-v3/poster.png",
+      "html": "assets/components/antelum-os-window-v3/index.html",
+      "element": "AntelumOsWindow",
+      "elementPath": "assets/components/antelum-os-window-v3/element.js",
+      "tags": [
+        "os",
+        "showcase",
+        "voice-over",
+        "n-0014"
+      ],
+      "links": [],
+      "status": "Reusable",
+      "sha256": "687c8d310214cf86185bfe51fd0d0fa129f1579c696d592fc673c85c6915b7ab",
+      "id": "asset-muuufgta"
     }
   ]
 }

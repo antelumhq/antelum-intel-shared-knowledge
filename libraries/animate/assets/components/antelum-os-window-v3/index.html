@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Antelum OS window v3 (element preview)</title>
+<!-- Preview harness. Poster mode: index.html?bare=1&t=SECONDS&aspect=wide|portrait&ground=dark|light renders one frame full size. -->
+<style>
+body{margin:0;background:#021529;color:#fff;font:14px 'IBM Plex Sans',system-ui,sans-serif}
+.h{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;padding:20px;min-height:100vh;box-sizing:border-box}
+.w{display:grid;place-items:center}.s{position:relative;width:min(100%,960px);aspect-ratio:16/9;background:#021529;overflow:hidden;outline:1px solid #45627E}
+body[data-aspect=portrait] .s{width:min(100%,405px);aspect-ratio:9/16}
+.p{display:grid;gap:12px;align-content:start}.p label{display:grid;gap:4px;color:#A9C2DA}.p input[type=range]{width:100%;accent-color:#6FC3F7}
+button{font:inherit;color:#fff;background:transparent;border:1px solid #45627E;border-radius:8px;padding:6px 10px;cursor:pointer}
+body.bare .h{display:block;padding:0;min-height:0}body.bare .p{display:none}body.bare .w{display:block}body.bare .s{width:100vw;height:100vh;aspect-ratio:auto;outline:0}
+</style></head>
+<body data-aspect="wide">
+
+<script src="element.js"></script>
+<script>
+var NAME='AntelumOsWindow',Q=new URLSearchParams(location.search),bare=Q.get('bare')==='1';
+var ground=Q.get('ground')||'dark';
+if(bare){document.body.classList.add('bare');document.body.dataset.aspect=Q.get('aspect')==='portrait'?'portrait':'wide';}
+var stage=document.createElement('div');stage.className='s';if(ground==='light')stage.style.background='#F7F7F7';
+var wrap=document.createElement('div');wrap.className='w';wrap.append(stage);
+var panel=document.createElement('div');panel.className='p';
+var h=document.createElement('div');h.className='h';h.append(wrap,panel);document.body.append(h);
+var extra=Q.get('cfg')?JSON.parse(Q.get('cfg')):{};
+var cfg=Object.assign({},ground==='light'?{ground:'light'}:{},extra);
+var api=window[NAME].create({container:stage,width:stage.clientWidth,height:stage.clientHeight,config:cfg});
+var T=parseFloat(Q.get('t')||'0');
+function draw(t){T=t;api.renderAt(t);}
+function remount(){api.dispose();api=window[NAME].create({container:stage,width:stage.clientWidth,height:stage.clientHeight,config:cfg});draw(T);}
+Promise.all([document.fonts.load('600 40px Outfit'),document.fonts.load('400 40px "IBM Plex Sans"')]).catch(function(){}).then(function(){api.resize(stage.clientWidth,stage.clientHeight);draw(T);window.__ready=true;});
+draw(T);
+if(!bare){
+ var l=document.createElement('label');l.textContent='Time';var r=document.createElement('input');r.type='range';r.min=0;r.max=6;r.step=.01;r.value=T;r.oninput=function(){draw(+r.value)};l.append(r);panel.append(l);
+ var b=document.createElement('div');['wide','portrait'].forEach(function(a){var x=document.createElement('button');x.textContent=a==='wide'?'16:9':'9:16';x.onclick=function(){document.body.dataset.aspect=a;requestAnimationFrame(function(){api.resize(stage.clientWidth,stage.clientHeight);draw(T)})};b.append(x)});panel.append(b);
+ var g=document.createElement('button');g.textContent='Toggle ground';g.onclick=function(){ground=ground==='dark'?'light':'dark';stage.style.background=ground==='light'?'#F7F7F7':'#021529';cfg.ground=ground;api.setConfig({ground:ground});};panel.append(g);
+}
+</script></body></html>
