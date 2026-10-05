@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-05T06:02:55.582Z",
+  "updatedAt": "2026-10-05T06:16:41.039Z",
   "items": [
     {
       "category": "3D objects",
@@ -6450,6 +6450,26 @@
       "status": "Reusable",
       "sha256": "687c8d310214cf86185bfe51fd0d0fa129f1579c696d592fc673c85c6915b7ab",
       "id": "asset-muuufgta"
+    },
+    {
+      "key": "antelum-os-window-v4",
+      "name": "Antelum OS window v4",
+      "category": "Motion",
+      "description": "Company OS: story cards only, dial with its total, own Done slot, recessed window with forward result cards, handoff and voice cues (N-0014 round 8). Supersedes v3.",
+      "image": "assets/components/antelum-os-window-v4/poster.png",
+      "html": "assets/components/antelum-os-window-v4/index.html",
+      "element": "AntelumOsWindow",
+      "elementPath": "assets/components/antelum-os-window-v4/element.js",
+      "tags": [
+        "os",
+        "showcase",
+        "voice-over",
+        "n-0014"
+      ],
+      "links": [],
+      "status": "Reusable",
+      "sha256": "46a5b341ca386f46fbcbf3784cecb5b33ac4f74dccbe9f8adde480ebf2634b9c",
+      "id": "asset-muuux5qn"
     }
   ]
 }
