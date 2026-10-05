@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-04T21:13:47.758Z",
+  "updatedAt": "2026-10-05T05:42:40.299Z",
   "items": [
     {
       "category": "3D objects",
@@ -6410,6 +6410,26 @@
       "links": [],
       "sha256": "fa703552260033160d7e2c7f5d932668f149855d14dd3183dd7775a9793e8cd8",
       "id": "asset-muubj01a"
+    },
+    {
+      "key": "antelum-os-window-v2",
+      "name": "Antelum OS window v2",
+      "category": "Motion",
+      "description": "Company OS with team headers, result pills, handoff card and voice-driven cues (N-0014 round 6). Supersedes v1.",
+      "image": "assets/components/antelum-os-window-v2/poster.png",
+      "html": "assets/components/antelum-os-window-v2/index.html",
+      "element": "AntelumOsWindow",
+      "elementPath": "assets/components/antelum-os-window-v2/element.js",
+      "tags": [
+        "os",
+        "showcase",
+        "voice-over",
+        "n-0014"
+      ],
+      "links": [],
+      "status": "Reusable",
+      "sha256": "2dc18fc52a2d277ac3f5d559413935b179fd8be840736aaa92fb544ee10a3cdd",
+      "id": "asset-muutpf3e"
     }
   ]
 }
