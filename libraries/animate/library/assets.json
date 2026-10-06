@@ -6404,7 +6404,7 @@
         "9:16",
         "n-0014"
       ],
-      "status": "Reusable",
+      "status": "Superseded by antelum-os-window-v2",
       "shareable": true,
       "tier": "Core",
       "links": [],
@@ -6427,7 +6427,7 @@
         "n-0014"
       ],
       "links": [],
-      "status": "Reusable",
+      "status": "Superseded by antelum-os-window-v3",
       "sha256": "2dc18fc52a2d277ac3f5d559413935b179fd8be840736aaa92fb544ee10a3cdd",
       "id": "asset-muutpf3e"
     },
@@ -6447,7 +6447,7 @@
         "n-0014"
       ],
       "links": [],
-      "status": "Reusable",
+      "status": "Superseded by antelum-os-window-v4",
       "sha256": "687c8d310214cf86185bfe51fd0d0fa129f1579c696d592fc673c85c6915b7ab",
       "id": "asset-muuufgta"
     },
