@@ -1,6 +1,6 @@
 # Noor, owner: pose sheet
 
-Noor, the owner: curly hair tied up, round glasses, a mug in one hand. Line draws on, then idle, point, celebrate, relief, tap, sip, fist and shrug snap and hold.
+Noor, the owner: curly hair tied up, round glasses, a mug in one hand. Line draws on, then idle, point, pleased, relief, tap, sip, pause and nod snap and hold. Calm poses only.
 
 - Global: `window.AntelumIllChar`, script `element.js` (self-contained). Contract: `create({container, width, height, aspect, config}) -> {renderAt, setConfig, resize, dispose}`.
 - Pure function of scene time: `renderAt(t)` gives the same frame forwards or backwards. No timers, random values or network. Fonts (Outfit, IBM Plex Sans) come from the host page.
@@ -14,7 +14,7 @@ Noor, the owner: curly hair tied up, round glasses, a mug in one hand. Line draw
 |---|---|
 | 0.1 | line-draw |
 | 3 | settle |
-| 4.5 | success |
+| 4.5 | settle |
 | 6 | settle |
 | 7.5 | settle |
 | 9 | settle |

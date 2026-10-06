@@ -1,6 +1,6 @@
 # Jun, operations: pose sheet
 
-Jun, operations: tall and lean, beanie, a tablet. Idle, point, celebrate, relief, slump, type, walk and wave.
+Jun, operations: tall and lean, beanie, a tablet. Idle, point, pleased, relief, slump, type, walk and pause.
 
 - Global: `window.AntelumIllChar`, script `element.js` (self-contained). Contract: `create({container, width, height, aspect, config}) -> {renderAt, setConfig, resize, dispose}`.
 - Pure function of scene time: `renderAt(t)` gives the same frame forwards or backwards. No timers, random values or network. Fonts (Outfit, IBM Plex Sans) come from the host page.
@@ -14,7 +14,7 @@ Jun, operations: tall and lean, beanie, a tablet. Idle, point, celebrate, relief
 |---|---|
 | 0.1 | line-draw |
 | 3 | settle |
-| 4.5 | success |
+| 4.5 | settle |
 | 6 | settle |
 | 7.5 | settle |
 | 9 | settle |

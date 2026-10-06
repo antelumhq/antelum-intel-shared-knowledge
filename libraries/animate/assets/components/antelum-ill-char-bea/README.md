@@ -1,6 +1,6 @@
 # Bea, finance: pose sheet
 
-Bea, finance and admin: older, short silver hair, hoop earrings, a pencil behind the ear. Idle, point, celebrate, relief, ask, thumbs up, read and surprise.
+Bea, finance and admin: older, short silver hair, hoop earrings, a pencil behind the ear. Idle, point, pleased, relief, ask, read, notice and nod.
 
 - Global: `window.AntelumIllChar`, script `element.js` (self-contained). Contract: `create({container, width, height, aspect, config}) -> {renderAt, setConfig, resize, dispose}`.
 - Pure function of scene time: `renderAt(t)` gives the same frame forwards or backwards. No timers, random values or network. Fonts (Outfit, IBM Plex Sans) come from the host page.
@@ -14,7 +14,7 @@ Bea, finance and admin: older, short silver hair, hoop earrings, a pencil behind
 |---|---|
 | 0.1 | line-draw |
 | 3 | settle |
-| 4.5 | success |
+| 4.5 | settle |
 | 6 | settle |
 | 7.5 | settle |
 | 9 | settle |
