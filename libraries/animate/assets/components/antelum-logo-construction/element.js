@@ -152,10 +152,12 @@
           // guides settle to 30% once the symbol is complete; the symbol then holds
           var op = (1 - .7 * eP2(S(tau, 5.0, 5.7))).toFixed(3);
           R.gGuides.setAttribute('opacity', op); R.gLab.setAttribute('opacity', (1 - .4 * eP2(S(tau, 5.0, 5.7))).toFixed(3));
-          // the A fills from the apex down, the gap cuts, the horizon arc draws left to right
+          // the A fills from the apex down, the gap cuts, the horizon arc draws right to left (D-0029)
           R.rv.setAttribute('height', (R.oy + (R.ph + 40) * eOut4(S(tau, 3.2, 4.0))).toFixed(2));
           if (R.gp) R.gp.setAttribute('stroke-width', (7 * eOut(S(tau, 3.95, 4.35))).toFixed(3));
-          R.ac.setAttribute('width', (R.ax0 + R.aw * eP2(S(tau, 4.3, 5.1))).toFixed(2));
+          // D-0029: the horizon arc draws right to left, as the lockup build and audio logo v2a
+          var acp = eP2(S(tau, 4.3, 5.1));
+          R.ac.setAttribute('x', (R.ax0 + R.aw * (1 - acp) - 0.01).toFixed(2)); R.ac.setAttribute('width', (R.aw * acp + R.ax0 + 2).toFixed(2));
         },
         setConfig: function (c) { Object.assign(cfg, c || {}); build(); api.renderAt(lastT); },
         resize: function (w, h) { cw = w || cw; ch = h || ch; build(); api.renderAt(lastT); },
