@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-05T06:16:41.039Z",
+  "updatedAt": "2026-10-06T16:11:18.004Z",
   "items": [
     {
       "category": "3D objects",
@@ -6470,6 +6470,613 @@
       "status": "Reusable",
       "sha256": "46a5b341ca386f46fbcbf3784cecb5b33ac4f74dccbe9f8adde480ebf2634b9c",
       "id": "asset-muuux5qn"
+    },
+    {
+      "key": "antelum-ill-app-tiles-v1",
+      "name": "App tiles",
+      "category": "Graphics",
+      "description": "Five tiles: a Lucide icon and the product name as text. No third-party logos. Tiles stay in place.",
+      "image": "assets/components/antelum-ill-app-tiles/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-app-tiles/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "object",
+        "tiles",
+        "lucide",
+        "recurring"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "03b8d71e3ee311b24501ae310b5012d66b84973020cfb5e3f7959a5309c56475",
+      "id": "asset-muwvlfyc"
+    },
+    {
+      "key": "antelum-ill-approval-tick-v1",
+      "name": "The approval tick",
+      "category": "Graphics",
+      "description": "A tick drawn by a hand: the sign that a person approved. Shown every time an agent sends, pays or changes something.",
+      "image": "assets/components/antelum-ill-approval-tick/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-approval-tick/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "object",
+        "tick",
+        "recurring"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "5d9e6de4e41d29ec8ea44c0132de1e10bed184aa233ce1ec9b475a614b7f4356",
+      "id": "asset-muwvlge0"
+    },
+    {
+      "key": "antelum-ill-beam-line-v1",
+      "name": "The beam line",
+      "category": "Graphics",
+      "description": "One hairline in beam blue draws along the lattice with a single rounded corner. A node rings at the end. Never glows.",
+      "image": "assets/components/antelum-ill-beam-line/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-beam-line/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "object",
+        "beam",
+        "recurring"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "1d181357ca6e201ee53e4e8a4a45fcb9f3bfe33774ca5f7c996bc27a8dd2e1e1",
+      "id": "asset-muwvlgm7"
+    },
+    {
+      "key": "antelum-ill-char-bea-v1",
+      "name": "Bea, finance: pose sheet",
+      "category": "Graphics",
+      "description": "Bea, finance and admin: older, short silver hair, hoop earrings, a pencil behind the ear. Idle, point, celebrate, relief, ask, thumbs up, read and surprise.",
+      "image": "assets/components/antelum-ill-char-bea/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-char-bea/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "cast",
+        "bea",
+        "character"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "f3d4bfafe3a980aab8452de0686765f7a07f6cfa7027171085e48385d37b0534",
+      "id": "asset-muwvlh3g"
+    },
+    {
+      "key": "antelum-ill-char-jun-v1",
+      "name": "Jun, operations: pose sheet",
+      "category": "Graphics",
+      "description": "Jun, operations: tall and lean, beanie, a tablet. Idle, point, celebrate, relief, slump, type, walk and wave.",
+      "image": "assets/components/antelum-ill-char-jun/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-char-jun/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "cast",
+        "jun",
+        "character"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "a122038ab048fe5481d902ed019c72e2096cf3651109357c4a93974d1f5e0b29",
+      "id": "asset-muwvlhwh"
+    },
+    {
+      "key": "antelum-ill-char-noor-v1",
+      "name": "Noor, owner: pose sheet",
+      "category": "Graphics",
+      "description": "Noor, the owner: curly hair tied up, round glasses, a mug in one hand. Line draws on, then idle, point, celebrate, relief, tap, sip, fist and shrug snap and hold.",
+      "image": "assets/components/antelum-ill-char-noor/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-char-noor/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "cast",
+        "noor",
+        "character"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "1fec4683e314db79eb9e0cd530afa230cdde224133ce24bd94a3932034a97789",
+      "id": "asset-muwvlia6"
+    },
+    {
+      "key": "antelum-ill-char-sam-v1",
+      "name": "Sam, sales lead: pose sheet",
+      "category": "Graphics",
+      "description": "Sam, the sales lead: wheelchair user, short beard, headset round the neck, a phone. Idle, point, celebrate, relief, wave, shrug, surprise and high five; seated poses lift the shoulders instead of hopping.",
+      "image": "assets/components/antelum-ill-char-sam/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-char-sam/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "cast",
+        "sam",
+        "character",
+        "wheelchair"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "c1a8b4b644eb4db1855db58bbed3343ebbf593c4eb777149eac2783473ff477f",
+      "id": "asset-muwvliua"
+    },
+    {
+      "key": "antelum-ill-clock-v1",
+      "name": "The clock label",
+      "category": "Graphics",
+      "description": "A time label that rises through a mask on each change, from 18:00 to 08:00, with a small clock face turning to match.",
+      "image": "assets/components/antelum-ill-clock/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-clock/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "object",
+        "clock",
+        "recurring",
+        "night"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "3d8a01d83ca5149fc85cc5c58863bd161df95e8b79bb377793a8bab60cde4edd",
+      "id": "asset-muwvlj7j"
+    },
+    {
+      "key": "antelum-ill-dashboard-refresh-v1",
+      "name": "Data in motion: the dashboard refreshes each morning",
+      "category": "Infographics",
+      "description": "A dashboard draws on; calendar pages flip Tuesday, Wednesday, Thursday and each morning the bars grow and the numbers count to new values. Illustrative.",
+      "image": "assets/components/antelum-ill-dashboard-refresh/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-dashboard-refresh/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "data-in-motion",
+        "dashboard",
+        "counter",
+        "s2"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "7f4c32c4cb1d31dfea2094df126947d9aa4deb334937a0996c12f22ed9d75396",
+      "id": "asset-muwvljh3"
+    },
+    {
+      "key": "antelum-ill-data-to-slab-v1",
+      "name": "Data in motion: apps to one platform",
+      "category": "Infographics",
+      "description": "Dots leave five app tiles along threads, arrive crooked, straighten and snap onto one slab. A magnifier fixes a gap at the Accounting tile; one number counts up. Illustrative.",
+      "image": "assets/components/antelum-ill-data-to-slab/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-data-to-slab/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "data-in-motion",
+        "dots",
+        "tiles",
+        "s2"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "b2f3eae01c50fa1ad32bb4c9fbd7c99269f4a558f304bad915f4794302841866",
+      "id": "asset-muwvljs8"
+    },
+    {
+      "key": "antelum-ill-dot-pill-mask-v1",
+      "name": "Transition: the pill mask opens the offer",
+      "category": "Motion",
+      "description": "A dot becomes a pill that opens onto the offer panel; lattice dots on its edge swell as it passes.",
+      "image": "assets/components/antelum-ill-dot-pill-mask/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-dot-pill-mask/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "transition",
+        "pill",
+        "mask",
+        "lattice"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "a8fe2b041da3d5f1a662c1c5d75b2f603e9e26abb0fac9168e989aa56cef4f23",
+      "id": "asset-muwvlk2m"
+    },
+    {
+      "key": "antelum-ill-dot-wave-transition-v1",
+      "name": "Transition: light wave across the lattice",
+      "category": "Motion",
+      "description": "A band of growing dots sweeps left to right (top to bottom in portrait). Night turns to morning behind it. No crossfade.",
+      "image": "assets/components/antelum-ill-dot-wave-transition/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-dot-wave-transition/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "transition",
+        "lattice",
+        "wave"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "b16ea0410c94f90ebf504552274ed91cb57061d1442d3875882bf4959260ce51",
+      "id": "asset-muwvlklo"
+    },
+    {
+      "key": "antelum-ill-dots-snap-v1",
+      "name": "Dots snap to the grid",
+      "category": "Graphics",
+      "description": "Loose dots travel and snap onto lattice nodes; two duplicates land on one node and merge. Scattered tones settle to one blue.",
+      "image": "assets/components/antelum-ill-dots-snap/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-dots-snap/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "object",
+        "dots",
+        "recurring",
+        "data"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "dda38efeada0c3838937a841eda1a4cacf1f700b5b50cbb8930d083cf9c7480f",
+      "id": "asset-muwvll4f"
+    },
+    {
+      "key": "antelum-ill-lattice-v1",
+      "name": "The lattice and its light wave",
+      "category": "Graphics",
+      "description": "The 40-unit dot grid with one light wave across it. Still until the story moves; a 3 by 3 block stays lit.",
+      "image": "assets/components/antelum-ill-lattice/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-lattice/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "object",
+        "lattice",
+        "recurring",
+        "ground"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "e5183bc37738f51207db9f66cc647f59d49877dbf8c9471bf96119e981682377",
+      "id": "asset-muwvlljr"
+    },
+    {
+      "key": "antelum-ill-paper-seam-v1",
+      "name": "The paper seam",
+      "category": "Graphics",
+      "description": "Paper rising from the lower edge behind one beam hairline. Morning arrives; the lockup builds on the paper after it.",
+      "image": "assets/components/antelum-ill-paper-seam/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-paper-seam/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "object",
+        "seam",
+        "horizon",
+        "recurring"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "e1f13ed0f455ccaddd29f999f85a3bbdd71b7f803aa45a2d7e089433d1b3d33a",
+      "id": "asset-muwvllux"
+    },
+    {
+      "key": "antelum-ill-record-card-v1",
+      "name": "The card that grows rows",
+      "category": "Graphics",
+      "description": "One customer card that never swaps and only grows rows, each row naming its source app. Marked Illustrative.",
+      "image": "assets/components/antelum-ill-record-card/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-record-card/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "object",
+        "card",
+        "recurring"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "e573fcfd44704b90f086253088da86b9dacf7042ecd24e607f517c653febbfda",
+      "id": "asset-muwvlmex"
+    },
+    {
+      "key": "antelum-ill-s1-car-map-v1",
+      "name": "S1: the car, the AI boxes and the map",
+      "category": "Infographics",
+      "description": "Noor loads four AI boxes on her car. The stack leans, freezes, a road draws on the lattice, and the boxes find their place by the milestone posts. Portrait pans a camera along the road.",
+      "image": "assets/components/antelum-ill-s1-car-map/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-s1-car-map/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "script",
+        "s1",
+        "advisory",
+        "noor"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "546a336aaa6f3e8e2f1aee35acca8a1d1141137914ba8567669d90a21e7597c8",
+      "id": "asset-muwvln0i"
+    },
+    {
+      "key": "antelum-ill-s2-revenue-cards-v1",
+      "name": "S2: three revenue cards",
+      "category": "Infographics",
+      "description": "Bea, Sam and Jun slap down three revenue cards with three different numbers. They jitter, then flip to one figure. Illustrative data.",
+      "image": "assets/components/antelum-ill-s2-revenue-cards/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-s2-revenue-cards/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "script",
+        "s2",
+        "data-platform",
+        "cast"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "ac959952f62cf6fde189240ef555db72b32e2b3434dbc80f6506e7986de593d3",
+      "id": "asset-muwvlnat"
+    },
+    {
+      "key": "antelum-ill-s3-quote-request-v1",
+      "name": "S3: the quote request",
+      "category": "Infographics",
+      "description": "A visitor asks for a quote on a phone; the request flies along a beam line past the CRM and Accounting tiles and lands as a new row on the client card. Night grounds.",
+      "image": "assets/components/antelum-ill-s3-quote-request/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-s3-quote-request/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "script",
+        "s3",
+        "websites"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "bef1aeda7bd39ac861a812045870ef025bd250a34bb1a900839d49e6d63c4e16",
+      "id": "asset-muwvlnnu"
+    },
+    {
+      "key": "antelum-ill-s4-report-gate-v1",
+      "name": "S4: the Friday report and the gate",
+      "category": "Infographics",
+      "description": "Jun copies figures while sheets pile up. The task lifts onto the lattice, an agent (beam and dots, no face) runs three steps and waits at a gate until a person ticks it.",
+      "image": "assets/components/antelum-ill-s4-report-gate/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-s4-report-gate/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "script",
+        "s4",
+        "intelligence-layer",
+        "jun"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "93c68061f8c3ba8b1fb6ec20da2f7537a8be450af5d66bd543a2f5d2855664b0",
+      "id": "asset-muwvlo48"
+    },
+    {
+      "key": "antelum-ill-s5-name-flip-v1",
+      "name": "S5: the name flip",
+      "category": "Infographics",
+      "description": "A split-flap nameplate flips from Antelum OS to Studio OS, Bakery OS, Farm OS, Logistics OS and lands on Your Company OS, each with its own colour mood.",
+      "image": "assets/components/antelum-ill-s5-name-flip/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-s5-name-flip/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "script",
+        "s5",
+        "antelum-os"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "1591f155203859658be95e43cf95f4335533d190ebf927fa9343ad75f9e69be0",
+      "id": "asset-muwvlon3"
+    },
+    {
+      "key": "antelum-ill-ui-approve-moment-v1",
+      "name": "UI moment: approve and seal",
+      "category": "Motion",
+      "description": "A cursor presses \"Approve and send\", the tick draws, a seal stamps the card. Paired with the palette sound antelum-sfx-seal on the stamp.",
+      "image": "assets/components/antelum-ill-ui-approve-moment/poster.png",
+      "element": "AntelumIllChar",
+      "elementPath": "assets/components/antelum-ill-ui-approve-moment/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "illustration",
+        "d-0028",
+        "16:9",
+        "9:16",
+        "ui",
+        "approval",
+        "seal",
+        "sound"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "62ab8cd0967a69ab78e6194fe04b57c10fa02afdc994efeea95867e9c4d3dfec",
+      "id": "asset-muwvloxg"
     }
   ]
 }
