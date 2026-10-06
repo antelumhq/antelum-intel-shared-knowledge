@@ -379,11 +379,10 @@ var ILL = (function () {
       chair.wheels = [];
       for (var wi = 0; wi < 2; wi++) {
         var wx = 100 + wh[wi] * 66;
-        /* the wheels seen from the front, as two upright ovals either side of the seat, each with its push rim */
-        var tire = reg(mk(S, cg, 'ellipse', { cx: wx, cy: 242, rx: 15, ry: 46 }, { w: 'o', s: s, fill: 'white' }));
-        var rim = reg(mk(S, cg, 'ellipse', { cx: wx + wh[wi] * 9, cy: 242, rx: 8, ry: 37 }, { w: 'h', s: s }));
+        var tire = reg(mk(S, cg, 'circle', { cx: wx, cy: 242, r: 46 }, { w: 'o', s: s, fill: 'white' }));
+        var rim = reg(mk(S, cg, 'circle', { cx: wx, cy: 242, r: 37 }, { w: 'h', s: s }));
         var hub = reg(mk(S, cg, 'circle', { cx: wx, cy: 242, r: 5 }, { w: 'd', s: s, fill: spec.frame || 'navy' }));
-        var spokes = reg(mk(S, cg, 'path', { d: 'M' + wx + ' 207 V277' }, { w: 'h', s: s }));
+        var spokes = reg(mk(S, cg, 'path', { d: 'M' + wx + ' 205 V279 M' + (wx - 37) + ' 242 H' + (wx + 37) }, { w: 'h', s: s }));
         chair.wheels.push({ tire: tire, rim: rim, hub: hub, spokes: spokes, x: wx });
       }
       [-1, 1].forEach(function (sd) { reg(mk(S, cg, 'path', { d: 'M' + (100 + sd * 40) + ' 214 L' + (100 + sd * 66) + ' 242 M' + (100 + sd * 66) + ' 242 L' + (100 + sd * 24) + ' 282' }, { w: 'o', s: s, stroke: spec.frame || 'navy' })); });

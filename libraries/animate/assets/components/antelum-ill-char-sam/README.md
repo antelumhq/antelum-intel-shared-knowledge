@@ -1,6 +1,6 @@
 # Sam, sales lead: pose sheet
 
-Sam, the sales lead: wheelchair user, short beard, headset round the neck, a phone. Idle, point, pleased, relief, wave, pause, nod and notice. Wheels drawn from the front.
+Sam, the sales lead: wheelchair user, short beard, headset round the neck, a phone. Idle, point, pleased, relief, wave, pause, nod and notice.
 
 - Global: `window.AntelumIllChar`, script `element.js` (self-contained). Contract: `create({container, width, height, aspect, config}) -> {renderAt, setConfig, resize, dispose}`.
 - Pure function of scene time: `renderAt(t)` gives the same frame forwards or backwards. No timers, random values or network. Fonts (Outfit, IBM Plex Sans) come from the host page.

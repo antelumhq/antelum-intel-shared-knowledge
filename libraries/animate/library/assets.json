@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-06T20:31:15.836Z",
+  "updatedAt": "2026-10-06T20:47:15.348Z",
   "items": [
     {
       "category": "3D objects",
@@ -7188,7 +7188,7 @@
       "status": "Reusable",
       "shareable": true,
       "links": [],
-      "sha256": "aa746233d08f8a7b47646e6c9ad2d7fefd8c3f2641118ff812d183d86fa216f9",
+      "sha256": "f6cc8ec837b796efafa2dc4dd9f61796ec9d3985fd5eeef4d738615cddddd77e",
       "id": "asset-mux4vy5u"
     },
     {
@@ -7308,7 +7308,7 @@
       "key": "antelum-ill-char-sam-v2",
       "name": "Sam, sales lead: pose sheet",
       "category": "Graphics",
-      "description": "Sam, the sales lead: wheelchair user, short beard, headset round the neck, a phone. Idle, point, pleased, relief, wave, pause, nod and notice. Wheels drawn from the front.",
+      "description": "Sam, the sales lead: wheelchair user, short beard, headset round the neck, a phone. Idle, point, pleased, relief, wave, pause, nod and notice.",
       "image": "assets/components/antelum-ill-char-sam/poster.png",
       "element": "AntelumIllChar",
       "elementPath": "assets/components/antelum-ill-char-sam/element.js",
@@ -7330,7 +7330,7 @@
       "status": "Reusable",
       "shareable": true,
       "links": [],
-      "sha256": "e4a94d146eb2a629057ed899206719d7e49f10c7c406ed49c96840aa1edccc11",
+      "sha256": "95ed01be98205183754a993096ac7c87bf073fdd392f89f1d5278fd024e58119",
       "id": "asset-mux4vymy"
     },
     {
@@ -7705,7 +7705,7 @@
       "status": "Reusable",
       "shareable": true,
       "links": [],
-      "sha256": "dde936ed6472abc2c28e73d86839026804faf4784cd1b6617359c86b4fde58b1",
+      "sha256": "2bed43844977b99ceb872d068be521143f39f84974c9410724ae12a82861f623",
       "id": "asset-mux4vzr6"
     },
     {

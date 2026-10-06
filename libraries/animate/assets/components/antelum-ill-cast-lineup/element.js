@@ -379,11 +379,10 @@ var ILL = (function () {
       chair.wheels = [];
       for (var wi = 0; wi < 2; wi++) {
         var wx = 100 + wh[wi] * 66;
-        /* the wheels seen from the front, as two upright ovals either side of the seat, each with its push rim */
-        var tire = reg(mk(S, cg, 'ellipse', { cx: wx, cy: 242, rx: 15, ry: 46 }, { w: 'o', s: s, fill: 'white' }));
-        var rim = reg(mk(S, cg, 'ellipse', { cx: wx + wh[wi] * 9, cy: 242, rx: 8, ry: 37 }, { w: 'h', s: s }));
+        var tire = reg(mk(S, cg, 'circle', { cx: wx, cy: 242, r: 46 }, { w: 'o', s: s, fill: 'white' }));
+        var rim = reg(mk(S, cg, 'circle', { cx: wx, cy: 242, r: 37 }, { w: 'h', s: s }));
         var hub = reg(mk(S, cg, 'circle', { cx: wx, cy: 242, r: 5 }, { w: 'd', s: s, fill: spec.frame || 'navy' }));
-        var spokes = reg(mk(S, cg, 'path', { d: 'M' + wx + ' 207 V277' }, { w: 'h', s: s }));
+        var spokes = reg(mk(S, cg, 'path', { d: 'M' + wx + ' 205 V279 M' + (wx - 37) + ' 242 H' + (wx + 37) }, { w: 'h', s: s }));
         chair.wheels.push({ tire: tire, rim: rim, hub: hub, spokes: spokes, x: wx });
       }
       [-1, 1].forEach(function (sd) { reg(mk(S, cg, 'path', { d: 'M' + (100 + sd * 40) + ' 214 L' + (100 + sd * 66) + ' 242 M' + (100 + sd * 66) + ' 242 L' + (100 + sd * 24) + ' 282' }, { w: 'o', s: s, stroke: spec.frame || 'navy' })); });
@@ -977,7 +976,7 @@ var ILL = (function () {
 (function () {
   var E = ILL.E, seg = ILL.seg, lerp = ILL.lerp, mk = ILL.mk, el = ILL.el, txt = ILL.txt, riser = ILL.riser;
   /* [key, footprint in character units, label, intro start, calm reaction] */
-  var TEAM = [['noor', 104, 'Noor', 0.1, 'pleased'], ['sam', 172, 'Sam', 0.25, 'nod'], ['jun', 96, 'Jun', 0.4, 'pause'], ['bea', 104, 'Bea', 0.55, 'pleased']];
+  var TEAM = [['noor', 104, 'Noor', 0.1, 'pleased'], ['sam', 226, 'Sam', 0.25, 'nod'], ['jun', 96, 'Jun', 0.4, 'pause'], ['bea', 104, 'Bea', 0.55, 'pleased']];
   var OWNERS = [['farmer', 112, 'Farmer', 1.4, 'quarterNod'], ['shop', 100, 'Shop', 1.55, 'quarterPause'], ['warehouse', 112, 'Warehouse', 1.7, 'nod']];
   var START = { farmer: 'quarter', shop: 'quarter', warehouse: 'idle' };
   ILL.define({
@@ -985,7 +984,7 @@ var ILL = (function () {
     cues: [{ t: 0.1, sfx: 'line-draw' }, { t: 1.4, sfx: 'line-draw' }, { t: 4.2, sfx: 'settle' }],
     defaults: { ground: 'paper', palette: 'b', reducedMotion: 'auto', lattice: true },
     build: function (S, cfg, portrait) {
-      var K = portrait ? 1.78 : 1.8, rows = portrait ? [TEAM, OWNERS] : [TEAM.concat(OWNERS)];
+      var K = 1.7, rows = portrait ? [TEAM, OWNERS] : [TEAM.concat(OWNERS)];
       var gy = portrait ? [840, 1560] : [860], hd = portrait ? [290, 1040] : [200], fig = [], heads = [], i;
       rows.forEach(function (row, r) {
         var sum = 0; row.forEach(function (m) { sum += m[1] * K; });
