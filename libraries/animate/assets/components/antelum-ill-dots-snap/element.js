@@ -211,7 +211,13 @@ var ILL = (function () {
         function mount() {
           var portrait = opts.aspect ? (String(opts.aspect).indexOf('9:16') === 0 || opts.aspect === 'portrait') : h > w;
           S = makeStage(container, portrait, cfg, def);
-          render = def.build(S, cfg, portrait);
+          var inner = def.build(S, cfg, portrait), cap = null;
+          if (def.caption && cfg.caption !== false) {
+            var fs2 = portrait ? 56 : 52, rs = riser(S, S.svg, 60, S.H - (portrait ? 240 : 150), S.W - 120, fs2 * 1.6);
+            txt(S, rs.g, def.caption, 70, S.H - (portrait ? 240 : 150) + fs2 * 1.15, { size: fs2, font: 'display', weight: 500, fill: S.dark ? TOK.core.paper : TOK.core.ink });
+            cap = rs;
+          }
+          render = function (t) { inner(t); if (cap) cap.set(seg(t, 0.6, 0.45, E.entrance)); };
           render(reduced() ? still : last);
         }
         mount();
@@ -368,6 +374,7 @@ var ILL = (function () {
         chair.wheels.push({ tire: tire, rim: rim, hub: hub, spokes: spokes, x: wx });
       }
       [-1, 1].forEach(function (sd) { reg(mk(S, cg, 'path', { d: 'M' + (100 + sd * 40) + ' 214 L' + (100 + sd * 66) + ' 242 M' + (100 + sd * 66) + ' 242 L' + (100 + sd * 24) + ' 282' }, { w: 'o', s: s, stroke: spec.frame || 'navy' })); });
+      reg(mk(S, cg, 'path', { d: 'M58 176 H86 M142 176 H114' }, { w: 'o', s: s, stroke: spec.frame || 'navy' }));
       chair.caster = [reg(mk(S, cg, 'circle', { cx: 78, cy: 284, r: 6 }, { w: 'd', s: s, fill: 'ink' })), reg(mk(S, cg, 'circle', { cx: 122, cy: 284, r: 6 }, { w: 'd', s: s, fill: 'ink' }))];
     }
 
@@ -509,7 +516,7 @@ var ILL = (function () {
       /* pointing finger, thumb */
       var hR = hands[1], aRabs = p.aR1 + p.aR2;
       if (p.point) { var fd = ptDir(aRabs); finger.n.setAttribute('d', 'M' + fmt(hR[0] + fd[0] * 5) + ' ' + fmt(hR[1] + fd[1] * 5) + ' l' + fmt(fd[0] * 16) + ' ' + fmt(fd[1] * 16)); finger.n.style.display = ''; } else finger.n.style.display = 'none';
-      if (p.thumb) { thumb.n.setAttribute('d', 'M' + fmt(hR[0] - 3) + ' ' + fmt(hR[1] - 5) + ' l1 -13 a3.4 3.4 0 0 1 6.5 1 l-1 12'); thumb.n.style.display = ''; } else thumb.n.style.display = 'none';
+      if (p.thumb) { thumb.n.setAttribute('d', 'M' + fmt(hR[0] - 4) + ' ' + fmt(hR[1] - 5) + ' l1 -21 a5 5 0 0 1 10 1 l-1 19'); thumb.n.style.display = ''; } else thumb.n.style.display = 'none';
       /* prop follows its hand */
       if (prop) {
         var hh = hands[spec.propHand === 'r' ? 1 : 0];
@@ -772,19 +779,19 @@ var ILL = (function () {
       key: 'char-' + key, global: 'AntelumIllChar' + key.charAt(0).toUpperCase() + key.slice(1), name: spec.name + ' (' + spec.role + '), pose sheet',
       duration: 1.5 + poses.length * 1.5 + 0.8, stillT: tl[2].t + 1.0, cues: cues, defaults: { ground: 'paper', palette: 'b', reducedMotion: 'auto', lattice: true },
       build: function (S, cfg, portrait) {
-        var scale = portrait ? 3.3 : 3.0;
-        var cx = portrait ? S.cx : S.cx - 380, cy = portrait ? 1180 : 940;
+        var scale = portrait ? 4.0 : 3.0;
+        var cx = portrait ? S.cx : S.cx - 380, cy = portrait ? 1500 : 940;
         var c = ILL.chars.build(S, S.root, key, cx, cy, scale);
         var list = el('g', null, S.root), items = [];
-        var lx = portrait ? 160 : 1140, ly = portrait ? 1420 : 250, step = portrait ? 56 : 92;
+        var lx = portrait ? 120 : 1140, ly = portrait ? 1640 : 250, step = portrait ? 66 : 92;
         for (i = 0; i < poses.length; i++) {
           var col = portrait ? i % 2 : 0, row = portrait ? Math.floor(i / 2) : i;
-          var x = lx + col * 420, y = ly + row * step;
+          var x = lx + col * 450, y = ly + row * step;
           var dot = mk(S, list, 'circle', { cx: x, cy: y - 14, r: 9 }, { w: 'd', fill: 'mint' });
-          var t = txt(S, list, poses[i], x + 30, y, { size: portrait ? 40 : 54, font: 'display', weight: 500 });
+          var t = txt(S, list, poses[i], x + 30, y, { size: portrait ? 46 : 54, font: 'display', weight: 500 });
           items.push({ dot: dot, t: t, i: i });
         }
-        var label = txt(S, S.root, spec.name + ', ' + spec.role.toLowerCase(), portrait ? 160 : 1140, portrait ? 1380 : 170, { size: 36, weight: 500, font: 'text', fill: S.TOK.core.slate });
+        var label = txt(S, S.root, spec.name + ', ' + spec.role.toLowerCase(), portrait ? 120 : 1140, portrait ? 1570 : 170, { size: 36, weight: 500, font: 'text', fill: S.TOK.core.slate });
         return function (t) {
           c.render(t, tl, { t0: 0.1, dur: 0.9, stag: 0.02 });
           var cur = -1;
@@ -809,7 +816,7 @@ var ILL = (function () {
   var E = ILL.E, seg = ILL.seg, clamp = ILL.clamp, lerp = ILL.lerp, mk = ILL.mk, el = ILL.el, rnd = ILL.rnd;
   var SCATTER = ['coral', 'sun', 'lilac', 'mint', 'lagoon'];
   ILL.define({
-    key: 'dots-snap', global: 'AntelumIllDotsSnap', name: 'Dots snap to the grid', duration: 8,
+    caption: 'Loose data snaps to the grid', key: 'dots-snap', global: 'AntelumIllDotsSnap', name: 'Dots snap to the grid', duration: 8,
     cues: [{ t: 1.9, sfx: 'connect' }, { t: 3.4, sfx: 'merge' }, { t: 5.6, sfx: 'settle' }],
     defaults: { ground: 'paper', palette: 'b', reducedMotion: 'auto', lattice: true },
     build: function (S, cfg, portrait) {
@@ -824,8 +831,8 @@ var ILL = (function () {
         var tgt = i >= N - 2 ? targets[i === N - 2 ? 3 : 8] : targets[i];
         var st = portrait ? [cxg - 460 + rnd(i) * 900, cyg - 880 + rnd(i + 40) * 300] : [cxg - 820 + rnd(i) * 400, cyg - 240 + rnd(i + 40) * 480];
         var ring = mk(S, grp, 'circle', { cx: tgt[0], cy: tgt[1], r: 10 }, { w: 'h', stroke: 'beam' });
-        var a = mk(S, grp, 'circle', { cx: 0, cy: 0, r: 10 }, { w: 'd', fill: SCATTER[i % 5] });
-        var b = mk(S, grp, 'circle', { cx: 0, cy: 0, r: 10 }, { w: 'd', fill: 'sky' });
+        var a = mk(S, grp, 'circle', { cx: 0, cy: 0, r: 14 }, { w: 'd', fill: SCATTER[i % 5] });
+        var b = mk(S, grp, 'circle', { cx: 0, cy: 0, r: 14 }, { w: 'd', fill: 'sky' });
         dots.push({ a: a, b: b, ring: ring, st: st, tgt: tgt, t0: i >= N - 2 ? 0.95 + (i - N + 2) * 0.1 : 0.6 + i * (4.4 / N), ctrl: [(st[0] + tgt[0]) / 2 + (rnd(i + 7) - 0.5) * 80, Math.min(st[1], tgt[1]) - 80 - rnd(i + 3) * 80], crook: [(rnd(i + 11) - 0.5) * 44, (rnd(i + 21) - 0.5) * 44] });
       }
       return function (t) {
@@ -834,9 +841,9 @@ var ILL = (function () {
           var d = dots[k], p = seg(t, d.t0, 1.1, E.glide), land = seg(t, d.t0 + 1.1, 0.28), pos = ILL.qb(d.st, d.ctrl, d.tgt, p);
           var wob = (1 - p) * 6 * Math.sin(t * 3 + k);
           var cr = 1 - land, x = pos[0] + d.crook[0] * cr * Math.sin(Math.PI * clamp(p) * 0.5) + wob, y = pos[1] + d.crook[1] * cr * Math.sin(Math.PI * clamp(p) * 0.5) + wob * 0.5;
-          var appear = seg(t, d.t0 - 0.4, 0.4), rad = 10;
+          var appear = seg(t, d.t0 - 0.4, 0.4), rad = 14;
           var merged = k >= N - 2 ? seg(t, 3.4, 0.4, E.scene) : 0;
-          if (k >= N - 2) rad = 10 * (1 - merged);
+          if (k >= N - 2) rad = 14 * (1 - merged);
           d.a.n.setAttribute('cx', ILL.fmt(x)); d.a.n.setAttribute('cy', ILL.fmt(y)); d.b.n.setAttribute('cx', ILL.fmt(x)); d.b.n.setAttribute('cy', ILL.fmt(y));
           d.a.n.setAttribute('r', rad); d.b.n.setAttribute('r', rad);
           d.a.st(appear > 0 ? 1 : 0, appear * (1 - land)); d.b.st(appear > 0 && land > 0 ? 1 : 0, land);

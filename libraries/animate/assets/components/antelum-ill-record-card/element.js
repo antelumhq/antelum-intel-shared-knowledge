@@ -211,7 +211,13 @@ var ILL = (function () {
         function mount() {
           var portrait = opts.aspect ? (String(opts.aspect).indexOf('9:16') === 0 || opts.aspect === 'portrait') : h > w;
           S = makeStage(container, portrait, cfg, def);
-          render = def.build(S, cfg, portrait);
+          var inner = def.build(S, cfg, portrait), cap = null;
+          if (def.caption && cfg.caption !== false) {
+            var fs2 = portrait ? 56 : 52, rs = riser(S, S.svg, 60, S.H - (portrait ? 240 : 150), S.W - 120, fs2 * 1.6);
+            txt(S, rs.g, def.caption, 70, S.H - (portrait ? 240 : 150) + fs2 * 1.15, { size: fs2, font: 'display', weight: 500, fill: S.dark ? TOK.core.paper : TOK.core.ink });
+            cap = rs;
+          }
+          render = function (t) { inner(t); if (cap) cap.set(seg(t, 0.6, 0.45, E.entrance)); };
           render(reduced() ? still : last);
         }
         mount();
@@ -368,6 +374,7 @@ var ILL = (function () {
         chair.wheels.push({ tire: tire, rim: rim, hub: hub, spokes: spokes, x: wx });
       }
       [-1, 1].forEach(function (sd) { reg(mk(S, cg, 'path', { d: 'M' + (100 + sd * 40) + ' 214 L' + (100 + sd * 66) + ' 242 M' + (100 + sd * 66) + ' 242 L' + (100 + sd * 24) + ' 282' }, { w: 'o', s: s, stroke: spec.frame || 'navy' })); });
+      reg(mk(S, cg, 'path', { d: 'M58 176 H86 M142 176 H114' }, { w: 'o', s: s, stroke: spec.frame || 'navy' }));
       chair.caster = [reg(mk(S, cg, 'circle', { cx: 78, cy: 284, r: 6 }, { w: 'd', s: s, fill: 'ink' })), reg(mk(S, cg, 'circle', { cx: 122, cy: 284, r: 6 }, { w: 'd', s: s, fill: 'ink' }))];
     }
 
@@ -509,7 +516,7 @@ var ILL = (function () {
       /* pointing finger, thumb */
       var hR = hands[1], aRabs = p.aR1 + p.aR2;
       if (p.point) { var fd = ptDir(aRabs); finger.n.setAttribute('d', 'M' + fmt(hR[0] + fd[0] * 5) + ' ' + fmt(hR[1] + fd[1] * 5) + ' l' + fmt(fd[0] * 16) + ' ' + fmt(fd[1] * 16)); finger.n.style.display = ''; } else finger.n.style.display = 'none';
-      if (p.thumb) { thumb.n.setAttribute('d', 'M' + fmt(hR[0] - 3) + ' ' + fmt(hR[1] - 5) + ' l1 -13 a3.4 3.4 0 0 1 6.5 1 l-1 12'); thumb.n.style.display = ''; } else thumb.n.style.display = 'none';
+      if (p.thumb) { thumb.n.setAttribute('d', 'M' + fmt(hR[0] - 4) + ' ' + fmt(hR[1] - 5) + ' l1 -21 a5 5 0 0 1 10 1 l-1 19'); thumb.n.style.display = ''; } else thumb.n.style.display = 'none';
       /* prop follows its hand */
       if (prop) {
         var hh = hands[spec.propHand === 'r' ? 1 : 0];
@@ -772,19 +779,19 @@ var ILL = (function () {
       key: 'char-' + key, global: 'AntelumIllChar' + key.charAt(0).toUpperCase() + key.slice(1), name: spec.name + ' (' + spec.role + '), pose sheet',
       duration: 1.5 + poses.length * 1.5 + 0.8, stillT: tl[2].t + 1.0, cues: cues, defaults: { ground: 'paper', palette: 'b', reducedMotion: 'auto', lattice: true },
       build: function (S, cfg, portrait) {
-        var scale = portrait ? 3.3 : 3.0;
-        var cx = portrait ? S.cx : S.cx - 380, cy = portrait ? 1180 : 940;
+        var scale = portrait ? 4.0 : 3.0;
+        var cx = portrait ? S.cx : S.cx - 380, cy = portrait ? 1500 : 940;
         var c = ILL.chars.build(S, S.root, key, cx, cy, scale);
         var list = el('g', null, S.root), items = [];
-        var lx = portrait ? 160 : 1140, ly = portrait ? 1420 : 250, step = portrait ? 56 : 92;
+        var lx = portrait ? 120 : 1140, ly = portrait ? 1640 : 250, step = portrait ? 66 : 92;
         for (i = 0; i < poses.length; i++) {
           var col = portrait ? i % 2 : 0, row = portrait ? Math.floor(i / 2) : i;
-          var x = lx + col * 420, y = ly + row * step;
+          var x = lx + col * 450, y = ly + row * step;
           var dot = mk(S, list, 'circle', { cx: x, cy: y - 14, r: 9 }, { w: 'd', fill: 'mint' });
-          var t = txt(S, list, poses[i], x + 30, y, { size: portrait ? 40 : 54, font: 'display', weight: 500 });
+          var t = txt(S, list, poses[i], x + 30, y, { size: portrait ? 46 : 54, font: 'display', weight: 500 });
           items.push({ dot: dot, t: t, i: i });
         }
-        var label = txt(S, S.root, spec.name + ', ' + spec.role.toLowerCase(), portrait ? 160 : 1140, portrait ? 1380 : 170, { size: 36, weight: 500, font: 'text', fill: S.TOK.core.slate });
+        var label = txt(S, S.root, spec.name + ', ' + spec.role.toLowerCase(), portrait ? 120 : 1140, portrait ? 1570 : 170, { size: 36, weight: 500, font: 'text', fill: S.TOK.core.slate });
         return function (t) {
           c.render(t, tl, { t0: 0.1, dur: 0.9, stag: 0.02 });
           var cur = -1;
@@ -810,11 +817,11 @@ var ILL = (function () {
   var ROWS = [['Anna Jansen, owner', 'CRM', 'contact', 'lilac'], ['Invoice 114, ' + ILL.eur(6300) + ', due', 'Accounting', 'receipt', 'lagoon'], ['Quote request, 23:42', 'Website', 'code', 'sky'], ['Project plan v2', 'Drive', 'folder', 'sand']];
   var T0 = 1.5, STEP = 1.05;
   ILL.define({
-    key: 'record-card', global: 'AntelumIllRecordCard', name: 'The card that grows rows', duration: 7.2,
+    caption: 'Every row names its source', key: 'record-card', global: 'AntelumIllRecordCard', name: 'The card that grows rows', duration: 7.2,
     cues: [{ t: 0.3, sfx: 'card-rise' }, { t: 1.8, sfx: 'ui-tick' }, { t: 2.85, sfx: 'ui-tick' }, { t: 3.9, sfx: 'ui-tick' }, { t: 4.95, sfx: 'ui-tick' }, { t: 6.0, sfx: 'settle' }],
     defaults: { ground: 'paper', palette: 'b', reducedMotion: 'auto', lattice: true },
     build: function (S, cfg, portrait) {
-      var W = portrait ? 900 : 1040, X = S.cx - W / 2, rowH = portrait ? 156 : 104, head = portrait ? 170 : 150, N = ROWS.length;
+      var W = portrait ? 980 : 1240, X = S.cx - W / 2, rowH = portrait ? 170 : 124, head = portrait ? 180 : 160, N = ROWS.length;
       var H0 = head + N * rowH + 30, Y = S.cy - H0 / 2 - 10;
       var grp = el('g', null, S.root);
       var card = mk(S, grp, 'path', { d: '' }, { w: 'o', fill: 'white' });
@@ -822,13 +829,13 @@ var ILL = (function () {
       txt(S, ttl.g, 'Jansen BV', X + 44, Y + 90, { size: 66, font: 'display', weight: 500 });
       var sub = riser(S, grp, X + 40, Y + 98, W - 380, 50);
       txt(S, sub.g, 'Customer card', X + 44, Y + 134, { size: 30, fill: S.TOK.core.slate });
-      var tag = ILL.chip(S, grp, X + W - 40 - 232, Y + 60, 'Illustrative', { size: 26, fill: 'wash', h: 48 });
+      var tag = ILL.chip(S, grp, X + W - 40 - 250, Y + 60, 'Illustrative', { size: 30, fill: 'wash', h: 54 });
       var rows = [];
       ROWS.forEach(function (r, i) {
         var ry = Y + head + i * rowH, sep = mk(S, grp, 'path', { d: 'M' + (X + 40) + ' ' + ry + ' H' + (X + W - 40) }, { w: 'h' });
         var rs = riser(S, grp, X + 40, ry + 6, W - 80, rowH - 12);
-        txt(S, rs.g, r[0], X + 44, portrait ? ry + 62 : ry + rowH / 2 + 12, { size: portrait ? 40 : 38, weight: 500 });
-        var ch = ILL.chip(S, grp, 0, 0, r[1], { size: 28, icon: r[2], fill: r[3], h: 56 });
+        txt(S, rs.g, r[0], X + 44, portrait ? ry + 62 : ry + rowH / 2 + 12, { size: portrait ? 44 : 46, weight: 500 });
+        var ch = ILL.chip(S, grp, 0, 0, r[1], { size: 34, icon: r[2], fill: r[3], h: 66 });
         var cx = portrait ? X + 44 : X + W - 44 - ch.w, cy = portrait ? ry + rowH - 40 : ry + rowH / 2;
         ch.g.setAttribute('transform', 'translate(' + cx + ' ' + cy + ')');
         rows.push({ sep: sep, rs: rs, ch: ch });

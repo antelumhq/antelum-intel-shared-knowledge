@@ -211,7 +211,13 @@ var ILL = (function () {
         function mount() {
           var portrait = opts.aspect ? (String(opts.aspect).indexOf('9:16') === 0 || opts.aspect === 'portrait') : h > w;
           S = makeStage(container, portrait, cfg, def);
-          render = def.build(S, cfg, portrait);
+          var inner = def.build(S, cfg, portrait), cap = null;
+          if (def.caption && cfg.caption !== false) {
+            var fs2 = portrait ? 56 : 52, rs = riser(S, S.svg, 60, S.H - (portrait ? 240 : 150), S.W - 120, fs2 * 1.6);
+            txt(S, rs.g, def.caption, 70, S.H - (portrait ? 240 : 150) + fs2 * 1.15, { size: fs2, font: 'display', weight: 500, fill: S.dark ? TOK.core.paper : TOK.core.ink });
+            cap = rs;
+          }
+          render = function (t) { inner(t); if (cap) cap.set(seg(t, 0.6, 0.45, E.entrance)); };
           render(reduced() ? still : last);
         }
         mount();
@@ -368,6 +374,7 @@ var ILL = (function () {
         chair.wheels.push({ tire: tire, rim: rim, hub: hub, spokes: spokes, x: wx });
       }
       [-1, 1].forEach(function (sd) { reg(mk(S, cg, 'path', { d: 'M' + (100 + sd * 40) + ' 214 L' + (100 + sd * 66) + ' 242 M' + (100 + sd * 66) + ' 242 L' + (100 + sd * 24) + ' 282' }, { w: 'o', s: s, stroke: spec.frame || 'navy' })); });
+      reg(mk(S, cg, 'path', { d: 'M58 176 H86 M142 176 H114' }, { w: 'o', s: s, stroke: spec.frame || 'navy' }));
       chair.caster = [reg(mk(S, cg, 'circle', { cx: 78, cy: 284, r: 6 }, { w: 'd', s: s, fill: 'ink' })), reg(mk(S, cg, 'circle', { cx: 122, cy: 284, r: 6 }, { w: 'd', s: s, fill: 'ink' }))];
     }
 
@@ -509,7 +516,7 @@ var ILL = (function () {
       /* pointing finger, thumb */
       var hR = hands[1], aRabs = p.aR1 + p.aR2;
       if (p.point) { var fd = ptDir(aRabs); finger.n.setAttribute('d', 'M' + fmt(hR[0] + fd[0] * 5) + ' ' + fmt(hR[1] + fd[1] * 5) + ' l' + fmt(fd[0] * 16) + ' ' + fmt(fd[1] * 16)); finger.n.style.display = ''; } else finger.n.style.display = 'none';
-      if (p.thumb) { thumb.n.setAttribute('d', 'M' + fmt(hR[0] - 3) + ' ' + fmt(hR[1] - 5) + ' l1 -13 a3.4 3.4 0 0 1 6.5 1 l-1 12'); thumb.n.style.display = ''; } else thumb.n.style.display = 'none';
+      if (p.thumb) { thumb.n.setAttribute('d', 'M' + fmt(hR[0] - 4) + ' ' + fmt(hR[1] - 5) + ' l1 -21 a5 5 0 0 1 10 1 l-1 19'); thumb.n.style.display = ''; } else thumb.n.style.display = 'none';
       /* prop follows its hand */
       if (prop) {
         var hh = hands[spec.propHand === 'r' ? 1 : 0];
@@ -772,19 +779,19 @@ var ILL = (function () {
       key: 'char-' + key, global: 'AntelumIllChar' + key.charAt(0).toUpperCase() + key.slice(1), name: spec.name + ' (' + spec.role + '), pose sheet',
       duration: 1.5 + poses.length * 1.5 + 0.8, stillT: tl[2].t + 1.0, cues: cues, defaults: { ground: 'paper', palette: 'b', reducedMotion: 'auto', lattice: true },
       build: function (S, cfg, portrait) {
-        var scale = portrait ? 3.3 : 3.0;
-        var cx = portrait ? S.cx : S.cx - 380, cy = portrait ? 1180 : 940;
+        var scale = portrait ? 4.0 : 3.0;
+        var cx = portrait ? S.cx : S.cx - 380, cy = portrait ? 1500 : 940;
         var c = ILL.chars.build(S, S.root, key, cx, cy, scale);
         var list = el('g', null, S.root), items = [];
-        var lx = portrait ? 160 : 1140, ly = portrait ? 1420 : 250, step = portrait ? 56 : 92;
+        var lx = portrait ? 120 : 1140, ly = portrait ? 1640 : 250, step = portrait ? 66 : 92;
         for (i = 0; i < poses.length; i++) {
           var col = portrait ? i % 2 : 0, row = portrait ? Math.floor(i / 2) : i;
-          var x = lx + col * 420, y = ly + row * step;
+          var x = lx + col * 450, y = ly + row * step;
           var dot = mk(S, list, 'circle', { cx: x, cy: y - 14, r: 9 }, { w: 'd', fill: 'mint' });
-          var t = txt(S, list, poses[i], x + 30, y, { size: portrait ? 40 : 54, font: 'display', weight: 500 });
+          var t = txt(S, list, poses[i], x + 30, y, { size: portrait ? 46 : 54, font: 'display', weight: 500 });
           items.push({ dot: dot, t: t, i: i });
         }
-        var label = txt(S, S.root, spec.name + ', ' + spec.role.toLowerCase(), portrait ? 160 : 1140, portrait ? 1380 : 170, { size: 36, weight: 500, font: 'text', fill: S.TOK.core.slate });
+        var label = txt(S, S.root, spec.name + ', ' + spec.role.toLowerCase(), portrait ? 120 : 1140, portrait ? 1570 : 170, { size: 36, weight: 500, font: 'text', fill: S.TOK.core.slate });
         return function (t) {
           c.render(t, tl, { t0: 0.1, dur: 0.9, stag: 0.02 });
           var cur = -1;
@@ -813,7 +820,7 @@ var ILL = (function () {
   var MOVES = [[7.0, 0.7, 1250], [8.1, 0.7, 1400], [9.2, 0.7, 1550], [10.0, 0.45, 1600], [12.7, 0.8, 1800]];
   function agentX(t) { var x = START, i; for (i = 0; i < MOVES.length; i++) x = lerp(x, MOVES[i][2], seg(t, MOVES[i][0], MOVES[i][1], E.glide)); return x; }
   ILL.define({
-    key: 's4-report-gate', global: 'AntelumIllS4Gate', name: 'S4: the Friday report and the gate', duration: 15.2,
+    caption: 'A person approves before it acts', key: 's4-report-gate', global: 'AntelumIllS4Gate', name: 'S4: the Friday report and the gate', duration: 15.2,
     cues: [{ t: 0.7, sfx: 'ui-tick' }, { t: 2.2, sfx: 'ui-tick' }, { t: 4.4, sfx: 'settle' }, { t: 4.8, sfx: 'line-draw' }, { t: 5.9, sfx: 'merge' }, { t: 7.0, sfx: 'connect' }, { t: 8.1, sfx: 'connect' }, { t: 9.2, sfx: 'connect' }, { t: 10.0, sfx: 'card-rise' }, { t: 11.5, sfx: 'ui-success' }, { t: 12.2, sfx: 'seal' }, { t: 13.9, sfx: 'success' }],
     defaults: { ground: 'paper', palette: 'b', reducedMotion: 'auto', lattice: true },
     build: function (S, cfg, portrait) {
@@ -835,10 +842,10 @@ var ILL = (function () {
       var tb = ILL.bars(S, task, -80, 28, [160], 1, 1);
       var loop = mk(S, world, 'path', { d: ILL.rr(574, 414, 202, 156, 28) }, { w: 'd', stroke: 'beam' });
       /* lattice line, nodes, labels */
-      var lane = mk(S, world, 'path', { d: 'M' + START + ' ' + LY + ' H' + (GATE - 40) }, { w: 'd', stroke: 'beam' });
+      var lane = mk(S, world, 'path', { d: 'M' + START + ' ' + LY + ' H' + (GATE - 40) }, { w: 'o', stroke: 'beam' });
       var nodes = NODES.map(function (n) {
         var dot = mk(S, world, 'circle', { cx: n[1], cy: LY, r: 13 }, { w: 'd', fill: 'white' }), ok = mk(S, world, 'circle', { cx: n[1], cy: LY, r: 13 }, { w: 'd', fill: 'mint' });
-        var ch = ILL.chip(S, world, 0, 0, n[0], { size: 26, fill: 'sand', h: 48 }); ch.g.setAttribute('transform', 'translate(' + (n[1] - ch.w / 2) + ' ' + (LY - 62) + ')');
+        var ch = ILL.chip(S, world, 0, 0, n[0], { size: 26, fill: 'sand', h: 48 }); ch.g.setAttribute('transform', 'translate(' + (n[1] - ch.w / 2) + ' ' + (LY - (portrait ? 84 : 62)) + ')');
         return { dot: dot, ok: ok, chip: ch, x: n[1] };
       });
       var n0 = mk(S, world, 'circle', { cx: START, cy: LY, r: 13 }, { w: 'd', fill: 'white' });
@@ -876,7 +883,7 @@ var ILL = (function () {
         for (k = 0; k < DAYS.length; k++) { var off = k === idx ? (1 - p) * 108 : k === idx - 1 ? -p * 108 : 120; dayTx[k].style.opacity = (k === idx || (k === idx - 1 && p < 1)) && t >= FLIP0 ? 1 : 0; dayTx[k].setAttribute('transform', 'translate(0 ' + ILL.fmt(off) + ')'); }
         /* loop and lift */
         loop.st(seg(t, 4.8, 0.7, E.line) * (1 - seg(t, 5.7, 0.2, E.line) * 0), 0); loop.n.style.opacity = t > 5.9 ? 0 : 1;
-        var lp = seg(t, 5.6, 1.3, E.glide), tx = lerp(675, START, lp), ty = lerp(492, LY - 112, lp);
+        var lp = seg(t, 5.6, 1.3, E.glide), tx = lerp(675, START, lp), ty = lerp(492, LY - (portrait ? 160 : 112), lp);
         task.setAttribute('transform', 'translate(' + ILL.fmt(tx) + ' ' + ILL.fmt(ty) + ')');
         var tv = t >= 0.9 ? 1 : 0; tcard.st(tv * seg(t, 0.9, 0.5, E.draw), seg(t, 1.3, 0.3)); tt.style.opacity = tv * (seg(t, 1.2, 0.3) > 0 ? 1 : 0); tb[0].st(seg(t, 1.2, 0.5, E.draw), 0);
         task.setAttribute('transform', 'translate(' + ILL.fmt(tx) + ' ' + ILL.fmt(ty) + ') scale(' + ILL.fmt(lerp(0.74, 0.82, lp)) + ')');
