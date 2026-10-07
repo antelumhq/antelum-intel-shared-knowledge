@@ -49,10 +49,16 @@ var DATA = {"parts": ["<rect x=\"0.0\" y=\"0.0\" width=\"360.0\" height=\"120.0\
           a.setAttribute('width', (+a.getAttribute('data-w') * (0.12 + 0.88 * k)).toFixed(1));
         } else if (kind === 'settle') {
           a.setAttribute('transform', 'translate(0 ' + (-(+a.getAttribute('data-dz')) * (1 - k)).toFixed(2) + ')');
+        } else if (kind === 'snap') {
+          var ch = a.children, n = ch.length, kk = easeOut(seg(t, t0, t0 + d));
+          for (var q = 0; q < n; q++) ch[q].setAttribute('opacity', (q / n) <= kk ? 1 : 0);
         } else if (kind === 'fade') {
           a.setAttribute('opacity', easeOut(seg(t, t0, t0 + d)).toFixed(3));
         } else if (kind === 'pop') {
           a.setAttribute('r', ((+a.getAttribute('data-r')) * easeOut(seg(t, t0, t0 + d))).toFixed(2));
+        } else if (kind === 'drift') {
+          var i = +a.getAttribute('data-i'), am = +a.getAttribute('data-amp') || 1, tt = reduced ? 0 : t;
+          a.setAttribute('transform', 'translate(' + ((6 * Math.sin(0.9 * tt + 1.7 * i) + 3 * Math.sin(1.7 * tt + i)) * am).toFixed(2) + ' ' + ((7 * Math.sin(0.7 * tt + 2.3 * i + 0.4) + 2 * Math.sin(1.3 * tt + 0.6 * i)) * am).toFixed(2) + ')');
         } else if (kind === 'rise') {
           a.setAttribute('transform', 'translate(0 ' + (-(+a.getAttribute('data-dz')) * k).toFixed(2) + ')');
         }

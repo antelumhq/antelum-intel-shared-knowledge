@@ -22,6 +22,8 @@ Isometric means no perspective: an orthographic camera looks down at 35 degrees,
 - Extruded TextGeometry wordmark
 - 8-sub-frame motion blur
 
+> Updated 2026-10-07 (D-0037): recoloured to the Antelum iso-light look (paper ground, white platform, brand blue, joyful accents; no purple). Original kept as `index.html.orig-d0037` and `../02-isometric.bak-d0037-20261007`. Rules: `antelum-brand-kit/motion/styles/antelum-iso-light.md`.
+
 ## Palette (the most used colors in the page's code)
 
 `#ffffff` `#f5a283` `#f6dd7e` `#b9a8f5` `#9fe3bf` `#a8cdf6` `#fbf9ff` `#8fb6f4`
