@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-07T09:52:06.004Z",
+  "updatedAt": "2026-10-07T10:04:13.232Z",
   "items": [
     {
       "category": "3D objects",
@@ -8082,9 +8082,9 @@
     },
     {
       "key": "antelum-iso-intelligence-plane-v1",
-      "name": "Isometric: Intelligence plane",
+      "name": "Isometric: intelligence plane (superseded by the halo)",
       "category": "Graphics",
-      "description": "The intelligence plane: a thin sky slab on four slim struts standing on the island, dot wave on top.",
+      "description": "SUPERSEDED (owner, 2026-10-07): use antelum-iso-intelligence-halo. The intelligence plane: a thin sky slab on four slim struts standing on the island, dot wave on top.",
       "image": "assets/components/antelum-iso-intelligence-plane/poster.png",
       "element": "AntelumIsoIntelligencePlane",
       "elementPath": "assets/components/antelum-iso-intelligence-plane/element.js",
@@ -8092,12 +8092,13 @@
         "reducedMotion": "auto"
       },
       "tags": [
-        "antelum",
-        "isometric",
         "d-0037",
+        "superseded",
         "16:9",
         "9:16",
-        "iso-kit"
+        "iso-kit",
+        "isometric",
+        "antelum"
       ],
       "status": "Reusable",
       "shareable": true,
@@ -8127,7 +8128,7 @@
       "status": "Reusable",
       "shareable": true,
       "links": [],
-      "sha256": "16ba1b3dbf494df9d36540f248fada8e02cd020211f73828e260f436b6093b84",
+      "sha256": "4179826ec140a92bbc9eb58a8e4cf164f7a42df374da0932d4c841a477b2ebfe",
       "id": "asset-muxxhvmj"
     },
     {
@@ -8252,8 +8253,36 @@
       "status": "Reusable",
       "shareable": true,
       "links": [],
-      "sha256": "7a48e60728936c49d39c5ddb748d32adcfd5e19d4088257082543c7874322148",
+      "sha256": "29bf164ba101c5bde9aeb9e6fcc8b81fe2893f8c1a2e437deab9cb484c6c50af",
       "id": "asset-muxxhw1g"
+    },
+    {
+      "key": "antelum-iso-intelligence-halo-v1",
+      "name": "Isometric: Intelligence halo",
+      "category": "Graphics",
+      "description": "Intelligence halo: an elliptical ring of light that rises and settles on top of whatever the client has (one app, a workplace, the island). It lights what is under it with a flat wash and edge dots, and a source thread of dots joins it to an answer card. Geometry API: ring({x,y,w,d,radius,z,u,ox,oy,t}).",
+      "image": "assets/components/antelum-iso-intelligence-halo/poster.png",
+      "element": "AntelumIsoIntelligenceHalo",
+      "elementPath": "assets/components/antelum-iso-intelligence-halo/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit",
+        "halo",
+        "intelligence",
+        "new"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "29f435be1bc83d9b0e23f1e0ffabc5009502db66d46dfe75a60f87179e2e9e3f",
+      "id": "asset-muxxxgz5"
     }
   ]
 }

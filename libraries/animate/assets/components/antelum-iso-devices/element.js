@@ -47,6 +47,12 @@ var DATA = {"parts": ["<polygon points=\"-103.9,80.0 0.0,140.0 0.0,120.0 -103.9,
           a.setAttribute('transform', 'translate(' + (+a.getAttribute('data-dx') * k).toFixed(2) + ' ' + (+a.getAttribute('data-dy') * k).toFixed(2) + ')');
         } else if (kind === 'pill') {
           a.setAttribute('width', (+a.getAttribute('data-w') * (0.12 + 0.88 * k)).toFixed(1));
+        } else if (kind === 'settle') {
+          a.setAttribute('transform', 'translate(0 ' + (-(+a.getAttribute('data-dz')) * (1 - k)).toFixed(2) + ')');
+        } else if (kind === 'fade') {
+          a.setAttribute('opacity', easeOut(seg(t, t0, t0 + d)).toFixed(3));
+        } else if (kind === 'pop') {
+          a.setAttribute('r', ((+a.getAttribute('data-r')) * easeOut(seg(t, t0, t0 + d))).toFixed(2));
         } else if (kind === 'rise') {
           a.setAttribute('transform', 'translate(0 ' + (-(+a.getAttribute('data-dz')) * k).toFixed(2) + ')');
         }
