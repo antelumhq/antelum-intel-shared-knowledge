@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-06T20:47:15.348Z",
+  "updatedAt": "2026-10-07T09:52:06.004Z",
   "items": [
     {
       "category": "3D objects",
@@ -7879,6 +7879,381 @@
       "links": [],
       "sha256": "a2432551635451ed70eda8369360d7f804d9fc44dfba81f19964cb826ff86e02",
       "id": "asset-mux4w0aj"
+    },
+    {
+      "key": "antelum-iso-island-v1",
+      "name": "Isometric: Island",
+      "category": "Graphics",
+      "description": "The island: one joined ground slab, dot texture on the top, first-light line on the front edge.",
+      "image": "assets/components/antelum-iso-island/poster.png",
+      "element": "AntelumIsoIsland",
+      "elementPath": "assets/components/antelum-iso-island/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "17ebf4fdfbaf86b4b56119c9d6f5fbc1072c9d9755c6e8696a1265d1bc506273",
+      "id": "asset-muxxhuus"
+    },
+    {
+      "key": "antelum-iso-shop-v1",
+      "name": "Isometric: Shop",
+      "category": "Graphics",
+      "description": "Shop: a workplace on its own tile, one calm person, dot texture on the ground.",
+      "image": "assets/components/antelum-iso-shop/poster.png",
+      "element": "AntelumIsoShop",
+      "elementPath": "assets/components/antelum-iso-shop/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "10d6f5f40651c9a317553ae6fea4f0f0f656aa5b92cea9d707d9dd2595c5da30",
+      "id": "asset-muxxhuy0"
+    },
+    {
+      "key": "antelum-iso-site-v1",
+      "name": "Isometric: Building site",
+      "category": "Graphics",
+      "description": "Building site: a workplace on its own tile, one calm person, dot texture on the ground.",
+      "image": "assets/components/antelum-iso-site/poster.png",
+      "element": "AntelumIsoSite",
+      "elementPath": "assets/components/antelum-iso-site/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "fa6e3de1266982786278961502cacb3206fbb18b1d1903407e0d6fe50caae128",
+      "id": "asset-muxxhv16"
+    },
+    {
+      "key": "antelum-iso-warehouse-v1",
+      "name": "Isometric: Warehouse",
+      "category": "Graphics",
+      "description": "Warehouse: a workplace on its own tile, one calm person, dot texture on the ground.",
+      "image": "assets/components/antelum-iso-warehouse/poster.png",
+      "element": "AntelumIsoWarehouse",
+      "elementPath": "assets/components/antelum-iso-warehouse/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "6fccbb7a73d5ac5e8df834dc01e48a0f5d79d757c4be6e3e90d26cc99856d60e",
+      "id": "asset-muxxhv4e"
+    },
+    {
+      "key": "antelum-iso-office-v1",
+      "name": "Isometric: Office",
+      "category": "Graphics",
+      "description": "Office: a workplace on its own tile, one calm person, dot texture on the ground.",
+      "image": "assets/components/antelum-iso-office/poster.png",
+      "element": "AntelumIsoOffice",
+      "elementPath": "assets/components/antelum-iso-office/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "f9b17d2c3c4a83d2f64de2c9cd2660de112d794adf5fbe4e03ff8aa44233e24a",
+      "id": "asset-muxxhv7h"
+    },
+    {
+      "key": "antelum-iso-farm-v1",
+      "name": "Isometric: Farm plot",
+      "category": "Graphics",
+      "description": "Farm plot: a workplace on its own tile, one calm person, dot texture on the ground.",
+      "image": "assets/components/antelum-iso-farm/poster.png",
+      "element": "AntelumIsoFarm",
+      "elementPath": "assets/components/antelum-iso-farm/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "ac77090dc0c9a894043ee70d9da9966e186f6cac3c9895b07c67ff473f221b0a",
+      "id": "asset-muxxhvak"
+    },
+    {
+      "key": "antelum-iso-cast-v1",
+      "name": "Isometric: People, six roles",
+      "category": "Graphics",
+      "description": "Six unnamed roles in the cast style: round head, trapezoid torso, two-tone volume, calm poses, skin tones s1 to s5.",
+      "image": "assets/components/antelum-iso-cast/poster.png",
+      "element": "AntelumIsoCast",
+      "elementPath": "assets/components/antelum-iso-cast/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "94748c32a2af330d227f37c343b1a9a71727cc646ee3b170dbbcf6928a345474",
+      "id": "asset-muxxhvdj"
+    },
+    {
+      "key": "antelum-iso-data-stack-v1",
+      "name": "Isometric: Data stack",
+      "category": "Graphics",
+      "description": "Layers: coloured app shapes on the base block, the beam-blue data slab above, white data blocks with sky tops.",
+      "image": "assets/components/antelum-iso-data-stack/poster.png",
+      "element": "AntelumIsoDataStack",
+      "elementPath": "assets/components/antelum-iso-data-stack/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "008cb38b6624e5fc63e2bcbdd9ce5db5c1c8680c9b95079e5e345b6afda26159",
+      "id": "asset-muxxhvgh"
+    },
+    {
+      "key": "antelum-iso-intelligence-plane-v1",
+      "name": "Isometric: Intelligence plane",
+      "category": "Graphics",
+      "description": "The intelligence plane: a thin sky slab on four slim struts standing on the island, dot wave on top.",
+      "image": "assets/components/antelum-iso-intelligence-plane/poster.png",
+      "element": "AntelumIsoIntelligencePlane",
+      "elementPath": "assets/components/antelum-iso-intelligence-plane/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "731b29727747472456bcf6f63ac63bd6f1b568f90f36063060be3486bac46c03",
+      "id": "asset-muxxhvje"
+    },
+    {
+      "key": "antelum-iso-app-tiles-v1",
+      "name": "Isometric: App tiles",
+      "category": "Graphics",
+      "description": "Five generic app tiles in the joyful palette: Lucide icon on the face, name on the top. No third-party logos.",
+      "image": "assets/components/antelum-iso-app-tiles/poster.png",
+      "element": "AntelumIsoAppTiles",
+      "elementPath": "assets/components/antelum-iso-app-tiles/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "16ba1b3dbf494df9d36540f248fada8e02cd020211f73828e260f436b6093b84",
+      "id": "asset-muxxhvmj"
+    },
+    {
+      "key": "antelum-iso-cards-v1",
+      "name": "Isometric: UI and KPI cards",
+      "category": "Graphics",
+      "description": "Flat reading cards for the isometric world: opaque white, hairline, Outfit titles, Plex labels. Sample data is labelled.",
+      "image": "assets/components/antelum-iso-cards/poster.png",
+      "element": "AntelumIsoCards",
+      "elementPath": "assets/components/antelum-iso-cards/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "7f207aa94923e625ac5810edef23cfd51f1e0243d65fc4aa366b7f8f6c98ead1",
+      "id": "asset-muxxhvpm"
+    },
+    {
+      "key": "antelum-iso-devices-v1",
+      "name": "Isometric: Signature devices",
+      "category": "Graphics",
+      "description": "Five signature devices in isometric, each joined to its ground: the first-light edge, the dot wave, a single beam line, a card through a pill, the paper seam.",
+      "image": "assets/components/antelum-iso-devices/poster.png",
+      "element": "AntelumIsoDevices",
+      "elementPath": "assets/components/antelum-iso-devices/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "b546c33b0033c4586790b9294ed7b497e1c3e3295bdcb23139d6dbccd2a0bbf4",
+      "id": "asset-muxxhvsl"
+    },
+    {
+      "key": "antelum-iso-approval-arch-v1",
+      "name": "Isometric: Approval arch",
+      "category": "Graphics",
+      "description": "Approval arch: the horizon arch as a doorway on the sky plane; a task card stops at it until a person says yes. No triangles.",
+      "image": "assets/components/antelum-iso-approval-arch/poster.png",
+      "element": "AntelumIsoApprovalArch",
+      "elementPath": "assets/components/antelum-iso-approval-arch/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "caec4a88f128cede3d80d0ee4e528b58fc9d84a2fcb00e46d46353f314f87f90",
+      "id": "asset-muxxhvvp"
+    },
+    {
+      "key": "antelum-iso-process-ribbon-v1",
+      "name": "Isometric: Process ribbon",
+      "category": "Graphics",
+      "description": "Process ribbon: a track of dots along the ground shows any process, soil to sold here; lit dots are done.",
+      "image": "assets/components/antelum-iso-process-ribbon/poster.png",
+      "element": "AntelumIsoProcessRibbon",
+      "elementPath": "assets/components/antelum-iso-process-ribbon/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "17fecd08ac2adab82b98bb1e93d2f6b6bdb49d2bd62a6a1b9cf363f6b3b60f48",
+      "id": "asset-muxxhvyk"
+    },
+    {
+      "key": "antelum-iso-source-thread-v1",
+      "name": "Isometric: Source thread",
+      "category": "Graphics",
+      "description": "Source thread: proof made visible; a beam hairline with a node ring links every answer to the exact tile it came from. Sample data.",
+      "image": "assets/components/antelum-iso-source-thread/poster.png",
+      "element": "AntelumIsoSourceThread",
+      "elementPath": "assets/components/antelum-iso-source-thread/element.js",
+      "config": {
+        "reducedMotion": "auto"
+      },
+      "tags": [
+        "antelum",
+        "isometric",
+        "d-0037",
+        "16:9",
+        "9:16",
+        "iso-kit"
+      ],
+      "status": "Reusable",
+      "shareable": true,
+      "links": [],
+      "sha256": "7a48e60728936c49d39c5ddb748d32adcfd5e19d4088257082543c7874322148",
+      "id": "asset-muxxhw1g"
     }
   ]
 }
