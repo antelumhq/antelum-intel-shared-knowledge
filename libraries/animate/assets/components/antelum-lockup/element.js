@@ -1,4 +1,4 @@
-/* Antelum lockup v7 (v7, D-0029: the W2c/A2 draw build runs right to left with a point of light in the gap, timed to audio logo v2a; arcDir:'ltr' keeps the v6 build. symbols W2 default, A2, v2 via config.symbol; wordmark caps default, bold via config.wordmark), fitted to antelum_logo_full_300.png. Element contract: create({container,width,height,config}) -> {renderAt,setConfig,resize,dispose}.
+/* Antelum lockup v8 (D-0036: the name is the master outlined Outfit 500 path, wordmark 'master' default; the retired 'caps' and 'bold' values render the master name with a console warning. v7, D-0029: the W2c/A2 draw build runs right to left with a point of light in the gap, timed to audio logo v2a; arcDir:'ltr' keeps the v6 build. symbols W2 default, A2, v2 via config.symbol), fitted to antelum_logo_full_300.png. Element contract: create({container,width,height,config}) -> {renderAt,setConfig,resize,dispose}.
    Pure function of scene-local seconds t: no timers, no unseeded random, no network. Fonts load from ../../fonts/ (Outfit, IBM Plex Sans).
    Charter: antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/DESIGN.md (no glow, no glass, no gradient except the arc's own horizon gradient).
    Geometry is in "master units" (1 unit = 1 pixel of the 300 px master PNG), scaled by K = 1.6 at 1080p. */
@@ -12,7 +12,7 @@
     document.head.appendChild(st);
   }
   function whenFonts(cb) {
-    try { Promise.all([document.fonts.load('600 40px Outfit'), document.fonts.load('400 40px "IBM Plex Sans"')]).then(cb, cb); } catch (e) { cb(); }
+    try { Promise.all([document.fonts.load('500 40px Outfit'), document.fonts.load('400 40px "IBM Plex Sans"')]).then(cb, cb); } catch (e) { cb(); }
   }
   var C = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
   var S = function (t, a, b) { return C((t - a) / (b - a)); };
@@ -33,9 +33,12 @@
   var ABOVE = 'M2.7 119.3C61.2 75.3 155.3 74.1 217.3 118.5L217.3 -200L2.7 -200Z';
   var VBW = 220, VBH = 124;
   var MX = 39.4, MY = 46, CX = 149.4;                    // symbol origin and centre axis in master units
-  var WM = { fs: 66, ls: 1.0, base: 235.0 };             // wordmark: Outfit 600, +0.015em
   var TG = { fs: 10.4, lsEnd: 5.42, lsStart: 1.9, base: 255.9 }; // tagline: Plex 400 uppercase, 0.52em final, 0.18em at start
-  var CP = { fs: 36, ls: 15.12, cap: .7, gap: 30, tagDy: 24, tagGap: 14, w: 262 }; // caps wordmark: Outfit 300, 0.42em tracking (15.12 = .42 x 36)
+  // v8 (D-0036, logo rule D-0025): the name is the outlined "Antelum" path copied unchanged from antelum-lockup-w2c-horizontal-light.svg (Outfit 500, +0.01em, symbol units, baseline y 100, ink x 297.99 to 526.82).
+  // Never retyped as live text. Scale 0.8 = the element's W2c symbol scale, so name and symbol keep the master proportions. Gaps are the master's, in master units x 0.8.
+  var NM = { d: 'M297.99 100L315.62 57.16L320.51 57.16L338.02 100L330.43 100L316.72 65.3L319.29 65.3L305.46 100ZM306.68 91.74L306.68 85.62L329.39 85.62L329.39 91.74ZM363.97 100L363.97 83.05Q363.97 80.11 362.1 78.21Q360.23 76.32 357.31 76.32Q355.32 76.32 353.8 77.17Q352.28 78.03 351.42 79.56Q350.56 81.09 350.56 83.05L347.93 81.58Q347.93 78.21 349.4 75.61Q350.87 73.01 353.46 71.51Q356.06 70.01 359.34 70.01Q362.62 70.01 365.19 71.69Q367.76 73.38 369.23 76.04Q370.7 78.7 370.7 81.58L370.7 100ZM343.83 100L343.83 70.62L350.56 70.62L350.56 100ZM382.27 100L382.27 58.38L389 58.38L389 100ZM375.23 76.74L375.23 70.62L396.04 70.62L396.04 76.74ZM414.33 100.61Q409.93 100.61 406.41 98.62Q402.89 96.63 400.84 93.15Q398.79 89.66 398.79 85.31Q398.79 80.97 400.81 77.51Q402.83 74.05 406.29 72.03Q409.74 70.01 413.97 70.01Q418.07 70.01 421.22 71.91Q424.37 73.81 426.18 77.11Q427.98 80.42 427.98 84.64Q427.98 85.37 427.89 86.14Q427.8 86.9 427.61 87.82L403.5 87.82L403.5 82.31L424.13 82.31L421.62 84.52Q421.49 81.82 420.58 79.99Q419.66 78.15 417.98 77.17Q416.29 76.19 413.84 76.19Q411.27 76.19 409.38 77.29Q407.48 78.4 406.44 80.39Q405.4 82.37 405.4 85.13Q405.4 87.88 406.5 89.96Q407.6 92.04 409.62 93.18Q411.64 94.31 414.27 94.31Q416.54 94.31 418.46 93.51Q420.39 92.72 421.74 91.19L426.02 95.53Q423.88 98.04 420.82 99.33Q417.76 100.61 414.33 100.61ZM433.98 100L433.98 55.94L440.71 55.94L440.71 100ZM460.85 100.61Q457.14 100.61 454.22 98.96Q451.3 97.31 449.68 94.41Q448.06 91.51 448.06 87.69L448.06 70.62L454.79 70.62L454.79 87.39Q454.79 89.53 455.49 91.03Q456.19 92.53 457.57 93.33Q458.95 94.12 460.87 94.12Q463.78 94.12 465.34 92.38Q466.9 90.64 466.9 87.39L466.9 70.62L473.64 70.62L473.64 87.7Q473.64 91.55 472.01 94.46Q470.39 97.37 467.51 98.99Q464.62 100.61 460.85 100.61ZM481.04 100L481.04 70.62L487.77 70.62L487.77 100ZM500.56 100L500.56 82.5Q500.56 79.56 498.73 77.94Q496.89 76.32 494.2 76.32Q492.36 76.32 490.93 77.05Q489.49 77.78 488.63 79.16Q487.77 80.54 487.77 82.5L485.14 81.03Q485.14 77.66 486.61 75.21Q488.08 72.77 490.59 71.39Q493.1 70.01 496.22 70.01Q499.34 70.01 501.85 71.36Q504.36 72.7 505.83 75.15Q507.3 77.6 507.3 81.03L507.3 100ZM520.09 100L520.09 82.5Q520.09 79.56 518.25 77.94Q516.42 76.32 513.72 76.32Q511.95 76.32 510.48 77.05Q509.01 77.78 508.15 79.16Q507.3 80.54 507.3 82.5L503.5 81.03Q503.81 77.66 505.46 75.21Q507.11 72.77 509.71 71.39Q512.32 70.01 515.44 70.01Q518.62 70.01 521.19 71.36Q523.76 72.7 525.29 75.15Q526.82 77.6 526.82 81.03L526.82 100Z', x0: 297.99, x1: 526.82, base: 100, s: .8, gapH: 17.99 * .8, riseH: 18 * .8, gapS: (186.06 - 118) * .8, fs: 61.2 * .8 };
+  var TAGDY = 20.9;                                      // tagline baseline below the name baseline, master units
+  var warned = false;
   var K = 1.6;                                           // master unit to stage px at 1080p
   var ARC_X0 = MX + 0.7, ARC_X1 = MX + 218.3;
 
@@ -90,12 +93,11 @@
     symbols: { v2: { apex: APEX, arc: ARC, w: VBW, h: VBH, oy: 0 }, a2: A2, w2: W2 },
     defaults: {
       symbol: 'w2',            // w2 (the approved W2c master, 84 deg apex, default) | a2 (history) | v2 (the old master geometry)
-      wordmark: 'caps',        // caps (default: ANTELUM, Outfit 300, 0.42em) | bold (Antelum, Outfit 600 +0.015em)
+      wordmark: 'master',      // master (default, the only setting: "Antelum", Outfit 500, outlined from the master lockup). 'caps' and 'bold' are retired: they render master and log a console warning
       variant: 'stacked',      // stacked (default, centred, as the master) | horizontal
       ground: 'dark',          // dark | light
       size: 1,                 // 1 = stacked symbol 352 px wide at 1080p (1.6 x the master PNG)
       at: 0,                   // start time in host seconds
-      name: 'Antelum',
       tagline: 'Before the light',
       arcDir: 'rtl',           // v7 (D-0029): rtl (default) = a point rides the gap right to left, the arc draws behind it and the apex rises behind the point, landing at 0.91 s with audio logo v2a long | ltr = the v6 build
       symbolMode: 'draw',      // draw | present (symbol already formed elsewhere, fades in) | seam (v6: a full-width 2 px seam line morphs into the tapered horizon arc, then the apex rises; arc ends sit on seamY)
@@ -118,36 +120,37 @@
         var P = dark ? { bg: '#021529', name: '#FFFFFF', tag: '#A9C2DA' } : { bg: '#F7F7F7', name: '#0B2D4F', tag: '#4A5B70' };
         root.style.background = cfg.paint ? P.bg : 'transparent';
         stage.innerHTML = '';
-        var nx, tx, anchor, nb, tb, vb, sy = symOf(cfg.symbol), a2 = !!sy, gx, gy, caps = cfg.wordmark !== 'bold';
-        var nfs = caps ? CP.fs : WM.fs, nls = caps ? CP.ls : WM.ls;
+        var nx, tx, anchor, nb, tb, vb, sy = symOf(cfg.symbol), a2 = !!sy, gx, gy, nfs = NM.fs;
+        if (cfg.wordmark !== 'master' && !warned) { warned = true; console.warn("antelum-lockup: wordmark '" + cfg.wordmark + "' is retired (logo rule D-0025); rendering the master Outfit 500 name."); }
         var sBot = sy ? YA + sy.h * sy.s : MY + 118.9;           // bottom of the symbol in master units
+        var nameX, nameAx;
         if (stacked) {
-          nx = CX; tx = CX; anchor = 'middle';
-          nb = caps ? sBot + CP.gap + CP.cap * nfs : sBot + (WM.base - (MY + 118.9));
-          tb = nb + (caps ? CP.tagDy : TG.base - WM.base);
+          nx = CX; tx = CX; anchor = 'middle'; nameX = CX; nameAx = (NM.x0 + NM.x1) / 2;
+          nb = sBot + NM.gapS; tb = nb + TAGDY;
           vb = [14.4, 41, 270, tb + 14 - 41];
           if (sy) { gx = CX - sy.w / 2 * sy.s; gy = YA - sy.oy * sy.s; }
         } else {
-          // horizontal: symbol left, name and tagline to its right, the pair centred on the symbol's mid line
-          var symW = sy ? sy.w * sy.s : VBW, left = MX + symW + (caps ? 22 : 30) + (sy ? -sy.ax0 * sy.s : 0); anchor = 'start'; nx = left; tx = left + 1;
-          if (caps) { nb = 108 - (CP.cap * nfs + CP.tagGap + 7.3) / 2 + CP.cap * nfs; tb = nb + CP.tagGap + 7.3; }
-          else { nb = 121.1; tb = nb + (TG.base - WM.base); }
-          vb = [MX - 4, 41, symW + 30 + CP.w + 12, 128];
-          if (sy) { gx = MX - sy.ax0 * sy.s; gy = 108 - (sy.oy + sy.h / 2) * sy.s; }
+          // horizontal: symbol left, the name to its right standing on the line of the apex feet (master), tagline under the name, left aligned
+          var symR, symB;
+          if (sy) { gx = MX - sy.ax0 * sy.s; gy = 108 - (sy.oy + sy.h / 2) * sy.s; symR = gx + sy.ax1 * sy.s; symB = gy + sy.yE * sy.s; }
+          else { symR = MX + VBW; symB = MY + 118.9; }
+          var left = symR + NM.gapH; anchor = 'start'; nx = left; tx = left + .8; nameX = left; nameAx = NM.x0;
+          nb = symB - NM.riseH; tb = nb + TAGDY;
+          vb = [MX - 4, 41, left + (NM.x1 - NM.x0) * NM.s - (MX - 4) + 12, Math.max(128, tb + 14 - 41)];
         }
-        // v7 (D-0029, logo-spec): the stacked tagline is 0.21 of the name size (was 0.158), so it reads at phone size
-        var tk = stacked ? 1.33 : 1;
-        geo = { stacked: stacked, nx: nx, tx: tx, anchor: anchor, a2: a2, sy: sy, nls: nls, tk: tk };
+        // the stacked tagline is 0.21 of the name size (logo-spec D-0029): 13 symbol units = 10.4 here, the same as horizontal
+        var tk = 1;
+        geo = { stacked: stacked, nx: nx, tx: tx, anchor: anchor, a2: a2, sy: sy, nls: 0, tk: tk };
         var block = mk('div', 'width:' + (vb[2] * K) + 'px;height:' + (vb[3] * K) + 'px;flex:none;transform-origin:50% 50%', stage);
         var svg = sv('svg', { viewBox: vb.join(' '), 'aria-hidden': 'true' }, block);
         svg.style.cssText = 'display:block;width:100%;height:100%;overflow:visible';
         svg.innerHTML = (a2 ? symbolMarkupN(sy, cfg.ground, id, gx, gy) : symbolMarkup(cfg.ground, id)) +
           '<defs><clipPath id="' + id + 'n"><rect x="0" y="' + (nb - nfs * .85) + '" width="1200" height="' + (nfs * 1.0) + '"/></clipPath><clipPath id="' + id + 't"><rect x="0" y="' + (tb - 18) + '" width="1200" height="28"/></clipPath></defs>' +
-          '<g clip-path="url(#' + id + 'n)"><text data-r="name" x="' + nx + '" y="' + nb + '" text-anchor="' + anchor + '" fill="' + P.name + '" style="font:' + (caps ? '300 ' : '600 ') + nfs + 'px ' + OUTFIT + ';letter-spacing:' + nls + 'px' + (caps ? ';text-transform:uppercase' : '') + '"></text></g>' +
+          '<g clip-path="url(#' + id + 'n)"><g data-r="name"><g transform="translate(' + nameX.toFixed(3) + ',' + nb.toFixed(3) + ') scale(' + NM.s + ') translate(' + (-nameAx) + ',' + (-NM.base) + ')"><path fill="' + P.name + '" d="' + NM.d + '"/></g></g></g>' +
           '<g clip-path="url(#' + id + 't)"><text data-r="tag" x="' + tx + '" y="' + tb + '" text-anchor="' + anchor + '" fill="' + P.tag + '" style="font:400 ' + (TG.fs * tk) + 'px ' + PLEX + ';text-transform:uppercase;letter-spacing:' + TG.lsEnd + 'px"></text></g>';
         var q = function (s) { return svg.querySelector('[data-r=' + s + ']'); };
         R = { block: block, sym: svg, pt: q('pt'), wipe: q('wipe'), box: q('box'), name: q('name'), tag: q('tag'), clip: q('clip'), apex: q('apex'), arcp: q('arcp'), st: [q('s0'), q('s1'), q('s2')] };
-        R.name.textContent = cfg.name; R.tag.textContent = cfg.tagline;
+        R.tag.textContent = cfg.tagline;
       }
 
       function layout(w, h) {
@@ -226,7 +229,6 @@
           R.tag.setAttribute('x', (geo.tx + (geo.anchor === 'middle' ? ls / 2 : 0)).toFixed(3));
           R.tag.setAttribute('transform', 'translate(0,' + (16 * (1 - eOut(S(tau, ts, ts + .45)))).toFixed(2) + ')');
           R.tag.style.opacity = tp > 0 ? 1 : 0;
-          R.name.setAttribute('x', (geo.nx + (geo.anchor === 'middle' ? geo.nls / 2 : 0)).toFixed(3));
           R.block.style.translate = cfg.holdMotion && tau > 2 ? '0 ' + (Math.sin(t * .7) * 3 * cfg.holdMotion).toFixed(3) + 'px' : '0 0';
         },
         setConfig: function (p) { Object.assign(cfg, p || {}); build(); layout(); api.renderAt(lastT); },

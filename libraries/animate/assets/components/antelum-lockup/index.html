@@ -27,7 +27,7 @@ var api=window[NAME].create({container:stage,width:stage.clientWidth,height:stag
 var T=parseFloat(Q.get('t')||'0');
 function draw(t){T=t;api.renderAt(t);}
 function remount(){api.dispose();api=window[NAME].create({container:stage,width:stage.clientWidth,height:stage.clientHeight,config:cfg});draw(T);}
-Promise.all([document.fonts.load('600 40px Outfit'),document.fonts.load('400 40px "IBM Plex Sans"')]).catch(function(){}).then(function(){api.resize(stage.clientWidth,stage.clientHeight);draw(T);window.__ready=true;});
+Promise.all([document.fonts.load('500 40px Outfit'),document.fonts.load('400 40px "IBM Plex Sans"')]).catch(function(){}).then(function(){api.resize(stage.clientWidth,stage.clientHeight);draw(T);window.__ready=true;});
 draw(T);
 if(!bare){
  var l=document.createElement('label');l.textContent='Time';var r=document.createElement('input');r.type='range';r.min=0;r.max=8;r.step=.01;r.value=T;r.oninput=function(){draw(+r.value)};l.append(r);panel.append(l);
