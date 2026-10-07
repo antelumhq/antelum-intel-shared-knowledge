@@ -1,6 +1,6 @@
 # Lineup: the team and the owners we serve
 
-Noor, Sam, Jun, Bea, the farmer, the shop owner and the warehouse owner at one scale. Landscape is one row of seven; portrait a row of four and a row of three.
+Noor, Sam, Jun, Bea, the farmer, the shop owner, the warehouse owner and the builder at one scale. Landscape is one row of eight; portrait two rows of four.
 
 - Global: `window.AntelumIllChar`, script `element.js` (self-contained). Contract: `create({container, width, height, aspect, config}) -> {renderAt, setConfig, resize, dispose}`.
 - Pure function of scene time: `renderAt(t)` gives the same frame forwards or backwards. No timers, random values or network. Fonts (Outfit, IBM Plex Sans) come from the host page.

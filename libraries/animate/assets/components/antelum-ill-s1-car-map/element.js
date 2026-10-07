@@ -249,14 +249,27 @@ var ILL = (function () {
 /* Antelum line illustration kit: characters (D-0028, approved cast 2026-10-06).
  * Local box 200 x 300 units, ground line y 290, hip (100, 200), head (100, 88) r 30.
  * A character is named SVG parts moved by forward kinematics; a pose is a set of joint angles
- * plus a face, and any pose can follow any other. */
+ * plus a face, and any pose can follow any other.
+ *
+ * D-0032 (owner, 2026-10-06): Sam no longer uses a wheelchair. He stands, walks and sits on an office chair. The API is unchanged:
+ *   ILL.chars.build(S, parent, key, x, y, scale [, opts])  ->  c;  c.at(x, y, flip);  c.render(t, timeline, intro);  c.hands
+ * New, for every character (Sam uses all of it):
+ *   opts.seated   true  build the figure always seated on the office chair (the old seated call site; no wheelchair exists any more)
+ *   opts.mug      true  build with the coral coffee mug in the LEFT hand; a pose shows it with mug:1 (walkCoffee, walkCoffeeQ, holdCoffee). Sam has it built in.
+ *   Sam builds standing by default and carries the chair with him: a pose with sit:1 sits him on it, any other pose stands him up.
+ * Poses (timeline entries { t, pose }). Standing: idle (front), quarter (three-quarter), point, quarterPoint, pleased, quarterPleased, nod, quarterNod,
+ *   pause, quarterPause, notice, quarterNotice. Walking: walk (front-on stride), walkQ (three-quarter stride), walkCoffee, walkCoffeeQ (mug in the left hand,
+ *   steady, phone put away), holdCoffee (standing with the mug). Seated on the office chair: sit, sitQuarter, sitPoint, sitPleased, sitNod, sitPause, sitNotice, sitType.
+ * Walk cycle driven by progress: c.setWalk(cycles) sets the gait phase (1 = one full cycle, two steps; null returns to the 2 Hz clock gait).
+ *   c.stridePx (80 units x scale) is the ground distance of one cycle at this scale, so x = x0 + dir * cycles * c.stridePx keeps the planted foot still; pass flip = true
+ *   in c.at(x, y, true) to walk to the left. Hold the same pose entry for the whole walk and drive setWalk each frame. */
 (function (ILL) {
   var E = ILL.E, clamp = ILL.clamp, lerp = ILL.lerp, seg = ILL.seg, mk = ILL.mk, el = ILL.el, g = ILL.g, fmt = ILL.fmt;
   var D2R = Math.PI / 180;
   var UA = 46, FA = 42;
 
   /* ---------- poses ---------- */
-  var DEF = { lean: 0, tilt: 0, dy: 0, aL1: 10, aL2: -6, aR1: 10, aR2: -6, spread: 4, lL1: 0, lL2: 0, lR1: 0, lR2: 0, brows: 0, eyes: 'open', mouth: 'smile', hop: 0, wave: 0, tap: 0, point: 0, thumb: 0, exhale: 0, spark: 0, walk: 0, turn: 0, nod: 0 };
+  var DEF = { lean: 0, tilt: 0, dy: 0, aL1: 10, aL2: -6, aR1: 10, aR2: -6, spread: 4, lL1: 0, lL2: 0, lR1: 0, lR2: 0, brows: 0, eyes: 'open', mouth: 'smile', hop: 0, wave: 0, tap: 0, point: 0, thumb: 0, exhale: 0, spark: 0, walk: 0, turn: 0, nod: 0, sit: 0, mug: 0, noPhone: 0 };
   var NUM = ['lean', 'tilt', 'dy', 'aL1', 'aL2', 'aR1', 'aR2', 'spread', 'lL1', 'lL2', 'lR1', 'lR2', 'brows', 'turn'];
   function P(o) { var r = {}, k; for (k in DEF) r[k] = DEF[k]; for (k in o) r[k] = o[k]; return r; }
   /* Calm vocabulary only (owner, 2026-10-06, never silly). Retired and removed: shrug, thumbs, fist, highfive, highfiveL.
@@ -282,11 +295,27 @@ var ILL = (function () {
     ask: P({ aR1: 140, aR2: 22, brows: 1, tilt: 4 }),
     read: P({ aL1: 22, aL2: -112, aR1: 18, aR2: -105, tilt: 7, lean: 2 }),
     walk: P({ walk: 1 }),
+    walkQ: P({ walk: 1, turn: 1 }),
+    walkCoffee: P({ walk: 1, mug: 1, noPhone: 1, mouth: 'soft' }),
+    walkCoffeeQ: P({ walk: 1, mug: 1, noPhone: 1, turn: 1, mouth: 'soft' }),
+    holdCoffee: P({ aL1: 26, aL2: -100, mug: 1, noPhone: 1, tilt: 2 }),
+    quarterPoint: P({ aR1: 100, aR2: 0, aL1: 8, aL2: -4, tilt: 4, lean: 2, point: 1, turn: 1 }),
+    quarterNotice: P({ turn: 1, lean: -3, tilt: -3, brows: 1, aL1: 14, aL2: -8, aR1: 14, aR2: -8, mouth: 'flat' }),
     celebrate: P({ aL1: 150, aL2: 8, aR1: 150, aR2: 8, eyes: 'happy', mouth: 'open', hop: 1, spark: 1 }),
     celebrateSam: P({ aL1: 105, aL2: 8, aR1: 165, aR2: 6, eyes: 'happy', mouth: 'open', hop: 1, spark: 1, tilt: 4 }),
     celebrateJun: P({ aL1: 128, aL2: -18, aR1: 128, aR2: -18, lean: 3, tilt: -4, eyes: 'happy', mouth: 'open', hop: 1.3, spark: 1 }),
     celebrateBea: P({ aL1: 28, aL2: -150, aR1: 28, aR2: -150, eyes: 'happy', mouth: 'open', hop: 0.6, tilt: -4 })
   };
+  /* seated on the office chair (D-0032): the same arm and face vocabulary, hands resting on the thighs where the arms hang */
+  function sitOf(name, rest) {
+    var o = {}, k, src = POSES[name];
+    for (k in src) o[k] = src[k];
+    if (rest) { o.aL1 = 14; o.aL2 = -30; o.aR1 = 14; o.aR2 = -30; }
+    o.sit = 1; o.dy = 0;
+    return o;
+  }
+  POSES.sit = sitOf('idle', 1); POSES.sitQuarter = sitOf('quarter', 1); POSES.sitPleased = sitOf('pleased', 1); POSES.sitNod = sitOf('nod', 1);
+  POSES.sitPoint = sitOf('point'); POSES.sitPause = sitOf('pause'); POSES.sitNotice = sitOf('notice'); POSES.sitType = sitOf('type');
   POSES.surprise = POSES.notice;   /* old name kept as an alias, now the calm "notice" */
 
   /* ---------- timeline evaluation (pure function of t) ---------- */
@@ -317,7 +346,7 @@ var ILL = (function () {
     }
     return { p: out, s: s, idx: i };
   }
-  function poseAt(tl, t) {
+  function poseAt(tl, t, walkP) {
     var b = baseAt(tl, t), p = b.p, s = b.s, ph;
     var o = {}, k;
     for (k in p) o[k] = p[k];
@@ -334,10 +363,11 @@ var ILL = (function () {
     if (p.exhale && s >= 0.2) o.exhaleT = s - 0.2;
     if (p.spark && s >= 0.1) o.sparkT = s - 0.1;
     if (p.walk) {
-      ph = 2 * Math.PI * 2 * t;
-      o.lL1 = 18 * Math.sin(ph); o.lR1 = -18 * Math.sin(ph); o.lL2 = Math.max(0, Math.sin(ph + 1.57)) * 22; o.lR2 = Math.max(0, -Math.sin(ph + 1.57)) * 22;
+      ph = 2 * Math.PI * (walkP === undefined || walkP === null ? 2 * t : walkP);
+      o.lL1 = 13 * Math.sin(ph); o.lR1 = -13 * Math.sin(ph); o.lL2 = Math.max(0, Math.sin(ph + 1.57)) * 34; o.lR2 = Math.max(0, -Math.sin(ph + 1.57)) * 34;
       o.aL1 = 14 + 18 * Math.sin(ph + 3.14); o.aR1 = 14 - 18 * Math.sin(ph + 3.14); o.aL2 = -8; o.aR2 = -8;
       o.dy = -2 * Math.abs(Math.sin(ph));
+      if (p.mug) { o.aL1 = 26 + 1.5 * Math.sin(2 * ph); o.aL2 = -100; }   /* the mug arm stays level, the other arm swings */
     }
     /* one finite breath per hold: a hump after the snap settles */
     var hold = s >= 0.3 ? s - 0.3 : -1;
@@ -348,9 +378,11 @@ var ILL = (function () {
   /* ---------- builders ---------- */
   function faceInkOf(skin) { return (skin === 's4' || skin === 's5') ? 'paper' : 'ink'; }
 
-  function makeCharacter(S, parent, spec, scale) {
+  function makeCharacter(S, parent, spec, scale, opts) {
+    opts = opts || {};
+    if (opts.seated || opts.mug) { var sp = {}, kk; for (kk in spec) sp[kk] = spec[kk]; if (opts.seated) sp.seated = true; if (opts.mug) sp.mug = true; spec = sp; }
     var s = scale, W = S.wd(s), ow = W.o, root = g(parent, 0, 0, s);
-    var skin = spec.skin, fInk = S.TOK.core[faceInkOf(skin)], seated = !!spec.seated;
+    var skin = spec.skin, fInk = S.TOK.core[faceInkOf(skin)], seated = !!spec.seated, chairOn = seated || !!spec.chair;
     var leg0 = spec.leg ? spec.leg[0] : 46, leg1 = spec.leg ? spec.leg[1] : 44;
     var armW = 12, legW = 14, sw = spec.shoulder || 33, hw = spec.hip || 28;
     var list = [], dyn = {};
@@ -368,33 +400,22 @@ var ILL = (function () {
     root.insertBefore(contact.n, inner);
     root.setAttribute('data-name', spec.name);
 
-    /* wheelchair (seated variant) */
-    var chair = null;
-    if (seated) {
-      chair = { shapes: [] };
+    /* office chair (D-0032): padded back, seat, gas column, five-star base on casters. Built for a character with spec.chair; shown when sitting */
+    var chair = null, chairFrame = spec.frame || 'slate';
+    if (chairOn) {
       var cg = el('g', null, inner);
-      chair.back = reg(mk(S, cg, 'path', { d: 'M62 124 V222 M138 124 V222 M62 124 H48 M138 124 H152' }, { w: 'o', s: s }));
-      chair.back.n.setAttribute('stroke-width', fmt(ow));
-      var wh = [-1, 1];
-      chair.wheels = [];
-      for (var wi = 0; wi < 2; wi++) {
-        var wx = 100 + wh[wi] * 66;
-        var tire = reg(mk(S, cg, 'circle', { cx: wx, cy: 242, r: 46 }, { w: 'o', s: s, fill: 'white' }));
-        var rim = reg(mk(S, cg, 'circle', { cx: wx, cy: 242, r: 37 }, { w: 'h', s: s }));
-        var hub = reg(mk(S, cg, 'circle', { cx: wx, cy: 242, r: 5 }, { w: 'd', s: s, fill: spec.frame || 'navy' }));
-        var spokes = reg(mk(S, cg, 'path', { d: 'M' + wx + ' 205 V279 M' + (wx - 37) + ' 242 H' + (wx + 37) }, { w: 'h', s: s }));
-        chair.wheels.push({ tire: tire, rim: rim, hub: hub, spokes: spokes, x: wx });
-      }
-      [-1, 1].forEach(function (sd) { reg(mk(S, cg, 'path', { d: 'M' + (100 + sd * 40) + ' 214 L' + (100 + sd * 66) + ' 242 M' + (100 + sd * 66) + ' 242 L' + (100 + sd * 24) + ' 282' }, { w: 'o', s: s, stroke: spec.frame || 'navy' })); });
-      reg(mk(S, cg, 'path', { d: 'M58 176 H86 M142 176 H114' }, { w: 'o', s: s, stroke: spec.frame || 'navy' }));
-      chair.caster = [reg(mk(S, cg, 'circle', { cx: 78, cy: 284, r: 6 }, { w: 'd', s: s, fill: 'ink' })), reg(mk(S, cg, 'circle', { cx: 122, cy: 284, r: 6 }, { w: 'd', s: s, fill: 'ink' }))];
+      chair = { g: cg };
+      reg(mk(S, cg, 'path', { d: ILL.rr(50, 134, 100, 96, 22) }, { w: 'o', s: s, fill: chairFrame }));
+      reg(mk(S, cg, 'path', { d: 'M100 242 V268' }, { w: 'o', s: s, stroke: chairFrame }));
+      reg(mk(S, cg, 'path', { d: 'M100 268 L52 280 M100 268 L148 280 M100 268 V284' }, { w: 'o', s: s, stroke: chairFrame }));
+      chair.caster = [[52, 283], [148, 283], [100, 285]].map(function (q) { return reg(mk(S, cg, 'circle', { cx: q[0], cy: q[1], r: 6 }, { w: 'd', s: s, fill: 'ink' })); });
     }
 
     /* legs: polylines hip > knee > ankle, tube with a shoe */
     var legs = [tube(inner, spec.bottom), tube(inner, spec.bottom)];
     var shoes = [reg(mk(S, inner, 'path', { d: 'M0 0' }, { w: 'o', s: s, sw: 0 })), reg(mk(S, inner, 'path', { d: 'M0 0' }, { w: 'o', s: s, sw: 0 }))];
     var cushion = null;
-    if (seated) { cushion = reg(mk(S, inner, 'path', { d: 'M62 200 H138 V216 Q138 222 132 222 H68 Q62 222 62 216 Z' }, { w: 'o', s: s, fill: spec.frame || 'navy' })); reg(mk(S, inner, 'path', { d: 'M72 282 H128' }, { w: 'o', s: s, sw: 9 / s })); }
+    if (chairOn) cushion = reg(mk(S, inner, 'path', { d: ILL.rr(56, 224, 88, 20, 10) }, { w: 'o', s: s, fill: chairFrame }));
     var body = el('g', null, inner);
     body.setAttribute('data-part', 'torso');
     /* torso */
@@ -434,13 +455,22 @@ var ILL = (function () {
     /* props in hand */
     var propG = el('g', null, body), prop = null;
     if (spec.prop) prop = spec.prop(S, propG, s, reg);
+    /* the coffee mug in the left hand, shown by a pose with mug:1 (D-0032) */
+    var mugG = null;
+    if (spec.mug) {
+      mugG = el('g', null, body);
+      reg(mk(S, mugG, 'path', { d: 'M-9 -26 H9 V-6 Q9 0 3 0 H-3 Q-9 0 -9 -6 Z' }, { w: 'o', s: s, fill: 'coral' }));
+      reg(mk(S, mugG, 'path', { d: 'M9 -21 H13 Q17 -21 17 -16 Q17 -11 13 -11 H9' }, { w: 'd', s: s }));
+      reg(mk(S, mugG, 'circle', { cx: 0, cy: 0, r: 7.5 }, { w: 'o', s: s, fill: skin }));
+    }
     /* motion marks */
     var fx = el('g', null, inner), fxLines = [];
     for (var fi = 0; fi < 6; fi++) fxLines.push(mk(S, fx, 'path', { d: 'M0 0' }, { w: 'h', s: s }));
     var finger = mk(S, body, 'path', { d: 'M0 0' }, { w: 'd', s: s });
 
     root.setAttribute('transform', 'translate(0 0)');
-    var api = { g: root, list: list, scale: s, spec: spec };
+    var api = { g: root, list: list, scale: s, spec: spec, walkP: null, stridePx: 80 * s };
+    api.setWalk = function (cycles) { api.walkP = cycles === undefined ? null : cycles; };
 
     function ptDir(a) { return [Math.sin(a * D2R), Math.cos(a * D2R)]; }
     function setEyes(kind) {
@@ -473,14 +503,15 @@ var ILL = (function () {
 
     /* set the figure for time t (timeline tl); anim = draw-on progress object */
     api.render = function (t, tl, introT, fillMul) {
-      var p = poseAt(tl, t), p2 = poseAt(tl, t - 0.05);
+      var p = poseAt(tl, t, api.walkP), p2 = poseAt(tl, t - 0.05, api.walkP), sitting = seated || !!p.sit;
+      if (chair) { chair.g.style.display = sitting ? '' : 'none'; cushion.n.style.display = sitting ? '' : 'none'; }
       var leanR = p.lean * D2R, tu = p.turn, au = Math.abs(tu);
       /* geometry: legs first so the ground can be fixed; a turned figure stands with the feet closer */
       var hipY, lx = [100 - 14 * (1 - 0.4 * au) + tu * 4, 100 + 14 * (1 - 0.4 * au) + tu * 4], i;
       var ank = [], knee = [];
-      if (seated) {
-        hipY = 200;
-        knee = [[86, 228], [114, 228]]; ank = [[85, 268], [115, 268]];
+      if (sitting) {
+        hipY = 228;
+        knee = [[82, 256], [118, 256]]; ank = [[86, 282], [114, 282]];
       } else {
         var dirs = [-1, 1], hipYs = [];
         var angs = [[p.spread + p.lL1, p.lL2], [p.spread + p.lR1, p.lR2]];
@@ -496,17 +527,17 @@ var ILL = (function () {
         for (i = 0; i < 2; i++) { knee[i][1] += hipY; ank[i][1] += hipY; }
       }
       for (i = 0; i < 2; i++) {
-        legs[i].set('M' + lx[i] + ' ' + (hipY + (seated ? 4 : 0)) + ' L' + fmt(knee[i][0]) + ' ' + fmt(knee[i][1]) + ' L' + fmt(ank[i][0]) + ' ' + fmt(ank[i][1]), legW);
-        var dir = au > 0.5 ? (tu > 0 ? 1 : -1) : (i === 0 ? -1 : 1), fy = ank[i][1] + (seated ? 1 : 3);
+        legs[i].set('M' + lx[i] + ' ' + (hipY + (sitting ? 4 : 0)) + ' L' + fmt(knee[i][0]) + ' ' + fmt(knee[i][1]) + ' L' + fmt(ank[i][0]) + ' ' + fmt(ank[i][1]), legW);
+        var dir = au > 0.5 ? (tu > 0 ? 1 : -1) : (i === 0 ? -1 : 1), fy = ank[i][1] + (sitting ? 1 : 3);
         var shoeD = 'M' + fmt(ank[i][0] - dir * 3) + ' ' + fmt(fy) + ' H' + fmt(ank[i][0] + dir * 11);
         shoes[i].d(shoeD);
         shoes[i].n.setAttribute('stroke-width', fmt(10 + 2 * ow));
         shoes[i].n.setAttribute('stroke', S.line);
       }
       /* body transform: lean about the hip, breath, drop, hop */
-      var by = (hipY - 200) + p.dy - (seated ? p.hopY * 0.4 : 0);
+      var by = (hipY - 200) + p.dy - (sitting ? p.hopY * 0.4 : 0);
       body.setAttribute('transform', 'translate(0 ' + fmt(by) + ') rotate(' + fmt(p.lean) + ' 100 200) translate(100 206) scale(1 ' + fmt(p.breath) + ') translate(-100 -206)');
-      inner.setAttribute('transform', 'translate(0 ' + fmt(seated ? 0 : -p.hopY) + ') translate(100 290) scale(1 ' + fmt(p.squash) + ') translate(-100 -290)');
+      inner.setAttribute('transform', 'translate(0 ' + fmt(sitting ? 0 : -p.hopY) + ') translate(100 290) scale(1 ' + fmt(p.squash) + ') translate(-100 -290)');
       /* arms */
       var sq = 1 - 0.3 * au, sh = [[100 - sw * sq + tu * 4, 130], [100 + sw * sq + tu * 4, 130]], hands = [];
       torsoG.setAttribute('transform', 'translate(' + fmt(100 + tu * 4) + ' 0) scale(' + fmt(sq) + ' 1) translate(-100 0)');
@@ -528,6 +559,7 @@ var ILL = (function () {
       headG.setAttribute('transform', 'translate(0 ' + fmt(p.nodY) + ') rotate(' + fmt(p.tilt + p.nodY * 1.3) + ' 100 118)');
       faceG.setAttribute('transform', 'translate(' + fmt(100 + tu * 17) + ' 0) scale(' + fmt(1 - 0.18 * au) + ' 1) translate(-100 0)');
       frontG.setAttribute('transform', 'translate(' + fmt(tu * 9) + ' 0)');
+      if (front && front.fix) front.fix(tu);
       ears[0].n.style.display = tu < -0.5 ? 'none' : ''; ears[1].n.style.display = tu > 0.5 ? 'none' : '';   /* the ear on the far side hides behind the turned face */
       looseG.setAttribute('transform', 'translate(' + fmt(-tu * 9) + ' 0) rotate(' + fmt((p2.tilt - p.tilt)) + ' 100 60)');
       setEyes(p.eyes); setMouth(p.mouth); setBrows(p.brows);
@@ -536,6 +568,8 @@ var ILL = (function () {
       var hR = hands[1], aRabs = p.aR1 + p.aR2;
       if (p.point) { var fd = ptDir(aRabs); finger.n.setAttribute('d', 'M' + fmt(hR[0] + fd[0] * 5) + ' ' + fmt(hR[1] + fd[1] * 5) + ' l' + fmt(fd[0] * 16) + ' ' + fmt(fd[1] * 16)); finger.n.style.display = ''; } else finger.n.style.display = 'none';
       /* prop follows its hand */
+      if (mugG) { mugG.style.display = p.mug ? '' : 'none'; mugG.setAttribute('transform', 'translate(' + fmt(hands[0][0]) + ' ' + fmt(hands[0][1]) + ')'); }
+      propG.style.display = p.noPhone ? 'none' : '';
       if (prop) {
         var hh = hands[spec.propHand === 'r' ? 1 : 0];
         propG.setAttribute('transform', 'translate(' + fmt(hh[0]) + ' ' + fmt(hh[1]) + ')');
@@ -559,7 +593,7 @@ var ILL = (function () {
             fl = fxLines[k * 2 + m]; fl.n.style.display = '';
             var ang = (m ? 28 : -8) * D2R * sd - 1.2 * sd, x0 = hp[0] + sd * 12 * Math.cos(ang + 1.57 * 0) , y0 = hp[1] - 14 + m * 10;
             fl.d('M' + fmt(hp[0] + sd * (12 + 8 * v)) + ' ' + fmt(hp[1] - 10 - m * 8 + 0 * y0 * x0) + ' l' + fmt(sd * 8 * (u - v)) + ' ' + fmt(-8 * (u - v)));
-            fl.st(1, 0); fl.n.setAttribute('transform', 'translate(0 ' + fmt(by - (seated ? 0 : p.hopY)) + ')');
+            fl.st(1, 0); fl.n.setAttribute('transform', 'translate(0 ' + fmt(by - (sitting ? 0 : p.hopY)) + ')');
           }
         }
       }
@@ -610,12 +644,23 @@ var ILL = (function () {
       }
     },
     sam: {
-      name: 'Sam', role: 'Sales lead', skin: 's4', top: 'mint', bottom: 'navy', seated: true, frame: 'navy', propHand: 'r', sleeves: 'full',
+      name: 'Sam', role: 'Sales lead', skin: 's4', top: 'mint', bottom: 'navy', chair: true, frame: 'slate', mug: true, propHand: 'r', sleeves: 'full',
       hairBack: null,
-      hairFront: function (S, par, s, reg) {
-        var out = [];
-        out.push(reg(mk(S, par, 'path', { d: 'M70 84 Q69 56 100 55 Q131 56 130 84 Q122 69 100 68 Q78 69 70 84 Z' }, { w: 'o', s: s, fill: 'ink' })));
-        out.push(reg(mk(S, par, 'path', { d: 'M72 94 Q76 118 100 118 Q124 118 128 94 Q118 108 100 108 Q82 108 72 94 Z' }, { w: 'o', s: s, fill: 'ink' })));
+      hairFront: function (S, par, s, reg) {                                /* cap, beard and a rear shape kept inside the head when he turns (D-0032) */
+        var out = [], id = S.uid('hd'), cp = el('clipPath', { id: id }, S.defs), cg = el('g', null, par);
+        el('circle', { cx: 100, cy: 88, r: 32 }, cp); cg.setAttribute('clip-path', 'url(#' + id + ')');
+        var rear = reg(mk(S, cg, 'path', { d: 'M62 58 H96 V100 Q82 108 66 98 Z' }, { w: 'o', s: s, fill: 'ink' }));
+        var cap = reg(mk(S, cg, 'path', { d: 'M70 84 Q69 56 100 55 Q131 56 130 84 Q122 69 100 68 Q78 69 70 84 Z' }, { w: 'o', s: s, fill: 'ink' }));
+        var beard = reg(mk(S, cg, 'path', { d: 'M72 94 Q76 118 100 118 Q124 118 128 94 Q118 108 100 108 Q82 108 72 94 Z' }, { w: 'o', s: s, fill: 'ink' }));
+        out.push(rear, cap, beard);
+        out.fix = function (tu) {
+          var au = Math.abs(tu);
+          cg.setAttribute('transform', 'translate(' + fmt(-tu * 9) + ' 0)');
+          cap.n.setAttribute('transform', 'translate(' + fmt(tu * 4) + ' 0)');
+          beard.n.setAttribute('transform', 'translate(' + fmt(tu * 17) + ' 0) translate(100 0) scale(' + fmt(1 - 0.18 * au) + ' 1) translate(-100 0)');
+          rear.n.setAttribute('transform', tu < 0 ? 'translate(200 0) scale(-1 1)' : '');
+          rear.n.style.display = au > 0.5 ? '' : 'none';
+        };
         return out;
       },
       accNeck: function (S, par, s, reg) {                                  /* headset around the neck */
@@ -733,11 +778,39 @@ var ILL = (function () {
         var hand = reg(mk(S, par, 'circle', { cx: 0, cy: 0, r: 7.5 }, { w: 'o', s: s, fill: 's3' }));
         return { draw: function (d, f) { grip.st(d, f); head.st(d, f); beam.st(d, f); hand.st(d, f); } };
       }
+    },
+    builder: {
+      name: 'Builder', role: 'Owner', skin: 's1', top: 'sky', bottom: 'ink', shoulder: 35, hip: 31, sleeves: 'rolled', propHand: 'l',
+      torsoDetail: 'M92 120 L100 130 L108 120',
+      torsoFront: function (S, par, s, reg) {                                /* a hi-vis vest with two reflective bands */
+        var out = [];
+        out.push(reg(mk(S, par, 'path', { d: 'M76 124 L90 120 L100 134 L110 120 L124 124 L126 198 Q126 205 119 205 H81 Q74 205 74 198 Z' }, { w: 'o', s: s, fill: 'coral' })));
+        out.push(reg(mk(S, par, 'path', { d: 'M75 160 H125 M75 176 H125' }, { w: 'd', s: s, stroke: 'sand' })));
+        out.push(reg(mk(S, par, 'path', { d: 'M100 134 V205' }, { w: 'h', s: s })));
+        return out;
+      },
+      hairBack: function (S, par, s, reg) {
+        return [circle(S, par, 71, 82, 8, s, 'ink', reg), circle(S, par, 129, 82, 8, s, 'ink', reg)];
+      },
+      hairFront: function (S, par, s, reg) {                                 /* a hard hat */
+        var out = [];
+        out.push(reg(mk(S, par, 'path', { d: 'M69 66 Q69 40 100 39 Q131 40 131 66 Z' }, { w: 'o', s: s, fill: 'sun' })));
+        out.push(reg(mk(S, par, 'path', { d: ILL.rr(62, 62, 76, 12, 6) }, { w: 'o', s: s, fill: 'sun' })));
+        out.push(reg(mk(S, par, 'path', { d: 'M100 40 V60 M88 44 V60 M112 44 V60' }, { w: 'h', s: s })));
+        return out;
+      },
+      prop: function (S, par, s, reg) {                                      /* a roll of site plans */
+        var body = reg(mk(S, par, 'path', { d: ILL.rr(-10, -50, 20, 54, 7) }, { w: 'o', s: s, fill: 'white' }));
+        var band = reg(mk(S, par, 'path', { d: 'M-10 -36 H10 M-10 -14 H10' }, { w: 'd', s: s, stroke: 'sky' }));
+        var ln = reg(mk(S, par, 'path', { d: 'M-4 -46 V-40 M4 -46 V-40' }, { w: 'h', s: s }));
+        var hand = reg(mk(S, par, 'circle', { cx: 0, cy: 0, r: 7.5 }, { w: 'o', s: s, fill: 's1' }));
+        return { draw: function (d, f) { body.st(d, f); band.st(d, f); ln.st(d, f); hand.st(d, f); } };
+      }
     }
   };
-  var ORDER = ['noor', 'sam', 'jun', 'bea', 'farmer', 'shop', 'warehouse'];
-  function buildCast(S, parent, key, x, y, scale) {
-    var c = makeCharacter(S, parent, CAST[key], scale);
+  var ORDER = ['noor', 'sam', 'jun', 'bea', 'farmer', 'shop', 'warehouse', 'builder'];
+  function buildCast(S, parent, key, x, y, scale, opts) {
+    var c = makeCharacter(S, parent, CAST[key], scale, opts);
     c.g.setAttribute('data-base', x + ',' + y);
     c.at = function (px, py, flip) { c.g.setAttribute('transform', 'translate(' + fmt(px) + ' ' + fmt(py) + ') scale(' + (flip ? -scale : scale) + ' ' + scale + ') translate(-100 -290)'); };
     c.at(x, y);
@@ -863,7 +936,7 @@ var ILL = (function () {
         var add = function (tag, attrs, o) { var sh = mk(S, grp, tag, attrs, o || {}); list.push(sh); return sh; };
         fn(add, S);
       });
-      return { g: grp, list: list, width: 220, height: key === 'shop' ? 250 : key === 'project' ? 235 : 200 };
+      return { g: grp, list: list, width: 220, height: key === 'shop' ? 250 : key === 'builder' ? 270 : key === 'project' ? 235 : 200 };
     };
   }
   station('farmer', function (add) {                                   /* field and crate */
@@ -901,6 +974,18 @@ var ILL = (function () {
       }
     });
   });
+  station('builder', function (add) {                                   /* site table with the plans, a brick stack and a site board */
+    add('path', { d: 'M40 -72 V0 M200 -72 V0' }, { w: 'o' });
+    add('path', { d: ILL.rr(20, -88, 200, 16, 6) }, { fill: 'white' });
+    add('path', { d: ILL.rr(110, -118, 96, 30, 3) }, { w: 'd', fill: 'sky' });
+    add('path', { d: 'M120 -108 H170 M120 -98 H152 M180 -108 V-96' }, { w: 'h' });
+    add('path', { d: ILL.rr(70, -130, 28, 14, 3) }, { w: 'd', fill: 'coral' });
+    add('path', { d: ILL.rr(76, -146, 28, 14, 3) }, { w: 'd', fill: 'sand' });
+    add('path', { d: 'M150 -250 V-130 M210 -250 V-130' }, { w: 'o' });
+    add('path', { d: ILL.rr(120, -262, 130, 74, 10) }, { fill: 'white' });
+    add('path', { d: 'M136 -240 H210 M136 -222 H190' }, { w: 'h' });
+    add('circle', { cx: 232, cy: -224, r: 11 }, { w: 'd', fill: 'sun' });
+  });
   station('project', function (add) {                                   /* a status board on a stand, its content in the right half */
     add('path', { d: 'M145 -60 V0 M105 0 H185' }, { w: 'o' });
     add('path', { d: ILL.rr(70, -230, 150, 172, 14) }, { fill: 'white' });
@@ -915,22 +1000,23 @@ var ILL = (function () {
   /* ---------- the cast sheets: one character, calm poses only ---------- */
   var POSE_LIST = {
     noor: ['idle', 'point', 'pleased', 'relief', 'tap', 'sip', 'pause', 'nod'],
-    sam: ['idle', 'point', 'pleased', 'relief', 'wave', 'pause', 'nod', 'notice'],
+    sam: ['idle', 'quarter', 'walkCoffeeQ', 'sit', 'sitQuarter', 'point', 'pleased', 'nod', 'pause', 'notice'],
     jun: ['idle', 'point', 'pleased', 'relief', 'slump', 'type', 'walk', 'pause'],
     bea: ['idle', 'point', 'pleased', 'relief', 'ask', 'read', 'notice', 'nod'],
     farmer: ['idle', 'quarter', 'nod', 'quarterNod', 'pause', 'relief', 'pleased', 'point'],
     shop: ['idle', 'quarter', 'nod', 'quarterNod', 'pause', 'relief', 'pleased', 'point'],
-    warehouse: ['idle', 'quarter', 'nod', 'quarterNod', 'pause', 'relief', 'pleased', 'point']
+    warehouse: ['idle', 'quarter', 'nod', 'quarterNod', 'pause', 'relief', 'pleased', 'point'],
+    builder: ['idle', 'quarter', 'nod', 'quarterNod', 'pause', 'relief', 'pleased', 'point']
   };
-  var POSE_LABEL = { quarter: 'three-quarter', quarterNod: 'three-quarter nod', quarterRelief: 'three-quarter relief', quarterPleased: 'three-quarter pleased', quarterPause: 'three-quarter pause', idle: 'front' };
-  var OWNER = { farmer: 1, shop: 1, warehouse: 1 };
+  var POSE_LABEL = { quarter: 'three-quarter', quarterNod: 'three-quarter nod', quarterRelief: 'three-quarter relief', quarterPleased: 'three-quarter pleased', quarterPause: 'three-quarter pause', idle: 'front', walkCoffeeQ: 'walk with coffee', sit: 'seated, office chair', sitQuarter: 'seated, turned', sitPoint: 'seated point' };
+  var OWNER = { farmer: 1, shop: 1, warehouse: 1, builder: 1 };
   ILL.charSheet = function (key) {
     var spec = ILL.chars.CAST[key], poses = POSE_LIST[key], owner = !!OWNER[key];
     var tl = [], i;
     for (i = 0; i < poses.length; i++) tl.push({ t: 1.5 + i * 1.5, pose: poses[i] });
     var cues = [{ t: 0.1, sfx: 'line-draw' }];
     for (i = 1; i < poses.length; i++) cues.push({ t: tl[i].t, sfx: 'settle' });
-    var stillIdx = owner ? 1 : 2;
+    var stillIdx = (owner || key === 'sam') ? (key === 'sam' ? 0 : 1) : 2;
     return {
       key: 'char-' + key, global: 'AntelumIllChar' + key.charAt(0).toUpperCase() + key.slice(1), name: spec.name + (owner ? ' owner' : ' (' + spec.role + ')') + ', pose sheet',
       duration: 1.5 + poses.length * 1.5 + 0.8, stillT: tl[stillIdx].t + 1.0, cues: cues, defaults: { ground: 'paper', palette: 'b', reducedMotion: 'auto', lattice: true },
@@ -942,7 +1028,7 @@ var ILL = (function () {
         } else { scale = portrait ? 4.0 : 3.0; cx = portrait ? S.cx : S.cx - 380; cy = portrait ? 1500 : 940; }
         c = ILL.chars.build(S, S.root, key, cx, cy, scale);
         var list = el('g', null, S.root), items = [];
-        var lx = owner ? (portrait ? 110 : 1470) : (portrait ? 120 : 1140), ly = owner ? (portrait ? 1330 : 250) : (portrait ? 1640 : 250), step = owner ? (portrait ? 80 : 92) : (portrait ? 66 : 92);
+        var lx = owner ? (portrait ? 110 : 1470) : (portrait ? 120 : 1140), ly = owner ? (portrait ? 1330 : 250) : (portrait ? 1640 : 250), step = owner ? (portrait ? 80 : 92) : (portrait ? 66 : (poses.length > 8 ? 78 : 92));
         for (i = 0; i < poses.length; i++) {
           var col = portrait ? i % 2 : 0, row = portrait ? Math.floor(i / 2) : i;
           var x = lx + col * (owner ? 480 : 450), y = ly + row * step, nm = POSE_LABEL[poses[i]] || poses[i];
