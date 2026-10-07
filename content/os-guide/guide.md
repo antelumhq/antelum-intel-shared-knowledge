@@ -215,6 +215,19 @@ Tours are short guided walks over real pages. Each step goes to its page, highli
 
 The first time you open Today, a short hint offers the First day tour once. It is remembered in the browser and never starts the tour on its own. Press `?` on any screen for its help panel: what the screen is, one thing to try, related pages, and a "Take the tour" link to the matching step. Settings lists the tours with your progress and a Reset control.
 
+## Films
+
+Short films that explain the OS. Each line opens the video in the Videos screen, framed on the Editor at that clip, with its versions and comments. The full film runs the five chapters back to back. Only internal films belong here; client films live on `/videos`. Any other internal film in the Editor (a project tagged `internal`, or one named for the Y5AM OS) is added to this list below the table without a change to this guide.
+
+| Film | Length (min:s) | What it shows | Opens |
+|---|---|---|---|
+| Chapter 1: Where is everything? | 1:12 | Everything we make lives in one place, and you can find it again. | `/videos/n-0031-y5am-os-tour/v1?clip=y5am-os-tour-ch1-where-is-everything` |
+| Chapter 2: How does work start? | 1:27 | Every task starts as a ticket, and the ticket tells the team what to do. | `/videos/n-0031-y5am-os-tour/v1?clip=y5am-os-tour-ch2-how-does-work-start` |
+| Chapter 3: Who does the work? | 1:30 | The lead hands out the work and each agent takes one job at a time. | `/videos/n-0031-y5am-os-tour/v1?clip=y5am-os-tour-ch3-who-does-the-work` |
+| Chapter 4: How do we make things? | 1:09 | For a film, the copywriter goes first and each step has an owner. | `/videos/n-0031-y5am-os-tour/v1?clip=y5am-os-tour-ch4-how-do-we-make-things` |
+| Chapter 5: How do we keep it? | 1:30 | What we make lands in three places, so it is never lost. | `/videos/n-0031-y5am-os-tour/v1?clip=y5am-os-tour-ch5-how-do-we-keep-it` |
+| The full film | 6:47 | All five chapters in one tour of the OS. | `/videos/n-0031-y5am-os-tour/v1?clip=y5am-os-tour-full` |
+
 ## References
 
 - Repos: `antelum-intel-shared-knowledge` (branch `main`, folder `content/os-guide`), `Y5AM-OS` (branch `main`).
