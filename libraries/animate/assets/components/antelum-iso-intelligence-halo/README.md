@@ -1,6 +1,6 @@
 # Isometric: intelligence halo
 
-Intelligence halo: an elliptical ring of light that rises and settles on top of whatever the client has (one app, a workplace, the island). It lights what is under it with a flat wash and edge dots, and a source thread of dots joins it to an answer card. Geometry API: ring({x,y,w,d,radius,z,u,ox,oy,t}).
+Intelligence halo: an elliptical ring of light that snaps into place (a fast draw-on, about 0.3 s, no travel and no lift) on top of whatever the client has (one app, a workplace, the island). It lights what is under it with a flat wash and edge dots, and a source thread of dots joins it to an answer card. Geometry API: ring({x,y,w,d,radius,z,u,ox,oy,t}).
 
 - Global: `window.AntelumIsoIntelligenceHalo`, script `element.js` (self-contained). Contract: `create({container, width, height, aspect, config}) -> {renderAt, setConfig, resize, dispose}`.
 - Pure function of scene time: `renderAt(t)` gives the same frame forwards or backwards. No timers, random values or network. Fonts (Outfit, IBM Plex Sans) are outlined into the drawing, so the host page needs none.

@@ -8108,9 +8108,9 @@
     },
     {
       "key": "antelum-iso-app-tiles-v1",
-      "name": "Isometric: App tiles",
+      "name": "Isometric: app tiles (superseded by floating app cards)",
       "category": "Graphics",
-      "description": "Five generic app tiles in the joyful palette: Lucide icon on the face, name on the top. No third-party logos.",
+      "description": "SUPERSEDED (owner, 2026-10-07): apps are floating flat cards, use antelum-float-app-card. Five generic app tiles in the joyful palette: Lucide icon on the face, name on the top. No third-party logos.",
       "image": "assets/components/antelum-iso-app-tiles/poster.png",
       "element": "AntelumIsoAppTiles",
       "elementPath": "assets/components/antelum-iso-app-tiles/element.js",
@@ -8118,12 +8118,13 @@
         "reducedMotion": "auto"
       },
       "tags": [
-        "antelum",
-        "isometric",
-        "d-0037",
         "16:9",
         "9:16",
-        "iso-kit"
+        "antelum",
+        "d-0037",
+        "iso-kit",
+        "isometric",
+        "superseded"
       ],
       "status": "Reusable",
       "shareable": true,
