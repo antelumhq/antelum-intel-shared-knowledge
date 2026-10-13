@@ -1,0 +1,11 @@
+{
+  "unit": "k",
+  "illustrative": true,
+  "points": [
+    { "label": "Jan", "value": 12 },
+    { "label": "Feb", "value": 19 },
+    { "label": "Mar", "value": 31 },
+    { "label": "Apr", "value": 52 },
+    { "label": "May", "value": 88 }
+  ]
+}

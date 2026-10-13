@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-07T10:13:58.735Z",
+  "updatedAt": "2026-10-13T22:10:17.690Z",
   "items": [
     {
       "category": "3D objects",
@@ -8398,6 +8398,74 @@
       "links": [],
       "sha256": "614f1da97af1b25086dba3cb75a8c0e60f14bb40c2a75c2ed329306615e4950f",
       "id": "asset-muxya0y7"
+    },
+    {
+      "category": "Infographics",
+      "tier": "Core",
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "tags": [
+        "antelum",
+        "brand",
+        "d3",
+        "data",
+        "16:9",
+        "9:16",
+        "n-0064",
+        "themeable",
+        "v1"
+      ],
+      "key": "antelum-d3-bars-v1",
+      "name": "Antelum D3 bars v1",
+      "description": "Animated D3 bar chart parameterised by a data JSON ({unit, illustrative, series:[{label,value}]}). Flat bars grow from a 1 px baseline (stagger 0.08 s, 0.5 s power3.out), value labels count up (expo inOut), top bar punches in the accent. Needs global d3 7.9.0 (local file). Video label sizes 22 px or more.",
+      "image": "assets/components/antelum-d3-bars/poster.png",
+      "element": "AntelumD3Bars",
+      "elementPath": "assets/components/antelum-d3-bars/element.js",
+      "config": {
+        "x": 100,
+        "y": 100,
+        "w": 700,
+        "h": 400,
+        "dark": true,
+        "growAt": 0.2
+      },
+      "sha256": "4ec2a6362e7c766b4cdf3132a45db6cdc6476b61bddbd53f49d9694cf6de0082",
+      "id": "asset-mv7871gm"
+    },
+    {
+      "category": "Infographics",
+      "tier": "Core",
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "tags": [
+        "antelum",
+        "brand",
+        "d3",
+        "data",
+        "16:9",
+        "9:16",
+        "n-0064",
+        "themeable",
+        "v1"
+      ],
+      "key": "antelum-d3-line-v1",
+      "name": "Antelum D3 line v1",
+      "description": "D3 line chart with a drawing path and counting labels, parameterised by a data JSON ({unit, illustrative, points:[{label,value}]}). 4 px beam stroke draws linear, head dot with live counting readout, points land with counting values, last point accent. Needs global d3 7.9.0 (local file). Video label sizes 22 px or more.",
+      "image": "assets/components/antelum-d3-line/poster.png",
+      "element": "AntelumD3Line",
+      "elementPath": "assets/components/antelum-d3-line/element.js",
+      "config": {
+        "x": 100,
+        "y": 100,
+        "w": 900,
+        "h": 420,
+        "dark": true,
+        "drawAt": 0.2
+      },
+      "sha256": "eb44e90b67dd953778890feb62153dd9238cc601e42e2b5d0c7750b07d128ac7",
+      "id": "asset-mv7871kg"
     }
   ]
 }

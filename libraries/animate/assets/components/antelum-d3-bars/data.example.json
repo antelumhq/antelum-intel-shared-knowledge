@@ -1,0 +1,13 @@
+{
+  "unit": "",
+  "illustrative": false,
+  "source": "y = 100 x 1.6^x, steps 0 to 5",
+  "series": [
+    { "label": "0", "value": 100 },
+    { "label": "1", "value": 160 },
+    { "label": "2", "value": 256 },
+    { "label": "3", "value": 410 },
+    { "label": "4", "value": 655 },
+    { "label": "5", "value": 1049 }
+  ]
+}
