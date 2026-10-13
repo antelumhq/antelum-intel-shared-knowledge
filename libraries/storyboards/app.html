@@ -72,8 +72,24 @@
   #center { display:grid; grid-template-rows:minmax(0,1fr) 8px var(--tl,210px); min-width:0; min-height:0; }
 
   /* projects */
-  #projList { overflow:auto; padding:4px 10px 12px; display:flex; flex-direction:column; gap:8px; }
+  #projList { overflow:auto; padding:4px 10px 12px; display:flex; flex-direction:column; gap:14px; }
   .proj { background:var(--card2); border-radius:8px; padding:10px 12px; cursor:pointer; border:1.5px solid transparent; transition:border-color .15s, transform .15s; }
+  .sbp { display:flex; flex-direction:column; gap:8px; }
+  .sbp-h { margin:0; font:inherit; }
+  .sbp-t { display:flex; align-items:center; gap:8px; width:100%; min-height:44px; padding:0 10px; border:1px solid var(--line); border-radius:8px; background:var(--well); color:var(--text);
+    font:600 14px/1.2 'Outfit', sans-serif; text-align:left; cursor:pointer; transition:background .12s; }
+  .sbp-t:hover { background:var(--hover); }
+  .sbp-t:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .sbp-ic { flex:none; transition:transform .12s ease; }
+  .sbp-t[aria-expanded="false"] .sbp-ic { transform:rotate(-90deg); }
+  .sbp-n { min-width:0; overflow-wrap:anywhere; }
+  .sbp-c { margin-left:auto; font:400 12.5px 'IBM Plex Sans', sans-serif; color:var(--muted); }
+  .sbp-b { display:flex; flex-direction:column; gap:8px; }
+  .sbp-b[hidden] { display:none; }
+  #projSel { max-width:170px; padding:7px 8px; border-radius:8px; border:1px solid var(--line); background:var(--well); color:var(--text); font:inherit; font-size:12.5px; }
+  #projSel[hidden] { display:none; }
+  @media (max-width:600px) { #projSel { max-width:110px; } }
+  @media (prefers-reduced-motion:reduce) { .sbp-ic, .sbp-t { transition:none; } }
   .proj:hover { transform:translate(-1px,-2px); }
   .proj.on { border-color:var(--accent); }
   .proj.dragging { opacity:.4; }
@@ -362,6 +378,7 @@
   </div>
   <div class="kicker" id="kicker" title="Click to rename">Storyboard a video, then build it</div>
   <div class="tools">
+    <select id="projSel" aria-label="Project" title="Tracker project of this board" hidden></select>
     <button class="btn ghost" id="copyBtn">Copy comments</button>
     <button class="btn" id="themeBtn" aria-label="Dark or light">◐</button>
   </div>
@@ -793,7 +810,7 @@
       if (ia !== -1 || ib !== -1) return (ia === -1 ? 1e9 : ia) - (ib === -1 ? 1e9 : ib);
       return b.updated.localeCompare(a.updated);
     });
-    $('projList').innerHTML = list.map(p => {
+    const card = p => {
       const status = p.job ? `<span class="pill busy"><span class="dot"></span>${p.job.kind.includes('final') ? 'Building final' : p.job.kind === 'export' ? 'Exporting' : 'Sketching'}</span>`
         : p.kind === 'video' ? '<span class="pill ok">Video</span>'
         : p.kind === 'board' && !p.final ? '<span class="pill pitch">Pitch</span>'
@@ -801,18 +818,43 @@
         : p.kind === 'board' ? '<span class="pill">Board</span>' : '<span class="pill">New</span>';
       return `<div class="proj${p.id === S.id ? ' on' : ''}" data-id="${esc(p.id)}" draggable="true"><h4>${esc(p.title)}</h4>
         <div class="meta">${status}<span>${esc(p.duration)}s · ${esc(p.aspect)}${p.shots ? ` · ${p.shots} shots` : ''}</span>${p.open ? `<span>· ${p.open} open</span>` : ''}</div></div>`;
+    };
+    // sections by tracker project (A to Z, Unsorted last); the manual order holds inside each section
+    const groups = new Map();
+    list.forEach(p => { const g = p.project || 'Unsorted'; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(p); });
+    const names = [...groups.keys()].sort((a, b) => (a === 'Unsorted') - (b === 'Unsorted') || a.localeCompare(b));
+    const folded = new Set(store.get('y5am-storyboards-fold', []));
+    $('projList').innerHTML = names.map((n, i) => {
+      const open = !folded.has(n);
+      return `<section class="sbp"><h3 class="sbp-h"><button type="button" class="sbp-t" data-fold="${esc(n)}" aria-expanded="${open}" aria-controls="sbp-b${i}">
+        <svg class="sbp-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="sbp-n">${esc(n)}</span><span class="sbp-c">${groups.get(n).length}</span></button></h3>
+        <div class="sbp-b" id="sbp-b${i}"${open ? '' : ' hidden'}>${groups.get(n).map(card).join('')}</div></section>`;
     }).join('') || '<div class="hint">No videos yet.</div>';
   }
-  $('projList').addEventListener('click', e => { const el = e.target.closest('.proj'); if (el) openProject(el.dataset.id); });
+  $('projList').addEventListener('click', e => {
+    const t = e.target.closest('.sbp-t');
+    if (t) {
+      const n = t.dataset.fold, open = t.getAttribute('aria-expanded') !== 'true';
+      t.setAttribute('aria-expanded', open); t.closest('.sbp').querySelector('.sbp-b').hidden = !open;
+      const f = new Set(store.get('y5am-storyboards-fold', [])); open ? f.delete(n) : f.add(n);
+      store.set('y5am-storyboards-fold', [...f]);
+      return;
+    }
+    const el = e.target.closest('.proj'); if (el) openProject(el.dataset.id);
+  });
   (function sortable() {
     let drag = null;
     const box = $('projList');
     box.addEventListener('dragstart', e => { drag = e.target.closest('.proj'); if (!drag) return; drag.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; });
     box.addEventListener('dragover', e => {
-      if (!drag) return; e.preventDefault();
+      if (!drag) return;
+      const body = drag.parentNode;
+      if (!body.contains(e.target)) return;   // reordering stays inside the section
+      e.preventDefault();
       let before = null, best = -Infinity;
-      box.querySelectorAll('.proj:not(.dragging)').forEach(el => { const b = el.getBoundingClientRect(), off = e.clientY - (b.top + b.height / 2); if (off < 0 && off > best) { best = off; before = el; } });
-      box.insertBefore(drag, before);
+      body.querySelectorAll('.proj:not(.dragging)').forEach(el => { const b = el.getBoundingClientRect(), off = e.clientY - (b.top + b.height / 2); if (off < 0 && off > best) { best = off; before = el; } });
+      body.insertBefore(drag, before);
     });
     box.addEventListener('dragend', () => { if (!drag) return; drag.classList.remove('dragging'); drag = null; store.set('rsb-order', [...box.querySelectorAll('.proj')].map(el => el.dataset.id)); });
   })();
@@ -853,7 +895,22 @@
     renderJob();
   }
 
-  function renderHeader() { $('kicker').textContent = S.p ? S.p.title : 'Storyboard a video, then build it'; document.title = S.p ? `${S.p.title} · Y5AM Storyboards` : 'Y5AM Storyboards'; }
+  let projNames = null;
+  async function fillProjSel() {
+    const sel = $('projSel');
+    if (!S.p) { sel.hidden = true; return; }
+    if (!projNames) { try { projNames = await api('GET', '/api/project-names'); } catch (e) { projNames = ['Unsorted']; } }
+    const cur = S.p.project || 'Unsorted';
+    const names = projNames.includes(cur) ? projNames : [cur, ...projNames];
+    sel.innerHTML = names.map(n => `<option${n === cur ? ' selected' : ''}>${esc(n)}</option>`).join('');
+    sel.hidden = false;
+  }
+  $('projSel').onchange = async e => {
+    if (!S.p) return;
+    await api('PATCH', `/api/projects/${encodeURIComponent(S.id)}`, { project: e.target.value });
+    await openProject(S.id, true); loadList();
+  };
+  function renderHeader() { fillProjSel(); $('kicker').textContent = S.p ? S.p.title : 'Storyboard a video, then build it'; document.title = S.p ? `${S.p.title} · Y5AM Storyboards` : 'Y5AM Storyboards'; }
   $('kicker').onclick = async () => {
     if (!S.p) return;
     const t = prompt('Name this video', S.p.title);

@@ -28,6 +28,7 @@ import { CONFIG, HERE, HAS_ENV_FILE, VERSION } from './config.mjs';
 import { EFFORTS, agentStatus, imageToolStatus, prepareRun, spawnAgent, stopTree, splitCommand, safeEnv,
   extractStoryboard, resultMeta, readProgressLine } from './agent.mjs';
 import { wireframePrompt, finalPrompt } from './prompts.mjs';
+import { loadTrackerProjects, decideProject, UNSORTED } from './project-name.mjs';
 
 const [NODE_MAJOR] = process.versions.node.split('.').map(Number);
 if (NODE_MAJOR < 18) {
@@ -439,7 +440,7 @@ function summary(p) {
   // kind "board": a board of stills (a pitch, or real frames from a video built as HTML, with its finals); no wireframe step
   return { id: p.id, title: String(p.title || p.id), duration: p.duration, aspect: p.aspect, created: p.created, updated: p.updated,
     kind: p.kind === 'video' || p.kind === 'board' ? p.kind : 'wireframe', shots: Array.isArray(p.board) ? p.board.length : 0,
-    from: p.from || null, wireframe: wf?.v ?? 0, final: fin?.v ?? 0, exported: !!fin?.export,
+    from: p.from || null, project: p.project || UNSORTED, wireframe: wf?.v ?? 0, final: fin?.v ?? 0, exported: !!fin?.export,
     job: p.job ? { kind: p.job.kind, started: p.job.started } : null, open };
 }
 
@@ -542,6 +543,14 @@ const server = http.createServer(async (req, res) => {
         images: imageToolStatus(), python: CONFIG.python });
     }
 
+    // tracker project names for the board's project picker (the tracker token stays on the server)
+    if (parts[1] === 'project-names' && req.method === 'GET') {
+      let names = [];
+      try { names = (await loadTrackerProjects()).names; } catch { /* tracker down: the picker still offers the boards' own projects */ }
+      const own = fs.readdirSync(DATA).map(loadProject).filter(Boolean).map(q => q.project).filter(Boolean);
+      return send(res, 200, [...new Set([...names, ...own])].filter(n => n !== UNSORTED).sort((a, b) => a.localeCompare(b)).concat(UNSORTED));
+    }
+
     if (parts[1] === 'projects' && !parts[2]) {
       if (req.method === 'GET') {
         const list = fs.readdirSync(DATA).map(loadProject).filter(Boolean).map(summary).sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
@@ -558,8 +567,10 @@ const server = http.createServer(async (req, res) => {
         const d = new Date();
         const id = `${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${slugify(request)}-${crypto.randomBytes(2).toString('hex')}`;
         fs.mkdirSync(pdir(id), { recursive: true });
+        let project = UNSORTED;
+        try { project = decideProject(id, request, await loadTrackerProjects()); } catch { /* tracker down: Unsorted, changeable from the board header */ }
         const p = { id, title: request.split(/\s+/).slice(0, 7).join(' '), request, duration, aspect, created: d.toISOString(), updated: d.toISOString(),
-          wireframes: [], finals: [], job: null, lastJob: null, renamed: false };
+          project, wireframes: [], finals: [], job: null, lastJob: null, renamed: false };
         saveProject(p);
         saveComments(id, []);
         try {
@@ -587,6 +598,7 @@ const server = http.createServer(async (req, res) => {
         if (!b) return;
         const cur = fresh();
         if (b.title) { cur.title = String(b.title).slice(0, 120); cur.renamed = true; }
+        if (typeof b.project === 'string' && b.project.trim()) cur.project = b.project.trim().slice(0, 120);
         saveProject(cur);
         return send(res, 200, { project: cur });
       }
