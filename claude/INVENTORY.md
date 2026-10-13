@@ -18,7 +18,7 @@ There is no sync script on this machine. `~/.claude/skills/` is the installed co
 maps it, linked skills included.
 
 ## Installed skills
-### Antelum web, design and media (85)
+### Antelum web, design and media (86)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -78,6 +78,7 @@ maps it, linked skills included.
 | `isometric-animation` | This skill should be used when the user asks to "make an isometric animation", "build a 2.5D isometric scene", "create an isometric infograp... | `npx skills` ← iart-ai/explainer-video-skills |
 | `lottie-animations` | After Effects animation rendering for web and React applications. | `npx skills` ← freshtechbro/claudedesignskills |
 | `master-slides` | Build single-file HTML decks with paper typography and isometric/cinematic graphics from a brief, with scroll-snap slides and animations. | claude-kit copy |
+| `local-media-models` | Run the local media models on this machine: Kokoro, Chatterbox, ACE-Step, faster-whisper, ComfyUI with Z-Image; commands, speeds, licences, fixes. | house, Antelum |
 | `media-use` | Agent Media OS, the single skill for every media need in a HyperFrames project. | claude-kit copy |
 | `modern-web-design` | Modern web design trends, principles, and implementation patterns for 2024-2025. | `npx skills` ← freshtechbro/claudedesignskills |
 | `motion-director` | Direction harness in front of every visual build (film, deck, chart, page): tier, brand files, reference grammar, beat grid, sound, scored c... | house, Antelum |
