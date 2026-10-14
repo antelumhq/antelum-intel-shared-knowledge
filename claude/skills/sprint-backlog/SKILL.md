@@ -7,7 +7,7 @@ Updated: 2026-10-02
 
 # Sprint and backlog (the Antelum tracker)
 
-The tracker is the Sprint and Backlog tabs of the Y5AM console. Both group tickets by project. Clicking a ticket opens its full view: header fields, the stage stepper, the structured sections, notes, history and linked commits. Tickets live in `C:/antelumhq/y5am-os/console/tracker/data/backlog.json`; every change is also logged in a history database. The method is `practices/delivery/way-of-working.md` in `C:/antelumhq/antelum-intel-shared-knowledge`; ticket specs are written with the `ticket-spec` skill.
+The tracker is the Sprint and Backlog tabs of the Y5AM console. Both group tickets by project. Clicking a ticket opens its full view: header fields, the stage stepper, the structured sections, notes, history and linked commits. Tickets live in Postgres, behind the Python core; `C:/antelumhq/y5am-os/console/tracker/data/backlog.json` is a read-only nightly mirror, never edited by hand. Every change goes through the API and is logged in the ticket history. Runbook: `C:/antelumhq/y5am-os/data/README.md`. The method is `practices/delivery/way-of-working.md` in `C:/antelumhq/antelum-intel-shared-knowledge`; ticket specs are written with the `ticket-spec` skill.
 
 ## Talk to it
 
@@ -94,3 +94,8 @@ History, stats and commit queries: [references/read-calls.md](references/read-ca
 ## Lessons
 
 - 2026-10-02: ids came from the epic and the epic was named for a practice → the epic is an outcome and the Type (`theme`) gives the id letter.
+- 2026-10-08: a create with a `notes` field returns 400 → create first, then add the note with `_action:add_note`.
+- 2026-10-08: the WIP limit counts tickets from every session (an LAI ticket held a slot) → list In Progress first; move a not-started ticket back to Ready with a note, or assign the work to a free agent, instead of retrying.
+- 2026-10-08: agents finished their work but never moved their ticket → the lead moves it to Review with the evidence from the report, the same turn the report lands.
+- 2026-10-13: `effort: "XS"` and an acceptance `result: "partial"` return 422/400 → effort uses the allowed sizes (S, M, L), and a result is only `null`, `"pass"` or `"fail"`; put a partial outcome as `fail` with the numbers in the evidence.
+- 2026-10-13: the tracker (:5050) runs in Docker; when Docker Desktop's WSL engine stopped, every write failed while the board and brain stayed up → check :5050 before relying on it, tell the owner at once, queue the changes in a file, and ask before restarting Docker (it restarts the owner's containers).

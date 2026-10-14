@@ -38,6 +38,8 @@ Adopted skills only move when someone pulls.
 
 Report the local version, the upstream version, the gap in days, and what changed: read the release notes or the commit subjects, never only "N commits behind". A pull is the owner's call: some upstream changes conflict with a House adaptations section.
 
+Also run `python C:/antelumhq/y5am-os/data/check-updates.py` for the tools (it only reads feeds and never installs) and list the `radar.json` items whose `next_check` date has passed. A newer version or a due item is a prompt to review under `outside-intake`.
+
 ### 2. Dead references
 
 For every skill in `~/.claude/skills/`, check that what it names still exists:

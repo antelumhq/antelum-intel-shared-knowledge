@@ -9,6 +9,8 @@ Updated: 2026-10-03
 
 # Y5AM Storyboards (beta)
 
+**House rules (owner, 2026-10-07).** Style library default, apps on the halo, no arrows, launch structure, voice pace and sync, lockup timing, horizon B17: `~/.claude/skills/motion-director/references/studio-rules.md` sections 2c and 2d win over this file.
+
 A local app (`node server.mjs`, default http://127.0.0.1:5303/) that shows a video as a board of stills, one per shot. The user clicks a still to pin a comment, writes overall notes about the whole video, and drags shot times on the timeline. Everything lives on disk, so you can read it directly.
 
 Find the app folder first: it holds `server.mjs`, `env.local` and `projects/`. If you don't know where it is, ask once.

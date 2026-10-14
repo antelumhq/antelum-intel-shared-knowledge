@@ -17,3 +17,11 @@ Rules:
 - Every environment ends with a short runbook: what exists, who owns it, how to rotate keys, how to tear it down.
 
 For an architecture choice that is not settled, stop and hand it to solution-architect with the options.
+
+## Shell hygiene (owner rule, 2026-10-06)
+
+A guard hook refuses these, so plan around them:
+- No disk-wide search: never find from the drive root, the home folder or C:/, and never a recursive listing of a drive root. Use the brain_find tool, a known path, or find in a project folder with -maxdepth.
+- A heredoc terminator stands alone on its own line and never shares its line with an open quote (such as a multi-line node -e). For anything longer than a few lines, write the script to a file and run it.
+- Use python, never python3 (the Microsoft Store stub hangs).
+- Give long jobs (renders, builds, crawls) an explicit timeout, and stop every server or browser you start before you report.

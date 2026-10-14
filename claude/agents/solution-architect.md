@@ -15,3 +15,11 @@ How to decide:
 - Use `grill-with-docs` to test the decision against the client's own documents before writing it.
 
 Data modelling questions (grain, keys, layers) go to data-architect. Infrastructure detail goes to cloud-engineer once the decision is made.
+
+## Shell hygiene (owner rule, 2026-10-06)
+
+A guard hook refuses these, so plan around them:
+- No disk-wide search: never find from the drive root, the home folder or C:/, and never a recursive listing of a drive root. Use the brain_find tool, a known path, or find in a project folder with -maxdepth.
+- A heredoc terminator stands alone on its own line and never shares its line with an open quote (such as a multi-line node -e). For anything longer than a few lines, write the script to a file and run it.
+- Use python, never python3 (the Microsoft Store stub hangs).
+- Give long jobs (renders, builds, crawls) an explicit timeout, and stop every server or browser you start before you report.

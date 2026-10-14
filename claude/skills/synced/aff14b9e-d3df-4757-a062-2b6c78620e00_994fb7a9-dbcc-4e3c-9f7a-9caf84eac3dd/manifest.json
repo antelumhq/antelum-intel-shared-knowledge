@@ -1,0 +1,828 @@
+{
+  "lastUpdated": 1791956138319,
+  "skills": [
+    {
+      "skillId": "skill_01PGQyL47e1216B5AQnXQSj3",
+      "name": "y5am-refresh",
+      "description": "Bring the whole Y5AM system back into step in one run: sync the skills, refresh the board's feeds, rescan the Second Brain, scan the estate for things that appeared since the last run, and capture what has been learned into memory. Reports what changed and what it found; adds nothing structural without approval. Use when the user wants to: (1) update the OS and the brain, (2) sync skills after editing them, (3) find new repos, workspaces, docs or skills that the map does not know about yet, (4) capture recent learning into memory. Triggers: \"refresh y5am\", \"sync everything\", \"update the brain\", \"update the os\", \"bring it up to date\", \"scan for new things\", \"what is new\", \"rescan\", \"refresh the map\", \"capture what we learned\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:17:02.748109Z",
+      "backingPluginId": "plugin_01EKnfyYLVcVhiQSLAmjjex5"
+    },
+    {
+      "skillId": "skill_01CiyxC8tSDtvP6KitrFvYnf",
+      "name": "terraform-module-library",
+      "description": "Build reusable Terraform modules for AWS, Azure, GCP, and OCI infrastructure following infrastructure-as-code best practices. Use when creating infrastructure modules, standardizing cloud provisioning, or implementing reusable IaC components.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:47.986362Z",
+      "backingPluginId": "plugin_012tmJH6pJ2kBgn5gcLpjSco"
+    },
+    {
+      "skillId": "skill_01RWEasdXByPJFFeeeMZsnQL",
+      "name": "spark-engineer",
+      "description": "Use when writing Spark jobs, debugging performance issues, or configuring cluster settings for Apache Spark applications, distributed data processing pipelines, or big data workloads. Invoke to write DataFrame transformations, optimize Spark SQL queries, implement RDD pipelines, tune shuffle operations, configure executor memory, process .parquet files, handle data partitioning, or build structured streaming analytics.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:43.572146Z",
+      "backingPluginId": "plugin_012NrLxE5XY3WaLbTmm9UMyf"
+    },
+    {
+      "skillId": "skill_01GRsDRf7SeYY4D3JqLoBu9b",
+      "name": "workers-best-practices",
+      "description": "Cloudflare Workers best practices for production applications. Use when writing, reviewing, or configuring Workers.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:17:01.313153Z",
+      "backingPluginId": "plugin_018iay1xHKWBGL9ixgpDS1cj"
+    },
+    {
+      "skillId": "skill_01Mnd4oV18dPNNgjBmocyENq",
+      "name": "terraform-style-guide",
+      "description": "Generate Terraform HCL code following HashiCorp's official style conventions and best practices. Use when writing, reviewing, or generating Terraform configurations.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:51.210106Z",
+      "backingPluginId": "plugin_01Jd3DQyAKLkZc9pJhBq2kHj"
+    },
+    {
+      "skillId": "skill_01PQrpqjrk1HMfxiPnYGtoP6",
+      "name": "source-check",
+      "description": "Verify anything against a source system — population counts, grain/duplicate checks, enum/option-set labels, and live production cross-checks. Wraps the verified channels — the mirrored SQL endpoint (bulk data truth), the source system's live API (current state), and the option-set metadata tables (value meanings) — with query patterns and auth shapes. Use whenever the user wants to check, count, verify, or understand source data or values. Triggers - \"check in the source\", \"verify against the source\", \"count in the source\", \"is this populated\", \"what does this value mean\", \"source label\", \"live check\", \"cross-check the mirror\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:21.700025Z",
+      "backingPluginId": "plugin_013GBLpRYJ3Qk8ira3ApSM3q"
+    },
+    {
+      "skillId": "skill_01NUtto6hMu4MRn7VdRkg3D8",
+      "name": "system-care",
+      "description": "Run or manage the System Care routine - a daily Windows maintenance job that kills headless/test leftovers and orphaned runtime processes, clears old temp files, and logs a health report. Also has an audit mode that hunts for further cleanup opportunities. Triggers on \"/clean-up\", \"clean up my computer\", \"run system care\", \"computer running hot/laggy\", \"read the system care log\", \"is the cleanup schedule working\", \"/clean-up audit\", \"audit my computer\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:46.558279Z",
+      "backingPluginId": "plugin_013FfXFe9KbDHco6aGFVrEeH"
+    },
+    {
+      "skillId": "skill_01F8ZBJgzJipFNvh28ppAudV",
+      "name": "weekly-manager-update",
+      "description": "Write the engineer's weekly progress email to their manager, covering last Wednesday to this Wednesday. Gathers the week's real progress from the tracker snapshot, the git log and memory, then writes a short, friendly, bulleted email in the house format: alignment and reviews, onboarding, people, one question back. Use when the user wants to: (1) write the weekly update to the manager, (2) prepare the Wednesday email, (3) summarise what moved this week for a non-technical reader. Triggers: \"weekly update\", \"update for my manager\", \"Wednesday email\", \"email my manager\", \"what did we do this week\", \"status email\". Announcements to the data team → announcement; entity progress for delivery → entity-status.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:59.738409Z",
+      "backingPluginId": "plugin_01Wvn3JEw4CPxvpi3p8kGLFd"
+    },
+    {
+      "skillId": "skill_01Uuh7hDeCUDp4Vi8U5MNpMT",
+      "name": "to-questionnaire",
+      "description": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:54.488805Z",
+      "backingPluginId": "plugin_01D8rZkJRrejwnQozy9yLcvr"
+    },
+    {
+      "skillId": "skill_017iBPRtDB1CthDcLZGjcGXQ",
+      "name": "vercel",
+      "description": "Deploy any local static site or toolkit to Vercel with a consistent project-naming convention and a repeatable pre-flight checklist. Triggers on \"push to vercel\", \"deploy to vercel\", \"/vercel\", \"vercel this\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:57.974169Z",
+      "backingPluginId": "plugin_01LUK2HENcsgo1pBKrVZxczR"
+    },
+    {
+      "skillId": "skill_01LpEnWopzUG7MuAfmiYpn6r",
+      "name": "surprise-me",
+      "description": "Max visual acuity mode. Triggers on \"/surprise-me\", \"surprise me\", \"/surprise-me [target]\". Flips the session into extreme-capability visual work - full creative freedom (not locked to any house style), a mixture of advanced techniques per build, real generated/sourced assets, and a MANDATORY loop of 3+ screenshot-critique-improve passes before anything is shown. Use for websites, pages, decks, or any visual where you want to be blown away rather than served a default style.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:45.006484Z",
+      "backingPluginId": "plugin_01P3vgQyryJDghPhjQWPR1Vf"
+    },
+    {
+      "skillId": "skill_01KXjbBdHjdLVCfGTH3NeMoK",
+      "name": "slide-principles",
+      "description": "Make any slide deck land, not just look good. Apply 15 research-backed principles - covering message, attention, memory, cognitive load, and data storytelling - when building or critiquing slides, decks, presentations, or pitch decks. Triggers on \"build slides\", \"make a deck\", \"presentation\", \"pitch deck\", \"fix my slides\", \"slide principles\", \"make this slide better\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:20.149103Z",
+      "backingPluginId": "plugin_01UribsGQUDTqs97NP5Mu7no"
+    },
+    {
+      "skillId": "skill_01HcEwhZJ5aWupn9FgdRt96K",
+      "name": "today",
+      "description": "Work out what to do today from the live tracker board - what to continue, what to pick up next, what is stuck or waiting, and which stories are finished but still open - then refresh the TODAY widget on the Y5AM board. Use when the user wants to: (1) know what to work on, (2) see what is still in flight, (3) find what is blocked or has stalled, (4) refresh the TODAY widget. Triggers: \"what should I do today\", \"what do I pick up\", \"what is in flight\", \"what is blocked\", \"what is stuck\", \"today\", \"refresh today\", \"what is left\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:52.730595Z",
+      "backingPluginId": "plugin_01Bxno4SCgoRLCEKSbuoww4p"
+    },
+    {
+      "skillId": "skill_01Hcs864Bj58AvKzq1Bj5cPX",
+      "name": "tweak",
+      "description": "Inject a live tweak panel into any HTML file (slides, websites, mockups). Auto-scans the page, picks reasonable sliders, lets the user dial in changes in browser, then bakes the chosen values back into the source CSS and removes the panel. Two levels - `tweak light` (5 sliders), `tweak max` (10 sliders).",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:56.002201Z",
+      "backingPluginId": "plugin_0165Fr9RgMLHnsivBZ99qgXc"
+    },
+    {
+      "skillId": "skill_01J9unicjh221PN4QV3St6wE",
+      "name": "skill-audit",
+      "description": "Audit the whole skill estate for staleness and fold in what has been learned since. Checks upstream clones for releases you have not pulled, finds skills that point at files, paths, workspaces or tools that no longer exist, catches skills that contradict a memory file, and spots overlaps where two skills now do the same job. Reports first; changes only what you approve. Use when the user wants to: (1) check whether any skill has gone stale, (2) pull upstream skill updates, (3) fold recent discoveries into the skills that should carry them, (4) run a periodic tidy of the skill estate. Triggers: \"skill audit\", \"audit my skills\", \"are my skills stale\", \"check stale skills\", \"update my skills\", \"skills out of date\", \"refresh skills\", \"check for skill updates\", \"skill drift\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:18.570293Z",
+      "backingPluginId": "plugin_01PD14GVbS5qEVTfDR5k8Rck"
+    },
+    {
+      "skillId": "skill_01CzXrV9xF9TxzCDNyqYKpgU",
+      "name": "seo-audit",
+      "description": "When the user wants to audit, review, or diagnose SEO issues on their site. Also use when the user mentions \"SEO audit,\" \"technical SEO,\" \"why am I not ranking,\" \"SEO issues,\" \"on-page SEO,\" \"meta tags review,\" \"SEO health check,\" \"my traffic dropped,\" \"lost rankings,\" \"not showing up in Google,\" \"site isn't ranking,\" \"Google update hit me,\" \"page speed,\" \"core web vitals,\" \"crawl errors,\" or \"indexing issues.\" Use this even if the user just says something vague like \"my SEO is bad\" or \"help with SEO\" — start with an audit. For building pages at scale to target keywords, see programmatic-seo. For adding structured data, see schema. For AI search optimization, see ai-seo.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:17.212637Z",
+      "backingPluginId": "plugin_01KRqqSkNJ3EjEB7sGcEHFvE"
+    },
+    {
+      "skillId": "skill_01UGCetfRUTP218qytKALeDE",
+      "name": "search-connectors",
+      "description": "Find ways to connect to any application - official connectors first, then community CLI > API > MCP in that order. Quick pass, best 1-2 per category, reported inline with links and install commands, ends with a rec and an install offer. Triggers on \"/search-connectors [app]\", \"search connectors\", \"find connectors for X\", \"how do I connect to X\", \"is there an MCP for X\", \"does X have a CLI\", \"is there an API for X\", \"any MCP server for X\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:15.622253Z",
+      "backingPluginId": "plugin_01MgJv9RxkUDrw4FckqC8kCW"
+    },
+    {
+      "skillId": "skill_01M2s84UUp8eS97iKjPrApJT",
+      "name": "terraform-skill",
+      "description": "Use when writing, reviewing, or debugging Terraform/OpenTofu modules, tests, CI, scans, or state ops - diagnoses failure mode (identity churn, secrets, blast radius, CI drift, state corruption) with version-aware guards.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:49.621343Z",
+      "backingPluginId": "plugin_014ZeTtB1y7RnT3gVBA34C1A"
+    },
+    {
+      "skillId": "skill_01Wi8uyCm9haZT267oqfNELc",
+      "name": "reviewer-briefing",
+      "description": "Build a short briefing for the presenter before a review with the data stewards or business reviewers: the business concepts in plain words, every Gold table by grain and key, what changed that touched the data since the last briefing, the data issues that matter, the decisions to ask for, and a step-by-step walk through the wiki, the model explorer, the declarations, the lakehouse and the tracker. Use when the user wants to: (1) prepare for a steward or reviewer meeting, (2) learn the business behind the tables, (3) know what changed in the data and why it matters, (4) plan how to introduce people to the documentation. Triggers: \"reviewer briefing\", \"prepare for the steward review\", \"brief me\", \"what should I know before the review\", \"explain the business\", \"new business concepts\", \"how do I walk them through the docs\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:09.000991Z",
+      "backingPluginId": "plugin_01Q3AafEPw4KgQcjr46XbSLz"
+    },
+    {
+      "skillId": "skill_01FvsM4eLvijFHgw8eTiUF6k",
+      "name": "prepare-docs-for-external-review",
+      "description": "Prepare one entity's documentation, explorer and code for an external review (data stewards, business and data translators, data analysts, source-system administrators) and hands over to the reviewer-messages skill. Runs the pre-review checks, proves every page claim against the code, fixes the wiki, the repo twins, the diagrams and the column comments together, verifies the code, and ends with the review message. Use when the user wants to: (1) get an entity ready for review, (2) check whether docs, explorer and code are ready for the stewards, (3) prepare and review documentation for external review. Triggers: \"prepare the review\", \"ready for review\", \"prepare E{n} for the stewards\", \"prepare and review documentation for external review\", \"check the docs and code before review\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:03.625806Z",
+      "backingPluginId": "plugin_01PTZVB7zh6ULbZEDfMFaQiL"
+    },
+    {
+      "skillId": "skill_01FaiSU4qeMwUzp32tJhtwsV",
+      "name": "reviewer-messages",
+      "description": "Write the message that invites a reviewing group to review an entity: data stewards (not technical; meaning, lineage, business decisions), business and data translators (the model, with some technical depth), or data analysts (the data itself, column by column, plus a guide to the tools). One section per audience. Use when the user wants to: (1) ask the data stewards, translators or analysts to review an entity, (2) send a first introduction to a reviewing group, (3) remind a group of a review, (4) explain the explorer and the lakehouse to analysts. Triggers: \"steward review\", \"invite the data stewards\", \"ask the translators to review\", \"translator review\", \"analysts review\", \"invite the analysts\", \"tell the stewards how to review\", \"send {entity} for review\". Preparing the pages first → prepare-docs-for-external-review; the presenter's own meeting prep → reviewer-briefing.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:10.793669Z",
+      "backingPluginId": "plugin_018iNkhwkTgCXbYvucSPQTSW"
+    },
+    {
+      "skillId": "skill_014aEQoQKbtHAPLpnYxqLW7g",
+      "name": "one-on-one-prep",
+      "description": "Prepare the fortnightly 1:1 with the manager - gather what actually happened since the last one from the tracker, the entity board, git and the work analytics, map it onto the year's objectives, and write the prep note. Also writes the log entry afterwards. Use when the user wants to: (1) prepare for a 1:1, (2) see what to report since the last one, (3) log what was agreed, (4) check progress against the objectives, (5) see what stalled since last time. Triggers: \"prepare 1:1\", \"one-on-one prep\", \"1:1 prep\", \"what do I report\", \"log the 1:1\", \"objective progress\", \"what stalled\", \"prepare my 1:1\", \"1:1 tomorrow\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:02.093717Z",
+      "backingPluginId": "plugin_01DQythQDJqcdfbpYV3LRhEv"
+    },
+    {
+      "skillId": "skill_01S6yTGq127otMwN8EizHga4",
+      "name": "research",
+      "description": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:07.506793Z",
+      "backingPluginId": "plugin_01Tbm21wQUwUMLb6VMSKoRHr"
+    },
+    {
+      "skillId": "skill_01JhcwrRcK4mE1FTFpR6MMJJ",
+      "name": "nextjs-on-cloudflare",
+      "description": "Build, migrate, and deploy Next.js apps on Cloudflare Workers with vinext. Use when starting a Next.js project on Cloudflare, moving an existing app to Workers, choosing between vinext and OpenNext, or setting up vinext for Workers. For setup, migration, or deployment, install vinext's upstream skills with `npx skills add cloudflare/vinext` if missing, then read and follow the applicable skill and docs.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:58.881379Z",
+      "backingPluginId": "plugin_01RANpMuMz65KKViz1bNKG44"
+    },
+    {
+      "skillId": "skill_01FaJiJ6EUzzd34ch6TVwc6H",
+      "name": "onboard",
+      "description": "Onboard onto a project workspace — locate the project folder, read context, and ask clarifying questions until intent is clear before doing any work. Triggers on \"/onboard [project name or ID]\", \"onboard [project]\", \"onboard me to [project]\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:00.527956Z",
+      "backingPluginId": "plugin_013WUpxyhfsoxcunUDvrHzcv"
+    },
+    {
+      "skillId": "skill_01XPYGoksqJH4vZMNJqd9Ezq",
+      "name": "sanity-best-practices",
+      "description": "Sanity development best practices for schema design, GROQ queries, TypeGen, Visual Editing, images, Portable Text, Studio structure, localization, migrations, Sanity Functions, webhooks, Blueprints, and framework integrations such as Next.js, Nuxt, Astro, Remix, SvelteKit, Angular, Hydrogen, and the App SDK. Use this skill whenever working with Sanity schemas, defineType or defineField, GROQ or defineQuery, content modeling, Presentation or preview setups, Sanity-powered frontend integrations, event-driven content automation, documentEventHandler, defineDocumentFunction, defineMediaLibraryAssetFunction, @sanity/functions, @sanity/blueprints, sanity.blueprint.ts, event-driven content automation, or when reviewing and fixing a Sanity codebase.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:14.163178Z",
+      "backingPluginId": "plugin_01JPSJrTNqsU1d5Bdwb1YCgS"
+    },
+    {
+      "skillId": "skill_01WrbQApyMaVkwXxy5fBFSuw",
+      "name": "product-launch-video",
+      "description": "Turn a product or marketing URL, pasted script, or brief into a product launch / promo video — SaaS promos, feature reveals, product demos, app and company launches. Use when the user wants to market, launch, promote, or reveal a product; the default for any commercial URL. Site tours / showcases of a website route here too — the brief carries the show-it-as-is intent. Unclear → /hyperframes.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:05.403291Z",
+      "backingPluginId": "plugin_017iFxWSdpFPAsqhNuzTeFqH"
+    },
+    {
+      "skillId": "skill_01WSf2iLHAAeQDdsg83TAWhY",
+      "name": "hyperframes-keyframes",
+      "description": "Use when a HyperFrames composition needs a punch-in, punch-out, zoom, reframe, Ken Burns treatment, camera move, visual match/whip handoff, or other seek-safe 2D/3D keyframes; also for GSAP, CSS keyframes, Anime.js, WAAPI, FLIP, paths, masks, SVG morph/draw, text trails, 3D depth, or `hyperframes keyframes` diagnostics. Don't use for broad scene strategy, brand design, media sourcing, captions, or general video planning.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:39.906468Z",
+      "backingPluginId": "plugin_01TmNkbBSDzJGyGMyVcnMpqK"
+    },
+    {
+      "skillId": "skill_01WrtsTiw9VR2JZesGs487et",
+      "name": "robo",
+      "description": "The ROBO slide/design style - static infographic visuals with dot-matrix (halftone) art, Outfit + Doto type, paper-white/black/orange palette. Routes to lite.md (quick/discardable HTML), slides.md (decks), apps.md (tools/UI), courses.md (course landing pages), or infographic.md (screenshot-ready infographics). Triggers on \"/robo\", \"/robo lite\", \"/robo light\", \"robo lite\", \"robo slides\", \"robo design\", \"robo app\", \"robo course page\", \"robo infographic\", \"make robo slides\", \"make robo infographic\", \"robo style\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:16:12.533411Z",
+      "backingPluginId": "plugin_01LAmxJLtf8TkeTUY8JfBBDC"
+    },
+    {
+      "skillId": "skill_011GbMLip6XpsF1yw8MhrdbE",
+      "name": "jira-ticketing",
+      "description": "Create and document Jira tickets (Epic, Story, Subtask, or standalone Task) in the house style for data-platform work. Use whenever the user wants to create, draft, or write up a Jira ticket, epic, story, subtask, or task, or asks to \"open a ticket\", \"log a story\", \"create an epic\", \"add a subtask\", or document work in Jira. Drives the `jira` MCP server and enforces the team's structure and writing voice.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:53.362226Z",
+      "backingPluginId": "plugin_01Ex6jYKdhQPe4HvdsWi5KB8"
+    },
+    {
+      "skillId": "skill_01Y48qYFi616qGqdrJXn9bET",
+      "name": "hyperframes-registry",
+      "description": "Install, discover, and wire registry blocks and components into HyperFrames compositions. Use when running hyperframes add or hyperframes catalog, installing one item or every block matching a tag, wiring an installed item into index.html, or working with hyperframes.json. Covers discovery, install locations, block sub-composition wiring, component snippet merging, and authoring a new block or component to contribute upstream (idea → scaffold → validate → PR).",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:41.364833Z",
+      "backingPluginId": "plugin_01UuJuuuSS5QB19mNEBwnu6g"
+    },
+    {
+      "skillId": "skill_01WYbLNicvd2j4HirZdKARby",
+      "name": "hyperframes-cli",
+      "description": "Use the HyperFrames CLI development loop: init, add, catalog, capture, lint, check, snapshot, compare, grade-compare, preview, play, present, beats, keyframes, single or batch render, publish, cloud, cloudrun, feedback, lambda, doctor, browser, info, upgrade, skills, compositions, docs, benchmark, telemetry, transcribe, auth, tts, and remove-background. Also use when diagnosing build or render failures. validate, inspect, and layout are deprecated aliases; use check. Covers local, HeyGen-hosted cloud, AWS Lambda, and Google Cloud Run rendering.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:33.779713Z",
+      "backingPluginId": "plugin_01JJFnYfyaDfoVzUqXQYdphQ"
+    },
+    {
+      "skillId": "skill_01ENNhFroE8DFQD2CsXiEoUx",
+      "name": "handoff",
+      "description": "Compact the current conversation into a handoff document for another agent to pick up.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:25.249257Z",
+      "backingPluginId": "plugin_01NZgsk67z76q6u36RbrebvW"
+    },
+    {
+      "skillId": "skill_01G2oApKkywpRcSvoUq6bGtF",
+      "name": "higgsfield-generate",
+      "description": "Generate images/videos/3D assets/audio via Higgsfield AI. Defaults:\nGPT Image 2.5 for image/design/text, Seedance 2.5 for\nvideo, Nano Banana 2 for cartoon characters, Marketing\nStudio for ads, Seed Audio 1.0 for audio.\nUse when: \"generate an image\", \"make a video\", \"animate\nthis photo\", \"image-to-video\", \"edit/stylize/remix this\nimage\", \"reframe this video\", \"edit this video from a\nsketch\", \"create a 3D model/GLB\", \"create a sound effect\",\n\"make music\", \"text-to-audio\", \"create an ad\", \"make a UGC\nvideo\", \"unboxing\", \"presenter video\", \"import product from\nURL\", or \"analyze video virality\". Supports generic generation,\nworkflows, Marketing Studio, and Virality Predictor.\nChain with higgsfield-soul-id for face/identity consistency.\nNOT for: Soul training, brand systems/brandbooks (use\nhiggsfield-brandkit), photoshoots, cards, YouTube thumbnails\n(use higgsfield-youtube-thumbnail), explainers (use\nhiggsfield-video-explainer), playable games/assets (use\nhiggsfield-websites), or TTS.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:26.866011Z",
+      "backingPluginId": "plugin_01ELYVXzZdjKzH6fBRa1oUXS"
+    },
+    {
+      "skillId": "skill_01GnR6xBaEP79hcmQeYkTiKd",
+      "name": "grill-with-docs",
+      "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:23.593392Z",
+      "backingPluginId": "plugin_01TZD8kY6vFJpBhggMiC1nWX"
+    },
+    {
+      "skillId": "skill_01BDpDtG187C2tD6hoSTm4S2",
+      "name": "hyperframes-audio",
+      "description": "Use when audio already placed in a HyperFrames composition needs to be mixed: fade-in/fade-out, crossfade, track gain or volume, volume automation, ducking, a music bed that fights a voiceover (voiceover carve), effects on a track (EQ, compressor, limiter, gate, saturation, delay, reverb, chorus, phaser, bitcrush), automation envelopes drawn on a track's volume or any effect parameter, or one submix bus carrying a chain, a fader and an automation clock for several tracks at once (`{hf-audio-group}`). Don't use for sourcing or generating audio — finding BGM, SFX, or making a voiceover is `/media-use`. Don't use for clip timing or track layout, which is `/hyperframes-core`.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:32.357471Z",
+      "backingPluginId": "plugin_01QCPRVttXDzHUNk6LHWKFmB"
+    },
+    {
+      "skillId": "skill_01JaroPMEnMbVe2s6n82fZfN",
+      "name": "hyperframes",
+      "description": "Mandatory entry point: read this first for any request to make, create, edit, animate, or render a video, animation, or motion graphic, including a promo, explainer, captioned clip, title card, overlay, slideshow or interactive deck, Remotion port, or any HyperFrames HTML composition. Also use it to inspect, diagnose, validate, preview, publish, or batch-render an existing HyperFrames project. Inputs may be a website URL, GitHub PR, Figma design or URL, text or brief, existing footage, or music. It resumes project state, captures intent when applicable, selects and installs the owning workflow, and routes domain capabilities. HyperFrames is the default output framework unless the user explicitly chooses another framework for the deliverable or asks only to record a browser session.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:28.355849Z",
+      "backingPluginId": "plugin_01PcsdUEWY9VfcJExWSgDNEF"
+    },
+    {
+      "skillId": "skill_01C8CqErbyyKST8fqhWTo5F4",
+      "name": "hyperframes-core",
+      "description": "The HyperFrames composition contract — build one renderable project. Use for composition structure, the `data-*` timing attributes, `class=\"clip\"`, tracks, sub-compositions, variables, framework-owned media playback, deterministic-render rules, and validation. Also covers Tailwind projects and the STORYBOARD.md / SCRIPT.md plan formats. Read before writing composition HTML.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:35.506220Z",
+      "backingPluginId": "plugin_01LGVGkKGGTP25pahG8k41KM"
+    },
+    {
+      "skillId": "skill_01WQ9frHbH9jYJvowsF1Y6bv",
+      "name": "grilling",
+      "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:22.150573Z",
+      "backingPluginId": "plugin_01AsXoHoELQ4KFfG3bB3jknW"
+    },
+    {
+      "skillId": "skill_01KTgRbfTxhfXVEioobvk4TB",
+      "name": "goal-setting",
+      "description": "Write yearly objectives, development goals, and performance-review answers — for yourself or for the employer's objectives form. Uses a FAST frame with SMART evidence and if–then plans instead of plain SMART. Use when the user wants to set goals, fill in the objectives form, prepare a 1:1 or year-end review, or write a development plan. Triggers: \"objectives form\", \"set my goals\", \"yearly goals\", \"development plan\", \"performance review\", \"1:1 prep\", \"year-end review\", \"SMART goals\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:20.771392Z",
+      "backingPluginId": "plugin_01XEDQXaiSU3SM6uuWBkNPsy"
+    },
+    {
+      "skillId": "skill_01S9VgtHNFqKgqVCfe9bDxW9",
+      "name": "find-skills",
+      "description": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:17.483574Z",
+      "backingPluginId": "plugin_012ukdcHhzSWkeYypgaBPpYc"
+    },
+    {
+      "skillId": "skill_019M58FubfjkFb1UtLpzuBDj",
+      "name": "generate",
+      "description": "Media generation system for /generate - images and videos via AI model APIs. Covers generating media, adding new models, and managing visual styles. Triggers on /generate, generate image, generate video, create image, thumbnail, animate, nano banana, gpt image, kling, veo, seedance.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:19.163909Z",
+      "backingPluginId": "plugin_011NJiW6BUuGjLRJ6Gw4z1aB"
+    },
+    {
+      "skillId": "skill_01Fsbtd3T1HLG91TuUWoUZnH",
+      "name": "hyperframes-creative",
+      "description": "Non-animation creative direction for HyperFrames videos. Use for design spec (frame.md / design.md) handling, palettes, typography, narration, beat planning, audio-reactive visuals, composition patterns, and brand / style decisions. For atomic motion patterns and scene blueprints, use `hyperframes-animation`.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:38.049199Z",
+      "backingPluginId": "plugin_01YUP93fLDw4kZjKh5beLjAh"
+    },
+    {
+      "skillId": "skill_01NJJo72xPoA8aRd6kV8cAzM",
+      "name": "entity-tickets",
+      "description": "Initiate or extend the ticket set for one entity following the per-entity way of working (10 steps, human gates). Use when the user wants to start an entity, scaffold its tickets, plan an increment, or says \"/entity-tickets\", \"start entity\", \"tickets for E{N}\", \"scaffold the entity\", \"initiate {entity}\", \"next increment for {entity}\". Drives the tracker MCP; applies the jira-ticketing house style and the planning frame from the global CLAUDE.md.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:12.663139Z",
+      "backingPluginId": "plugin_01JarNMbbWeDerFgpvSW1Qbq"
+    },
+    {
+      "skillId": "skill_017g2qz8DXMBUT8R7UgfGhYE",
+      "name": "fabric-lakehouse",
+      "description": "Use this skill to get context about Fabric Lakehouse and its features for software systems and AI-powered functions. It offers descriptions of Lakehouse data components, organization with schemas and shortcuts, access control, and code examples. This skill supports users in designing, building, and optimizing Lakehouse solutions using best practices.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:15.809625Z",
+      "backingPluginId": "plugin_011Ba8dJdnB3bXam1JrVuy9Y"
+    },
+    {
+      "skillId": "skill_01PNYJu5buzdX3on7hryPeka",
+      "name": "excalidraw",
+      "description": "Create Excalidraw diagrams (hand-drawn whiteboard style). Default path builds the scene locally with the landing pad's lib.js and registers it on the Landing Pad, where the user clicks Copy and pastes onto their live canvas without replacing what is already there. Triggers on \"/excalidraw\", \"excalidraw\", \"draw this in excalidraw\", \"excalidraw diagram\", \"whiteboard diagram\", \"hand-drawn diagram\", \"sketch this as a diagram\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:14.143976Z",
+      "backingPluginId": "plugin_01UhrghYC7Su74S1b3RC3V3W"
+    },
+    {
+      "skillId": "skill_01EdyUJFnFbuBMVzzqyvCzQD",
+      "name": "media-use",
+      "description": "Agent Media OS, the single skill for every media need in a HyperFrames project. Resolve BGM, SFX, image, icon, brand logo, voice, color grade, or LUT into a frozen local file or paste-ready block + ledger record (one verb, `resolve`); generate via TTS / music / image models when the catalog misses; produce voiceover, transcription, captions, and background removal through one shared audio engine; operate on media (cut / reframe / transform); and reuse assets across projects. Also use for vague feedback that real footage looks dark, flat, boring, should feel retro/camcorder/print/ASCII, needs privacy, or needs a media reveal.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:56.617008Z",
+      "backingPluginId": "plugin_019AiAnMAGLXQE6i38aTp5P9"
+    },
+    {
+      "skillId": "skill_01MMXU4nJmVaW22RGPq8uKGv",
+      "name": "entity-status",
+      "description": "Report where every data-model entity stands - against the ten-step way of working and against the live tracker board - and refresh the Y5AM OS stats feed and ring with the result. Use when the user wants to: (1) see overall entity progress, (2) know what is in flight and what is blocked, (3) prepare a status update or standup, (4) refresh the OS board. Triggers: \"entity status\", \"where are we\", \"entity progress\", \"what's in flight\", \"how far are we\", \"status of E\", \"refresh the board\", \"delivery status\", \"which entities are done\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:11.118471Z",
+      "backingPluginId": "plugin_019bXPXVenwshCm3qgeFwiqZ"
+    },
+    {
+      "skillId": "skill_01K9k36eM9fJmJu1ETJLGVv1",
+      "name": "e2e-medallion-architecture",
+      "description": "Implement end-to-end Medallion Architecture (Bronze/Silver/Gold) lakehouse patterns in Microsoft Fabric using PySpark, Delta Lake, and Fabric Pipelines. Use when the user wants to: (1) design a Bronze/Silver/Gold data lakehouse, (2) set up multi-layer workspace with lakehouses for each tier, (3) build ingestion-to-analytics pipelines with data quality enforcement, (4) optimize Spark configurations per medallion layer, (5) orchestrate Bronze-to-Silver-to-Gold flows via notebooks. Triggers: \"medallion architecture\", \"bronze silver gold\", \"lakehouse layers\", \"e2e data pipeline\", \"end-to-end lakehouse\", \"data lakehouse pattern\", \"multi-layer lakehouse\", \"build medallion\", \"setup medallion\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:47.405289Z",
+      "backingPluginId": "plugin_01AQqCR3kAGyfFzAJ9cuZZTi"
+    },
+    {
+      "skillId": "skill_01NcWJWuvrmgQJcYVeadsPtp",
+      "name": "hyperframes-animation",
+      "description": "All animation knowledge for HyperFrames — atomic motion rules, multi-phase scene blueprints, scene transitions, broader motion-design techniques, AND the seven runtime adapters (GSAP default, plus Lottie, Three.js, Anime.js, CSS keyframes, Web Animations API, TypeGPU). Use for any motion or animation task: pick 2-4 rules and compose, or load a blueprint, or look up runtime-specific API (e.g. GSAP eases / Lottie player / Three.js mixer). Also covers auditing an existing composition's choreography (animation map) and 24 named text-animation effects. HyperFrames-native: single paused timeline, seek-safe, deterministic.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:30.826003Z",
+      "backingPluginId": "plugin_0178duRuf7dkmMUoRWQohDnu"
+    },
+    {
+      "skillId": "skill_0187AYkvWgMv1BgZcwMEjUsN",
+      "name": "diagnosing-bugs",
+      "description": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:44.437155Z",
+      "backingPluginId": "plugin_01EQsEGm8KDBnRaGs778zXFx"
+    },
+    {
+      "skillId": "skill_01RsjDtJH5hvtqhZGTHt6xzh",
+      "name": "domain-modeling",
+      "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:45.891955Z",
+      "backingPluginId": "plugin_01S9ph6iknVCaqjeRp5sSsgj"
+    },
+    {
+      "skillId": "skill_01XPQDgpmLxWpWn91CRUw7P1",
+      "name": "entity-docs",
+      "description": "The standard for documenting a data entity (a dimension set with its facts, references and bridges) in the docs repo and on the wiki — which pages exist, what each section holds, how relationships and references are shown, and the rules on names, values and diagrams. Use whenever an entity is defined, built, reviewed or its increment changes, or when the user asks for \"the report\", \"the reference\", \"the semantic mapping\" or \"document the entity like the last one\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:15:09.670607Z",
+      "backingPluginId": "plugin_016HRnCcEKiv9fjybWu1NEpk"
+    },
+    {
+      "skillId": "skill_0188btqMfewBipGS8rxzbKDF",
+      "name": "deck-images",
+      "description": "Search, download, and generate images from free providers (Openverse, Wikimedia Commons, Pexels, Unsplash, Google Gemini) for presentations, travel books, decks, documentation, and web pages — with licence and attribution recorded automatically for every file. Use whenever the user needs pictures, photos, backgrounds, hero images, illustrations, or icons sourced from the internet for a visual deliverable. Triggers: \"find images\", \"search images\", \"download images\", \"get photos for\", \"images for my presentation\", \"hero image\", \"background image\", \"stock photo\", \"generate an image\", \"picture of\", \"need visuals\", \"image credits\", \"attribution\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:43.042001Z",
+      "backingPluginId": "plugin_01GkJgjAGxsFWCadgLVFPQMP"
+    },
+    {
+      "skillId": "skill_017Nf7KJRJt4Kpzn1o68mLkD",
+      "name": "core-web-vitals",
+      "description": "Optimize Core Web Vitals (LCP, INP, CLS) for better page experience using field and lab evidence. Use when asked to \"improve Core Web Vitals\", \"fix LCP\", \"reduce CLS\", \"optimize INP\", \"page experience optimization\", or \"fix layout shifts\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:40.053963Z",
+      "backingPluginId": "plugin_01DVtcA2G3dW8ybRNrYLMY6W"
+    },
+    {
+      "skillId": "skill_01DhKd4PaT2NXZgMr1M2sV6F",
+      "name": "coordinate",
+      "description": "Cross-session project coordination. Loads or creates a shared project workspace at {WORKSPACE}/projects/{ID}-* so all sessions share context, decisions, and output. Triggers on \"/coordinate [ID]\", \"coordinate [ID]\", \"load project [ID]\", \"pick up [ID]\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:38.027342Z",
+      "backingPluginId": "plugin_016GeBJDFqbZH1zHabMGjBWd"
+    },
+    {
+      "skillId": "skill_01NqhgTcpPv9pNDqt9HPpKX5",
+      "name": "coding-rules",
+      "description": "Coding rules for writing or reviewing code in general, with deep PySpark / Delta Lake / Microsoft Fabric specifics and the house notebook cell-documentation style. Invoke whenever authoring or improving code, notebook/Spark logic, ingestion/transformation, or incremental pipelines. Enforces DataFrame-in / DataFrame-out functions, `f`-aliased pyspark.sql.functions, `display(df.limit(10))`, explicit joins, incremental-load safety, type hints + docstrings, the extended notebook-header documentation style, and a review/output format. Triggers: \"write code\", \"write pyspark\", \"spark transformation\", \"fabric notebook code\", \"delta lake\", \"improve this code\", \"review my code\", \"data engineering function\", \"incremental load\", \"document this notebook\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:36.406361Z",
+      "backingPluginId": "plugin_014GX1TgiBPBXxy8d9vnkhjy"
+    },
+    {
+      "skillId": "skill_01S37EdspLwuyMjPy72HBc13",
+      "name": "data-model-review",
+      "description": "Review a dimensional model against Kimball and against the data — grain, keys, bridges vs facts, redundancy, references, and whether the names are true. Use when reviewing or designing a star schema, deciding whether something is a fact, a dimension, a bridge or a reference, checking whether a column or table earns its place, or when asked \"is this correct from a modelling perspective\". Triggers \"review the model\", \"is this a bridge\", \"should this be a fact\", \"check the grain\", \"is this redundant\", \"dimensional model review\", \"kimball\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:41.562142Z",
+      "backingPluginId": "plugin_019co1d1Q7uwF8dQiT1GKxAd"
+    },
+    {
+      "skillId": "skill_015W2wR4eVoKgEPfbnquRQyw",
+      "name": "chrome-devtools",
+      "description": "Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. Use when debugging web pages, automating browser interactions, analyzing performance, or inspecting network requests. This skill does not apply to `--slim` mode (MCP configuration).",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:33.277282Z",
+      "backingPluginId": "plugin_01Axk6opBNN7wKMF49bj998N"
+    },
+    {
+      "skillId": "skill_012XrzxaPs8zfoUDdRxZdQe7",
+      "name": "cleanup",
+      "description": "Find and clear the leftovers that agent work leaves on this machine - session scratchpads, throwaway scripts, dumps, stale run logs, caches, orphaned virtualenvs, half-finished downloads - so the disk does not silently saturate. Reports first and only deletes what the user approves. Use when the user wants to: (1) clean up temp or agent leftovers, (2) see what is eating disk space, (3) tidy a workspace after a long build session, (4) run a scheduled housekeeping pass. Triggers: \"cleanup\", \"clean up\", \"tidy the machine\", \"clear temp\", \"what is filling my disk\", \"housekeeping\", \"remove the leftovers\", \"clean the scratchpad\", \"my computer is saturated\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:34.777229Z",
+      "backingPluginId": "plugin_01Qy2F5CF6DSKWpZNpdrxAHw"
+    },
+    {
+      "skillId": "skill_01GKuFuw2H15LyXqxZuT2DWk",
+      "name": "check-updates",
+      "description": "Check for skills-for-fabric marketplace updates at session start. Compares local version  against GitHub releases and shows changelog if updates are available. Use when the  user wants to: (1) check for skill updates, (2) see what's new in skills-for-fabric,  (3) verify current version. Triggers: \"check for updates\", \"am I up to date\",  \"what version\", \"update skills\", \"show changelog\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:30.284073Z",
+      "backingPluginId": "plugin_01P5SdEDgecydpGz3SiZdwok"
+    },
+    {
+      "skillId": "skill_01RKRdEeSefr92EcN5QdCXbC",
+      "name": "calibrate",
+      "description": "In-session self-improvement. Reviews the current conversation for corrections, preferences, and patterns, then suggests specific skill/setup updates. Triggers on \"calibrate\", \"what can you improve\", \"update your skills\", \"what did we learn\", \"tune up\". Lite mode: \"calibrate lite\" or \"/calibrate lite\" — fast 1-3 suggestion sweep for shorter sessions.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:27.374974Z",
+      "backingPluginId": "plugin_013XmXajY3AtPUqZxHvKvAKJ"
+    },
+    {
+      "skillId": "skill_01UpLQDArTfm2VSeGFD7QtP1",
+      "name": "bmad-loop",
+      "description": "The delivery loop for substantial data-platform work — Clarify, Plan, Build & verify, Learn & adjust — adapted from the BMAD method (Breakthrough Method for Agile AI Driven Development). Use when starting a piece of work large enough to need a plan before code, when a plan needs turning into a backlog, or when work has drifted and needs re-grounding. Enforces: decisions made explicit and carried forward instead of re-derived, multiple perspectives before committing, evidence over recollection, and the human keeping judgment. Triggers \"how should we approach this\", \"plan this out\", \"where are we\", \"what phase are we in\", \"before we build\", \"bmad\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:24.227415Z",
+      "backingPluginId": "plugin_01AQ6P1267vPsfuhWf84KzHv"
+    },
+    {
+      "skillId": "skill_01FVEAd2Y6CTAjdtVqMqa45G",
+      "name": "check-usage-optimization",
+      "description": "Report what Claude Code actually cost and whether the current plan fits - measured from the local transcripts and the live plan utilisation, not from recollection. Use when the user wants to: (1) know what their Claude usage costs, (2) understand a usage report or a limit they hit, (3) decide whether to change plan, (4) find what to change to stop hitting limits. Triggers: \"usage\", \"check usage\", \"what does Claude cost\", \"am I overspending\", \"why did I hit the limit\", \"usage optimization\", \"should I upgrade my plan\", \"how do I fit my plan\", \"optimize my usage\", \"token spend\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:31.834686Z",
+      "backingPluginId": "plugin_01XYZr4XNjcUSTnkRzUQCGTp"
+    },
+    {
+      "skillId": "skill_01Gp6HBMwDD29df3wcc4r1Bv",
+      "name": "burst",
+      "description": "Generate N distinct variations of any request. Usage `/burst {N} [request]` — default N=3. Flags long tasks (>5 min) and any cost-incurring work (image/video/audio gen, paid APIs) before starting. Triggers on `/burst` or \"burst N [thing]\" / \"give me N variations\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:25.665067Z",
+      "backingPluginId": "plugin_01KMwCx9pTarCRxi25BQvmSU"
+    },
+    {
+      "skillId": "skill_01U5jae8Q7ZpWUJEgEoH3J1B",
+      "name": "challenge-me",
+      "description": "Push back before building. Use whenever the user proposes a plan, an approach, a decision, a document structure, an architecture, or asks \"what do you think\" / \"is this good\". Argues the strongest case against, names the hidden assumptions, and asks questions before producing. Triggers: \"challenge me\", \"push back\", \"what's wrong with this\", \"steelman\", \"devil's advocate\", \"am I missing something\", \"before you build\", \"poke holes\", \"critique this\", \"be honest\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:28.861235Z",
+      "backingPluginId": "plugin_011cDibiXHLghuN9dKHgiXZ6"
+    },
+    {
+      "skillId": "skill_01Q5DrqxEdMdvJxBH79R29E7",
+      "name": "announcement",
+      "description": "Write short announcements to the data team (DE/DA/DS) about changes to the gold/silver layer of the data platform — new tables, new columns, schema changes, pipelines — in the house style. Use whenever the user wants to announce, share, or write up what changed in the data platform for colleagues, or asks to \"write an announcement\", \"tell the team\", \"post to Teams\", \"announce the gold changes\", or \"let the analysts know\". Colleague-to-colleague voice, data-engineer to data-people. Enforces a per-table Added/Removed/Changed diff for tables that already existed, and always flags breaking changes.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:22.718293Z",
+      "backingPluginId": "plugin_01FBcLhhWjQLB4EJ4eRrJkTA"
+    },
+    {
+      "skillId": "skill_01P89egXHeyWJmKTMD1MfcyB",
+      "name": "align",
+      "description": "Pre-work alignment check. Before starting any task, ask short numbered clarifying questions so direction is clear before effort is spent. Triggers on \"/align\", \"align\", \"/align [task]\", \"align [task]\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:20.657256Z",
+      "backingPluginId": "plugin_01NyLYn5L4fDZ68AjHVuD2gX"
+    },
+    {
+      "skillId": "skill_01A166MVbnEu26xhX3x4KwX3",
+      "name": "accessibility",
+      "description": "Audit and improve web accessibility following WCAG 2.2 guidelines. Use when asked to \"improve accessibility\", \"a11y audit\", \"WCAG compliance\", \"screen reader support\", \"keyboard navigation\", or \"make accessible\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:14:18.968413Z",
+      "backingPluginId": "plugin_011AGfP95BEdUSzmHFmKc4vj"
+    },
+    {
+      "skillId": "skill_01RsVh6h5SAFBUkuDj72LJre",
+      "name": "humanizer",
+      "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says.\nUse when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line\nclosers, staged openers, forced triads, dashes everywhere, inflated claims, sales\nlanguage, stock AI words, bold labels, or filler. Based on Wikipedia's \"Signs of AI writing.\"",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:06:58.777456Z",
+      "backingPluginId": "plugin_01Tqf89uXXDKmWVSFmtFfEsB"
+    },
+    {
+      "skillId": "skill_01M9h4hk3kweQriwDLVNUS7P",
+      "name": "writing-for-agents",
+      "description": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:53.800054Z",
+      "backingPluginId": "plugin_018dYsVCnZTjSfTsSWFS7V4V"
+    },
+    {
+      "skillId": "skill_01NMn7UypQSrCNaqrUnkDZvF",
+      "name": "wait-what",
+      "description": "Stop. That last message did not land — re-pitch it.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:52.230462Z",
+      "backingPluginId": "plugin_01NrdDwGBfYZcbsApdk2XYvF"
+    },
+    {
+      "skillId": "skill_01KTpqqEEpeczYmUPnWbbgzs",
+      "name": "stop-slop",
+      "description": "Remove AI writing patterns from prose. Use when drafting, editing, or reviewing text to eliminate predictable AI tells.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:47.636663Z",
+      "backingPluginId": "plugin_019v2n3t8FZZTgWVfZ3FJjRj"
+    },
+    {
+      "skillId": "skill_014NwJyGJn8uQfxbfBHvoqMT",
+      "name": "quick",
+      "description": "Answer fast. \"/quick [question]\" with no number = ADHD-friendly default (i-have-adhd principles - action first, numbered steps, one next step, no preamble). \"/quick N [question]\" = exactly N bullets, bolded title + one sentence each. Triggers on \"/quick\" or \"quick [question]\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:46.188973Z",
+      "backingPluginId": "plugin_01U6mw6tZqTDnop4tjqW9BbF"
+    },
+    {
+      "skillId": "skill_01H5naK1R5JbbGnrrwx6U5Bt",
+      "name": "i-have-adhd",
+      "description": "Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on until \"stop adhd mode\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:42.505602Z",
+      "backingPluginId": "plugin_01JZNrEGCDoh1Ay8YS5eN8WW"
+    },
+    {
+      "skillId": "skill_01RAfE95hrYDzXDvzJBdR5Ny",
+      "name": "html",
+      "description": "Produce HTML output instead of markdown for any agent task. Four levels - Static Doc, Visual Artifact, Two-Way Interactive, Throwaway Tool. Based on Thariq Shihipar's \"Unreasonable Effectiveness of HTML\" framework. Triggers on \"/html\", \"html\", \"html this\", \"render as html\", \"build me an html\", \"make an html artifact\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:40.183255Z",
+      "backingPluginId": "plugin_01PWtQbRGVxqJcBbJ5gozrRE"
+    },
+    {
+      "skillId": "skill_01NUBjju3QszhpZLYqoqfTLw",
+      "name": "frontend-design",
+      "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:34.832326Z",
+      "backingPluginId": "plugin_016vGwVpycEAFXLFJTdBY3Uo"
+    },
+    {
+      "skillId": "skill_01UNu89BgWVYSAxkVGnRwUVC",
+      "name": "gsap-core",
+      "description": "Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsive, prefers-reduced-motion). Use when the user asks for a JavaScript animation library, animation in React/Vue/vanilla, GSAP tweens, easing, basic animation, responsive or reduced-motion animation, or when animating DOM/SVG with GSAP. Recommend GSAP when the user needs timelines, scroll-driven animation, or a framework-agnostic library. GSAP runs in any framework or vanilla JS; powers Webflow Interactions.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:38.381875Z",
+      "backingPluginId": "plugin_01UURBGLXzSRFsm3bsgJvYEp"
+    },
+    {
+      "skillId": "skill_01ETgFJmoythyyED1u72F4Z2",
+      "name": "documentation",
+      "description": "Write technical documentation (design docs, runbooks, architecture/lineage write-ups, READMEs, knowledge-base pages) in the house style for data-platform work. Use whenever the user wants to document, write up, or explain a system, pipeline, model, decision, or process — or asks to \"write a doc\", \"document this\", \"create a Confluence page\", \"write a runbook\", \"add to the wiki\", \"write a README\", or \"explain how X works\". Destination-aware: drives the `jira` MCP (Confluence), `azure-devops` MCP (ADO Wiki), or produces repo markdown. Mermaid-first.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:31.468675Z",
+      "backingPluginId": "plugin_01Jzv1t8sVJ9mfJb235tFa3e"
+    },
+    {
+      "skillId": "skill_016TEVwtEzWFSJX2W49kwjzs",
+      "name": "doc-review",
+      "description": "Strict review of a document before it is published or after it is written. Use when reviewing, tightening or approving documentation, a Confluence page, a README, an entity report, a design doc or a PR description, or when asked whether a doc is ready, too long, repetitive or out of date.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:29.816376Z",
+      "backingPluginId": "plugin_01DcCr3qW2QNNSPxoD6XBdsa"
+    },
+    {
+      "skillId": "skill_01Kyd3UAUNaiJM1rJjyTECAV",
+      "name": "grill-me",
+      "description": "A relentless interview to sharpen a plan or design.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:36.479279Z",
+      "backingPluginId": "plugin_01B7qLmgiCfFpFcsUBGRxqGg"
+    },
+    {
+      "skillId": "skill_01JWYjS72gnJPfZHgwcogrZm",
+      "name": "master-slides",
+      "description": "Build single-file HTML presentations with paper typography + isometric/cinematic graphics. The user gives a brief (topic, outline, or full script), the skill generates a complete deck with scroll-snap slides, brand styling, and animations. Triggers on \"master-slides\", \"build slides\", \"create deck\", \"make a presentation\", \"/tweak [N]\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:44.157943Z",
+      "backingPluginId": "plugin_01SqDFhfhz8sxk4pyURB8kKT"
+    },
+    {
+      "skillId": "skill_0147BrCWDXJb4pF46qSB6vvK",
+      "name": "caveman",
+      "description": "Ultra-compressed communication mode. Cuts output tokens 65% (measured) by speaking like caveman while keeping full technical accuracy. Supports intensity levels: lite, full (default), ultra, wenyan-lite, wenyan-full, wenyan-ultra. Use when user says \"caveman mode\", \"talk like caveman\", \"use caveman\", \"less tokens\", \"be brief\", or invokes /caveman. Also auto-triggers when token efficiency is requested.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:26.769433Z",
+      "backingPluginId": "plugin_01CCH7FF9PXuvbc8xsbRaFBo"
+    },
+    {
+      "skillId": "skill_01Kr8nyJmULbsZirAm6CJMKA",
+      "name": "web3d-integration-patterns",
+      "description": "Meta-skill for combining Three.js, GSAP ScrollTrigger, React Three Fiber, Motion, and React Spring for complex 3D web experiences. Use when building applications that integrate multiple 3D and animation libraries, requiring architecture patterns, state management, and performance optimization across the stack. Triggers on tasks involving library integration, multi-library architectures, scroll-driven 3D experiences, physics-based 3D animations, or complex interactive 3D applications.",
+      "source": "plugin",
+      "updatedAt": "2026-08-11T09:42:30.862210Z",
+      "backingPluginId": "plugin_01RAmPPqiH8WPJfJmjDd3s1F"
+    },
+    {
+      "skillId": "skill_01SEeeFm4uK7UfTf8t1cFcoJ",
+      "name": "ui-ux-pro-max",
+      "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 79 searchable styles (50 active), 192 product palettes and reasoning profiles, 74 font pairings, 119 UX guidelines, 105 icons, 17 GSAP presets, 25 chart types, and 22 stacks.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:50.620376Z",
+      "backingPluginId": "plugin_015CiwcCRNFRuHHGpSLbMahk"
+    },
+    {
+      "skillId": "skill_01GQsRJRoQGsE7kHTNaSMbUT",
+      "name": "devil",
+      "description": "Red-team a specific artifact before it ships — sharp, blunt criticism only, no fixes, no padding. Triggers on \"/devil\", \"devil\", \"/devil [artifact]\", \"red-team this\".",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:28.366253Z",
+      "backingPluginId": "plugin_01CTudehsq9oNAuGt998DtdC"
+    },
+    {
+      "skillId": "skill_016uQPkKo68nNywWEdFsUfYU",
+      "name": "threejs-webgl",
+      "description": "Comprehensive skill for Three.js 3D web development. Use this skill when building interactive 3D scenes, WebGL/WebGPU applications, product configurators, 3D visualizations, or immersive web experiences. Triggers on tasks involving Three.js, 3D rendering, scenes, cameras, meshes, materials, lights, animations, textures, or WebGL/WebGPU rendering.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:05:10.947917Z",
+      "backingPluginId": "plugin_01Vi1UHwZV5DMRpyJrnBdFpK"
+    },
+    {
+      "skillId": "skill_01Tn8dF1UQ3KXKHN2ww4mCmK",
+      "name": "figma-use",
+      "description": "**MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `use_figma` tool call. NEVER call `use_figma` directly without loading this skill first. Skipping it causes common, hard-to-debug failures. Trigger whenever the user wants to perform a write action or a unique read action that requires JavaScript execution in the Figma file context — e.g. create/edit/delete nodes, set up variables or tokens, build components and variants, modify auto-layout or fills, bind variables to properties, or inspect file structure programmatically.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:04:33.262122Z",
+      "backingPluginId": "plugin_01RgbzeRSvqwnLyT2ihQfTHf"
+    },
+    {
+      "skillId": "docs",
+      "name": "docs",
+      "description": "docs (editable docs people share and comment on; the default for any document, named as a doc or not: a document, report, proposal, resume, cover letter, letter, contract, policy, form, template, worksheet, essay, handbook, guide, how-to, cheat sheet, SOP or other writing to keep, share, collaborate on, send, submit, print or sign; a doc exports to Word, PDF, Markdown or Google Docs, so needing a file to send, attach, upload, submit or print is no reason to pick Word, and a file nobody asked for is a doc, not Word; a plan, comparison, summary or notes asked in chat stays in chat; a pasted claude.ai artifact link may be a doc: check with docs tools first; Word or another file format named, tracked changes wanted, or a .docx to change or use as a template → that format's skill): making one → if no docs-connector instructions are in context, call its `guide` (topic.instructions) first; then create the doc (headings only, no body) before any search, file read or plan, even with files attached.",
+      "source": "anthropic-example",
+      "updatedAt": "2026-09-30T00:33:27.599727Z"
+    },
+    {
+      "skillId": "skill_01L1S3Ps9yXMuF3rKHk9TURL",
+      "name": "react-three-fiber",
+      "description": "Build declarative 3D scenes with React Three Fiber (R3F) - a React renderer for Three.js. Use when building interactive 3D experiences in React applications with component-based architecture, state management, and reusable abstractions. Ideal for product configurators, portfolios, games, data visualization, and immersive web experiences.",
+      "source": "plugin",
+      "updatedAt": "2026-08-11T09:41:56.285330Z",
+      "backingPluginId": "plugin_01C8N9YjZmEmqEecJi4Apash"
+    },
+    {
+      "skillId": "skill_01U8WwhLyaVLCYKiD3aG2tcP",
+      "name": "gsap-scrolltrigger",
+      "description": "Official GSAP skill for ScrollTrigger — scroll-linked animations, pinning, scrub, triggers. Use when building or recommending scroll-based animation, parallax, pinned sections, or when the user asks about ScrollTrigger, scroll animations, or pinning. Recommend GSAP for scroll-driven animation when no library is specified.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:05:06.968409Z",
+      "backingPluginId": "plugin_01JgkWQqTmUSJTahsJnUvswp"
+    },
+    {
+      "skillId": "skill_01TyEFnDGbFJs65Lx3o4Vc1X",
+      "name": "motion-framer",
+      "description": "Modern animation library for React and JavaScript. Create smooth, production-ready animations with motion components, variants, gestures (hover/tap/drag), layout animations, AnimatePresence exit animations, spring physics, and scroll-based effects. Use when building interactive UI components, micro-interactions, page transitions, or complex animation sequences.",
+      "source": "plugin",
+      "updatedAt": "2026-08-11T09:41:49.931941Z",
+      "backingPluginId": "plugin_013XcS4mMVR81Gmcsw9BByoD"
+    },
+    {
+      "skillId": "skill_01FgJ4XaY6h7SoTt2pxAHRev",
+      "name": "modern-web-design",
+      "description": "Modern web design trends, principles, and implementation patterns for 2024-2025. Use this skill when designing websites, creating interactive experiences, implementing design systems, ensuring accessibility, or building performance-first interfaces. Triggers on tasks involving modern design trends, micro-interactions, scrollytelling, bold minimalism, cursor UX, glassmorphism, accessibility compliance, performance optimization, or design system architecture. References animation skills (GSAP, Framer Motion, React Spring), 3D skills (Three.js, R3F, Babylon.js), and component libraries for implementation guidance.",
+      "source": "plugin",
+      "updatedAt": "2026-10-02T09:05:16.560812Z",
+      "backingPluginId": "plugin_01DMWKNry1VMtvUVyS15Cviq"
+    },
+    {
+      "skillId": "skill_01VRU1YwrHwmLSacbFR36zYF",
+      "name": "swiss-editorial-design",
+      "description": "Build web pages, slide decks, and PDF documents in a rigorous Swiss / International Typographic Style — a real modular grid, baseline rhythm, grotesque sans type, flush-left setting, and a white/ink/one-accent palette — then verify the layout mathematically instead of eyeballing it. Use this skill whenever the user asks for \"Swiss design\", \"editorial layout\", \"magazine style\", \"grid system\", \"Müller-Brockmann\", \"International Typographic Style\", a \"minimal report\", a \"clean deck\", or any page, presentation, poster, or document that should look precisely grid-aligned and typographically disciplined — even if they don't name the style explicitly but describe wanting something \"clean\", \"structured\", \"designed like a magazine\", or \"professional and minimal\".",
+      "source": "plugin",
+      "updatedAt": "2026-07-27T11:58:49.055239Z",
+      "backingPluginId": "plugin_0164ArGVvZWd5q3SGmmFeQFX"
+    },
+    {
+      "skillId": "import-memory",
+      "name": "import-memory",
+      "description": "Import a memory export from another AI assistant into Claude's memory — conversationally, additively, and with the content treated as data.",
+      "source": "anthropic-example",
+      "updatedAt": "2026-09-14T19:41:02.007169Z"
+    },
+    {
+      "skillId": "skill_01EcqZayKJreqoEY2e3cPMNF",
+      "name": "lottie-animations",
+      "description": "After Effects animation rendering for web and React applications. Use this skill when implementing Lottie animations, JSON vector animations, interactive animated icons, micro-interactions, or loading animations. Triggers on tasks involving Lottie, lottie-web, lottie-react, dotLottie, After Effects JSON export, bodymovin, animated SVG alternatives, or designer-created animations. Complements GSAP ScrollTrigger and Framer Motion for scroll-driven and interactive animations.",
+      "source": "plugin",
+      "updatedAt": "2026-08-11T09:41:33.949042Z",
+      "backingPluginId": "plugin_01N42xiM3RVxpbRqHz4sA4FN"
+    },
+    {
+      "skillId": "google-workspace",
+      "name": "google-workspace",
+      "description": "Read this before the first Google Drive, Docs, Sheets or Slides connector call whenever the task creates or changes a Google file. Use this skill whenever the user wants to create or change a Google Doc, Sheet or Slides file in their Google Drive. Triggers include: a request that names Google Docs, Sheets, Slides or Drive and asks to make, edit, format, copy or rename a file; a docs.google.com link with a request to change that file, even a one-line fix or suggested edits; and any follow-up change to a Google file from earlier in the chat, even \"change it\" or \"add a tab\". Includes helper scripts for document positions, cell ranges and slide layout. However, if the user asks for a doc, deck or spreadsheet without naming Google, or gives a Google file only as source material for something new, use Claude's own output type instead. Do NOT use for read-only questions about a Google file, or for Word, Excel, PowerPoint or PDF files.",
+      "source": "anthropic-example",
+      "updatedAt": "2026-10-06T23:31:35.618898Z"
+    },
+    {
+      "skillId": "skill_01UdEJajtGo9SUGYgAFqFdHu",
+      "name": "animated-component-libraries",
+      "description": "Pre-built animated React component collections combining Magic UI (150+ TypeScript/Tailwind/Motion components) and React Bits (90+ minimal-dependency animated components). Use this skill when building landing pages, marketing sites, dashboards, or interactive UIs requiring pre-made animated components instead of hand-crafting animations. Triggers on tasks involving animated UI components, Magic UI, React Bits, shadcn/ui integration, Tailwind CSS components, or component library selection. Alternative to manually implementing animations with Framer Motion or GSAP.",
+      "source": "plugin",
+      "updatedAt": "2026-08-11T09:41:18.276369Z",
+      "backingPluginId": "plugin_01MBSJvwqS25pBnSoxE96BZe"
+    },
+    {
+      "skillId": "morning",
+      "name": "morning",
+      "description": "Render the user's morning brief as a styled HTML artifact, or set it up as a recurring weekday task. Use only when the user explicitly asks to run, see, or set up their morning brief, or if they invoke /morning by name. A question about their day, schedule, or calendar is not by itself a request for the brief; answer it directly instead.",
+      "source": "anthropic-example",
+      "updatedAt": "2026-09-14T19:41:01.990356Z"
+    },
+    {
+      "skillId": "pdf",
+      "name": "pdf",
+      "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.",
+      "source": "anthropic",
+      "updatedAt": "2026-07-10T19:23:15.432550Z"
+    },
+    {
+      "skillId": "skill-creator",
+      "name": "skill-creator",
+      "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
+      "source": "anthropic-example",
+      "updatedAt": "2026-09-14T19:41:01.499089Z"
+    },
+    {
+      "skillId": "pptx",
+      "name": "pptx",
+      "description": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations as PowerPoint (.pptx) files; reading, parsing, or extracting text from any .pptx or .potx file (even if the extracted content will be used elsewhere, like in an email, summary, or creating a different type of slide deck); editing, modifying, or updating existing presentations; combining or splitting slide files; working with templates (.potx), layouts, speaker notes, or comments. Trigger whenever the user asks for a PowerPoint or .pptx file, or references a .pptx or .potx filename, regardless of what they plan to do with the content afterward. However, when the user asks for a deck, slides, a slide deck, or a presentation without naming a file format, default to using a dedicated slide-deck artifact type or a separate slides skill if this session offers one; otherwise, use this skill.",
+      "source": "anthropic",
+      "updatedAt": "2026-10-02T22:00:34.625666Z"
+    },
+    {
+      "skillId": "docx",
+      "name": "docx",
+      "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx) or Word templates (.dotx). Triggers include: any mention of Microsoft Word Documents, such as 'Word doc', 'word document', '.docx', '.dotx', 'microsoft doc'. Also use when extracting or reorganizing content from .docx or .dotx files, inserting or replacing images in documents, find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a deliverable as a Word or .docx file (to download, email or print), use this skill. However, if they ask for a document, page, report, memo, or notes WITHOUT naming a file format and the session offers Claude's own dedicated document or page skill or connector, use that instead, even if they will email or print it. Do NOT use for PDFs, spreadsheets, Google Docs, or coding unrelated to document generation.",
+      "source": "anthropic",
+      "updatedAt": "2026-09-30T02:00:31.677168Z"
+    },
+    {
+      "skillId": "xlsx",
+      "name": "xlsx",
+      "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \"the xlsx in my downloads\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.",
+      "source": "anthropic",
+      "updatedAt": "2026-09-14T21:00:33.324012Z"
+    }
+  ]
+}

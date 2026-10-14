@@ -1,0 +1,30 @@
+{
+  "skill": "shaders",
+  "source": "https://github.com/shader-effects-inc/shaders",
+  "path": "skills/shaders (SKILL.md, components.md)",
+  "commit": "81fd4ece5d493ca6c424a2af41f0e2c361ec8258",
+  "tag": "v4.0.4",
+  "commit_date": "2026-10-09",
+  "package": "shaders 4.0.4 (npm)",
+  "licence": "MIT, Copyright (c) 2026 Shader Effects Inc. (file LICENSE copied from repo root); Heatmap, LightEdge, LensDistortion carry Apache-2.0 notices",
+  "retrieved": "2026-10-13",
+  "method": "git clone, files copied; no install scripts run",
+  "house_changes": [
+    "SKILL.md description shortened to 250 characters",
+    "pointer note added under the title",
+    "House adaptations and Lessons appended",
+    "references/house-tokens.md and references/house-presets.md added",
+    "references/house-presets.md section 4 added (W-0117 brand components); SKILL.md provenance bullet updated"
+  ],
+  "update_check": "compare the latest tag at the source with this pin; re-read skills/shaders in the new tag, re-copy, keep House sections",
+  "vendored": {
+    "date": "2026-10-14",
+    "ticket": "W-0117",
+    "file": "C:/antelumhq/y5am-os/vendor/shaders/shaders-4.0.4.mjs",
+    "sha256": "7dc94bf657f3e50739a561b4228a00763855685d95b898d2f9d73b835a765bf6",
+    "tarball_sha512": "sha512-NB+/RiK0oydteeeKdPqsLpR3iSoDTvt8bsdgw2wPb697QVCY/yadZV8gitCyCQx5t/kb4nJicIR+cbG9Q6JFfQ==",
+    "tarball_sha256": "7672322e80607339d2176d9f19d3d38bd588bdf4e0b94dbc9368c9b60a2fa48d",
+    "built_with": "esbuild 0.25.10 from the tarball dist modules, typegpu 0.12.3, no install scripts",
+    "notes": "see y5am-os/vendor/shaders/README.md"
+  }
+}

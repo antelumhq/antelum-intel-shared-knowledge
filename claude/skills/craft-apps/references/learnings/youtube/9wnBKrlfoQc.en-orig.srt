@@ -1,0 +1,105 @@
+1
+00:00:00,000 --> 00:00:01,790
+ 
+Photograh is released. A Photoshop
+
+2
+00:00:01,790 --> 00:00:01,800
+Photograh is released. A Photoshop
+ 
+
+3
+00:00:01,800 --> 00:00:03,550
+Photograh is released. A Photoshop
+alternative built entirely from zero
+
+4
+00:00:03,550 --> 00:00:03,560
+alternative built entirely from zero
+ 
+
+5
+00:00:03,560 --> 00:00:05,510
+alternative built entirely from zero
+using Rust. This is the doom I predicted
+
+6
+00:00:05,510 --> 00:00:05,520
+using Rust. This is the doom I predicted
+ 
+
+7
+00:00:05,520 --> 00:00:07,190
+using Rust. This is the doom I predicted
+coming for Phototasion. They decompiled
+
+8
+00:00:07,190 --> 00:00:07,200
+coming for Phototasion. They decompiled
+ 
+
+9
+00:00:07,200 --> 00:00:09,190
+coming for Phototasion. They decompiled
+LM to generate Rust. Adobe will just get
+
+10
+00:00:09,190 --> 00:00:09,200
+LM to generate Rust. Adobe will just get
+ 
+
+11
+00:00:09,200 --> 00:00:11,230
+LM to generate Rust. Adobe will just get
+nuked. The image editor you already know
+
+12
+00:00:11,230 --> 00:00:11,240
+nuked. The image editor you already know
+ 
+
+13
+00:00:11,240 --> 00:00:13,190
+nuked. The image editor you already know
+how to use. Layers, masks, adjustment
+
+14
+00:00:13,190 --> 00:00:13,200
+how to use. Layers, masks, adjustment
+ 
+
+15
+00:00:13,200 --> 00:00:15,055
+how to use. Layers, masks, adjustment
+layers, layer styles, type, vectors,
+
+16
+00:00:15,055 --> 00:00:15,065
+layers, layer styles, type, vectors,
+ 
+
+17
+00:00:15,065 --> 00:00:16,870
+layers, layer styles, type, vectors,
+[music] and brushes in a native app
+
+18
+00:00:16,870 --> 00:00:16,880
+[music] and brushes in a native app
+ 
+
+19
+00:00:16,880 --> 00:00:18,510
+[music] and brushes in a native app
+written entirely in Rust. Open source,
+
+20
+00:00:18,510 --> 00:00:18,520
+written entirely in Rust. Open source,
+ 
+
+21
+00:00:18,520 --> 00:00:21,720
+written entirely in Rust. Open source,
+offline, and yours.
+

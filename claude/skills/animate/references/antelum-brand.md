@@ -37,10 +37,13 @@ Blue is the only accent. Do not add orange, purple or any other colour for varie
 
 ## Logo
 
-- The full lockup `antelum_logo_full_300.png` has an opaque background and is only 300px. It may only sit on a white or paper plate, at 150px or smaller on a 1080p frame.
-- On ink, use the reversed symbol `antelum-symbol-reconstructed-reversed.svg`.
-- Never typeset "ANTELUM" and present it as the logo. A title card may say "Antelum" in Outfit as text, beside the symbol.
-- The `logo-outro.html` block is acceptable with the symbol on ink plus the line "Before the light" in Outfit, and a paper plate if the full lockup is needed.
+- The W2c files in the brand kit are the only logo masters, and `motion/logo-spec.md` is the one logo record. On ink use `antelum-symbol-w2c-reversed.svg`; on paper or white use `antelum-symbol-w2c.svg`. Superseded symbols (`v2`, `reconstructed`) are never used.
+- Two approved lockups, each in a light and a dark file: horizontal (`antelum-lockup-w2c-horizontal-dark.svg` on ink, `antelum-lockup-w2c-horizontal-light.svg` on paper) and stacked (`antelum-lockup-w2c-stacked-dark.svg` on ink, `antelum-lockup-w2c-stacked-light.svg` on paper). The older `antelum-lockup-w2c-light.svg` and `-dark.svg` (Outfit 300 capitals) are superseded; never use them.
+- The logo rule (owner, 2026-10-06, D-0025): the name is "Antelum" in Outfit 500, exactly as in the horizontal lockup, and that is the only wordmark setting. It sits to the right of the symbol or below it, never above and never to the left. Never retype the name: place a lockup file, or animate the outlined paths taken from one. Favicons use the symbol alone.
+- Never typeset "ANTELUM" and present it as the logo.
+- "Before the light" sits only under the name, in IBM Plex Sans 400, uppercase, at the 0.52em logo tracking. It builds after the name lands by opening its tracking from 0.18em to 0.52em; there is no underline.
+- `antelum_logo_full_300.png` is history. If it is ever shown, it sits on a white or paper plate at 150px or smaller on a 1080p frame.
+- Particle assemble belongs to the website hero only; it does not appear in videos.
 
 ## Content
 

@@ -42,7 +42,7 @@ rather than implying it is live.
   `node tools/google-calendar.js auth` (see `OAUTH.md`).
 - **Stats and the tracker** — Antelum does not run on Jira, so `work.stats.json` stays absent and
   the Jira and Today widgets stay in the library. Do not invent numbers to fill them. The tracker
-  is the console's Sprint and Backlog tabs (`:5050`); its needs-you strip and badge read it live,
+  is the console's Sprint and Backlog tabs (`:5050`, tickets in Postgres via the core); its needs-you strip and badge read it live,
   so they need no refresh.
 - **The ring** needs nothing: it is a live folder scan. Check that Antelum pages sit in
   `artifacts/work/`, fun projects in `artifacts/personal/`, and that every page whose local
@@ -80,6 +80,7 @@ This is the part that keeps the map true. Look for things that exist but are not
 | New documentation areas | the docs repos' nav files | propose a routing entry so questions land there first hop |
 | New URLs worth keeping | configs, docs, `CLAUDE.md` | propose a Links entry |
 | New MCP servers | the Claude config versus the brain's apps list | propose an apps entry with its real status |
+| New tool versions and due radar reviews | `python C:/antelumhq/y5am-os/data/check-updates.py` (read-only; installs nothing) and `radar.json` entries whose `next_check` has passed | list the newer versions and the due items; the weekly ticket carries the same list, and a review follows `outside-intake` |
 
 Report each as: what it is, the evidence, and the one-line change that would represent it. Then
 stop and let the user pick.

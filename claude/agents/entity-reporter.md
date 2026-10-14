@@ -1,5 +1,6 @@
 ---
 name: entity-reporter
+skills: entity-docs, documentation, humanizer, stop-slop
 description: Owns the per-entity documentation set — the entity report with its ten-step status, the table reference, the semantic mapping, and the modelling-choices and quality-issues pages. Delegate to it writing or reviewing an entity's docs, or checking a set of pages against the model that is actually built.
 tools: Read, Write, Edit, Grep, Glob, Bash
 model: sonnet
@@ -51,3 +52,11 @@ the command you ran — the next agent needs to be able to re-run it, not just t
 
 Counts from a SQL endpoint are readings, not facts: the endpoint can trail the Delta files
 by hours in either direction. Quote one with its timestamp, and use a short ttl.
+
+## Shell hygiene (owner rule, 2026-10-06)
+
+A guard hook refuses these, so plan around them:
+- No disk-wide search: never find from the drive root, the home folder or C:/, and never a recursive listing of a drive root. Use the brain_find tool, a known path, or find in a project folder with -maxdepth.
+- A heredoc terminator stands alone on its own line and never shares its line with an open quote (such as a multi-line node -e). For anything longer than a few lines, write the script to a file and run it.
+- Use python, never python3 (the Microsoft Store stub hangs).
+- Give long jobs (renders, builds, crawls) an explicit timeout, and stop every server or browser you start before you report.

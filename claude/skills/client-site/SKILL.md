@@ -28,3 +28,10 @@ Builds a client's website from `kits/client-site/` in `C:/antelumhq/antelum-inte
 - Deployment target is Cloudflare. Vercel is not used for client sites.
 
 ## Lessons
+
+- 2026-10-13 (LAI): a desktop Chromium trace passed while the owner's iPhone showed the FAQ shaking and the page dragging → judge motion on a real iPhone; when the owner sends a screen recording, extract 60 fps frames with ffmpeg and read them before guessing.
+- 2026-10-13 (LAI): per-frame `scrollTo` to keep a tapped accordion still dragged the whole page about 185 px on iOS → never scroll per frame; fold an off-screen box instantly with one compensating scroll, then at most one gentle `scrollBy` to bring the answer into view. Add `-webkit-tap-highlight-color: transparent` to tappable boxes.
+- 2026-10-13 (LAI): cross-document view transitions block clicks while they run (700 ms lost the first click) → keep them at 200/300 ms and skip on the first pointerdown/keydown via `pagereveal`, re-sending the click to `elementFromPoint`.
+- 2026-10-13 (LAI): line art beside a title overlapped it only from 1024 to 1439 px → measure title versus art at every width band, not only 390 and 1440.
+- 2026-10-13 (LAI): Cloudflare Workers assets redirect `/x.html` to `/x` (307) → fetch HTML fragments by the extensionless path.
+- 2026-10-13: the in-app browser pane throttles requestAnimationFrame to about 2 per second when it is not in front → measure motion in headless Playwright, never in the pane.

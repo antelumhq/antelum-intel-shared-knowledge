@@ -1,0 +1,25 @@
+# Antelum print template for DesignCraft. Tokens: ../antelum-tokens.json. Run:
+#   designcraft-cli script antelum-styles.dcs --save antelum-template.designcraft --export antelum-template-preview.png
+file.new {"preset": "A4", "pages": 2}
+swatch.create {"name": "Antelum ink", "color": "#021529"}
+swatch.create {"name": "Antelum navy", "color": "#0B2D4F"}
+swatch.create {"name": "Antelum slate", "color": "#4A5B70"}
+swatch.create {"name": "Antelum paper", "color": "#F7F7F7"}
+swatch.create {"name": "Antelum wash", "color": "#EEF4FA"}
+swatch.create {"name": "Antelum line", "color": "#D9DEE5"}
+swatch.create {"name": "Antelum action", "color": "#006BC7"}
+swatch.create {"name": "Antelum beam", "color": "#0C91F6"}
+swatch.create {"name": "Antelum sky", "color": "#6FC3F7"}
+style.paragraph.create {"name": "Antelum Display", "chars": {"fontFamily": "Outfit", "fontStyle": "Medium", "fill": "Antelum ink", "size": 40, "leading": {"kind": "points", "value": 44}, "tracking": -35}, "para": {"spaceAfter": 12}}
+style.paragraph.create {"name": "Antelum Heading", "chars": {"fontFamily": "Outfit", "fontStyle": "Medium", "fill": "Antelum ink", "size": 20, "leading": {"kind": "points", "value": 24}, "tracking": -20}, "para": {"spaceBefore": 18, "spaceAfter": 6}}
+style.paragraph.create {"name": "Antelum Body", "chars": {"fontFamily": "IBM Plex Sans", "fontStyle": "Regular", "fill": "Antelum ink", "size": 10, "leading": {"kind": "points", "value": 15}}, "para": {"spaceAfter": 6}}
+style.paragraph.create {"name": "Antelum Caption", "basedOn": "Antelum Body", "chars": {"fontFamily": "IBM Plex Sans", "fontStyle": "Regular", "size": 8, "leading": {"kind": "points", "value": 11}}}
+style.paragraph.create {"name": "Antelum Eyebrow", "chars": {"fontFamily": "IBM Plex Sans", "fontStyle": "SemiBold", "fill": "Antelum action", "size": 8, "tracking": 160, "capitalization": "allCaps"}, "para": {"spaceAfter": 6}}
+style.character.create {"name": "Antelum Strong", "chars": {"fontFamily": "IBM Plex Sans", "fontStyle": "SemiBold"}}
+frame.create {"rect": [56, 56, 539, 76], "content": "text", "text": "ANTELUM"}
+style.paragraph.apply {"name": "Antelum Eyebrow"}
+frame.create {"rect": [56, 84, 539, 190], "content": "text", "text": "Before the light"}
+style.paragraph.apply {"name": "Antelum Display"}
+frame.create {"rect": [56, 200, 539, 420], "content": "text", "text": "Replace this paragraph with the body copy. Body text is IBM Plex Sans at 10 on 15 points, left aligned, in ink on paper."}
+style.paragraph.apply {"name": "Antelum Body"}
+style.list {}

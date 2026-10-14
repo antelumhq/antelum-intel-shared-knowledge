@@ -8,6 +8,8 @@ content.
 ## Where to find references
 
 - The owner's own picks.
+- The owner's Pinterest board y5os-refs, read into Refs by `tools/pinterest-refs.mjs` (pick a piece with several transitions, element types and text
+  animation). Write what you extract up as a named system: `motion-design-system.md`.
 - The `antelum-design` reference library (35 sites).
 - Public galleries of AI-made product films (search for "made with Claude" launch videos), and
   well-made launch films from studios the owner likes.

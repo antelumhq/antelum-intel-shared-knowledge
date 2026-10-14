@@ -9,6 +9,8 @@ Updated: 2026-10-02
 
 # Y5AM Editor (beta)
 
+**House rules (owner, 2026-10-07).** Style library default, apps on the halo, no arrows, launch structure, voice pace and sync, lockup timing, horizon B17: `~/.claude/skills/motion-director/references/studio-rules.md` sections 2c and 2d win over this file.
+
 The user reviews a video in the editor; you make the project and act on what they left. Their work is saved to disk, so you can always read it back.
 
 ## Where it lives

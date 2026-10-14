@@ -1,0 +1,165 @@
+1
+00:00:00,000 --> 00:00:02,390
+ 
+Someone rebuilt Photoshop from scratch
+
+2
+00:00:02,390 --> 00:00:02,400
+Someone rebuilt Photoshop from scratch
+ 
+
+3
+00:00:02,400 --> 00:00:05,110
+Someone rebuilt Photoshop from scratch
+in Rust and gave it away. PhotoCraft is
+
+4
+00:00:05,110 --> 00:00:05,120
+in Rust and gave it away. PhotoCraft is
+ 
+
+5
+00:00:05,120 --> 00:00:07,590
+in Rust and gave it away. PhotoCraft is
+an open-source clean room rebuild.
+
+6
+00:00:07,590 --> 00:00:07,600
+an open-source clean room rebuild.
+ 
+
+7
+00:00:07,600 --> 00:00:10,630
+an open-source clean room rebuild.
+Layers, masks, adjustment layers, type,
+
+8
+00:00:10,630 --> 00:00:10,640
+Layers, masks, adjustment layers, type,
+ 
+
+9
+00:00:10,640 --> 00:00:12,990
+Layers, masks, adjustment layers, type,
+and real PSD files you can open, edit,
+
+10
+00:00:12,990 --> 00:00:13,000
+and real PSD files you can open, edit,
+ 
+
+11
+00:00:13,000 --> 00:00:15,710
+and real PSD files you can open, edit,
+and save. It runs on Mac, Windows,
+
+12
+00:00:15,710 --> 00:00:15,720
+and save. It runs on Mac, Windows,
+ 
+
+13
+00:00:15,720 --> 00:00:17,910
+and save. It runs on Mac, Windows,
+Linux, and even in the browser. Here's
+
+14
+00:00:17,910 --> 00:00:17,920
+Linux, and even in the browser. Here's
+ 
+
+15
+00:00:17,920 --> 00:00:20,510
+Linux, and even in the browser. Here's
+the twist. Every menu item, tool, and
+
+16
+00:00:20,510 --> 00:00:20,520
+the twist. Every menu item, tool, and
+ 
+
+17
+00:00:20,520 --> 00:00:22,710
+the twist. Every menu item, tool, and
+dialogue is a command. The app, the
+
+18
+00:00:22,710 --> 00:00:22,720
+dialogue is a command. The app, the
+ 
+
+19
+00:00:22,720 --> 00:00:25,150
+dialogue is a command. The app, the
+command line, and an MCP server all call
+
+20
+00:00:25,150 --> 00:00:25,160
+command line, and an MCP server all call
+ 
+
+21
+00:00:25,160 --> 00:00:27,030
+command line, and an MCP server all call
+the same ones. So, anything you can
+
+22
+00:00:27,030 --> 00:00:27,040
+the same ones. So, anything you can
+ 
+
+23
+00:00:27,040 --> 00:00:29,430
+the same ones. So, anything you can
+click, a script, or an agent can do. The
+
+24
+00:00:29,430 --> 00:00:29,440
+click, a script, or an agent can do. The
+ 
+
+25
+00:00:29,440 --> 00:00:31,790
+click, a script, or an agent can do. The
+catch? It's early alpha, and the team
+
+26
+00:00:31,790 --> 00:00:31,800
+catch? It's early alpha, and the team
+ 
+
+27
+00:00:31,800 --> 00:00:33,470
+catch? It's early alpha, and the team
+says plainly it's not a Photoshop
+
+28
+00:00:33,470 --> 00:00:33,480
+says plainly it's not a Photoshop
+ 
+
+29
+00:00:33,480 --> 00:00:35,510
+says plainly it's not a Photoshop
+replacement for daily pro work yet.
+
+30
+00:00:35,510 --> 00:00:35,520
+replacement for daily pro work yet.
+ 
+
+31
+00:00:35,520 --> 00:00:37,790
+replacement for daily pro work yet.
+6,000 stars in a week. Would you switch
+
+32
+00:00:37,790 --> 00:00:37,800
+6,000 stars in a week. Would you switch
+ 
+
+33
+00:00:37,800 --> 00:00:40,320
+6,000 stars in a week. Would you switch
+from Adobe
+

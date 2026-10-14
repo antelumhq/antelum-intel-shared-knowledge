@@ -1,0 +1,125 @@
+1
+00:00:00,000 --> 00:00:02,270
+ 
+Stop paying Adobe monthly rent for
+
+2
+00:00:02,270 --> 00:00:02,280
+Stop paying Adobe monthly rent for
+ 
+
+3
+00:00:02,280 --> 00:00:04,510
+Stop paying Adobe monthly rent for
+Photoshop. There's a brand new
+
+4
+00:00:04,510 --> 00:00:04,520
+Photoshop. There's a brand new
+ 
+
+5
+00:00:04,520 --> 00:00:06,750
+Photoshop. There's a brand new
+open-source clone built entirely in Rust
+
+6
+00:00:06,750 --> 00:00:06,760
+open-source clone built entirely in Rust
+ 
+
+7
+00:00:06,760 --> 00:00:09,470
+open-source clone built entirely in Rust
+called PhotoCraft and it runs natively
+
+8
+00:00:09,470 --> 00:00:09,480
+called PhotoCraft and it runs natively
+ 
+
+9
+00:00:09,480 --> 00:00:12,110
+called PhotoCraft and it runs natively
+on your GPU without electron. We're
+
+10
+00:00:12,110 --> 00:00:12,120
+on your GPU without electron. We're
+ 
+
+11
+00:00:12,120 --> 00:00:14,630
+on your GPU without electron. We're
+talking full layer masks, adjustment
+
+12
+00:00:14,630 --> 00:00:14,640
+talking full layer masks, adjustment
+ 
+
+13
+00:00:14,640 --> 00:00:17,350
+talking full layer masks, adjustment
+layers, vector shapes, and pixel-perfect
+
+14
+00:00:17,350 --> 00:00:17,360
+layers, vector shapes, and pixel-perfect
+ 
+
+15
+00:00:17,360 --> 00:00:20,270
+layers, vector shapes, and pixel-perfect
+PSD imports. It's insanely fast because
+
+16
+00:00:20,270 --> 00:00:20,280
+PSD imports. It's insanely fast because
+ 
+
+17
+00:00:20,280 --> 00:00:22,790
+PSD imports. It's insanely fast because
+of its Rust engine and every action is a
+
+18
+00:00:22,790 --> 00:00:22,800
+of its Rust engine and every action is a
+ 
+
+19
+00:00:22,800 --> 00:00:25,430
+of its Rust engine and every action is a
+command, making it completely scriptable
+
+20
+00:00:25,430 --> 00:00:25,440
+command, making it completely scriptable
+ 
+
+21
+00:00:25,440 --> 00:00:28,030
+command, making it completely scriptable
+for AI agents. It runs as a native
+
+22
+00:00:28,030 --> 00:00:28,040
+for AI agents. It runs as a native
+ 
+
+23
+00:00:28,040 --> 00:00:30,110
+for AI agents. It runs as a native
+desktop app or right in the browser,
+
+24
+00:00:30,110 --> 00:00:30,120
+desktop app or right in the browser,
+ 
+
+25
+00:00:30,120 --> 00:00:33,400
+desktop app or right in the browser,
+which is why you'll want to
+

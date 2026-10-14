@@ -1,4 +1,4 @@
-Updated: 2026-10-03
+Updated: 2026-10-14
 
 # Critique loop
 
@@ -14,7 +14,7 @@ this loop on every draft, for videos, decks, charts and pages alike.
 | Motion craft | Varied eases by role, motivated transitions, no idle frames, no jitter. |
 | Graphic richness | A designed graphic layer in every shot; a new graphic event at least every two beats; numbers animate. (Videos.) |
 | Depth | Layers, parallax, shadow or texture give space; nothing looks flat by accident. |
-| Pacing | Shot lengths match the style guide; text is readable; the end lands. |
+| Pacing | Energetic: holds 0.3 to 0.6 s, an event every 0.5 to 0.6 s, under 10 percent frozen time; text readable; the close lands on the voice. |
 | Sound sync | Cuts and hits land on the grid; every key interaction has its sound. (Films only.) |
 | Clarity | A first-time viewer can say what the product does after one watch. |
 | Data truth | Numbers, axes and charts are correct and labelled. (When there is data.) |
@@ -23,6 +23,14 @@ this loop on every draft, for videos, decks, charts and pages alike.
 ## The loop
 
 1. Render stills at every beat change (films) or screenshots at desktop and mobile (pages, decks).
+   For films also run the frame-difference audit (Y-0080: frozen stretches, pops, cuts; being moved
+   to `y5am-os/tools/`) and give the critic its curve and a short low-resolution clip, so motion
+   craft is judged on movement, not on stills alone. Repeated critique lessons (small portrait
+   text, dotted wipes, a close that repeats the last composition, flat depth) are rules in
+   `studio-rules.md` 2c; fix them before scoring. Run the brand check on each still or the video
+   (`brand_check.py <file> --type still|illustration|social_9x16|deck_slide`, command and limits in
+   `creative-toolchain/references/generation-chain.md` step 6). It warns only; aim for 10, fix what it
+   names, and put its overall score in the report. It cannot see font, easing or fade-only text.
 2. Score each axis with one line of evidence pointing at a still or timestamp.
 3. Fix the lowest axis first. Change one thing per axis per round.
 4. Re-render and rescore. Stop when every applicable axis is 8 or more (mark the others n/a).
@@ -30,4 +38,7 @@ this loop on every draft, for videos, decks, charts and pages alike.
 6. For motion code (elements, web motion), also check it against `~/.claude/skills/review-animations/SKILL.md`; its bar is high and approval is earned.
 7. Optional second opinion: give Codex the stills and the rubric and compare its scores.
 
-Report the final table with the delivery.
+Report the final table with the delivery. Finish with `film-to-editor.mjs`.
+
+When a critique finds a fault twice, write the rule into `studio-rules.md` or the skill that owns
+it in the same turn, so the next film starts from it.

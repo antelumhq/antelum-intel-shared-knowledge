@@ -1,0 +1,1389 @@
+{
+  "updated": "2026-10-08",
+  "weights": {
+    "feasible": 0.35,
+    "quality": 0.35,
+    "editability": 0.15,
+    "cost": 0.1,
+    "speed": 0.05
+  },
+  "scale": "1 to 5; cost 5 = free; rank by weighted score, ties by editability",
+  "alpha_note": "All twelve Craft apps are alpha (first commits Oct 2026). Their own parity figures: PrintCraft 30 to 35 percent, FilmCraft 50 to 60 percent ready for work, EffectCraft 30 to 50 percent real-world use, PhotoCraft AI tier about 5 percent. Scores use feasibility on the installed version, not feature counts. WordCraft, GridCraft, DeckCraft, SoundCraft and CadCraft (0.3.0) are one day older than the first seven and were tested on one small file each.",
+  "jobs": [
+    {
+      "id": "layered_still_banner",
+      "title": "Layered still or banner (editable hand-off)",
+      "note": "Rank 1 flips to PhotoCraft when the recipient needs a real PSD with live type. PhotoCraft is alpha (PSD round trip good for structure, about 65 percent pixel-exact on its wider corpus, text can rasterise after interactive edits).",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "Hand SVG layout on the brand kit",
+          "agent": "illustration-animator (system by brand-designer)",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 3,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 4.25,
+          "licence": "house",
+          "fallback": "PhotoCraft plus BiRefNet cut-out",
+          "applies_to": null,
+          "notes": "Vector layers open in any editor; no photo layers. Client-safe, nothing leaves the machine."
+        },
+        {
+          "rank": 2,
+          "tool": "PhotoCraft plus BiRefNet cut-out",
+          "agent": "photocraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 4,
+            "editability": 5,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 4.2,
+          "licence": "MIT (BiRefNet), MIT OR Apache-2.0 (PhotoCraft)",
+          "fallback": "Carousel kit (HTML slides to PNG)",
+          "applies_to": "photo composites",
+          "notes": "Cleaner cut-outs than PhotoCraft's heuristic Select Subject. BiRefNet general installed 2026-10-08 (CPU, 18 s per 1200x800 image, `cutout`); PNG with alpha placed in a PhotoCraft layer, tested."
+        },
+        {
+          "rank": 3,
+          "tool": "Carousel kit (HTML slides to PNG)",
+          "agent": "content-producer",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 2,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 4.15,
+          "licence": "house",
+          "fallback": "PhotoCraft scripted PSD",
+          "applies_to": null,
+          "notes": "Best for social banners; editable as HTML only."
+        },
+        {
+          "rank": 4,
+          "tool": "PhotoCraft scripted PSD",
+          "agent": "photocraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 5,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.85,
+          "licence": "MIT OR Apache-2.0",
+          "fallback": "Codex GPT Image plus type overlay",
+          "applies_to": null,
+          "notes": "Wins on editable PSD layers and type. Alpha: build type in a script, re-select after undo (#1402, #1356), check the PSD in a second viewer."
+        },
+        {
+          "rank": 5,
+          "tool": "Codex GPT Image plus type overlay",
+          "agent": "creative-producer (codex-partner)",
+          "scores": {
+            "feasible": 4,
+            "quality": 4,
+            "editability": 1,
+            "cost": 4,
+            "speed": 4
+          },
+          "weighted": 3.55,
+          "licence": "provider terms (ChatGPT plan)",
+          "fallback": null,
+          "applies_to": null,
+          "notes": "Flat raster, no layers. Client work only if the client approved OpenAI as a provider."
+        }
+      ]
+    },
+    {
+      "id": "flat_hero_image",
+      "title": "Flat hero image",
+      "note": "Close call between Codex and hand SVG. Client work without OpenAI approval flips rank 1 to SVG or the client's own assets.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "Codex GPT Image",
+          "agent": "creative-producer (codex-partner)",
+          "scores": {
+            "feasible": 4,
+            "quality": 5,
+            "editability": 2,
+            "cost": 4,
+            "speed": 4
+          },
+          "weighted": 4.05,
+          "licence": "provider terms (ChatGPT plan)",
+          "fallback": "Hand SVG or illustration",
+          "applies_to": null,
+          "notes": "Default for raster stills. Client approval of the provider needed."
+        },
+        {
+          "rank": 2,
+          "tool": "Hand SVG or illustration",
+          "agent": "illustration-animator",
+          "scores": {
+            "feasible": 5,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 2
+          },
+          "weighted": 4.0,
+          "licence": "house",
+          "fallback": "antelum-infographic",
+          "applies_to": null,
+          "notes": "Right for graphic heroes, not photographic ones."
+        },
+        {
+          "rank": 3,
+          "tool": "antelum-infographic",
+          "agent": "content-producer",
+          "scores": {
+            "feasible": 5,
+            "quality": 3,
+            "editability": 3,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.9,
+          "licence": "house",
+          "fallback": "PhotoCraft composite of existing assets",
+          "applies_to": "data-led heroes",
+          "notes": "Only for data-led heroes."
+        },
+        {
+          "rank": 4,
+          "tool": "PhotoCraft composite of existing assets",
+          "agent": "photocraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.7,
+          "licence": "MIT OR Apache-2.0",
+          "fallback": "Higgsfield Soul 2.0 or Nano Banana 2",
+          "applies_to": null,
+          "notes": "Good for assembling approved assets; no generation."
+        },
+        {
+          "rank": 5,
+          "tool": "Higgsfield Soul 2.0 or Nano Banana 2",
+          "agent": "creative-producer",
+          "scores": {
+            "feasible": 3,
+            "quality": 5,
+            "editability": 2,
+            "cost": 2,
+            "speed": 3
+          },
+          "weighted": 3.45,
+          "licence": "paid service, own projects only",
+          "fallback": null,
+          "applies_to": null,
+          "notes": "Only after a pre-flight sheet and the owner's yes; never client material by default."
+        }
+      ]
+    },
+    {
+      "id": "icon_logo_set",
+      "title": "Icon or logo set",
+      "note": "Our icon libraries win. VectorCraft is a scripted fallback and its default look is never the delivered look.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "libraries/icons, icon-system, better-icons",
+          "agent": "brand-designer",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 5,
+            "cost": 5,
+            "speed": 5
+          },
+          "weighted": 4.65,
+          "licence": "house",
+          "fallback": "Hand SVG icons",
+          "applies_to": null,
+          "notes": "Reuse what exists first."
+        },
+        {
+          "rank": 2,
+          "tool": "Hand SVG icons",
+          "agent": "illustration-animator",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 5,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 4.55,
+          "licence": "house",
+          "fallback": "VectorCraft scripted set",
+          "applies_to": null,
+          "notes": "Brand grid and stroke rules."
+        },
+        {
+          "rank": 3,
+          "tool": "VectorCraft scripted set",
+          "agent": "vectorcraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 3.75,
+          "licence": "Apache-2.0",
+          "fallback": "Codex image then png-to-svg",
+          "applies_to": null,
+          "notes": "Alpha. Default white fill and hairline must be restyled; pass hex values, the palette library is broken (#536)."
+        },
+        {
+          "rank": 4,
+          "tool": "Codex image then png-to-svg",
+          "agent": "illustration-animator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 3,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 3.6,
+          "licence": "provider terms, house",
+          "fallback": "Codex raster only",
+          "applies_to": null,
+          "notes": "Trace needs cleanup."
+        },
+        {
+          "rank": 5,
+          "tool": "Codex raster only",
+          "agent": "creative-producer",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 1,
+            "cost": 4,
+            "speed": 4
+          },
+          "weighted": 3.2,
+          "licence": "provider terms (ChatGPT plan)",
+          "fallback": null,
+          "applies_to": null,
+          "notes": "Not scalable; last resort."
+        }
+      ]
+    },
+    {
+      "id": "line_illustration",
+      "title": "Line illustration",
+      "note": "Owner rule: line art starts from Codex images the owner picks, then is vectorised; it is never self-drawn.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "Codex image the owner picks, then png-to-svg",
+          "agent": "illustration-animator with creative-producer",
+          "scores": {
+            "feasible": 4,
+            "quality": 5,
+            "editability": 4,
+            "cost": 4,
+            "speed": 3
+          },
+          "weighted": 4.3,
+          "licence": "provider terms, house",
+          "fallback": "Codex raster only",
+          "applies_to": null,
+          "notes": "Opus at high effort for SVG fixes."
+        },
+        {
+          "rank": 2,
+          "tool": "Codex raster only",
+          "agent": "creative-producer",
+          "scores": {
+            "feasible": 4,
+            "quality": 4,
+            "editability": 1,
+            "cost": 4,
+            "speed": 4
+          },
+          "weighted": 3.55,
+          "licence": "provider terms (ChatGPT plan)",
+          "fallback": "VectorCraft clean-up of the traced SVG",
+          "applies_to": null,
+          "notes": "Fine for previews."
+        },
+        {
+          "rank": 3,
+          "tool": "VectorCraft clean-up of the traced SVG",
+          "agent": "vectorcraft-operator",
+          "scores": {
+            "feasible": 3,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.35,
+          "licence": "Apache-2.0",
+          "fallback": "Self-drawn hand SVG",
+          "applies_to": null,
+          "notes": "Scripted boolean and stroke fixes; hidden groups are lost on SVG round trip (#522)."
+        },
+        {
+          "rank": 4,
+          "tool": "Self-drawn hand SVG",
+          "agent": "illustration-animator",
+          "scores": {
+            "feasible": 2,
+            "quality": 3,
+            "editability": 5,
+            "cost": 5,
+            "speed": 2
+          },
+          "weighted": 3.1,
+          "licence": "house",
+          "fallback": null,
+          "applies_to": null,
+          "notes": "Against the owner rule for line art; only for geometric marks."
+        }
+      ]
+    },
+    {
+      "id": "photo_set_grading",
+      "title": "Photo set grading",
+      "note": "A Craft app ranks first because it is the only local raw develop route. Alpha: check one frame per camera body before a batch.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "LightCraft raw develop, one look across a folder",
+          "agent": "lightcraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 3.75,
+          "licence": "Apache-2.0",
+          "fallback": "PhotoCraft action list over a folder",
+          "applies_to": null,
+          "notes": "Auto exposure underexposes some raws (#318); import RAW only, convert HEIC first."
+        },
+        {
+          "rank": 2,
+          "tool": "PhotoCraft action list over a folder",
+          "agent": "photocraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 3,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.55,
+          "licence": "MIT OR Apache-2.0",
+          "fallback": "ffmpeg LUT batch",
+          "applies_to": null,
+          "notes": "Good for JPEG batches, not raw."
+        },
+        {
+          "rank": 3,
+          "tool": "ffmpeg LUT batch",
+          "agent": "content-producer",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 2,
+            "cost": 5,
+            "speed": 5
+          },
+          "weighted": 3.5,
+          "licence": "LGPL or GPL (build dependent)",
+          "fallback": null,
+          "applies_to": null,
+          "notes": "Fast and exact; no per-image judgement."
+        }
+      ]
+    },
+    {
+      "id": "video_edit_rough_cut",
+      "title": "Video edit or rough cut",
+      "note": "HyperFrames wins for compositions. FilmCraft wins only when an editable XML or EDL timeline is the hand-off. auto-editor now feeds FilmCraft a silence-cut XML and ranks second for a plain rough cut.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "HyperFrames composition with the video-editor skill",
+          "agent": "motion-designer",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 3,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 4.25,
+          "licence": "house skill",
+          "fallback": "auto-editor silence cut, XML into FilmCraft",
+          "applies_to": null,
+          "notes": "Films over 15 s stay here."
+        },
+        {
+          "rank": 2,
+          "tool": "auto-editor silence cut, XML into FilmCraft",
+          "agent": "filmcraft-operator",
+          "scores": {
+            "feasible": 5,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 5
+          },
+          "weighted": 4.15,
+          "licence": "Unlicense",
+          "fallback": "FilmCraft from XML, EDL or OTIO",
+          "applies_to": null,
+          "notes": "Installed 2026-10-08 (`roughcut`, 0.4 s for a 19 s clip). Premiere XML imported into FilmCraft as 6 separate clips, tested. Rough cut only; silence threshold needs a listen."
+        },
+        {
+          "rank": 3,
+          "tool": "FilmCraft from XML, EDL or OTIO",
+          "agent": "filmcraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.7,
+          "licence": "Apache-2.0",
+          "fallback": "ffmpeg direct cuts",
+          "applies_to": null,
+          "notes": "Alpha, ready for real work 50 to 60 percent per its roadmap. Normalise media with ffmpeg first; H.264 and ProRes only; CPU export."
+        },
+        {
+          "rank": 4,
+          "tool": "ffmpeg direct cuts",
+          "agent": "content-producer",
+          "scores": {
+            "feasible": 5,
+            "quality": 3,
+            "editability": 1,
+            "cost": 5,
+            "speed": 5
+          },
+          "weighted": 3.7,
+          "licence": "LGPL or GPL (build dependent)",
+          "fallback": null,
+          "applies_to": null,
+          "notes": "Exact and fast for trims and joins."
+        }
+      ]
+    },
+    {
+      "id": "captions_subtitles",
+      "title": "Captions or subtitles",
+      "note": "No Craft app wins. FilmCraft's built-in whisper (tiny measured 12.2 percent word error) is a fallback for editing in place.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "HyperFrames transcribe, styled captions",
+          "agent": "motion-designer",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 4,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 4.45,
+          "licence": "house skill",
+          "fallback": "whisper-large-v3-turbo (local)",
+          "applies_to": null,
+          "notes": "Check the local speech model is present before the job."
+        },
+        {
+          "rank": 2,
+          "tool": "whisper-large-v3-turbo (local)",
+          "agent": "motion-designer",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 4,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 4.45,
+          "licence": "MIT",
+          "fallback": "FilmCraft captions on a timeline",
+          "applies_to": "accuracy-critical transcripts",
+          "notes": "Installed 2026-10-08 (faster-whisper, int8 on CPU, 10 s for a 19 s clip, `transcribe`). SRT imported into FilmCraft as captions, tested. Writes srt, vtt and word-level JSON."
+        },
+        {
+          "rank": 3,
+          "tool": "FilmCraft captions on a timeline",
+          "agent": "filmcraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.7,
+          "licence": "Apache-2.0",
+          "fallback": "EffectCraft text layers",
+          "applies_to": null,
+          "notes": "Transcription is synchronous with no progress bar."
+        },
+        {
+          "rank": 4,
+          "tool": "EffectCraft text layers",
+          "agent": "effectcraft-operator",
+          "scores": {
+            "feasible": 3,
+            "quality": 3,
+            "editability": 3,
+            "cost": 5,
+            "speed": 2
+          },
+          "weighted": 3.15,
+          "licence": "Apache-2.0",
+          "fallback": null,
+          "applies_to": null,
+          "notes": "Manual and slow; paragraph alignment bug (#316)."
+        }
+      ]
+    },
+    {
+      "id": "motion_sting_lower_third",
+      "title": "Motion sting or lower third",
+      "note": "HyperFrames already renders alpha formats; EffectCraft ProRes 4444 is a fallback, not a winner.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "HyperFrames or libraries/animate",
+          "agent": "motion-designer",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 4,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 4.4,
+          "licence": "house skill",
+          "fallback": "SAM2 matte then overlay",
+          "applies_to": null,
+          "notes": "Brand tokens, designed transitions."
+        },
+        {
+          "rank": 2,
+          "tool": "SAM2 matte then overlay",
+          "agent": "motion-designer",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 3,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 3.6,
+          "licence": "Apache-2.0",
+          "fallback": "EffectCraft scripted .jsx, ProRes 4444 alpha",
+          "applies_to": "subject mattes",
+          "notes": "SAM 2.1 small installed 2026-10-08 (`segment`, about 5 s per image on CPU). Mask used in PhotoCraft as a layer mask, tested. Point or box prompt; use when a subject matte is needed."
+        },
+        {
+          "rank": 3,
+          "tool": "EffectCraft scripted .jsx, ProRes 4444 alpha",
+          "agent": "effectcraft-operator",
+          "scores": {
+            "feasible": 3,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 2
+          },
+          "weighted": 3.3,
+          "licence": "Apache-2.0",
+          "fallback": "Higgsfield video clip as a layer",
+          "applies_to": null,
+          "notes": "Alpha, real-world use 30 to 50 percent per its own gaps file; audio can be silent (#274); absolute --out paths (#300, re-tested present)."
+        },
+        {
+          "rank": 4,
+          "tool": "Higgsfield video clip as a layer",
+          "agent": "creative-producer",
+          "scores": {
+            "feasible": 3,
+            "quality": 4,
+            "editability": 1,
+            "cost": 2,
+            "speed": 2
+          },
+          "weighted": 2.9,
+          "licence": "paid service, own projects only",
+          "fallback": null,
+          "applies_to": null,
+          "notes": "A clip, not a graphic; pre-flight sheet first."
+        }
+      ]
+    },
+    {
+      "id": "web_lottie_micro_motion",
+      "title": "Web Lottie or micro-motion",
+      "note": "Our web route wins. EffectCraft Lottie export lists dropped features in `warnings`; use it only when the comp already exists.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "CSS or GSAP (ScrollTrigger, SplitText)",
+          "agent": "web-motion-designer",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 4,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 4.45,
+          "licence": "GSAP standard licence",
+          "fallback": "Lottie by hand",
+          "applies_to": null,
+          "notes": "Reduced motion and speed budget apply."
+        },
+        {
+          "rank": 2,
+          "tool": "Lottie by hand",
+          "agent": "illustration-animator",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 4,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 4.4,
+          "licence": "house, lottie-web MIT",
+          "fallback": "HyperFrames render to WebM or GIF",
+          "applies_to": null,
+          "notes": "Poster for reduced motion."
+        },
+        {
+          "rank": 3,
+          "tool": "HyperFrames render to WebM or GIF",
+          "agent": "motion-designer",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 1,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 3.3,
+          "licence": "house skill",
+          "fallback": "EffectCraft Lottie export",
+          "applies_to": null,
+          "notes": "Heavier than Lottie."
+        },
+        {
+          "rank": 4,
+          "tool": "EffectCraft Lottie export",
+          "agent": "effectcraft-operator",
+          "scores": {
+            "feasible": 3,
+            "quality": 3,
+            "editability": 3,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.2,
+          "licence": "Apache-2.0",
+          "fallback": null,
+          "applies_to": null,
+          "notes": "Check `warnings` for dropped features; test in the web player."
+        }
+      ]
+    },
+    {
+      "id": "three_d_scene",
+      "title": "3D scene",
+      "note": "Three.js with one shared canvas and a baked poster. EffectCraft 3D is missing options (#315).",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "Three.js scene with a free CC0 pack",
+          "agent": "creative-technologist",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 4,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 4.4,
+          "licence": "MIT (three.js)",
+          "fallback": "Three.js code primitives or extruded SVG",
+          "applies_to": null,
+          "notes": "Meshopt, KTX2, DPR cap 1.5 on phones."
+        },
+        {
+          "rank": 2,
+          "tool": "Three.js code primitives or extruded SVG",
+          "agent": "creative-technologist",
+          "scores": {
+            "feasible": 5,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 4.1,
+          "licence": "MIT (three.js)",
+          "fallback": "TripoSR locally (Hunyuan retired)",
+          "applies_to": null,
+          "notes": "Quick and on brand."
+        },
+        {
+          "rank": 3,
+          "tool": "Higgsfield 3D model from a Codex style sheet (Hunyuan retired; TripoSR is the local fallback)",
+          "agent": "creative-producer",
+          "scores": {
+            "feasible": 3,
+            "quality": 4,
+            "editability": 2,
+            "cost": 2,
+            "speed": 3
+          },
+          "weighted": 3.1,
+          "licence": "paid service, own projects only",
+          "fallback": "EffectCraft 3D layers",
+          "applies_to": null,
+          "notes": "Pre-flight sheet and the owner's yes first."
+        },
+        {
+          "rank": 4,
+          "tool": "EffectCraft 3D layers",
+          "agent": "effectcraft-operator",
+          "scores": {
+            "feasible": 2,
+            "quality": 2,
+            "editability": 2,
+            "cost": 5,
+            "speed": 2
+          },
+          "weighted": 2.3,
+          "licence": "Apache-2.0",
+          "fallback": null,
+          "applies_to": null,
+          "notes": "Not recommended; Front, Bevel, Side, Back options are missing."
+        }
+      ]
+    },
+    {
+      "id": "explainer_film",
+      "title": "Explainer film",
+      "note": "HyperFrames composition with Codex stills, Kokoro voice and an ACE-Step bed. Paid clips only as final layers.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "HyperFrames with Codex stills, Kokoro or Chatterbox voice, ACE-Step bed",
+          "agent": "motion-designer with sound-designer",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 4,
+            "cost": 5,
+            "speed": 2
+          },
+          "weighted": 4.35,
+          "licence": "house; Kokoro Apache-2.0, Chatterbox MIT, ACE-Step Apache-2.0",
+          "fallback": "FilmCraft assembly of delivered clips",
+          "applies_to": null,
+          "notes": "Owner gate for tier L. No non-commercial weights on client work."
+        },
+        {
+          "rank": 2,
+          "tool": "FilmCraft assembly of delivered clips",
+          "agent": "filmcraft-operator",
+          "scores": {
+            "feasible": 3,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.35,
+          "licence": "Apache-2.0",
+          "fallback": "Higgsfield video explainer clips",
+          "applies_to": null,
+          "notes": "Assembly only, not authoring."
+        },
+        {
+          "rank": 3,
+          "tool": "Higgsfield video explainer clips",
+          "agent": "creative-producer",
+          "scores": {
+            "feasible": 3,
+            "quality": 4,
+            "editability": 2,
+            "cost": 2,
+            "speed": 2
+          },
+          "weighted": 3.05,
+          "licence": "paid service, own projects only",
+          "fallback": "EffectCraft scripted piece",
+          "applies_to": null,
+          "notes": "Pre-flight sheet, final only."
+        },
+        {
+          "rank": 4,
+          "tool": "EffectCraft scripted piece",
+          "agent": "effectcraft-operator",
+          "scores": {
+            "feasible": 2,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 2
+          },
+          "weighted": 2.95,
+          "licence": "Apache-2.0",
+          "fallback": null,
+          "applies_to": null,
+          "notes": "Only for pieces of 15 s or less; check sound by ear."
+        }
+      ]
+    },
+    {
+      "id": "pdf_review_annotation",
+      "title": "PDF review and annotation",
+      "note": "Close call: PrintCraft parity is only 30 to 35 percent (its roadmap). It wins on visual markup, redaction, combine and split. Not for legally binding signing (#318).",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "PrintCraft review, redact, combine, split",
+          "agent": "printcraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 3.75,
+          "licence": "Apache-2.0",
+          "fallback": "pdf skill (scripted)",
+          "applies_to": null,
+          "notes": "Work on a copy. Scanned-page redaction blanks the whole image (#283). Split big files first (#307)."
+        },
+        {
+          "rank": 2,
+          "tool": "pdf skill (scripted)",
+          "agent": "doc-writer",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 3,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 3.6,
+          "licence": "house skill",
+          "fallback": "docx skill track changes on the source",
+          "applies_to": null,
+          "notes": "Text extraction, forms, merge, light marks."
+        },
+        {
+          "rank": 3,
+          "tool": "docx skill track changes on the source",
+          "agent": "doc-writer",
+          "scores": {
+            "feasible": 3,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 3.4,
+          "licence": "house skill",
+          "fallback": null,
+          "applies_to": "source available",
+          "notes": "Only when the Word source exists."
+        }
+      ]
+    },
+    {
+      "id": "print_layout_workbook",
+      "title": "Print layout or workbook",
+      "note": "DesignCraft wins on script rebuild and IDML work, but is held back by no frame threading, no PDF/X-4 (#159) and IDML table loss (#162). Its self-reported 99 percent breadth measures wiring, not behaviour.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "docx skill to PDF",
+          "agent": "doc-writer",
+          "scores": {
+            "feasible": 5,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 4.1,
+          "licence": "house skill",
+          "fallback": "HTML and CSS paged media to PDF",
+          "applies_to": null,
+          "notes": "Fine for text-led workbooks."
+        },
+        {
+          "rank": 2,
+          "tool": "HTML and CSS paged media to PDF",
+          "agent": "web-engineer",
+          "scores": {
+            "feasible": 4,
+            "quality": 4,
+            "editability": 3,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.9,
+          "licence": "house, unverified route",
+          "fallback": "DesignCraft .dcs layout with styles and parent pages",
+          "applies_to": null,
+          "notes": "Verify the print pipeline on one page before use."
+        },
+        {
+          "rank": 3,
+          "tool": "DesignCraft .dcs layout with styles and parent pages",
+          "agent": "designcraft-operator",
+          "scores": {
+            "feasible": 3,
+            "quality": 4,
+            "editability": 4,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.7,
+          "licence": "Apache-2.0",
+          "fallback": "pptx or master-slides exported to PDF",
+          "applies_to": null,
+          "notes": "Rebuilds when text changes; run font.list and report the source (#161)."
+        },
+        {
+          "rank": 4,
+          "tool": "pptx or master-slides exported to PDF",
+          "agent": "content-producer",
+          "scores": {
+            "feasible": 5,
+            "quality": 2,
+            "editability": 3,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 3.6,
+          "licence": "house skill",
+          "fallback": null,
+          "applies_to": null,
+          "notes": "Poor fit for workbooks."
+        }
+      ]
+    },
+    {
+      "id": "format_conversion",
+      "title": "Format conversion (PSD, AI, EPS, IDML, XML)",
+      "note": "Pick by format; rank among options that accept the file. Craft apps win here because no other local route reads these formats. Keep the original and say what was lost.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "PhotoCraft (PSD in and out)",
+          "agent": "photocraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 4,
+            "editability": 4,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 4.1,
+          "licence": "MIT OR Apache-2.0",
+          "fallback": "FilmCraft or EffectCraft timeline import and export",
+          "applies_to": "PSD, TIFF",
+          "notes": "LUT interpolation and optical kerning dropped silently (#1347, #1348)."
+        },
+        {
+          "rank": 2,
+          "tool": "FilmCraft or EffectCraft timeline import and export",
+          "agent": "filmcraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 4,
+            "editability": 3,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 3.95,
+          "licence": "Apache-2.0",
+          "fallback": "Ask for an open-format source or export",
+          "applies_to": "XML, EDL, OTIO",
+          "notes": "FCP7 XML, FCPXML, OTIO, EDL; no .aep, no .prproj."
+        },
+        {
+          "rank": 3,
+          "tool": "Ask for an open-format source or export",
+          "agent": "ticket-writer (owner request)",
+          "scores": {
+            "feasible": 2,
+            "quality": 5,
+            "editability": 5,
+            "cost": 5,
+            "speed": 1
+          },
+          "weighted": 3.75,
+          "licence": "n/a",
+          "fallback": "VectorCraft convert",
+          "applies_to": "any",
+          "notes": "Best quality, slow, often not possible."
+        },
+        {
+          "rank": 4,
+          "tool": "VectorCraft convert",
+          "agent": "vectorcraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 3,
+            "cost": 5,
+            "speed": 5
+          },
+          "weighted": 3.65,
+          "licence": "Apache-2.0",
+          "fallback": "DesignCraft IDML import",
+          "applies_to": "SVG, PDF, EPS, AI, DXF",
+          "notes": "Drops hidden groups and data-* (#522, re-tested present on 0.7.0); EPS effect-text error (#505)."
+        },
+        {
+          "rank": 5,
+          "tool": "DesignCraft IDML import",
+          "agent": "designcraft-operator",
+          "scores": {
+            "feasible": 3,
+            "quality": 3,
+            "editability": 3,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.2,
+          "licence": "Apache-2.0",
+          "fallback": null,
+          "applies_to": "IDML",
+          "notes": "Table and cell styles ignored (#162); rebuild tables natively."
+        }
+      ]
+    },
+    {
+      "id": "slide_deck",
+      "title": "Slide deck (editable pptx)",
+      "note": "DeckCraft is new (0.3.0, tested on a three-slide deck with theme colours and fonts). Our deck skills rank first because they carry the slide rules; DeckCraft is the free file-format route when a pptx must be built from a script.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "master-slides and pptx skills",
+          "agent": "content-producer (brand-designer sets the look)",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 4,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 4.45,
+          "licence": "house skill",
+          "fallback": "Antelum deck kit (HTML slides)",
+          "applies_to": null,
+          "notes": "Master first, then slides, checked with slide-principles. Client-safe, local."
+        },
+        {
+          "rank": 2,
+          "tool": "Antelum deck kit (HTML slides)",
+          "agent": "content-producer",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 2,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 4.1,
+          "licence": "house",
+          "fallback": "DeckCraft master and slides",
+          "applies_to": "decks shown on screen or exported to PDF",
+          "notes": "kits/antelum-deck in the shared knowledge. Not an editable pptx."
+        },
+        {
+          "rank": 3,
+          "tool": "DeckCraft master and slides",
+          "agent": "deckcraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 5,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 3.9,
+          "licence": "MIT OR Apache-2.0",
+          "fallback": "master-slides and pptx skills",
+          "applies_to": "scripted pptx, PNG per slide",
+          "notes": "Set theme colours and fonts first; a dark background does not recolour text (0.3.0). Check animations in a second viewer."
+        }
+      ]
+    },
+    {
+      "id": "document_docx",
+      "title": "Document or report (docx)",
+      "note": "WordCraft is new (0.3.0, 389 commands, tested on a styled one-page docx). The docx skill ranks first for text-led work; WordCraft is the free route for a scripted docx with styles and a PNG proof per page.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "docx skill",
+          "agent": "doc-writer",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 4,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 4.45,
+          "licence": "house skill",
+          "fallback": "WordCraft styled docx",
+          "applies_to": null,
+          "notes": "Track changes, tables and house templates. Client-safe, local."
+        },
+        {
+          "rank": 2,
+          "tool": "WordCraft styled docx",
+          "agent": "wordcraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 5,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 3.9,
+          "licence": "MIT OR Apache-2.0",
+          "fallback": "docx skill",
+          "applies_to": "scripted docx with brand styles, PDF and PNG export",
+          "notes": "Brand styles from templates/wordcraft. Check client files in a second viewer; proprietary fonts are refused."
+        },
+        {
+          "rank": 3,
+          "tool": "DesignCraft .dcs layout to PDF",
+          "agent": "designcraft-operator",
+          "scores": {
+            "feasible": 3,
+            "quality": 4,
+            "editability": 3,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.55,
+          "licence": "Apache-2.0",
+          "fallback": "WordCraft styled docx",
+          "applies_to": "print-only output, no docx",
+          "notes": "Use when the output is a designed PDF, not an editable docx."
+        }
+      ]
+    },
+    {
+      "id": "spreadsheet_model",
+      "title": "Spreadsheet or chart pack (xlsx)",
+      "note": "GridCraft is new (0.3.0, 313 commands, tested on a styled workbook with formulas and a chart). The xlsx skill ranks first; GridCraft adds a free scripted route and CSV, JSON and HTML conversion.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "xlsx skill",
+          "agent": "data-engineer",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 4,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 4.45,
+          "licence": "house skill",
+          "fallback": "GridCraft scripted workbook",
+          "applies_to": null,
+          "notes": "Formulas stay live; checks for errors. Client-safe, local."
+        },
+        {
+          "rank": 2,
+          "tool": "GridCraft scripted workbook",
+          "agent": "gridcraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 4,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 3.75,
+          "licence": "MIT OR Apache-2.0",
+          "fallback": "xlsx skill",
+          "applies_to": "xlsx, CSV, JSON, HTML conversion",
+          "notes": "Preview through PDF export and PrintCraft render. Set the brand palette; default chart colours are the app's own."
+        },
+        {
+          "rank": 3,
+          "tool": "CSV only (no workbook)",
+          "agent": "data-engineer",
+          "scores": {
+            "feasible": 5,
+            "quality": 2,
+            "editability": 2,
+            "cost": 5,
+            "speed": 5
+          },
+          "weighted": 3.5,
+          "licence": "n/a",
+          "fallback": "xlsx skill",
+          "applies_to": "plain tables",
+          "notes": "Last option; loses formatting and formulas."
+        }
+      ]
+    },
+    {
+      "id": "audio_mix_bed",
+      "title": "Audio mix or sound bed",
+      "note": "SoundCraft is new (0.3.0, 460 commands, tested on a demo session bounced to wav). The brand sound palette ranks first for stings and logo audio; SoundCraft is the editable multitrack route when a mix must be rebuilt.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "Brand sound palette and audio logo",
+          "agent": "sonic-brand-designer",
+          "scores": {
+            "feasible": 5,
+            "quality": 4,
+            "editability": 2,
+            "cost": 5,
+            "speed": 4
+          },
+          "weighted": 4.15,
+          "licence": "house",
+          "fallback": "SoundCraft multitrack mix",
+          "applies_to": "stings, UI sounds, logo audio, one bed",
+          "notes": "Files in the brand kit sound/ folder, mastered to -14 LUFS; use as supplied."
+        },
+        {
+          "rank": 2,
+          "tool": "SoundCraft multitrack mix and bounce",
+          "agent": "soundcraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 5,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.85,
+          "licence": "MIT OR Apache-2.0",
+          "fallback": "free-tools bed (ACE-Step, Kokoro, ffmpeg)",
+          "applies_to": "layered voice, bed, effects; session kept as .scraft",
+          "notes": "Built-in plug-ins only; no PNG output (draw a waveform with ffmpeg); check loudness with the bounce numbers."
+        },
+        {
+          "rank": 3,
+          "tool": "Free-tools bed (ACE-Step, Kokoro, ffmpeg mix)",
+          "agent": "sound-designer",
+          "scores": {
+            "feasible": 4,
+            "quality": 4,
+            "editability": 2,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.75,
+          "licence": "check each model licence; no non-commercial weights on client work",
+          "fallback": "SoundCraft multitrack mix",
+          "applies_to": "new music beds and voice",
+          "notes": "House route for generated audio; ffmpeg ebur128 for the loudness check."
+        }
+      ]
+    },
+    {
+      "id": "technical_drawing",
+      "title": "2D technical drawing (DXF, SVG)",
+      "note": "CadCraft is new (0.3.0, about 4,000 commands, tested on a scripted drawing with a dimension). It ranks first only because no other local route writes DXF; asking for a real CAD source stays close behind.",
+      "options": [
+        {
+          "rank": 1,
+          "tool": "CadCraft scripted DXF",
+          "agent": "cadcraft-operator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 5,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.85,
+          "licence": "MIT OR Apache-2.0",
+          "fallback": "ask for a CAD source",
+          "applies_to": "floorplans, brackets, diagrams with dimensions",
+          "notes": "One prompt answer per line in the script; DXF is the exchange master, DWG is limited; PNG is a dark canvas, use SVG for print."
+        },
+        {
+          "rank": 2,
+          "tool": "Ask for a CAD source or contractor drawing",
+          "agent": "ticket-writer (owner request)",
+          "scores": {
+            "feasible": 2,
+            "quality": 5,
+            "editability": 5,
+            "cost": 5,
+            "speed": 1
+          },
+          "weighted": 3.75,
+          "licence": "n/a",
+          "fallback": "CadCraft scripted DXF",
+          "applies_to": "any real build or permit drawing",
+          "notes": "Best quality, slow, often not possible."
+        },
+        {
+          "rank": 3,
+          "tool": "Hand SVG diagram with dimensions",
+          "agent": "illustration-animator",
+          "scores": {
+            "feasible": 4,
+            "quality": 3,
+            "editability": 3,
+            "cost": 5,
+            "speed": 3
+          },
+          "weighted": 3.55,
+          "licence": "house",
+          "fallback": "CadCraft scripted DXF",
+          "applies_to": "explanatory diagrams, not to-scale drawings",
+          "notes": "Not for anything built from the numbers."
+        }
+      ]
+    }
+  ],
+  "install_note": "2026-10-08 (I-0011): BiRefNet, SAM 2.1, faster-whisper large-v3-turbo and auto-editor installed under C:/tools/gapfill (CPU only, no GPU). Feasibility of the four rows reflects the tested install. 2026-10-08 (I-0013): WordCraft, GridCraft, DeckCraft, SoundCraft and CadCraft installed and smoke tested; five jobs added (slide deck, document, spreadsheet, audio mix, technical drawing)."
+}

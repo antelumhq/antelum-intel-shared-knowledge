@@ -279,3 +279,6 @@ global `CLAUDE.md`. Every reply goes through `caveman`; every written deliverabl
 | `libraries/icons` (Lucide 1.50.0) | ISC | Lucide Icons and Contributors |
 
 Retired skills live in `claude/skills/_retired/` (installed copies in `~/.claude/skills-retired/`): `one-on-one-prep` (no manager since Antelum).
+| skill `shaders` (house adaptations, I-0019, W-0117) | MIT (Apache-2.0 for tsover-runtime in the vendored bundle) | shader-effects-inc/shaders v4.0.4, commit 81fd4ec |
+| skill `local-media-models` music beds (I-0025) | MIT | ACE-Step 1.5 |
+| skill `subtitles-and-dubbing` word alignment (I-0027, I-0021) | BSD-2-Clause; MIT | WhisperX 3.8.6; Kokoro, Chatterbox |

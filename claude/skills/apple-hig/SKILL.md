@@ -1,6 +1,6 @@
 ---
 name: apple-hig
-description: "Apply Apple's Human Interface Guidelines as Antelum rules. Use when designing or reviewing any UI, page, dashboard or app: hierarchy, glass over solid, type, 8 pt spacing, motion, navigation, 44 px targets, charter colours."
+description: "Apply Apple's Human Interface Guidelines as Antelum rules. Use when designing or reviewing any UI, page, dashboard or app: hierarchy, two layers (solid, no glass), type, 8 pt spacing, motion, navigation, 44 px targets, charter colours."
 ---
 
 Updated: 2026-10-02
@@ -21,30 +21,15 @@ Content leads. Chrome stays quiet.
 
 | Layer | Holds | Surface |
 |---|---|---|
-| Functional | Sidebar, top bar, command bar, tab bar, toolbars | Glass, floating above content |
+| Functional | Sidebar, top bar, command bar, tab bar, toolbars | Solid navy, floating above content |
 | Content | Cards, tables, text, charts, forms | Solid paper or white, opaque |
 
-- Never put glass on content cards. Apple reserves Liquid Glass for the functional layer.
-- Use glass on few elements. One sidebar and one top or command bar is usually enough.
-- Content may scroll beneath the functional layer. That is what makes the layers read.
+- The charter bans blur and glass everywhere, internal tools included (owner decision 2026-10-06). The layers read through a solid navy functional layer, a hairline edge and elevation from the brand kit, not transparency.
+- Content may scroll beneath the functional layer.
 
-## 3. Materials and Liquid Glass
+## 3. Materials
 
-Web translation: navy `#0B2D4F` at about 72% opacity, `backdrop-filter: blur(20px)`, over paper `#F7F7F7`.
-
-- Use the thicker, more opaque variant behind text. Use the thinner variant only where context behind should show.
-- Over bright content, add a dark dimming layer of about 35% behind clear glass.
-- Text on glass is white or paper. Slate `#4A5B70` is for paper only, never on navy.
-- Reduced-transparency fallback is required:
-
-```css
-@media (prefers-reduced-transparency: reduce) {
-  .glass { background: #0B2D4F; backdrop-filter: none; }
-}
-```
-
-- Also provide a solid fallback when `backdrop-filter` is unsupported (`@supports not`).
-- Antelum public pages keep the charter's no-blur rule. Glass belongs to internal tools such as the board; it does not belong on the website or client decks.
+The charter wins over Apple's Liquid Glass (owner decision 2026-10-06): no `backdrop-filter`, no translucent glass, on the website, client decks and internal tools alike. Use solid navy `#0B2D4F` for the functional layer, white or paper text on it, slate `#4A5B70` on paper only, and the brand kit's elevation (hairlines over shadows).
 
 ## 4. Type scale
 
@@ -76,14 +61,15 @@ Outfit for headings, IBM Plex Sans for body, labels and numerals. Two typefaces,
 
 ## 6. Motion
 
-Apple gives principles, not durations. The numbers are Antelum's.
+The charter wins (owner decision 2026-10-06): durations and eases come from the brand kit, `antelum-brand-kit/motion/style-guide.md`, "Eases by role". The main ones:
 
 | Use | Duration | Easing |
 |---|---|---|
-| Hover, press, toggle | 100 to 150 ms | `ease-out` |
-| Menus, popovers, tab change | 150 to 250 ms | `cubic-bezier(0.2, 0, 0, 1)` |
-| Panels, sidebars, sheets | 250 to 350 ms | `cubic-bezier(0.2, 0, 0, 1)` |
-| Page or first-load entrance | 400 to 600 ms, once | `cubic-bezier(0.16, 1, 0.3, 1)` |
+| UI state change (hover, focus, press, toggle, menus) | 180 ms | `cubic-bezier(.2,.7,.2,1)` |
+| Reveal on the web | 300 ms at most, 8 px travel at most | same curve |
+| Counter | 0.5 s | expo in-out |
+
+For anything else (panels, scene changes) read the style guide; never add an ease it does not list. Apple's principles below still apply.
 
 - Motion gives feedback or explains a state change. Nothing loops in the content layer.
 - Keep it brief and precise. Never block input while it plays. Skip it for frequent actions.
@@ -126,7 +112,7 @@ Apple gives principles, not durations. The numbers are Antelum's.
 ## 10. Review checklist
 
 - [ ] One primary focus; hierarchy readable at a glance.
-- [ ] Glass only on the functional layer; cards opaque; reduced-transparency fallback works.
+- [ ] No glass or blur anywhere; functional layer solid navy; cards opaque.
 - [ ] Two typefaces; no text under 12 px; contrast meets 4.5:1 or 3:1.
 - [ ] Spacing from the 8 pt tokens; radii concentric.
 - [ ] Motion within the table; reduced motion works; nothing loops in content.
@@ -150,3 +136,5 @@ Fetched 2 October 2026 from developer.apple.com/design:
 - WWDC25 "Meet Liquid Glass" (the hierarchy, harmony and consistency principles)
 
 ## Lessons
+
+- 2026-10-06: the U-0052 review found this skill's glass and motion table contradicting the charter. Owner ruled the charter wins: no glass anywhere, brand kit eases only.

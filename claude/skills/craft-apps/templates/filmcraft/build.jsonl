@@ -1,0 +1,11 @@
+# Antelum sequence template: 1920x1080 at 30 fps, ink matte, eyebrow, title, styled caption track, brand LUT in the library.
+{"id":"file.newSequence","params":{"name":"Antelum","width":1920,"height":1080,"fps":30}}
+{"id":"file.newColorMatte","params":{"color":"#021529","seconds":4}}
+{"id":"lut.import","params":{"path":"C:/Users/ykamm/.claude/skills/craft-apps/templates/filmcraft/antelum-grade.cube","name":"Antelum grade"}}
+{"id":"captions.newTrack","params":{"format":"Subtitle","name":"Antelum captions","language":"en"}}
+{"id":"captions.setStyle","params":{"track":"C1","font":"IBM Plex Sans","size":44,"color":"#FFFFFF","background":true,"backgroundColor":"#021529cc","align":"center","anchor":"bottom"}}
+{"id":"timeline.place","params":{"item":8,"track":"V1","seconds":0}}
+{"id":"graphics.newText","params":{"text":"ANTELUM","position":[160,420],"size":30,"seconds":4,"track":"V2","time":0}}
+{"id":"graphics.set","params":{"props":{"font":"IBM Plex Sans","font_style":"SemiBold","size":30,"align":"left","fill_color":"#6FC3F7"}}}
+{"id":"graphics.newText","params":{"text":"Before the light","position":[160,560],"size":120,"seconds":4,"track":"V3","time":0}}
+{"id":"graphics.set","params":{"props":{"font":"Outfit","font_style":"Medium","size":120,"align":"left","fill_color":"#FFFFFF"}}}

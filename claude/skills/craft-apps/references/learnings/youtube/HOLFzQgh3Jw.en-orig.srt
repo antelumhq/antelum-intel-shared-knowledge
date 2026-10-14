@@ -1,0 +1,225 @@
+1
+00:00:00,000 --> 00:00:02,590
+ 
+Number three, PhotoCraft.
+
+2
+00:00:02,590 --> 00:00:02,600
+Number three, PhotoCraft.
+ 
+
+3
+00:00:02,600 --> 00:00:05,230
+Number three, PhotoCraft.
+A clean room Photoshop rebuilt in Rust.
+
+4
+00:00:05,230 --> 00:00:05,240
+A clean room Photoshop rebuilt in Rust.
+ 
+
+5
+00:00:05,240 --> 00:00:07,510
+A clean room Photoshop rebuilt in Rust.
+Layers, masks, adjustment layers,
+
+6
+00:00:07,510 --> 00:00:07,520
+Layers, masks, adjustment layers,
+ 
+
+7
+00:00:07,520 --> 00:00:10,030
+Layers, masks, adjustment layers,
+brushes, type, and native PSD files,
+
+8
+00:00:10,030 --> 00:00:10,040
+brushes, type, and native PSD files,
+ 
+
+9
+00:00:10,040 --> 00:00:13,350
+brushes, type, and native PSD files,
+desktop or browser. 34 tools, 16
+
+10
+00:00:13,350 --> 00:00:13,360
+desktop or browser. 34 tools, 16
+ 
+
+11
+00:00:13,360 --> 00:00:16,150
+desktop or browser. 34 tools, 16
+adjustment layers, layer styles, a real
+
+12
+00:00:16,150 --> 00:00:16,160
+adjustment layers, layer styles, a real
+ 
+
+13
+00:00:16,160 --> 00:00:18,950
+adjustment layers, layer styles, a real
+brush engine, and ICC color management
+
+14
+00:00:18,950 --> 00:00:18,960
+brush engine, and ICC color management
+ 
+
+15
+00:00:18,960 --> 00:00:20,910
+brush engine, and ICC color management
+with the GPU doing the compositing
+
+16
+00:00:20,910 --> 00:00:20,920
+with the GPU doing the compositing
+ 
+
+17
+00:00:20,920 --> 00:00:23,750
+with the GPU doing the compositing
+through metal, Vulcan, or DirectX. It
+
+18
+00:00:23,750 --> 00:00:23,760
+through metal, Vulcan, or DirectX. It
+ 
+
+19
+00:00:23,760 --> 00:00:26,830
+through metal, Vulcan, or DirectX. It
+opens and saves PSD files natively, and
+
+20
+00:00:26,830 --> 00:00:26,840
+opens and saves PSD files natively, and
+ 
+
+21
+00:00:26,840 --> 00:00:28,910
+opens and saves PSD files natively, and
+the whole app sits on a command layer.
+
+22
+00:00:28,910 --> 00:00:28,920
+the whole app sits on a command layer.
+ 
+
+23
+00:00:28,920 --> 00:00:31,150
+the whole app sits on a command layer.
+Over 500 commands reachable from the
+
+24
+00:00:31,150 --> 00:00:31,160
+Over 500 commands reachable from the
+ 
+
+25
+00:00:31,160 --> 00:00:35,310
+Over 500 commands reachable from the
+CLI, a JSON channel, or an MCP server,
+
+26
+00:00:35,310 --> 00:00:35,320
+CLI, a JSON channel, or an MCP server,
+ 
+
+27
+00:00:35,320 --> 00:00:37,390
+CLI, a JSON channel, or an MCP server,
+so an agent can edit the same document
+
+28
+00:00:37,390 --> 00:00:37,400
+so an agent can edit the same document
+ 
+
+29
+00:00:37,400 --> 00:00:39,470
+so an agent can edit the same document
+you are looking at. It is priced against
+
+30
+00:00:39,470 --> 00:00:39,480
+you are looking at. It is priced against
+ 
+
+31
+00:00:39,480 --> 00:00:41,990
+you are looking at. It is priced against
+Photoshop as a single app, the annual
+
+32
+00:00:41,990 --> 00:00:42,000
+Photoshop as a single app, the annual
+ 
+
+33
+00:00:42,000 --> 00:00:45,230
+Photoshop as a single app, the annual
+plan billed monthly on Adobe's US page.
+
+34
+00:00:45,230 --> 00:00:45,240
+plan billed monthly on Adobe's US page.
+ 
+
+35
+00:00:45,240 --> 00:00:49,270
+plan billed monthly on Adobe's US page.
+It replaces Adobe Photoshop, $276
+
+36
+00:00:49,270 --> 00:00:49,280
+It replaces Adobe Photoshop, $276
+ 
+
+37
+00:00:49,280 --> 00:00:51,790
+It replaces Adobe Photoshop, $276
+a year. The catch, it's readme calls it
+
+38
+00:00:51,790 --> 00:00:51,800
+a year. The catch, it's readme calls it
+ 
+
+39
+00:00:51,800 --> 00:00:53,750
+a year. The catch, it's readme calls it
+early alpha and says it is not yet a
+
+40
+00:00:53,750 --> 00:00:53,760
+early alpha and says it is not yet a
+ 
+
+41
+00:00:53,760 --> 00:00:55,470
+early alpha and says it is not yet a
+Photoshop replacement for daily
+
+42
+00:00:55,470 --> 00:00:55,480
+Photoshop replacement for daily
+ 
+
+43
+00:00:55,480 --> 00:00:58,470
+Photoshop replacement for daily
+professional work. No AI or generative
+
+44
+00:00:58,470 --> 00:00:58,480
+professional work. No AI or generative
+ 
+
+45
+00:00:58,480 --> 00:01:01,120
+professional work. No AI or generative
+features.
+

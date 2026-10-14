@@ -1,0 +1,80 @@
+1
+00:00:00,050 --> 00:00:01,750
+Stop paying Adobe monthly
+
+2
+00:00:01,750 --> 00:00:03,550
+rent for Photoshop There's
+
+3
+00:00:03,550 --> 00:00:05,400
+a brand-new open-source clone
+
+4
+00:00:05,400 --> 00:00:06,725
+built entirely in Rust
+
+5
+00:00:06,725 --> 00:00:08,550
+called PhotoCraft and it
+
+6
+00:00:08,550 --> 00:00:09,738
+runs natively on your
+
+7
+00:00:09,738 --> 00:00:12,100
+GPU without Electron We're
+
+8
+00:00:12,100 --> 00:00:13,713
+talking full layer masks
+
+9
+00:00:14,075 --> 00:00:16,050
+adjustment layers vector shapes
+
+10
+00:00:16,313 --> 00:00:18,438
+and pixel-perfect PSD imports
+
+11
+00:00:18,800 --> 00:00:20,263
+It's insanely fast because
+
+12
+00:00:20,263 --> 00:00:21,325
+of its Rust engine
+
+13
+00:00:21,638 --> 00:00:22,738
+and every action is
+
+14
+00:00:22,738 --> 00:00:24,338
+a command making it
+
+15
+00:00:24,338 --> 00:00:25,975
+completely scriptable for AI
+
+16
+00:00:25,975 --> 00:00:27,588
+agents It runs as
+
+17
+00:00:27,588 --> 00:00:28,875
+a native desktop app
+
+18
+00:00:28,875 --> 00:00:29,563
+or right in the
+
+19
+00:00:29,563 --> 00:00:30,688
+browser which is why
+
+20
+00:00:30,688 --> 00:00:31,325
+you'll want to
+
