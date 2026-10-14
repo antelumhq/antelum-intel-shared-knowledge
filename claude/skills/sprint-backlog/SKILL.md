@@ -3,7 +3,7 @@ name: sprint-backlog
 description: "Create, move and read Antelum tracker tickets through the console API: epic (outcome), Type (practice, gives the id letter), eight stages, monthly sprint, WIP limit, owner gates. Use for any ticket, sprint or backlog request."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-14
 
 # Sprint and backlog (the Antelum tracker)
 
@@ -74,7 +74,7 @@ The method's steps live in fields (`context`, `spec`, `specLink`, `acceptance`, 
 ## The rules the server enforces
 
 - **Ready check.** A move into Ready, In Progress, Review or Done, and a create in one of them, returns `422` with a `missing` list until the context, the spec (problem, solution, MVP, out of scope), three to seven acceptance criteria, a design note or "not needed", an effort of S, M or L and a due date are written. Write the fields, then move.
-- **WIP limit.** At most 3 tickets In Progress in total and 1 per assignee; over that returns `409 {"error":"WIP limit"}`. Do not retry or work around it. Tell the owner which ticket must finish first.
+- **WIP limit.** At most 3 tickets In Progress in total and 1 per assignee; over that returns `409 {"error":"WIP limit"}`. A second slot for one assignee exists only as a time-limited grant the owner approved, recorded in `wipLimit.exceptions` in `console/tracker/config.json` (assignee, cap, until in ISO UTC, reason); it lapses by itself and pairs only separate areas. Do not retry or work around it. Tell the owner which ticket must finish first.
 - **Owner gates.** Moving a ticket out of Spec, or to Done, returns `403 {"error":"Owner gate"}` unless the request carries `"by":"Owner"`. An agent stops at Spec and at Review: write the spec or verdict as a note, move the ticket there, and wait. Send `"by":"Owner"` only when the owner told you, in this conversation, to make that exact move.
 - **Due dates.** `due` is `YYYY-MM-DD`. Late tickets (due before today, not Done) show red on the board.
 - **Needs you.** The console home shows a needs-you strip, and the nav tab a badge, for tickets waiting on the owner (Spec, Review) and tickets due within 3 days or late. A ticket in Spec or Review is how an agent asks for the owner.

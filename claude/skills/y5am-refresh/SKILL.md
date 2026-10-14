@@ -3,7 +3,7 @@ name: y5am-refresh
 description: "Bring the Y5AM system back into step: sync skills, refresh board feeds, rescan the Second Brain, scan for new things, capture learning into memory. Triggers: \"refresh y5am\", \"sync everything\", \"update the brain\", \"rescan\", \"what is new\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-14
 
 # Y5AM refresh
 
@@ -34,6 +34,10 @@ tab shows every installed skill.
 
 Skills load at session start, so a change only takes effect next session. Say that plainly
 rather than implying it is live.
+
+### Flows
+
+The flows under Docs (`console/flows/data/workflows.json`) describe the methods in these skills. Run `node C:/antelumhq/y5am-os/tools/flows-drift.mjs --flag`: it compares each flow's source files with the fingerprint stored at its last review and marks a drifted flow stale. Report each one, update it against its changed source, then `--accept <id>`. A flow merged into another stays, flagged as merged; nothing is deleted.
 
 ## 2 · Refresh the board feeds
 

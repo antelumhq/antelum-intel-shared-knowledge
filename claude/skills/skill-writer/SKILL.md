@@ -3,7 +3,7 @@ name: skill-writer
 description: "House rules for writing and updating any skill: dated, general, to the point, no history, a Lessons section that grows with each mistake. Use when creating, editing or reviewing a skill. Triggers: \"write a skill\", \"update the skill\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-14
 
 # Skill writer
 
@@ -46,7 +46,10 @@ Do this in the same turn the lesson is learned. A lesson left for later is a mis
 - [ ] `Updated:` is today.
 - [ ] No history, no personal names, no client names.
 - [ ] Every path and command checked.
+- [ ] If a flow in `console/flows/data/workflows.json` lists this skill as a source, run `node C:/antelumhq/y5am-os/tools/flows-drift.mjs --flag`, update the flow the same turn, then `--accept <id>`.
 - [ ] Lessons section present.
 - [ ] Copied to the knowledge repo and registered in `claude/PRACTICES.md` if it is new.
 
 ## Lessons
+
+- 2026-10-14: the flows under Docs went stale because nothing told them a method had changed → editing a skill that a flow cites means running the flows drift check and updating the flow in the same turn.
