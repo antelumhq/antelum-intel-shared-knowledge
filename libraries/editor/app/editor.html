@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light" data-ground="light" data-mode="work">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Crect width='240' height='150' fill='%23021529'/%3E%3Cpath fill='%23fff' d='M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z'/%3E%3Cpath fill='%230C91F6' d='M12 132Q120 62 228 132Q120 87 12 132Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* U-0057: the Editor wears the console shell. Ground is decided before first paint, as the shell does (key y5am-console-ground); data-theme mirrors it. */
+(function () {
+  var d = document.documentElement, g = null;
+  try { g = localStorage.getItem('y5am-console-ground'); } catch (e) {}
+  if (g !== 'dark' && g !== 'light') g = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  d.setAttribute('data-ground', g); d.setAttribute('data-theme', g);
+  window.Y5_OWN_SHELL = true;
+  if (window.top !== window) d.classList.add('framed');
+})();
+</script>
+<link rel="stylesheet" href="/assets/y5am-tokens.css">
+<link rel="stylesheet" href="/assets/y5-ui.css">
 <link rel="stylesheet" href="editor-timeline.css">
 <style>
   /* Ink Well Soft: r8, dark = borderless raised surfaces on black offset shadows, light = ink frames */
@@ -22,6 +35,8 @@
     --line:rgba(2,21,41,.18); --shadow:rgba(2,21,41,.25); --frame:#021529; --fieldline:#021529;
     --hatch:rgba(2,21,41,.12); --cutband:rgba(0,107,199,.2); --wave:#8FAAC6; --wordbg:#D9DEE5;
   }
+  /* U-0057: surfaces, text and lines come from the shell tokens, so light and dark match the console */
+  html[data-theme] { --bg:var(--y-bg); --card:var(--y-panel); --card2:var(--y-sunk); --well:var(--y-sunk); --text:var(--y-ink); --muted:var(--y-ink-2); --line:var(--y-line); --frame:var(--y-line); --fieldline:var(--y-line); --shadow:var(--ant-shadow); }
   /* Antelum symbol: apex and gradient start follow the theme (antelum-y0013-apps) */
   :root { --ant-g0:#006BC7; }
   html[data-theme="dark"] { --ant-g0:#0C91F6; }
@@ -31,10 +46,25 @@
   * { box-sizing: border-box; }
   ::selection { background: var(--accent); color: var(--on-accent); }
   html, body { height: 100%; }
+  .os-wrap { flex: 1; min-height: 0; display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+  .os-wrap > .os-rail { height: 100%; overflow: auto; }
+  .os-col { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  .os-col > .os-top { position: relative; flex: none; }
+  .top .pg-title { margin: 0; font: 500 20px/1.2 var(--os-display); }
+  .dock, .skip { display: none; }
+  .skip:focus { display: block; position: absolute; left: 8px; top: 8px; z-index: 100; background: var(--ant-navy); color: #fff; padding: 12px 16px; border-radius: 8px; }
+  html.framed .os-rail, html.framed [data-os-top], html.framed .dock { display: none; }
+  html.framed .os-wrap { display: block; }
+  .os-btn[disabled] { opacity: .4; pointer-events: none; }
+  .os-btn kbd { opacity: .7; }
+  /* a toggled-on button (speed changed, cuts hidden) fills */
+  .os-btn.primary:is(.os-sm, .os-lg) { --bf-bg: var(--os-fill); --bf-bd: var(--os-fill); --bf-fg: var(--os-on-fill); --bf-bg-h: var(--os-fill-hover, var(--ant-action-hover)); --bf-bd-h: var(--os-fill-hover, var(--ant-action-hover)); }
+  .os-btn.approve:is(.os-sm, .os-lg) { --bf-bd: var(--ok); --bf-fg: var(--ok); }
+  .os-btn.approve.on:is(.os-sm, .os-lg) { --bf-bg: var(--ok); --bf-fg: #fff; }
   body { display: flex; flex-direction: column; overflow: hidden; margin: 0; background: var(--bg); color: var(--text); font: 400 14px/1.45 'Outfit', system-ui, sans-serif; transition: background .25s, color .25s; }
   button, .chip, .reel-item, .w { cursor: pointer; }
-  textarea { font: inherit; color: var(--text); background: var(--well); border: 2px solid var(--fieldline); border-radius: 8px; padding: 10px 12px; width: 100%; resize: vertical; outline: none; box-shadow: 4px 4px 0 rgba(var(--accent-rgb),0); transition: box-shadow .3s ease, border-color .3s ease; }
-  textarea:focus { box-shadow: 4px 4px 0 rgba(var(--accent-rgb),1); }
+  textarea { font: inherit; color: var(--text); background: var(--well); border: 2px solid var(--fieldline); border-radius: 8px; padding: 10px 12px; width: 100%; resize: vertical; outline: none; box-shadow: 0 0 0 2px rgba(var(--accent-rgb),0); transition: box-shadow .3s ease, border-color .3s ease; }
+  textarea:focus { box-shadow: 0 0 0 2px rgba(var(--accent-rgb),1); }
   html[data-theme="light"] textarea:focus { border-color: var(--accent); }
   textarea::placeholder { color: var(--muted); }
   kbd { font: 500 10px/1 'Outfit', sans-serif; border: 1px solid currentColor; border-radius: 4px; padding: 2px 5px; margin-left: 7px; opacity: .65; }
@@ -45,12 +75,12 @@
   .spacer { flex: 1; }
 
   /* buttons: flat at rest, shadow fades in on hover, press collapses it */
-  .btn { display: inline-flex; align-items: center; gap: 4px; font: 500 13px/1 'Outfit', sans-serif; letter-spacing: .3px; color: var(--text); background: var(--card); border: 2px solid var(--frame); border-radius: 8px; padding: 10px 14px; white-space: nowrap; box-shadow: 0 0 0 rgba(0,0,0,0); transition: transform .15s ease, box-shadow .15s ease, color .15s; }
-  .btn:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--shadow); }
+  .btn { display: inline-flex; align-items: center; gap: 4px; font: 500 13px/1 'Outfit', sans-serif; letter-spacing: .3px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; white-space: nowrap; box-shadow: 0 0 0 rgba(0,0,0,0); transition: transform .15s ease, box-shadow .15s ease, color .15s; }
+  .btn:hover { transform: translate(-2px,-2px); box-shadow: var(--ant-shadow); }
   .btn:active { transform: translate(1px,1px); box-shadow: 0 0 0 rgba(0,0,0,0); transition-duration: .06s; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color:var(--on-accent); }
   .btn.tiny { padding: 8px 10px; font-size: 12px; }
-  .btn.tiny:hover { box-shadow: 4px 4px 0 var(--shadow); }
+  .btn.tiny:hover { box-shadow: var(--ant-shadow); }
   .btn.icon { min-width: 34px; justify-content: center; padding-left: 8px; padding-right: 8px; }
   .btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
   .btn.ghost:hover { transform: none; box-shadow: none; color: var(--accent); }
@@ -95,9 +125,9 @@
   .rail { min-height: 0; overflow: hidden; padding: 14px 0 14px 14px; display: flex; flex-direction: column; gap: 10px; }
   /* the reel list scrolls on its own, with its own bar, while the editor stays put */
   .reel-list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 10px; padding: 4px 8px 10px 4px; }
-  .reel-item { flex: none; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 8px; align-items: start; padding: 10px 10px 9px; border: 2px solid var(--frame); border-radius: 8px; background: var(--card); color: var(--text); text-align: left; font: inherit; box-shadow: 0 0 0 rgba(0,0,0,0); transition: transform .18s ease, box-shadow .18s ease; }
-  .reel-item:hover { transform: translate(-2px,-3px); box-shadow: 6px 6px 0 var(--shadow); }
-  .reel-item.on { box-shadow: 6px 6px 0 var(--accent); }
+  .reel-item { flex: none; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 8px; align-items: start; padding: 10px 10px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); text-align: left; font: inherit; box-shadow: 0 0 0 rgba(0,0,0,0); transition: transform .18s ease, box-shadow .18s ease; }
+  .reel-item:hover { box-shadow: var(--ant-shadow); border-color: var(--accent); }
+  .reel-item.on { box-shadow: 0 0 0 2px var(--accent); }
   html[data-theme="light"] .reel-item.on { border-color: var(--accent); }
   .reel-item .num { font-weight: 600; font-size: 17px; letter-spacing: -.01em; color: var(--muted); line-height: 1.1; }
   .reel-item.on .num, .reel-item.on .t { color: var(--accent); }
@@ -113,7 +143,7 @@
   /* the picture is always a true 16:9 box, as big as the window allows, so a pinned spot stays on its spot */
   .vframe { flex: 1; min-height: 0; position: relative; container-type: size; display: flex; align-items: flex-start; justify-content: flex-start; }
   .vbox { position: relative; width: min(calc(100cqw - 8px), calc((100cqh - 8px) * 16 / 9)); aspect-ratio: 16/9; }
-  .vbox video { display: block; width: 100%; height: 100%; background: #000; border: 2px solid var(--frame); border-radius: 8px; box-shadow: 6px 6px 0 var(--shadow); }
+  .vbox video { display: block; width: 100%; height: 100%; background: #000; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--ant-shadow); }
   .vframe:fullscreen { background: #000; align-items: center; justify-content: center; }
   .vframe:fullscreen .vbox { width: min(100cqw, calc(100cqh * 16 / 9)); }
   /* a vertical batch (reels-data.js REEL_BATCH.orientation 'vertical') gets a true 9:16 box, so pins land where you click; a
@@ -126,13 +156,13 @@
   .vframe:fullscreen .fs-bar { display: flex; }
   .vframe:fullscreen:hover .fs-bar { opacity: 1; }
   .pinlayer { position: absolute; left: 2px; top: 2px; right: 2px; bottom: 2px; border-radius: 6px; cursor: crosshair; touch-action: none; }
-  .pin { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--accent); color:var(--on-accent); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.5); font: 600 12px/20px 'Outfit', sans-serif; text-align: center; cursor: grab; user-select: none; }
+  .pin { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--accent); color:var(--on-accent); border: 2px solid #fff; box-shadow: var(--ant-shadow); font: 600 12px/20px 'Outfit', sans-serif; text-align: center; cursor: grab; user-select: none; }
   .pin::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); pointer-events: none; }
   .pin.sel { outline: 3px solid var(--text); outline-offset: 2px; z-index: 2; }
   .vbar { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 6px 6px 0; flex-wrap: wrap; }
 
   /* panels = Ink Well Soft cards */
-  .panel { background: var(--card); border: 2px solid var(--frame); border-radius: 8px; box-shadow: 6px 6px 0 var(--shadow); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--ant-shadow); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
   .panel-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 2px solid var(--line); }
   .script { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px; font-size: 16px; line-height: 1.8; user-select: text; }
   .script .line { margin: 0 0 4px; }
@@ -142,10 +172,10 @@
   .marks { flex: 1; min-height: 0; overflow: auto; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 12px; background: var(--well); }
   .empty { color: var(--muted); padding: 10px 4px; font-size: 13px; }
 
-  .mk { border: 2px solid var(--frame); border-radius: 8px; background: var(--card); padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 7px; box-shadow: 4px 4px 0 var(--shadow); transition: transform .18s ease, box-shadow .18s ease; }
-  .mk:hover { transform: translate(-1px,-2px); box-shadow: 6px 6px 0 var(--shadow); }
-  .mk.sel { box-shadow: 4px 4px 0 var(--accent); }
-  .mk.sel:hover { box-shadow: 6px 6px 0 var(--accent); }
+  .mk { border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 7px; box-shadow: var(--ant-shadow); transition: transform .18s ease, box-shadow .18s ease; }
+  .mk:hover { box-shadow: var(--ant-shadow); border-color: var(--accent); }
+  .mk.sel { box-shadow: 0 0 0 2px var(--accent); }
+  .mk.sel:hover { box-shadow: 0 0 0 2px var(--accent); }
   html[data-theme="light"] .mk.sel { border-color: var(--accent); }
   .mk.sel .mk-n { color: var(--accent); }
   .mk-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -189,12 +219,12 @@
   .hints kbd { margin-left: 2px; margin-right: 2px; }
   /* speed: click 1.0x for a slider; S and D still step it */
   .speedwrap { position: relative; display: inline-flex; }
-  .speedpop { position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 40; display: flex; flex-direction: column; gap: 6px; width: 190px; padding: 10px 12px; background: var(--card); border: 2px solid var(--frame); border-radius: 8px; box-shadow: 5px 5px 0 var(--shadow); }
+  .speedpop { position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 40; display: flex; flex-direction: column; gap: 6px; width: 190px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--ant-shadow); }
   .speedpop[hidden] { display: none; }
   .speedpop input { width: 100%; margin: 0; accent-color: var(--accent); }
   .speedhint { font-size: 12px; color: var(--muted); }
   /* right-click menu on a comment */
-  .ctxmenu { position: fixed; z-index: 80; min-width: 120px; padding: 4px; background: var(--card); border: 2px solid var(--frame); border-radius: 8px; box-shadow: 5px 5px 0 var(--shadow); }
+  .ctxmenu { position: fixed; z-index: 80; min-width: 120px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--ant-shadow); }
   .ctxmenu[hidden] { display: none; }
   .ctxmenu button { display: block; width: 100%; text-align: left; font: 500 13px/1 'Outfit', sans-serif; color: var(--text); background: none; border: 0; border-radius: 5px; padding: 8px 10px; }
   .ctxmenu button:hover, .ctxmenu button:focus { background: var(--card2); color: var(--accent); outline: none; }
@@ -204,11 +234,20 @@
   .reel-note textarea { min-height: 46px; height: 46px; max-height: 40vh; border: none; border-radius: 0; background: var(--card); box-shadow: none; padding: 6px 14px 10px; }
   .reel-note textarea:focus { box-shadow: inset 0 0 0 2px var(--accent); }
 
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; background: var(--text); color: var(--bg); padding: 11px 18px; font-weight: 500; border-radius: 8px; box-shadow: 4px 4px 0 var(--accent); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; background: var(--text); color: var(--bg); padding: 11px 18px; font-weight: 500; border-radius: 8px; box-shadow: 0 0 0 2px var(--accent); }
 
   #stPanel { flex: none; margin: 0 6px 8px 0; }
+  @media (max-width: 1100px) {
+    .os-wrap { grid-template-columns: minmax(0, 1fr); }
+    .os-wrap > .os-rail { display: none; }
+  }
   @media (max-width: 980px) {
     body { overflow: auto; display: block; }
+    .os-wrap { display: block; }
+    .dock { display: flex; position: sticky; bottom: 0; background: var(--ant-ink); border-top: 1px solid var(--ant-inverse-line); z-index: 20; }
+    .dock a, .dock button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 0; color: var(--ant-inverse-muted); font-size: 12px; background: none; border: 0; cursor: pointer; }
+    .dock [aria-current] { color: var(--ant-sky); }
+    .top { padding: 12px 14px; }
     .shell { display: block; }
     .split { display: none; }
     .rail { padding-right: 14px; border-bottom: 2px solid var(--line); }
@@ -216,14 +255,14 @@
     .reel-item { min-width: 176px; }
     .work { overflow: visible; padding: 14px; }
     .stage { display: block; height: auto; }
-    .vframe { height: 56vw; }
+    .vframe { height: 56vw; flex: none; }
     .stage > .panel { height: 320px; margin: 10px 0; }
   }
   /* approved clips (approvals.js, or the Approve button) */
   .reel-item.approved { border-color: var(--ok); background: linear-gradient(0deg, var(--okbg), var(--okbg)), var(--card); }
   .reel-item.approved .num { color: var(--ok); }
   .reel-item.approved .okline { font-size: 11px; font-weight: 600; color: var(--ok); margin-top: 3px; letter-spacing: .01em; }
-  .reel-item.approved.on { box-shadow: 6px 6px 0 var(--ok); }
+  .reel-item.approved.on { box-shadow: 0 0 0 2px var(--ok); }
   html[data-theme="light"] .reel-item.approved.on { border-color: var(--ok); }
   .reel-item.approved.on .num, .reel-item.approved.on .t { color: var(--ok); }
   .btn.approve { border-color: var(--ok); color: var(--ok); background: transparent; }
@@ -231,19 +270,20 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="os-wrap">
+<aside data-os-rail aria-label="Navigation"></aside>
+<div class="os-col">
+<header data-os-top></header>
 <header class="top">
-  <div class="brand">
-    <svg class="ant-symbol" viewBox="0 0 240 150"  aria-hidden="true"><defs><linearGradient id="antG3" x1="12" y1="0" x2="228" y2="0" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--ant-g0,#006BC7)"/><stop offset=".5" stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/></linearGradient></defs><path class="ant-apex" fill="#0B2D4F" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/><linearGradient id="antApexGlow" x1="0" y1="70" x2="0" y2="103" gradientUnits="userSpaceOnUse"><stop stop-color="#6FC3F7" stop-opacity="0"/><stop offset="1" stop-color="#6FC3F7" stop-opacity=".5"/></linearGradient><path fill="url(#antApexGlow)" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/><path fill="url(#antG3)" d="M12 132Q120 62 228 132Q120 87 12 132Z"/></svg>
-    <div><strong>Y5AM<i class="beta">BETA</i></strong><span>Editor</span></div>
-  </div>
+  <h1 class="pg-title">Editor</h1>
   <div class="kicker batch-kicker">Project</div>
   <div class="top-actions">
-    <a class="btn tiny ghost home-link" href="/" title="Back to all projects">All projects</a>
+    <a class="os-btn os-sm os-ghost home-link" href="/" title="Back to all projects">All projects</a>
     <span id="saveState" class="muted small"></span>
-    <button id="btnCopy" class="btn tiny ghost" title="Comments, notes and trims on the clip and version you are looking at">Copy comments for this clip</button>
-    <button id="btnCopyAll" class="btn primary" title="Comments, notes and trims on every clip and version">Copy comments for ALL clips</button>
-    <button id="themeToggle" class="btn tiny icon" aria-label="Toggle dark / light mode">◐</button>
-  </div>
+    <button id="btnCopy" class="os-btn os-sm os-ghost" title="Comments, notes and trims on the clip and version you are looking at">Copy comments for this clip</button>
+    <button id="btnCopyAll" class="os-btn os-lg" title="Comments, notes and trims on every clip and version">Copy comments for ALL clips</button>
+    </div>
 </header>
 
 <div class="shell">
@@ -258,7 +298,7 @@
 
   <div class="split v" data-var="--w-rail" data-target="#rail" data-min="170" data-maxf="0.4" title="Drag to resize. Double-click to reset."></div>
 
-  <main class="work">
+  <main class="work" id="main" tabindex="-1">
     <section class="stage" id="stage">
       <div class="player" id="player">
         <div class="vframe" id="vframe">
@@ -268,15 +308,15 @@
             <div class="st-tag" id="stTag">FINISHED REEL</div>
             <div class="pinlayer" id="pinlayer" title="Click to pin a comment on this spot"></div>
           </div>
-          <div class="fs-bar"><button id="fsPlay" class="btn tiny">▶ Play</button><span id="fsTime" class="timecode"></span><span class="spacer"></span><button id="fsExit" class="btn tiny">✕ Exit full screen<kbd>Esc</kbd></button></div>
+          <div class="fs-bar"><button id="fsPlay" class="os-btn os-sm os-secondary">▶ Play</button><span id="fsTime" class="timecode"></span><span class="spacer"></span><button id="fsExit" class="os-btn os-sm os-secondary">✕ Exit full screen<kbd>Esc</kbd></button></div>
         </div>
         <div class="vbar">
-          <button id="btnPlay" class="btn tiny">▶ Play<kbd>Space</kbd></button>
+          <button id="btnPlay" class="os-btn os-sm os-secondary">▶ Play<kbd>Space</kbd></button>
           <label class="rawtog st-only-raw" title="Tick to play the original recording, removed parts included"><input type="checkbox" id="stRawToggle"> Raw footage</label>
-          <button id="btnMute" class="btn tiny icon" aria-label="Mute or unmute">🔊</button>
-          <span class="speedwrap"><button id="btnSpeed" class="btn tiny" title="Playback speed" aria-haspopup="true" aria-expanded="false">1.0x</button>
+          <button id="btnMute" class="os-btn os-sm os-icon os-secondary" aria-label="Mute or unmute">🔊</button>
+          <span class="speedwrap"><button id="btnSpeed" class="os-btn os-sm os-secondary" title="Playback speed" aria-haspopup="true" aria-expanded="false">1.0x</button>
             <span id="speedPop" class="speedpop" hidden><input type="range" id="speedRange" min="0.5" max="3" step="0.1" value="1" list="speedTicks" aria-label="Playback speed"><datalist id="speedTicks"><option value="1"></option></datalist><span class="speedhint">S slower · D faster</span></span></span>
-          <button id="btnFull" class="btn tiny" title="Show the preview on the whole screen">⛶ Full screen<kbd>F</kbd></button>
+          <button id="btnFull" class="os-btn os-sm os-secondary" title="Show the preview on the whole screen">⛶ Full screen<kbd>F</kbd></button>
           <span id="timecode" class="timecode">0.00 / 0.00s</span>
         </div>
       </div>
@@ -287,7 +327,7 @@
       </div>
       <div class="split v" data-var="--w-script" data-target="#scriptPanel" data-min="160" data-maxf="0.5" title="Drag to resize. Double-click to reset."></div>
       <div class="panel" id="commentsPanel">
-        <div class="panel-head"><span class="kicker">Comments</span><span id="markCount" class="muted small"></span><span class="spacer"></span><button id="btnClearReel" class="btn tiny ghost">Clear this reel</button><button id="btnApprove" class="btn tiny approve">✓ Approve</button></div>
+        <div class="panel-head"><span class="kicker">Comments</span><span id="markCount" class="muted small"></span><span class="spacer"></span><button id="btnClearReel" class="os-btn os-sm os-ghost">Clear this reel</button><button id="btnApprove" class="os-btn os-sm os-secondary approve">✓ Approve</button></div>
         <div id="fixes" class="fixes" hidden></div>
         <div id="marks" class="marks"></div>
         <label class="reel-note"><span class="kicker">Notes</span>
@@ -301,19 +341,19 @@
     <section class="panel" id="stPanel">
       <div class="panel-head"><span class="kicker">Timeline</span></div>
       <div class="st-bar">
-        <button id="stUndo" class="btn tiny" title="Undo (Ctrl+Z)">↶ Undo</button>
-        <button id="stRedo" class="btn tiny" title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
-        <button id="stRazor" class="btn tiny st-only-raw" title="Cut the clip under the playhead in two (C)">✂ Cut at playhead<kbd>C</kbd></button>
+        <button id="stUndo" class="os-btn os-sm os-secondary" title="Undo (Ctrl+Z)">↶ Undo</button>
+        <button id="stRedo" class="os-btn os-sm os-secondary" title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
+        <button id="stRazor" class="os-btn os-sm os-secondary st-only-raw" title="Cut the clip under the playhead in two (C)">✂ Cut at playhead<kbd>C</kbd></button>
         <span class="sep st-only-raw"></span>
-        <button id="stHideCuts" class="btn tiny st-only-raw" title="Hide the parts the autocut removed, so your clips sit back to back like the finished edit (H)">◨ Hide cuts</button>
-        <button id="stReset" class="btn tiny ghost st-only-raw">Reset all clips</button>
+        <button id="stHideCuts" class="os-btn os-sm os-secondary st-only-raw" title="Hide the parts the autocut removed, so your clips sit back to back like the finished edit (H)">◨ Hide cuts</button>
+        <button id="stReset" class="os-btn os-sm os-ghost st-only-raw">Reset all clips</button>
         <span class="spacer"></span>
         <span class="st-clock st-only-raw"><small>raw</small><span id="stClkRaw">0:00.00</span></span>
         <span class="st-clock st-only-raw"><small>edit</small><span id="stClkEdit">0:00.00</span></span>
         <div class="zoom">
-          <button id="stZoomOut" class="btn tiny icon" aria-label="Zoom out">−</button>
-          <button id="stFit" class="btn tiny">Fit</button>
-          <button id="stZoomIn" class="btn tiny icon" aria-label="Zoom in">+</button>
+          <button id="stZoomOut" class="os-btn os-sm os-icon os-secondary" aria-label="Zoom out">−</button>
+          <button id="stFit" class="os-btn os-sm os-secondary">Fit</button>
+          <button id="stZoomIn" class="os-btn os-sm os-icon os-secondary" aria-label="Zoom in">+</button>
         </div>
       </div>
       <div class="st-tl" id="stTl">
@@ -334,6 +374,9 @@
     </section>
   </main>
 </div>
+</div>
+</div>
+<nav class="dock" aria-label="Sections" id="dock"></nav>
 
 <div id="toast" class="toast" hidden></div>
 <div id="ctxMenu" class="ctxmenu" role="menu" hidden><button data-act="remove" role="menuitem">Remove</button></div>
@@ -643,8 +686,8 @@
         '<div class="mk-row"><span class="mk-n">' + (i + 1) + '</span>' +
         (m.type === 'add' ? '<span class="chip kind-add">＋ Add here</span>' : ly ? '<span class="chip kind-layer" title="A comment on the ' + esc(ly.name) + ' layer only">♪ ' + esc(ly.name) + '</span>' : '<span class="chip kind-pin">📍 Pin</span>') + doneChip +
         '<span class="mk-time">' + f2(m.t) + 's' + (isPin(m) ? ' · ' + areaLabel(m.x, m.y) : '') + '</span><span class="spacer"></span>' +
-        '<button class="btn tiny icon" data-act="play" title="Play around this moment (P)">▶</button>' +
-        '<button class="btn tiny icon" data-act="del" title="Delete (Del)">✕</button></div>' +
+        '<button class="os-btn os-sm os-icon os-secondary" data-act="play" title="Play around this moment (P)">▶</button>' +
+        '<button class="os-btn os-sm os-icon os-secondary" data-act="del" title="Delete (Del)">✕</button></div>' +
         '<div class="mk-words">' + (sp ? '<span class="muted">Raw ' + f2(sp[0]) + '-' + f2(sp[1]) + 's:</span> ' + (rawSaid ? '“' + esc(rawSaid) + '”' : '<span class="muted">no words</span>')
           : said ? '<span class="muted">Saying:</span> “' + esc(said) + '”' : '<span class="muted">Nothing spoken here</span>') + '</div>' +
         '<div class="mk-scenes">' + esc(sc ? sceneLabel(sc) : '') + '</div>' +
@@ -964,17 +1007,12 @@
     toast(ok ? 'Copied ' + total + ' open items across all clips.' : 'Copy failed. Click the page once and try again.');
   });
 
-  // ---------- theme ----------
+  // ---------- theme: follows the shell ground (U-0057) ----------
   (function () {
     const root = document.documentElement;
-    let saved = 'dark'; try { saved = localStorage.getItem('rubric-theme') || 'dark'; } catch (e) {}
-    const apply = t => { root.setAttribute('data-theme', t); root.style.colorScheme = t; if (window.rubricRedraw) window.rubricRedraw(); };
-    apply(saved);
-    $('themeToggle').addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('rubric-theme', next); } catch (e) {}
-      apply(next);
-    });
+    const apply = () => { const t = root.getAttribute('data-ground') === 'dark' ? 'dark' : 'light'; root.setAttribute('data-theme', t); root.style.colorScheme = t; if (window.rubricRedraw) window.rubricRedraw(); };
+    new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['data-ground'] });
+    apply();
   })();
 
   // ---------- resizable windows ----------
@@ -1024,6 +1062,18 @@
       video.addEventListener('loadedmetadata', function onMeta() { video.removeEventListener('loadedmetadata', onMeta); if (Math.abs(video.currentTime - at) > 0.25) seek(at); });
     }
   })();
+})();
+</script>
+<script src="/assets/y5-shell-ui.js"></script>
+<script>
+/* U-0057: rail, command bar and dock are the shared shell (assets/y5-shell-ui.js) */
+(function () {
+  var Y5OS = window.Y5OS; if (!Y5OS) return;
+  var $ = function (q) { return document.querySelector(q); };
+  function href(sc) { return Y5OS.withMode(sc.path); }
+  Y5OS.fillRail($('[data-os-rail]'), { current: 'videos', href: href, onMode: function (m) { var u = new URL(location.href); u.searchParams.set('mode', m); location.href = u.pathname + u.search; } });
+  Y5OS.fillTop($('[data-os-top]'), { href: href });
+  if (Y5OS.fillDock) Y5OS.fillDock($('#dock'), { current: 'videos', href: href });
 })();
 </script>
 </body>
