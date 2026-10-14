@@ -32,8 +32,10 @@ Use a run whenever a chain the OS already has as a recipe would otherwise be run
 - Sub-recipes: a step with action `recipe.call` starts a child run; nesting past 4 is refused and cycles are refused at publication.
 - Host steps (Kokoro, Studio register, GPU work) need the host runner: `GET /api/host/runners` shows it with its actions and free slots. Offline: say so; it restarts from the Task Scheduler entry "Y5AM host runner" and the five-minute watchdog. Do not start it by hand.
 - A run refused at the door answers 422 with reasons (licence block, bad inputs, unknown recipe). Fix the inputs; never work around a licence block.
-- Test recipes and probe schedules carry a `test-` id and stay out of anything shown to the owner.
+- Retire and restore, never delete: `POST /api/recipes/{id}/retire` hides a recipe (no new version or schedule; runs and versions stay), `POST /api/recipes/{id}/restore` brings it back (active, or draft with no version). Body `{by?}`.
+- Lists hide test work by default, and `include_hidden=true` shows it: `GET /api/recipes` hides retired recipes and category `test`; `GET /api/runs` hides runs of a hidden recipe and runs whose requester names a test or probe (`Owner-test`, `*-probe`, `*-check`); `GET /api/productions` hides the `t-` id prefix and a `TEST` review flag. Naming a status or category (recipes), a recipe, ticket, production or batch (runs), or `q` or `member` (productions) shows matches. Fetch by id always works. Give a test recipe a `test-` id and category `test`, and a probe a requester ending `-probe`, so it stays off the owner's pages.
 
 ## Lessons
 
+- 2026-10-14: test Productions and dry runs showed on the owner's pages → every list hides test work by default; name test things so the filters catch them.
 - 2026-10-14: the generation chain still said recipes were "not available yet" after the build shipped → when a capability ships, the routing skill and the chain step that names it change the same day.

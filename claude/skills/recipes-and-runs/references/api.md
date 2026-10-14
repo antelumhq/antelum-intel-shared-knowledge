@@ -14,7 +14,9 @@ H=(-H "x-antelum-token: $TOKEN" -H 'Content-Type: application/json')
 
 | Call | Body or note |
 | --- | --- |
-| `GET $CORE/api/recipes` | filters `status`, `category`, `tool` |
+| `GET $CORE/api/recipes` | filters `status`, `category`, `tool`; retired and `test` recipes hidden unless `include_hidden=true` or `status`/`category` named |
+| `POST $CORE/api/recipes/{id}/retire` | `{by?}`: hidden from the list; versions and runs stay |
+| `POST $CORE/api/recipes/{id}/restore` | `{by?}`: active again (draft with no version) |
 | `GET $CORE/api/recipes/{id}` | identity, current version, `inputsSchema` |
 | `GET $CORE/api/actions` | every action: lane, slot, tool, paid, retry, timeout, inputs, outputs, cacheable |
 | `POST $CORE/api/recipes/{id}/versions/{v}/plan` | `{inputs, project?}`: validation and licence checks, paid steps listed |
@@ -26,7 +28,7 @@ H=(-H "x-antelum-token: $TOKEN" -H 'Content-Type: application/json')
 | Call | Body or note |
 | --- | --- |
 | `POST $CORE/api/runs` | `{recipe, version?, inputs, project?, ticket?, dryRun?, priority?, by, note?}` plus `Idempotency-Key`; 201 new, 200 repeat, 409 same key with another body, 422 reasons |
-| `GET $CORE/api/runs` | filters `status`, `recipe`, `project`, `ticket`, `batch`, `since`, `limit` |
+| `GET $CORE/api/runs` | filters `status`, `recipe`, `project`, `ticket`, `production`, `trigger`, `batch`, `limit`; runs of retired or `test` recipes and of test requesters hidden unless `include_hidden=true` or a recipe, ticket, production or batch is named |
 | `GET $CORE/api/runs/{id}` | the timeline |
 | `GET $CORE/api/runs/{id}/steps/{key}/log?attempt=n` | redacted log |
 | `POST $CORE/api/runs/{id}/cancel` | running host steps are ended at their next heartbeat; a paid call already sent runs to its end |

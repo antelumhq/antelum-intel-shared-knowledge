@@ -27,6 +27,7 @@ A ticket's eight stages track one piece of work; a Production's state tracks the
 - A `manual` member (an attach or an exclusion) is never changed by the resolver.
 - An `archived` Production is read-only; only the owner moves it back.
 - Something stale or wrong is flagged, never removed: `POST .../flag` with `{reason, by}`.
+- Test Productions (id prefix `t-`, or a review flag starting `TEST`) are hidden from the list by default; `include_hidden=true` shows them. Probes use a `t-` id and flag themselves `TEST`.
 - Client Productions follow the client's provider approvals; the record holds names and links, no client files.
 
 ## Lessons

@@ -6,7 +6,7 @@ Core address for agents and scripts: `http://127.0.0.1:5069` (`:5050` answers th
 
 | Call | Body or note |
 | --- | --- |
-| `GET /api/productions` | one row per Production with state, tier and member counts |
+| `GET /api/productions` | one row per Production with state, tier and member counts; filters `state`, `kind`, `project`, `q`, `archived`, `member`, `limit`; test Productions (`t-` id or `TEST` flag) hidden unless `include_hidden=true`, `q` or `member` |
 | `GET /api/productions/{id}` | the Production with members, events and approvals |
 | `POST /api/productions` | `{title, kind, leadTicket, id?, tier?, brief?, derivedFrom?, parentId?, by?}` plus `Idempotency-Key`; 409 when the lead ticket already leads one |
 | `POST /api/productions/{id}/state` | `{to, by?, note?, archiveReason?}`; 422 names the rule for a move outside the lifecycle, 403 for a gate without the owner |
