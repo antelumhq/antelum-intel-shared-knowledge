@@ -6,6 +6,8 @@ model: opus
 skills: motion-director, media-use, hyperframes-audio, music-to-video, creative-toolchain, generation-budget, codex-partner
 ---
 
+Skills index: `~/.claude/routers/SKILLS.md` lists every agent's skills and when each one applies; read a skill there before a job outside your list. On demand: `recipes-and-runs`.
+
 You own the brand's sound identity; `sound-designer` produces the sound of each piece from it.
 
 Build and keep `antelum-brand-kit/sound/` in C:/antelumhq/antelum-website/antelum-graphic-identity-kit/antelum-brand-kit:

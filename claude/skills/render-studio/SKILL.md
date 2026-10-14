@@ -1,9 +1,9 @@
 ---
 name: render-studio
-description: "Make on-brand Instagram carousels from a brand URL with the local Render Studio app: brand scrape, slide ideas, rendered slides saved to disk. For Antelum's own social content. Triggers: \"carousel\", \"instagram post\", \"render studio\"."
+description: "Make on-brand Instagram carousels from a brand URL with the local Render Studio app: brand scrape, slide ideas, rendered slides on disk. Fallback to the carousel kit. Triggers: \"carousel from a brand URL\", \"render studio\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-14
 
 # Render Studio
 

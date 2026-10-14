@@ -75,11 +75,15 @@ Run on every output, still or video:
 C:/tools/brand-check/Scripts/python.exe C:/antelumhq/y5am-os/tools/brand-check/brand_check.py <file> --type still|illustration|social_9x16|deck_slide --pretty
 ```
 
-It prints scores from 0 to 10 per axis, an overall score and the misses, each with a rule id and a fix hint. It warns and never blocks. Aim for 10, fix what it names, and put the score in the report. It cannot see font family, easing, fade-only text or the floating horizon, so the critique checks those by eye.
+It prints scores from 0 to 10 per axis, an overall score and the misses, each with a rule id and a fix hint. It warns and never blocks. Version 2 (I-0031) adds an OCR pass that flags a typeset "Antelum" with no kit symbol beside it (`--no-ocr` skips it), soft shading on paper-texture stills as a warning only, and the 9:16 safe zone on `social_9x16`. Colour rules are generated from the kit tokens by `tools/brand-check/build_rules.py`; rebuild them after a token change. Aim for 10, fix what it names, and put the score in the report. It cannot see font family, easing, fade-only text or the floating horizon, so the critique checks those by eye.
 
 ## 7. Critique
 
 `motion-director` scores on `motion-director/references/critique-loop.md`: 8 or more on every applicable axis, three rounds at most. After round three, stop and report the gap. Codex gives a blind second opinion through `codex-partner`. Run the bans lint first: `node C:/antelumhq/antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/tokens/lint.mjs --root <project>`.
+
+Timing variations (N-0059): before scoring a motion piece, `node tools/timing-variations.mjs --comp <project> --out <folder>` renders calm, standard and energetic token sets with a contact sheet and a side-by-side clip; pick one, then score it.
+
+Safety gate (D-0068): run `tools/motion-safety/film_check.py <video>` on every film or reel and `tools/motion-safety/page_check.mjs <url>` on every motion page; a `review` verdict blocks delivery until the flash or motion finding is fixed or explained (see `review-animations`, "Flash and vestibular check").
 
 ## 8. Register with provenance
 
@@ -87,17 +91,44 @@ It prints scores from 0 to 10 per axis, an overall score and the misses, each wi
 - Licence gate (`data/core/app/licence.py`, option A): unknown licences warn; non-commercial output is blocked on client projects.
 - Run tag: `tools/run-tag.mjs` writes `y5am_run_ref` into PNG, MP4 and MOV at save time; `node tools/run-lookup.mjs <file>` leads a file back to its Studio item and run.
 - Films: `node tools/film-to-editor.mjs <film folder> <ticket>` after the deliver folder exists (SKILL.md section 5).
+- Productions: a film, ad set, post set or campaign has a Production (`/productions`). The resolver links files that name the lead ticket; attach anything else as a member (`productions` skill).
 - Nothing is deleted, own superseded output included. Flag it: `node tools/y5-register-work.mjs --flag` with a reason.
 
-## 9. Ring and brain
+## 9. Publish
+
+Export one approved 16:9 master into every target, with loudness and duration checked on the files written (N-0058; presets in `data/publish-presets.json`, tool `tools/publish.mjs`).
+
+```bash
+node tools/publish.mjs --master <film-16x9.mp4> --title "Film title" --slug <slug> --ticket <N-xxxx> --out artifacts/work/<ticket>/publish --checks
+# --presets web-16x9,reels-9x16,feed-1x1,feed-4x5,linkedin-16x9,gif-preview,ring   (default: all)
+# --no-tagline   client films: drops the Antelum pitch line from the portrait bands
+```
+
+- Targets: web 16:9, Reels/TikTok 9:16, feed 1:1, feed 4:5, LinkedIn 16:9, GIF preview, ring copy. Names: `{slug}-{aspect}-{target}.{ext}`.
+- Never stretch. 9:16, 4:5 and 1:1 use the designed band: the 16:9 picture at its own ratio in the middle, title in Outfit 500 (TTF from `C:/tools/manim/fonts`), the kit lockup rasterised from the SVG, text inside the safe zone (9:16: none in the top 220 px, bottom 320 px, right 120 px from y 1100). No centred title on a gradient.
+- Audio: two-pass loudnorm to -14 LUFS integrated, -1 dBTP (kit `sound/loudness-and-web.md`); the manifest holds the measured value per file. A file outside +-1 LU, over -1 dBTP, off by more than 0.15 s, or at the wrong size fails the run (exit 1).
+- `--checks` also runs `tools/motion-safety/film_check.py` and `brand_check.py` (`social_9x16` for the portrait cut, `still` for the others) on every video output; the manifest carries the verdicts. Brand-check findings inside the picture belong to the film, not to the publish step.
+- Then step 8 (register) with `source_tool: publish.mjs`, and flag candidates for review; do not publish to a platform without the owner.
+
+## 10. Ring and brain
 
 The finished page goes into its ring folder (`artifacts/work/<ticket>/`) with a `.json` beside it. The brain (`:5210`, `brain/`) rescans on reload. Routers (`~/.claude/routers/INDEX.md`) are updated the same day a file moves.
 
-## 10. Guards
+## 11. Guards
 
 - GSAP licence guard: `tools/licence-guard/gsap-guard.mjs --staged` runs in the pre-commit hook (`.githooks/pre-commit`; install once with `tools/licence-guard/install-hooks.sh`).
 - Outside references: `node tools/refs-download.mjs --formats <url>` plans only. `--get <url> --format <id> --approved` downloads only after approval, and the tool refuses to run if the yt-dlp sha256 does not match the pin in the register. Links go into `references/queue.txt`.
 
-## 11. Coming: recipes and runs
+## 12. Recipes and runs
 
-The Recipe and Run model (`artifacts/work/research/A-0003-recipe-run-model.md`, W-0124 to W-0133) will run this chain as recipes. It is being built and is not available yet; run the steps by hand until it ships.
+A chain the OS holds as a recipe (`C:/antelumhq/y5am-os/recipes/*.json`, published with `node tools/recipes-seed.mjs`) runs through the run model instead of by hand, so every step, tool, cost, log and output is recorded (A-0003). Method: the `recipes-and-runs` skill.
+
+- Dry run first (`POST /api/recipes/{id}/versions/{v}/dry-run` on the core at `http://127.0.0.1:5069`): free, with the licence decisions, the cache policy and a live quote per paid step.
+- Start with `POST /api/runs`, an `Idempotency-Key` and the ticket. Host steps run on the host runner (`data/host/runner.py`).
+- A paid step quotes, then waits for the owner's yes on `/decisions` or `/runs`; it runs once and is never retried. Agents never call the approve route.
+- Schedules (`POST /api/schedules`, cron in UTC) start runs the same way; each fire stops at the same gate.
+- Outputs register in Studio through the recipe's `studio.register` step; attach the run to its Production (`productions` skill).
+
+## Agents and skills
+
+Which agent holds which skill, and which skills an agent reads on demand: `~/.claude/routers/SKILLS.md`.

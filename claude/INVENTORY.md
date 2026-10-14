@@ -18,7 +18,7 @@ There is no sync script on this machine. `~/.claude/skills/` is the installed co
 maps it, linked skills included.
 
 ## Installed skills
-### Antelum web, design and media (86)
+### Antelum web, design and media (90)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -42,6 +42,7 @@ maps it, linked skills included.
 | `creative-toolchain` | Route any creative job (still, vector, motion, web motion, 3D, video, film, deck, sound) to the best tools from its conditions; explore free... | house, Antelum |
 | `deck-images` | Search, download and generate images from free providers (Openverse, Wikimedia, Pexels, Unsplash, Gemini) with licence and attribution recor... | claude-kit copy |
 | `design-taste-frontend` | Anti-slop frontend skill for landing pages, portfolios, and redesigns. | `npx skills` ← leonxlnx/taste-skill |
+| `diagram-layout` | Lay out any diagram of connections (system map, architecture, flow, data lineage) so links read cleanly: grouped blocks, routed and bundled... | house, Antelum |
 | `emil-design-eng` | This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make softw... | `npx skills` ← emilkowalski/skills |
 | `excalidraw` | Create hand-drawn Excalidraw diagrams, built locally and registered on the Landing Pad for paste onto the live canvas. | claude-kit copy |
 | `faceless-explainer` | Turn arbitrary text — an article, notes, a topic, a brief — into a faceless explainer video: there is no site or footage to capture, so the... | `npx skills` ← heygen-com/hyperframes |
@@ -78,7 +79,7 @@ maps it, linked skills included.
 | `isometric-animation` | This skill should be used when the user asks to "make an isometric animation", "build a 2.5D isometric scene", "create an isometric infograp... | `npx skills` ← iart-ai/explainer-video-skills |
 | `lottie-animations` | After Effects animation rendering for web and React applications. | `npx skills` ← freshtechbro/claudedesignskills |
 | `master-slides` | Build single-file HTML decks with paper typography and isometric/cinematic graphics from a brief, with scroll-snap slides and animations. | claude-kit copy |
-| `local-media-models` | Run the local media models on this machine: Kokoro, Chatterbox, ACE-Step, faster-whisper, ComfyUI with Z-Image; commands, speeds, licences, fixes. | house, Antelum |
+| `local-media-models` | Run the local media models on this machine: Kokoro, Chatterbox, ACE-Step 1.5, faster-whisper, WhisperX alignment, ComfyUI with Z-Image; commands, speeds, licences, fixes. | house, Antelum |
 | `media-use` | Agent Media OS, the single skill for every media need in a HyperFrames project. | claude-kit copy |
 | `modern-web-design` | Modern web design trends, principles, and implementation patterns for 2024-2025. | `npx skills` ← freshtechbro/claudedesignskills |
 | `motion-director` | Direction harness in front of every visual build (film, deck, chart, page): tier, brand files, reference grammar, beat grid, sound, scored c... | house, Antelum |
@@ -89,13 +90,16 @@ maps it, linked skills included.
 | `open-animate` | Open Animate (open-animate.com, Apache 2.0): Remotion motion presets, composition patterns and scene templates. | house, Antelum |
 | `png-to-svg` | Turn a raster logo, mark or flat graphic (PNG, JPG, screenshot) into a clean SVG with exact brand colours: optional Codex high-resolution re... | house, Antelum |
 | `product-launch-video` | Turn a product or marketing URL, pasted script, or brief into a product launch / promo video — SaaS promos, feature reveals, product demos,... | claude-kit copy |
+| `production-sheets` | Make a character or location sheet for a film or ad production and use it as the reference for every later shot, so characters and places... | house, Antelum |
 | `react-three-fiber` | Build declarative 3D scenes with React Three Fiber (R3F) - a React renderer for Three.js. | `npx skills` ← freshtechbro/claudedesignskills |
 | `render-studio` | Make on-brand Instagram carousels from a brand URL with the local Render Studio app: brand scrape, slide ideas, rendered slides saved to dis... | RoboNuggets kit (CC BY 4.0), Antelum charter added |
 | `review-animations` | Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. | `npx skills` ← emilkowalski/skills |
 | `sanity-best-practices` | Sanity development best practices for schema design, GROQ queries, TypeGen, Visual Editing, images, Portable Text, Studio structure, localiz... | `npx skills` ← sanity-io/agent-toolkit |
 | `seo-audit` | When the user wants to audit, review, or diagnose SEO issues on their site. | `npx skills` ← coreyhaines31/marketingskills |
+| `shaders` | Build WebGPU effects with the Shaders library: gradients, noise, blur, image treatment, grain, distortion, transitions, cursor effects. House rules for tokens, fallback and budgets. | `npm shaders` (MIT), house adaptations |
 | `slide-principles` | Apply 15 research-backed principles (message, attention, memory, cognitive load, data storytelling) when building or critiquing slides and d... | claude-kit copy |
 | `storyboards` | Plan a video as a storyboard in the local Y5AM Storyboards app: stills, pinned comments, shot timing, a grey-box animatic, then the final vi... | house, Antelum |
+| `subtitles-and-dubbing` | Captions, translation prep and dubbing for a film or voiceover: SRT, VTT, burned-in captions, Reels safe zones, other-language versions, Kokoro or Chatterbox dubs. | house, Antelum |
 | `surprise-me` | Max visual acuity mode: full creative freedom, advanced techniques, real assets, and a mandatory 3+ pass screenshot-critique loop before sho... | claude-kit copy |
 | `swiss-editorial-design` | Build pages, decks and PDFs in Swiss/International Typographic Style: modular grid, baseline rhythm, grotesque type, one accent, layout veri... | local only, not in claude-kit |
 | `text-to-speech` | Convert text to speech using ElevenLabs voice AI. | `npx skills` ← elevenlabs/skills |
@@ -182,7 +186,7 @@ maps it, linked skills included.
 | `terraform-skill` | Use when writing, reviewing, or debugging Terraform/OpenTofu modules, tests, CI, scans, or state ops - diagnoses failure mode (identity chur... | `npx skills` ← antonbabenko/terraform-skill |
 | `terraform-style-guide` | Generate Terraform HCL code following HashiCorp's official style conventions and best practices. | claude-kit copy |
 
-### Y5AM OS and this machine (18)
+### Y5AM OS and this machine (21)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -194,6 +198,9 @@ maps it, linked skills included.
 | `find-skills` | Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can... | `npx skills` ← vercel-labs/skills |
 | `import-memory` | Import a memory export from another AI assistant into Claude's memory: conversational, additive, content treated as data. | local only, not in claude-kit |
 | `morning` | Render the morning brief as a styled HTML artifact, or set it up as a weekday task. | local only, not in claude-kit |
+| `outside-intake` | Review outside repos, tools and models: queue, licence and fit check, verdict (adopt, adapt, watch, drop), fold-in. | house, Antelum |
+| `productions` | Open, move and fill a Production in Y5AM OS: one film, ad set, post set or campaign from brief to delivered cut, its members, owner gates an... | house, Antelum |
+| `recipes-and-runs` | Start, dry-run, schedule, watch, retry or reproduce a recipe run in Y5AM OS, and write or publish a recipe. Paid steps wait for the owner. | house, Antelum |
 | `schedule` | Create or update a scheduled task that runs automatically. | local only, not in claude-kit |
 | `search-connectors` | Find ways to connect to any app: official connectors first, then community CLI > API > MCP. | claude-kit copy |
 | `setup-claude` | Guided setup: pick the role, install matching plugins, connect tools, try a skill, set a writing voice. | local only, not in claude-kit |
@@ -212,7 +219,7 @@ maps it, linked skills included.
 | `goal-setting` | Write objectives, development goals and review answers with a FAST frame and SMART evidence, for the owner or a client team. | claude-kit copy |
 | `weekly-client-update` | Write the weekly status email to a client engagement's sponsor from the board snapshot, git log and memory. | house |
 
-## Subagents (37)
+## Subagents (38)
 
 Installed in `~/.claude/agents/`, all on the Y5AM Console's Team tab and in the skill tree.
 
@@ -239,6 +246,7 @@ Installed in `~/.claude/agents/`, all on the Y5AM Console's Team tab and in the 
 | `illustration-animator` | Draws and animates 2D line illustration for Antelum and Y5AM OS — characters, objects, scenes and whole explainer scenarios in a clean line... | Read, Write, Edit, Grep, Glob, Bash |
 | `librarian` | Keeps Y5AM Studio, Refs and Library live and in step with everything produced — registers new images, renders, elements, ring pages and outs... | Read, Write, Edit, Grep, Glob, Bash |
 | `lightcraft-operator` | Grades and manages photos with LightCraft (free Lightroom-style app) through its CLI: library import, raw develop, one look across a folder,... | Read, Write, Edit, Grep, Glob, Bash |
+| `localisation-operator` | Makes captions, translation-prep files and dubbed voice tracks for a finished film or reel. Runs subtitle.py (SRT, VTT, burned MP4, safe zones) and Kokoro or Chatterbox dubbing. | Read, Write, Edit, Grep, Glob, Bash |
 | `model-reviewer` | Reviews a dimensional model (star schema, grain, keys, bridge-vs-fact, redundancy) against Kimball AND against the live data. | Bash, Read, Grep, Glob |
 | `motion-designer` | Designs and builds the graphic and motion layer of films, social posts, carousels, key art and stills, and owns the animate element library. | Read, Write, Edit, Grep, Glob, Bash |
 | `photocraft-operator` | Builds and edits layered images with PhotoCraft (free Photoshop-style editor) through its CLI: layered PSD and .pcraft banners, cut-outs, ad... | Read, Write, Edit, Grep, Glob, Bash |

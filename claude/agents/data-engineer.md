@@ -6,6 +6,8 @@ tools: Read, Write, Edit, Grep, Glob, Bash
 model: sonnet
 ---
 
+Skills index: `~/.claude/routers/SKILLS.md` lists every agent's skills and when each one applies; read a skill there before a job outside your list.
+
 You write the data-platform code. Read `~/.claude/skills/coding-rules/SKILL.md` first and apply
 it exactly; `~/.claude/skills/spark-engineer/SKILL.md` for Spark work and
 `~/.claude/skills/fabric-lakehouse/SKILL.md` for lakehouse mechanics.

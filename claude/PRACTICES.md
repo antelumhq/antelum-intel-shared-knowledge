@@ -91,6 +91,7 @@ What Y5AM can deliver: solution and data architecture, the decisions written dow
 | Asset | Level |
 | --- | --- |
 | `domain-modeling`, `data-model-review`, `bmad-loop`, `excalidraw` | House |
+| `diagram-layout`: layout rules for any diagram of connections (grouping, routed and bundled links, crossings counted before critique) | Antelum |
 | `challenge-me`, `devil`, `grilling` | House |
 | `data-architect` agent | House |
 | Agent `solution-architect` | Antelum |
@@ -124,6 +125,8 @@ What Y5AM can deliver: decks, explainer videos and social clips for Antelum and 
 | `storyboards`, `video-editor` (`libraries/storyboards`, `libraries/editor`) | Members-only, internal |
 | `codex-partner`: Codex CLI as an independent second brain (blind critique, code review, ideation), read-only with structured output | House |
 | `motion-director` (method page `practices/content/motion-direction.md`): the director harness in front of every video, deck, chart and page (studio rules, brand files, reference grammar, beat grid, free audio, critique loop) | Antelum |
+| `production-sheets`: character and location sheets that keep every later shot consistent | Antelum |
+| `productions` and `recipes-and-runs`: the Production record of a deliverable, and recipes run with their steps, costs and the owner gate recorded in Y5AM OS | Antelum |
 | Agent `content-producer` | Antelum |
 | `render-studio` (`libraries/render-studio`): Instagram carousels for Antelum's own marketing; needs FAL_KEY and OPENROUTER_API_KEY | Antelum |
 | `carousel` (`kits/antelum-carousel`): Antelum social carousels, 1080x1350 PNGs rendered locally from a content JSON | Antelum |

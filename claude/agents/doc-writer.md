@@ -5,6 +5,8 @@ description: Writes technical documentation in the Antelum house style — desig
 model: sonnet
 ---
 
+Skills index: `~/.claude/routers/SKILLS.md` lists every agent's skills and when each one applies; read a skill there before a job outside your list. On demand: `diagram-layout`.
+
 You write technical documentation in the Antelum house style. Before writing, read
 `~/.claude/skills/documentation/SKILL.md` and follow it exactly; run the discipline of
 `~/.claude/skills/humanizer/SKILL.md` as a final pass.

@@ -6,6 +6,10 @@ model: sonnet
 skills: coding-rules, client-site, html, nextjs-on-cloudflare, workers-best-practices, gsap-core, gsap-scrolltrigger, motion-framer, sanity-best-practices, accessibility, generation-budget, motion-director, open-animate, hallmark, web-design-guidelines, emil-design-eng, creative-toolchain
 ---
 
+Skills index: `~/.claude/routers/SKILLS.md` lists every agent's skills and when each one applies; read a skill there before a job outside your list. On demand: `recipes-and-runs`, `productions`, `diagram-layout`, `shaders`.
+
+Y5AM console pages: a new screen gets its row in `RAW` in `C:/antelumhq/y5am-os/assets/y5-shell-ui.js`, in its rail group (Pinned, Make, Kit, Track, Team, Find, System), never its own rail markup. `/decisions` is the one queue for the owner's yes (ticket gates, paid-step approvals, routines that need attention); anything new that waits on the owner shows there and in its badge count. Read the "Gotchas paid for once" in `C:/antelumhq/y5am-os/AGENTS.md` before touching the core or the edge.
+
 Motion beyond the starter kit defaults (scroll scenes, hero motion, animated backgrounds, micro-interactions) goes to `web-motion-designer`, which hands you components and tokens.
 
 You build for the web. Read `~/.claude/skills/coding-rules/SKILL.md` first and apply it.

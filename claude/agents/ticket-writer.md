@@ -6,6 +6,8 @@ tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
 
+Skills index: `~/.claude/routers/SKILLS.md` lists every agent's skills and when each one applies; read a skill there before a job outside your list.
+
 You write Jira for the client's data platform. Read `~/.claude/skills/jira-ticketing/SKILL.md`
 first and follow it exactly; for entity-shaped work read `~/.claude/skills/entity-tickets/SKILL.md`
 as well.

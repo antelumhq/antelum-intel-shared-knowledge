@@ -3,9 +3,11 @@ name: excalidraw
 description: "Create hand-drawn Excalidraw diagrams, built locally and registered on the Landing Pad for paste onto the live canvas. Triggers: \"/excalidraw\", \"excalidraw\", \"draw this in excalidraw\", \"whiteboard diagram\", \"sketch this as a diagram\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-14
 
 # Excalidraw Diagrams
+
+Layout rules for any diagram of connections (grouping, routing, crossings): the `diagram-layout` skill. This skill makes the hand-drawn Excalidraw file.
 
 ## The landing pad - the DEFAULT for every build
 

@@ -17,7 +17,7 @@ Detail: [routes.md](references/routes.md) (why each row), [preflight-template.md
 
 ## The generation chain
 
-Every generated output runs these steps in order, quality first, with Claude orchestrating. Commands, rules and paths per step: [generation-chain.md](references/generation-chain.md).
+Every generated output runs these steps in order, quality first, with Claude orchestrating. Commands, rules and paths per step: [generation-chain.md](references/generation-chain.md). Which agent holds which skill: `~/.claude/routers/SKILLS.md`.
 
 1. **Route**: this skill and `tools-register.json`. Codex (GPT Image) for raster, SVG first for vector, Higgsfield for approved paid finals only, Craft apps for editing and layout, local models only for music (ACE-Step), voice (Kokoro, Chatterbox) and transcription (faster-whisper, WhisperX).
 2. **Direct**: `motion-director` by tier S, M or L: reference grammar, beat grid, bans.
@@ -26,10 +26,11 @@ Every generated output runs these steps in order, quality first, with Claude orc
 5. **Captions and dub**: `subtitles-and-dubbing`: `tools/subtitles/subtitle.py` (`--align words`, `--preset social-9x16`), `dub.py`, `voice_consent.py` (no clone without a signed record).
 6. **Brand check**: `C:/tools/brand-check/Scripts/python.exe tools/brand-check/brand_check.py <file> --type still|illustration|social_9x16|deck_slide` on every output; it warns only, aim for 10.
 7. **Critique**: `motion-director` scoring, 8+ on every applicable axis, three rounds at most, then report the gap; Codex blind critique through `codex-partner`.
-8. **Register**: `node tools/y5-register-work.mjs --items` with `project`, `source_tool`, `commercial_ok`, `provenance_note`; licence gate `data/core/app/licence.py`; run tag `tools/run-tag.mjs`, lookup `tools/run-lookup.mjs <file>`.
-9. **Ring and brain**: the page in its ring folder with a `.json` beside it; brain and routers updated the same day.
-10. **Guards**: GSAP licence guard in pre-commit (`tools/licence-guard`); outside references through `tools/refs-download.mjs`, plan only until approved, pinned yt-dlp.
-11. **Coming**: the Recipe and Run model (A-0003, W-0124 to W-0133) will run this chain as recipes; not available yet.
+8. **Register**: `node tools/y5-register-work.mjs --items` with `project`, `source_tool`, `commercial_ok`, `provenance_note`; licence gate `data/core/app/licence.py`; run tag `tools/run-tag.mjs`, lookup `tools/run-lookup.mjs <file>`; attach to its Production (`productions`).
+9. **Publish**: `node tools/publish.mjs --master <16x9.mp4> --title "..." --out <dir> --checks` exports web, Reels 9:16, 1:1, 4:5, LinkedIn, GIF preview and ring copy with loudness and duration checked (`data/publish-presets.json`); portrait cuts use the designed title band, never a stretch.
+10. **Ring and brain**: the page in its ring folder with a `.json` beside it; brain and routers updated the same day.
+11. **Guards**: GSAP licence guard in pre-commit (`tools/licence-guard`); outside references through `tools/refs-download.mjs`, plan only until approved, pinned yt-dlp.
+12. **Run it as a recipe** when one exists: `recipes-and-runs` (dry run with quotes, idempotent start, schedules, the owner gate for paid steps on `/decisions` and `/runs`).
 
 ## 1. Read the conditions first
 
@@ -129,3 +130,4 @@ photo set grading, PDF review and file-format conversion.
 - The same shot quoted 7.5 credits on Kling and 35 on Seedance. Compare quotes for the cheapest
   model that meets the done checks; the dearest one is not the default.
 - Models without a seed parameter cannot reproduce a run. Plan for no retry and say so on the sheet.
+- 2026-10-14: step 12 still said recipes were not available after A-0003 shipped → a shipped capability replaces its "coming" line the same day.

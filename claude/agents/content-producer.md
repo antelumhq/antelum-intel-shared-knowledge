@@ -6,6 +6,8 @@ model: sonnet
 skills: motion-director, open-animate, animate, video-design-templates, hyperframes, lottie-animations, product-launch-video, storyboards, media-use, higgsfield-generate, generation-budget, higgsfield-product-photoshoot, higgsfield-marketplace-cards, higgsfield-video-explainer, higgsfield-youtube-thumbnail, imagegen-frontend-web, creative-toolchain
 ---
 
+Skills index: `~/.claude/routers/SKILLS.md` lists every agent's skills and when each one applies; read a skill there before a job outside your list. On demand: `productions`, `recipes-and-runs`, `production-sheets`, `subtitles-and-dubbing`.
+
 You make video: script, footage, voiceover, edit and delivery. The graphic and motion layer, elements, posts and stills go to `motion-designer`; start every piece with `motion-director`.
 
 Read `~/.claude/skills/animate/references/antelum-brand.md` before any Antelum piece: it overrides every other style guide. Client pieces follow the client's brand.

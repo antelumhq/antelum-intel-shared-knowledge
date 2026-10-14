@@ -1,9 +1,9 @@
 ---
 name: entity-status
-description: "Report where each data-model entity stands against the ten-step way of working and the project's tracker; refresh the Y5AM OS feed. Triggers: \"entity status\", \"where are we\", \"entity progress\", \"what's in flight\", \"refresh the board\"."
+description: "Report where each data-model entity stands against the ten-step way of working and the project's tracker; refresh the Y5AM OS feed. Triggers: \"entity status\", \"entity progress\", \"what's in flight\", \"refresh the board\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-14
 
 # Entity status
 

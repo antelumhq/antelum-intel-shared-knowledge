@@ -40,6 +40,8 @@ Assignees: the list in `config.json` under `assignees` (`Owner`, `y5am` and the 
 
 Default cadence is monthly, label `YYYY-MM` (`date +%Y-%m`). A project can run weekly (`Wk40`) or biweekly (`2026-W39`) through `projects` in `config.json`. `"sprint":"$CURRENT"` resolves to the current sprint of the ticket's project. Leave `sprint` empty for tickets not picked yet. Carried-over tickets move to the next month with a note.
 
+A ticket that starts or finishes this month carries this month's label. When a ticket moves to In Progress, set `sprint` to the current month in the same update, even if it was planned ahead with a later label: the board, the Sprint widget and Progress count the current sprint only. After each batch, check that every In Progress ticket carries the current label.
+
 ## Create
 
 Ask the owner before creating more than three tickets at once: list them (Type, epic, title, assignee, due) and wait for a yes.
@@ -98,4 +100,5 @@ History, stats and commit queries: [references/read-calls.md](references/read-ca
 - 2026-10-08: the WIP limit counts tickets from every session (an LAI ticket held a slot) → list In Progress first; move a not-started ticket back to Ready with a note, or assign the work to a free agent, instead of retrying.
 - 2026-10-08: agents finished their work but never moved their ticket → the lead moves it to Review with the evidence from the report, the same turn the report lands.
 - 2026-10-13: `effort: "XS"` and an acceptance `result: "partial"` return 422/400 → effort uses the allowed sizes (S, M, L), and a result is only `null`, `"pass"` or `"fail"`; put a partial outcome as `fail` with the numbers in the evidence.
+- 2026-10-14: three agents were working and the board showed 0 In Progress, because their tickets carried next month's label → set `sprint` to the current month when a ticket starts.
 - 2026-10-13: the tracker (:5050) runs in Docker; when Docker Desktop's WSL engine stopped, every write failed while the board and brain stayed up → check :5050 before relying on it, tell the owner at once, queue the changes in a file, and ask before restarting Docker (it restarts the owner's containers).

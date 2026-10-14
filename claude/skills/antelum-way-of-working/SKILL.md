@@ -1,9 +1,9 @@
 ---
 name: antelum-way-of-working
-description: "Run Antelum work through the tracker: Kanban inside a monthly sprint, tickets moving Context, Spec, Design, Ready, In progress, Review, Done with owner gates. Triggers: \"new ticket\", \"plan the month\", \"spec this\", \"month review\"."
+description: "The Antelum method for any piece of work: what each stage means, the owner gates, increments, and which owner decisions to take or ask. API calls live in sprint-backlog. Triggers: \"how do we work\", \"which stage\", \"owner gate\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-14
 
 # Antelum way of working
 
@@ -12,8 +12,7 @@ The method is `practices/delivery/way-of-working.md` in `C:/antelumhq/antelum-in
 ## Tracker access
 
 - API: `http://localhost:5050/api/sprint/tasks`, header `x-antelum-token: $(cat C:/antelumhq/y5am-os/console/.antelum-token)`.
-- Create: POST without `_action`. Update: POST `{"_action":"update","id":"<id>","updates":{...}}`. Note: POST `{"_action":"add_note","id":"<id>","note":"...","by":"<you>"}`.
-- The `sprint-backlog` skill has the full field list. Work is grouped Project, Epic, Ticket: the project is the repository or engagement, the epic is the outcome (3 to 12 tickets), the ticket is the story. The work type is its own field, `theme`, shown as **Type** (Design, Web, Data, AI, Content, Cloud, Delivery, UI/UX). Ids carry the Type's letter. Epics are listed in `console/tracker/config.json` under `epics`.
+- Every call (create, update, note, archive) and the field list: the `sprint-backlog` skill. This skill holds the method only. Work is grouped Project, Epic, Ticket: the project is the repository or engagement, the epic is the outcome (3 to 12 tickets), the ticket is the story. The work type is its own field, `theme`, shown as **Type** (Design, Web, Data, AI, Content, Cloud, Delivery, UI/UX). Ids carry the Type's letter. Epics are listed in `console/tracker/config.json` under `epics`.
 - Set all three on every ticket: `project`, `epic` (an outcome, never a practice or a project name) and `theme` (the Type).
 - Show the owner the ticket list before creating more than two tickets.
 - **The tracker refuses what is not written.** A move into Ready, In Progress, Review or Done, and a ticket created in one of them, returns 422 with the list of what is missing, until the context, the spec (problem, solution, MVP, out of scope), three to seven acceptance criteria with text, a design note or a design marked not needed, a size and a due date are all written. Fix the missing fields; never work around the refusal.
@@ -50,6 +49,12 @@ Small tickets still pass every stage; a stage can be one line ("Spec: fix the ty
 - One kind of change per ticket: never a restyle with a rewrite, or a refactor with a feature.
 - Finish and review an increment before starting the next on the same piece. Aim for a finished increment every few days.
 
+## Owner decisions
+
+- **Go with the recommendation** on routine choices (versions, defaults, follow-up tickets, which of two options): pick the recommended option, act, record the choice on the ticket and report it in one line.
+- **Ask first** for what the safety or house rules gate: a paid generation, a download, publishing or deploying, a ticket gate (out of Spec, to Done), deleting, voice-clone consent. When several pile up, send them once, numbered, each with a one-line recommendation.
+- **A remark is not an instruction.** Praise or a comment on work in progress is noted (and saved to memory if it shows taste); a running agent is left alone. Send an agent a message only when the owner asks for a change.
+
 ## Rules
 
 - One assignee per ticket. The owner holds both gates: spec approval and review close.
@@ -58,3 +63,5 @@ Small tickets still pass every stage; a stage can be one line ("Spec: fix the ty
 - A project may set its own sprint length in the tracker config; the stages and gates never change.
 
 ## Lessons
+
+- 2026-10-14: an owner remark on a running build was passed to the agent as new direction and the owner had to call it back → a remark is recorded, not relayed; only an asked change goes to the agent.

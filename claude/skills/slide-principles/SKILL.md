@@ -1,9 +1,9 @@
 ---
 name: slide-principles
-description: "Apply 15 research-backed principles (message, attention, memory, cognitive load, data storytelling) when building or critiquing slides and decks. Triggers: \"build slides\", \"make a deck\", \"pitch deck\", \"fix my slides\", \"slide principles\"."
+description: "Apply 15 research-backed principles (message, attention, memory, cognitive load, data storytelling) when building or critiquing slides and decks. Triggers: \"critique my slides\", \"pitch deck\", \"fix my slides\", \"slide principles\"."
 ---
 
-Updated: 2026-10-03
+Updated: 2026-10-14
 
 # Slide Principles
 

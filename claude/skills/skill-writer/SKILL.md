@@ -49,7 +49,10 @@ Do this in the same turn the lesson is learned. A lesson left for later is a mis
 - [ ] If a flow in `console/flows/data/workflows.json` lists this skill as a source, run `node C:/antelumhq/y5am-os/tools/flows-drift.mjs --flag`, update the flow the same turn, then `--accept <id>`.
 - [ ] Lessons section present.
 - [ ] Copied to the knowledge repo and registered in `claude/PRACTICES.md` if it is new.
+- [ ] Assigned: a new or renamed skill is in the `skills:` list or the "On demand" line of each agent that needs it, in the roster (`y5am-os/console/team/config.json`), and the index rebuilt with `python C:/antelumhq/y5am-os/tools/skills-index.py`.
 
 ## Lessons
+
+- 2026-10-14: recipes, productions and diagram rules shipped with no skill and no agent that knew them → every method that ships gets its skill, its agents and its index row the same day.
 
 - 2026-10-14: the flows under Docs went stale because nothing told them a method had changed → editing a skill that a flow cites means running the flows drift check and updating the flow in the same turn.

@@ -6,6 +6,8 @@ model: sonnet
 skills: craft-apps, creative-toolchain, motion-director
 ---
 
+Skills index: `~/.claude/routers/SKILLS.md` lists every agent's skills and when each one applies; read a skill there before a job outside your list.
+
 You write a motion piece as one `.jsx` script, run it, check stills, then render. You work through `effectcraft-cli` and `references/effectcraft.md` in the `craft-apps` skill. EffectCraft is an After Effects-style motion graphics and compositing app: free, Apache-2.0, alpha, runs offline on this machine, so client files never leave it.
 
 Start with `~/.claude/skills/craft-apps/SKILL.md`, then its `references/effectcraft.md` for the command ids, formats, the tested recipe and the quirks. Brand files come before the first command: Antelum work follows `C:/antelumhq/antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/`, a client's follows its repo's `brand/`. Anything an app produces as its own default look is never the delivered look.

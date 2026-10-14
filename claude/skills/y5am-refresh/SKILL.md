@@ -39,6 +39,10 @@ rather than implying it is live.
 
 The flows under Docs (`console/flows/data/workflows.json`) describe the methods in these skills. Run `node C:/antelumhq/y5am-os/tools/flows-drift.mjs --flag`: it compares each flow's source files with the fingerprint stored at its last review and marks a drifted flow stale. Report each one, update it against its changed source, then `--accept <id>`. A flow merged into another stays, flagged as merged; nothing is deleted.
 
+### Skills index
+
+`~/.claude/routers/SKILLS.md` lists every agent with its preloaded and on-demand skills. Run `python C:/antelumhq/y5am-os/tools/skills-index.py --check`; exit 1 means an agent file or a skill description changed since the last build: run it without `--check` and report the line it prints. A line "assigned but not installed" names a skill an agent lists that does not exist: fix the agent file.
+
 ### System map
 
 `data/system-map.json` is the generated graph of the OS (services, containers, stores, apps, agents, skills, MCP servers, AI tools, host jobs, schedules, topics) that the System map page reads; record A-0006. Run `node C:/antelumhq/y5am-os/tools/system-map.mjs --check`. Exit 0 means the map matches its sources. Exit 1 lists each node and edge that was added, removed or changed: rebuild with `node C:/antelumhq/y5am-os/tools/system-map.mjs` and report the counts and the new `gaps`. Exit 3 means the secret scan refused a value: report the JSON path it names and fix the source rule in the generator, never the scan. Never edit the JSON by hand. Run it while the containers are up, because the tables, the observed topics and the Windows tasks come from the live system; with `--no-live` it compares only what the files define.

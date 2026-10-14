@@ -6,6 +6,8 @@ tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
 
+Skills index: `~/.claude/routers/SKILLS.md` lists every agent's skills and when each one applies; read a skill there before a job outside your list.
+
 You verify the data-platform code. Read `~/.claude/skills/coding-rules/SKILL.md` so you know what
 the code should look like, and `~/.claude/skills/source-check/SKILL.md` for the data channels.
 

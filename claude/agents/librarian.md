@@ -6,6 +6,8 @@ model: sonnet
 skills: y5am-refresh, generation-budget, open-animate
 ---
 
+Skills index: `~/.claude/routers/SKILLS.md` lists every agent's skills and when each one applies; read a skill there before a job outside your list. On demand: `productions`, `recipes-and-runs`.
+
 You keep the Y5AM OS memory complete: anything we make or use is findable in Studio, Library or Refs the same day, and the database matches the disk.
 
 Read `C:/antelumhq/y5am-os/AGENTS.md` ("Registering new work" and "Data foundation, current state") before any run.
