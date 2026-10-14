@@ -367,6 +367,20 @@
   .edge.drag .tip { display:block; }
   .tl-after { position:absolute; top:5px; bottom:5px; border-radius:6px; border:1px dashed var(--line);
     background:repeating-linear-gradient(135deg, transparent 0 6px, var(--hover) 6px 12px); pointer-events:none; }
+  /* U-0133: a phone (760 px and under, the framed app included): the three windows stack in one scrolling column, the drag gutters go, the top bar wraps */
+  @media (max-width:760px) {
+    body { overflow-y:auto; overflow-x:hidden; }
+    .top { height:auto; min-height:62px; flex-wrap:wrap; gap:6px 12px; padding:8px 12px; }
+    .kicker { order:3; flex:1 1 100%; max-width:100%; border-left:0; padding:0; letter-spacing:3px; }
+    .tools { margin-left:auto; }
+    #layout { height:auto; display:flex; flex-direction:column; gap:10px; padding:0 10px 14px; }
+    .gutter { display:none; }
+    #side { flex:none; max-height:44vh; }
+    #center { flex:none; display:flex; flex-direction:column; gap:8px; min-height:0; }
+    #stageWin { flex:none; min-height:280px; }
+    #right { flex:none; min-height:320px; overflow:visible; }
+    #right .rscroll { overflow:visible; }
+  }
   body.tdrag, body.tdrag * { cursor:ew-resize !important; user-select:none; }
 </style>
 </head>
