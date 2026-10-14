@@ -46,7 +46,7 @@ What the code shows, before the table:
 5. `pipelines` is retired: `manifest.retired.json` and an empty `watched.json`.
 6. Only the board answers a health call (`/api/health`).
 7. Studio's job queue is a `Map` in memory and each job runs `codex exec`. A Studio restart loses queued and running jobs.
-8. Cross-service couplings that bypass an API: the board calls the tracker on a hard-coded port (`TRACKER_PORT`, 5069); the calendar server calls the board and the tracker; Studio's pipeline imports `tools/editor-spec.mjs`, which writes review versions into editor data; tools scripts (`media-index.mjs`, `studio-import.mjs`, `render-publish.mjs`) write files other services own.
+8. Cross-service couplings that bypass an API: the board calls the tracker on a hard-coded port (`TRACKER_PORT`, 5069); the calendar server called the board and the tracker (retired by Y-0068: the `/calendar` page reads the board's calendar paths itself and nothing listens on 5060); Studio's pipeline imports `tools/editor-spec.mjs`, which writes review versions into editor data; tools scripts (`media-index.mjs`, `studio-import.mjs`, `render-publish.mjs`) write files other services own.
 
 | Process or module | Port | Parent | Data it holds | API | Consumers | Dies with it |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ What the code shows, before the table:
 | Knowledge | 5062 | console | reads practices in the knowledge repo | `/api/knowledge`, `/read`, `/open` | shell (Practices tab, fails to fetch today) | Practices tab |
 | Library | 5068 | console | `data/entries.json`, `fits.json`, `modules.json`; reads three roots | `/api/library`, `/api/library/file/` (GET, no token, for images) | shell | library tab and its images |
 | Links | 5058 | console | `data/links.json` (79-line server) | `/api/links` | shell | Links tab |
-| Calendar (`sprints`) | 5060 | console | none | `/api/sprint/week` (reads board calendar and tracker) | shell | Calendar tab |
+| Calendar (`sprints`) | 5060 | retired (Y-0068) | none | none; `/calendar` is a shell page reading `/board/api/calendar` and `/board/api/calendar-range` | shell | Calendar page |
 | Pipelines | 5064 | none | retired | none | none | none |
 | Inline modules: agents and team, skills, routines, playbooks, agent status | none | console process | the files named in the console row | `/api/team`, `/api/skill-tree`, `/api/skill-content`, `/api/crons`, `/api/workflows`, `/api/agent-status` | shell, agent hooks | everything with the console |
 
