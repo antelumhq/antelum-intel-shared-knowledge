@@ -93,9 +93,6 @@ it. No non-commercial weights on client work.
 
 **Video search.** The Studio media index and core search; a local segment index is proposed. VideoDB is dropped.
 
-**Parked.** The ComfyUI lane as a provider is parked: Z-Image runs by hand as the private backup only,
-for confidential material or volume past the Codex limits. It is not a route.
-
 ## Paid tools and what each must beat
 
 | Paid tool | Beats the free route when |

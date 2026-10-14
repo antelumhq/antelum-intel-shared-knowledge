@@ -14,9 +14,9 @@ Tiers: good = free and local; better = plan tools; best = paid finals or the str
 
 | Job | Primary | Fallback | When to pay |
 |---|---|---|---|
-| Hero image | Codex GPT Image, then PhotoCraft for type | Higgsfield Soul 2.0 or Nano Banana 2 on an approved final; Z-Image only for confidential material | Only for an approved client final, with a pre-flight sheet |
+| Hero image | Codex GPT Image, then PhotoCraft for type | Higgsfield Soul 2.0 or Nano Banana 2 on an approved final | Only for an approved client final, with a pre-flight sheet |
 | Background or texture | Shaders or SVG noise in code, with a static poster | Codex tileable still | Never |
-| Variations and drafts | Codex batches on the plan | Z-Image overnight, only for confidential material or volume past the Codex limits | Never |
+| Variations and drafts | Codex batches on the plan | None | Never |
 | Image edit or cut-out | cutout or segment, then PhotoCraft; Codex edit for generative changes | Qwen Image Edit locally (proposed) | Never |
 | Photo grading | LightCraft preset per brand | PhotoCraft adjustment layers | Never |
 | Vector, logo or icon | Icon set or hand SVG on Opus at high effort; VectorCraft for conversion | Codex still traced with png-to-svg | Never |
@@ -40,9 +40,9 @@ Tiers: good = free and local; better = plan tools; best = paid finals or the str
 | Storyboard | Storyboards with Codex stills | HyperFrames grey-box animatic | Never |
 | Data and maths explainers | HyperFrames with D3 | Manim CE clips for equations only (proposed) | Never |
 | Shaders and effects | Shaders with brand components (proposed); three.js for 3D | CSS | Never |
-| Private or confidential material | Z-Image locally, Craft apps, HyperFrames, Kokoro or Chatterbox, local transcribe | None: no cloud provider without written client approval | Never |
+| Private or confidential material | Craft apps, HyperFrames, Kokoro or Chatterbox, local transcribe | None: no cloud provider without written client approval | Never |
 
-## Tools (41)
+## Tools (40)
 
 | Tool | Kind | Tier | Cost | Privacy | Version | Licence | Commercial | Owner skill | Owner agent |
 |---|---|---|---|---|---|---|---|---|---|
@@ -83,7 +83,6 @@ Tiers: good = free and local; better = plan tools; best = paid finals or the str
 | dub.py (dub a film from an SRT) | local | good | free | local | I-0021, 2026-10-14 | Antelum in-house code | yes | subtitles-and-dubbing | localisation-operator |
 | Voice consent gate (voice_consent.py) | local | good | free | local | I-0021, 2026-10-14 | Antelum in-house code | yes | subtitles-and-dubbing | localisation-operator |
 | espeak-ng (phoneme front end, separate binary) | local | good | free | local | PENDING INSTALL, not installed as a standalone binary. kokoro-onnx already bundles an espeak-ng library and data through the espeakng_loader package. | GPL-3.0 (separate binary; never copied into our code) | conditional | local-media-models | sound-designer |
-| ComfyUI with Z-Image Turbo (ROCm) | local | good | free | local | ComfyUI 0.39.0 (commit 8010b48); Z-Image Turbo bf16 | ComfyUI GPL-3.0 (separate local service, never copied); Z-Image Apache-2.0 | yes | creative-toolchain | ai-engineer |
 | ffmpeg | local | best | free | local | 9.0.2 (gyan.dev full build) | LGPL/GPL (full build) | yes | hyperframes-cli | motion-designer |
 | Manim Community Edition | local | better | free | local | 0.22.0 (Python 3.12.15, own venv) | MIT | yes | motion-director | motion-designer |
 | yt-dlp | local | good | free | local | 2026.08.19 (stable; the nightly 2026.10.10.233141 is kept as a fallback at C:/tools/yt-dlp/yt-dlp-2026.10.10.233141.exe, sha256 e7cafc44db8aa433da8dd78303b9157f2c1dd509c4cbfcd8418081b7e1d26a7a) | Unlicense | conditional | media-use | librarian |
@@ -109,7 +108,7 @@ Tiers: good = free and local; better = plan tools; best = paid finals or the str
 - Measured: Estimate: under 2 min per image (not benchmarked)
 - Check for updates: chatgpt.com/pricing and the account page. Plus is lightly used; check Pro limits only if work stops weekly.
 - Last checked: 2026-10-13
-- Note: Client material goes to Codex only with the client's permission. Confidential material uses Z-Image locally.
+- Note: Client material goes to Codex only with the client's permission.
 
 ### Higgsfield (CLI and web app) (`higgsfield`)
 
@@ -487,17 +486,6 @@ Tiers: good = free and local; better = plan tools; best = paid finals or the str
 - Check for updates: Install only on the owner's go-ahead; GPL-3.0 means run as a separate process, do not link or copy.
 - Last checked: 2026-10-14
 - Note: Pending install, owner decides. The Chatterbox venv has no espeak; it does not need one.
-
-### ComfyUI with Z-Image Turbo (ROCm) (`comfyui-zimage`)
-
-- Jobs: private image backup; volume stills
-- Best route for: confidential client material; volume past the Codex limits (backup only)
-- Fallback for: Codex is primary
-- Where: C:\tools\comfyui (venv-rocm 7.3 GB; models 20.6 GB)
-- Measured: 2026-10-13 (I-0015): 1024x1024, 8 steps, median 196.1 s on ROCm (215.1 s on DirectML; the DML venv was removed); about 18 images an hour; CPU skipped by owner decision
-- Check for updates: github Comfy-Org/ComfyUI releases; HF Comfy-Org/z_image_turbo.
-- Last checked: 2026-10-13
-- Note: Draft grade. Backup only. Warm-up about 216 s on ROCm.
 
 ### ffmpeg (`ffmpeg`)
 

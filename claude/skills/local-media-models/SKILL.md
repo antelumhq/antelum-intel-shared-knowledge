@@ -1,13 +1,13 @@
 ---
 name: local-media-models
-description: "Run the local media models on this machine: Kokoro, Chatterbox, ACE-Step 1.5, faster-whisper, ComfyUI with Z-Image. Commands, speeds, licences, fixes. Triggers: local voice, music bed, transcribe, Z-Image, ROCm, model broke."
+description: "Run the local media models on this machine: Kokoro, Chatterbox, ACE-Step 1.5, faster-whisper. Commands, speeds, licences, fixes. Triggers: local voice, music bed, transcribe, ROCm, model broke."
 ---
 
-Updated: 2026-10-13
+Updated: 2026-10-14
 
 # Local media models
 
-How to run the five local tools on this machine (Ryzen AI 9 HX 370, Radeon 890M, ROCm gfx1150). Which tool
+How to run the four local tools on this machine (Ryzen AI 9 HX 370, Radeon 890M, ROCm gfx1150). Which tool
 fits a job lives in `creative-toolchain`; the source of truth for versions, licences, speeds and routes is
 `C:/antelumhq/y5am-os/data/tools-register.json` (readable twin: `creative-toolchain/references/tools-register.md`).
 Install record and benchmarks: `C:/antelumhq/y5am-os/artifacts/work/research/i-0015/installs.md`. Local models
@@ -52,14 +52,6 @@ timeout and stop any server you start.
 - Speed: 47.4 s of audio in 18.7 s on CPU (RTF 2.5), 1.3% word error. No AMD GPU path.
 - Licence: MIT. Use for: transcription, captions, word timestamps. Tighter word edges: see Word alignment below.
 
-## ComfyUI with Z-Image Turbo (backup only)
-
-- Role: private image backup for confidential material, or volume past the Codex limits. Codex is primary. Parked as a provider; nothing routes to it by default.
-- Where: `C:/tools/comfyui` (0.39.0), venv `C:/tools/comfyui/venv-rocm`. Models: Z-Image Turbo bf16, `qwen_3_4b` encoder, `ae` VAE.
-- Run from `C:/tools/comfyui`: `./venv-rocm/Scripts/python main.py --listen 127.0.0.1 --port 8199 --disable-auto-launch`. Bind to 127.0.0.1 only. Drive it through the API (`i-0015/comfy_bench.py` holds the Z-Image graph). Stop the server when done: end the python process whose command line has `port 8199`.
-- Speed: 1024x1024, 8 steps, 196.1 s median on ROCm (warm-up about 216 s), about 18 images an hour. Draft grade.
-- Licence: Z-Image Apache-2.0; ComfyUI GPL-3.0, so run it only as a separate local service and never copy its code.
-
 ## Subtitles (captions, translation, burn-in)
 
 Script: `C:/antelumhq/y5am-os/tools/subtitles/subtitle.py`, run with the gapfill venv, offline, no keys, no paid calls. The full caption, translation and dubbing workflow lives in the `subtitles-and-dubbing` skill (owner agent: localisation-operator); this section keeps the commands only.
@@ -98,4 +90,5 @@ numbers here, and update `tools-register.json` (measured, version, last_checked)
 ## Lessons
 
 - A removed venv is a restorable Recycle Bin item, not a fix: the DirectML and CPU-only venvs were removed 2026-10-13 because ROCm is equal or faster.
-- Chatterbox and Z-Image are slow on this GPU. Pick them for the one job that needs them, not for volume.
+- Chatterbox is slow on this GPU. Pick it for the one job that needs it, not for volume.
+- 2026-10-14: ComfyUI and Z-Image removed by owner decision; do not reinstall.

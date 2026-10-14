@@ -52,7 +52,7 @@ Tools in order, left to right; stop at the first that meets the bar. Free tools 
 
 | Job | Route, in order | Load |
 |---|---|---|
-| Still (hero, product, brand) | Reuse Studio or Library; SVG if vector; Codex GPT Image first for every image; Soul 2.0 or Nano Banana 2 only after a pre-flight; Z-Image (local) only for confidential material or volume past the Codex limits | codex-partner, imagegen-frontend-web |
+| Still (hero, product, brand) | Reuse Studio or Library; SVG if vector; Codex GPT Image first for every image; Soul 2.0 or Nano Banana 2 only after a pre-flight | codex-partner, imagegen-frontend-web |
 | Texture | CSS or SVG noise; Shaders or a shader; Codex tileable still; KTX2 | imagegen-frontend-web, threejs-webgl |
 | Vector element or icon | `libraries/animate`, `y5am-ui`; hand SVG; png-to-svg; Opus high for fixes | icon-system, better-icons, png-to-svg |
 | Motion graphic | `libraries/animate`; HyperFrames; Lottie; D3 for data scenes, Manim only for equations; Codex layer only if a still is needed | hyperframes-*, motion-graphics, open-animate |
@@ -77,7 +77,7 @@ Higgsfield is for motion and depth only (video and 3D models). Every paid item s
 
 | Tier | Stack | Gate |
 |---|---|---|
-| Good | Free and local: Craft apps, HyperFrames, animate library, Kokoro, Chatterbox, ACE-Step, faster-whisper, Z-Image | Brand check, bans lint, no non-commercial weights on client work |
+| Good | Free and local: Craft apps, HyperFrames, animate library, Kokoro, Chatterbox, ACE-Step, faster-whisper | Brand check, bans lint, no non-commercial weights on client work |
 | Better | Good plus Codex for stills, storyboards, edits and critique | Client permission before Codex touches client material; Codex blind critique |
 | Best | Better plus Higgsfield clips or 3D and ElevenLabs on approved finals | Free first; pre-flight sheet, live quote, owner yes, one paid call |
 
@@ -89,8 +89,8 @@ Higgsfield is for motion and depth only (video and 3D models). Every paid item s
 | Antelum's own social and marketing | Codex stills, carousel kit, PhotoCraft type; HyperFrames with animate and GSAP; Chatterbox lines, ACE-Step bed, SoundCraft mix | Tier S or M; 9:16 and 1:1 presets; bans lint |
 | Client work, standard | Codex stills with approval, Craft apps for files; HyperFrames and FilmCraft, Editor review; Chatterbox or Kokoro; ACE-Step | Approval logged; client tokens; one Editor round; licence gate |
 | Client work, best | Codex still, then Higgsfield or Nano Banana 2; HyperFrames film with Higgsfield layers; ElevenLabs if Chatterbox falls short | Tier L; pre-flight, quote, owner yes, one paid call |
-| Confidential client material | Z-Image locally, Craft apps, HyperFrames, Kokoro or Chatterbox, local transcribe; no Codex | Local only; no cloud without written approval; no clone without signed consent |
-| Volume batches | Codex batches on the plan; Z-Image overnight past the limits; HyperFrames variables; Kokoro for bulk | Plan limits first; one composition, a variables file per variant |
+| Confidential client material | Craft apps, HyperFrames, Kokoro or Chatterbox, local transcribe; no Codex | Local only; no cloud without written approval; no clone without signed consent |
+| Volume batches | Codex batches on the plan; HyperFrames variables; Kokoro for bulk | Plan limits first; one composition, a variables file per variant |
 | Rush jobs | Reuse Studio or Library, then Codex; animate library template; Kokoro and a library bed | No paid queues the same day; skip alignment |
 
 ## 3. The method

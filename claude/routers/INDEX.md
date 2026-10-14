@@ -21,7 +21,7 @@ Local tools, not routers:
 | `~/.claude/skills/shaders/SKILL.md` | Shader work with the house adaptations (brand shaders: `C:/antelumhq/y5am-os/assets/brand-shaders`, vendor: `y5am-os/vendor/shaders`) |
 | `~/.claude/skills/outside-intake/SKILL.md` | Taking anything from outside: licence gate (`y5am-os/data/core/app/licence.py`, `tools/licence-guard`), radar reviews, `tools/refs-download.mjs` |
 | `~/.claude/agents/localisation-operator.md` | Localisation agent (captions, translation prep, dubbing); on the roster in `y5am-os/console/team/config.json` |
-| `C:/tools/` | Local tool folders and venvs: whisperx, manim, brand-check, yt-dlp, chatterbox-rocm, ace-step (venv-rocm), comfyui (venv-rocm), gapfill (faster-whisper), craft-apps, logs. Versions and routes: the tools register; `y5am-os/data/check-routes.py` and `check-updates.py` verify them |
+| `C:/tools/` | Local tool folders and venvs: whisperx, manim, brand-check, yt-dlp, chatterbox-rocm, ace-step (venv-rocm), gapfill (faster-whisper), craft-apps, logs. Versions and routes: the tools register; `y5am-os/data/check-routes.py` and `check-updates.py` verify them |
 | `C:/antelumhq/y5am-os/tools/` | OS tools: `subtitles/` (subtitle, whisperx_align, dub, voice_consent), `brand-check/`, `licence-guard/`, `run-tag.mjs`, `run-lookup.mjs`, `refs-download.mjs`; records in `data/voice-consent` and `data/brand-check` |
 | `C:/tools/craft-apps` | The installed portable builds (versioned folders, CLIs on the user PATH), `_downloads` with checksums, `_smoke` with one test file and preview per app |
 
