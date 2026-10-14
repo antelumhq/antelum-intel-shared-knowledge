@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-13T22:10:17.690Z",
+  "updatedAt": "2026-10-14T06:52:12.174Z",
   "items": [
     {
       "category": "3D objects",
@@ -8432,6 +8432,41 @@
       },
       "sha256": "4ec2a6362e7c766b4cdf3132a45db6cdc6476b61bddbd53f49d9694cf6de0082",
       "id": "asset-mv7871gm"
+    },
+    {
+      "category": "Infographics",
+      "tier": "Core",
+      "shareable": true,
+      "status": "Reusable",
+      "links": [],
+      "tags": [
+        "antelum",
+        "brand",
+        "d3",
+        "data",
+        "16:9",
+        "9:16",
+        "n-0066",
+        "themeable",
+        "v2"
+      ],
+      "key": "antelum-d3-bars-v2",
+      "name": "Antelum D3 bars v2",
+      "description": "Antelum D3 bars with config.easeGrow, a brand ease token name for the bar grow (default entrance). Same data JSON and contract as v1; unknown ease names throw. Needs global d3 7.9.0 (local file). N-0066.",
+      "image": "assets/components/antelum-d3-bars-v2/poster.png",
+      "element": "AntelumD3Bars",
+      "elementPath": "assets/components/antelum-d3-bars-v2/element.js",
+      "config": {
+        "x": 100,
+        "y": 100,
+        "w": 700,
+        "h": 400,
+        "dark": true,
+        "growAt": 0.2,
+        "easeGrow": "entrance"
+      },
+      "id": "asset-n0066d3b2",
+      "sha256": "bdf705d94cd0af8ce2d78165473c2cbcaae03bd4748fdffd0bd879c4120aebc9"
     },
     {
       "category": "Infographics",
