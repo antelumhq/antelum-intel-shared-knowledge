@@ -247,6 +247,37 @@ Services publish events to the gateway. Anything else goes through a registered 
 | `agent.status`, `workflow.updated` | team | new |
 | `service.up`, `service.down` | gateway | new |
 
+**Publisher part (Y-0066).** The envelope is `{ id, type, object, data, source, part, at }`. `source` is the short service name and `part` the concrete router, job, page or tool that made the call, written as a System map node id: `svc:tracker`, `script:tools/y5-register-work.mjs`, `hostjob:backup`, `ctr:worker`, and `ctr:core#<module>` for a core module the map does not split yet (`ctr:core#paid_gate`). Read together they are `{service, part}`. The publish helper sets it: the part the producer names, else the core module that called the helper, else `unknown` for an HTTP post that names none (`part` in the body or the `x-y5-part` header). Old events read `unknown`.
+
+Topics now on the stream (families from the System map):
+
+- `agent`: `agent.status`
+- `approval`: `approval.approved`, `approval.expired`, `approval.rejected`
+- `artifact`: `artifact.published`
+- `backup`: `backup.completed`, `backup.failed`, `backup.restore_check`, `backup.stale`
+- `content`: `content.deleted`, `content.flagged`, `content.restored`
+- `edge`: `edge.parity`
+- `job`: `job.failed`, `job.finished`, `job.started`
+- `library`: `library.added`
+- `media`: `media.added`
+- `playbook`: `playbook.done`, `playbook.reset`, `playbook.stale`, `playbook.start`, `playbook.step-action`, `playbook.step-done`, `playbook.step-error`, `playbook.step-start`, `playbook.step-warn`
+- `production`: `production.approved`, `production.attached`, `production.created`, `production.excluded`, `production.moved`, `production.noted`
+- `ref`: `ref.added`
+- `render`: `render.published`
+- `review`: `review.approved`, `review.comment`, `review.unapproved`
+- `ring`: `ring.added`
+- `routine`: `routine.finished`, `routine.fired`
+- `run`: `run.approval_needed`, `run.cancel_requested`, `run.created`, `run.finished`, `run.started`
+- `runner`: `runner.offline`, `runner.online`
+- `schedule`: `schedule.created`, `schedule.fired`, `schedule.paused`, `schedule.resumed`, `schedule.skipped`
+- `screen`: `screen.viewed`
+- `service`: `service.down`, `service.up`
+- `step`: `step.cached`, `step.finished`, `step.queued`, `step.retried`, `step.retry_requested`, `step.skipped`, `step.started`
+- `systemmap`: `systemmap.updated`
+- `ticket`: `ticket.created`, `ticket.moved`, `ticket.updated`
+- `video`: `video.added`
+- `workflow`: `workflow.updated`
+
 **Calls.** Three kinds are allowed and nothing else.
 
 1. Browser to gateway to service, by registered prefix.
@@ -372,6 +403,8 @@ Acceptance criteria:
 6. With ten tabs open the browser holds one `/events` connection.
 
 The Open in criterion of Y-0026 is unchanged and stays in that ticket.
+
+**Built status (Y-0066 gap list).** `POST /api/events` accepts `source`, the hub adds `id` and `at` and replays from a cursor: built (Y-0026, now in the core's `events.event_log`). Producers get `Y5_GATEWAY` and the token from `start.js`: built. `service.up` and `service.down`: built (the supervisor in `start.js`, source `supervisor`). `agent.status` and `workflow.updated`: were missing, built in Y-0066 (team and flows modules of the core). New in Y-0066: every event carries `part`, its publisher part (see section 6). Still open: the publishers outside the core that name no part are stored as `unknown` until they pass one (shell `screen.viewed`, `tools/spend.mjs`, `tools/system-map.mjs`, `tools/edge-parity.mjs`, the old hub), and `service.up` and `service.down` show `unknown` until the supervisor restarts on the new `start.js`.
 
 ### 6. Detach what is left (new, Y-0028) (L)
 
