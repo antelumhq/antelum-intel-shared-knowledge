@@ -97,3 +97,11 @@ Tools register: routes, versions and licences for motion, voice and music tools 
 - `tools-register.json` is edited by other agents too: re-read it right before a targeted edit, validate the JSON, then run `python C:/antelumhq/y5am-os/data/build-tools-register.py` and `python C:/antelumhq/y5am-os/data/check-routes.py`.
 - Test with real Antelum cases (voiceover, film bed, key visual), never generic samples.
 - Register outputs with `project`, `source_tool`, `commercial_ok` and `provenance_note`; `node C:/antelumhq/y5am-os/tools/run-lookup.mjs <file>` traces a file back to its run.
+
+## Motion v2 and the Antelum signature (I-0008)
+
+Full text: `~/.claude/skills/motion-director/references/studio-rules.md` section 2g.
+
+- Pace: agile, smooth, energetic, frozen time near 0. Gates before delivery, from `C:/antelumhq/y5am-os`: `python tools/motion-audit.py film.mp4 --project <built dir>` (frozen share under 10 percent, no frozen run over 1.0 s, element gate) and `python tools/sync-check.py <film dir>` (visual within 150 ms early and 250 ms late of its word).
+- Every Antelum film uses brand colours, dot grids and patterns, the six signature animations (first-light horizon, pill mask, dot wave, beam line, paper seam, lockup build) and the illustration palette on brand grounds. Files: `styles/first-light-flat/style.md` and `motion/systems/first-light.md` in the brand kit.
+- The lockup lands at 0.91 s of the full build; the 1.2 s short build never appears in a film.

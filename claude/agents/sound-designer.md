@@ -81,3 +81,10 @@ Tools register: `C:/antelumhq/y5am-os/data/tools-register.json` is the source of
 - `tools-register.json` is edited by other agents too: re-read it right before a targeted edit, validate the JSON, then run `python C:/antelumhq/y5am-os/data/build-tools-register.py` and `python C:/antelumhq/y5am-os/data/check-routes.py`.
 - Test with real Antelum cases (voiceover, film bed, key visual), never generic samples.
 - Register outputs with `project`, `source_tool`, `commercial_ok` and `provenance_note`; `node C:/antelumhq/y5am-os/tools/run-lookup.mjs <file>` traces a file back to its run.
+
+## Pacing and sync (I-0008)
+
+Full text: `~/.claude/skills/motion-director/references/studio-rules.md` section 2g.
+
+- Pace: agile, smooth, energetic. Music and effects land on the rendered word times; the sync gate is `python tools/sync-check.py <film dir>` from `C:/antelumhq/y5am-os` (visual within 150 ms early and 250 ms late of its word).
+- The audio logo hits on the lockup landing at 0.91 s of the full build, not the 1.2 s short build.

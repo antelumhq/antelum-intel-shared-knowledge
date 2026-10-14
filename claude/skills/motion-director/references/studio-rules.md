@@ -104,7 +104,9 @@ Sources: memory `style-library.md`, `apps-float-mixed-style.md`, `plain-language
   script times. Every line is heard in full: 80 ms of silence before, 120 ms after, no fade or cut
   over speech, music ducks before the first word.
 - **Lockup timing.** The v8 lockup plays at spec (long build 2.4 s, landing at 0.91 s), holds at
-  least 1 s, is never time-warped or sped up, and the 1.2 s short build is not used in films.
+  least 1 s, is never time-warped or sped up, and the 1.2 s short build is not used in films. The
+  0.91 s landing is the full lockup line: the point is gone, the horizon whole and the apex at rest
+  on that frame, which is where the audio logo hits. Source: `antelum-brand-kit/motion/logo-spec.md`.
 - **Story.** People are welcome but unnamed. No obvious statements: a voice line never narrates what
   the picture shows. Motion with meaning: cause and effect, nothing random.
 
@@ -162,6 +164,37 @@ timing, pitch line.
 - the gates: `motion-audit.py --project`, `sync-check.py`, `voice-check.py`, `tokens/lint.mjs` bans lint
   (run against the client's own tokens), paid tools for final shots only, `film-to-editor.mjs`;
 - the process lessons in 2e and the shell guard rules.
+
+## 2g. Motion v2 pacing and the Antelum signature (owner, Y-0080 and N-0037)
+
+Sources: ticket Y-0080 (motion v2), ticket N-0037, memory `plain-language-slow-pace.md`. Lockup timing
+is in 2d and is not repeated here.
+
+- **Motion v2 pacing.** Agile, smooth and energetic, with frozen time near 0. Nothing waits: entrances
+  snap, tails keep moving at the cut, and no element sits static in the opening. Two gates decide it,
+  run from `C:/antelumhq/y5am-os` on the rendered file and on the built project.
+- **Motion gate.** `python tools/motion-audit.py film.mp4 --project <built HyperFrames dir>`. It
+  samples at 5 fps. Pass: frozen share under 10 percent and no frozen run over 1.0 s (a run is 0.6 s
+  with under 0.2 percent of pixels changing). It also reports pops (over 25 percent of the frame in one
+  step) and event gaps longer than `--gap` (2.0 s). `--project` adds the element gate: fail on an
+  element static for more than 0.4 s in the first 3 s or the 1.2 s after its entrance starts; on a
+  jump of more than 60 px after 2 still frames; on an entrance over 40 px that covers under 8 percent
+  of its travel in 100 ms; and on any element visible and still at frame 0.
+- **Sync gate.** `python tools/sync-check.py <film project dir>`. Every caption, card, headline and key
+  move starts no more than 150 ms before and no more than 250 ms after its spoken word, read from
+  `audio/words.json` through `window.__SYNC()`. The film must expose `window.__SYNC`; exit 2 means it
+  does not. Exit 1 means a visual is out of the window.
+- **Every Antelum film feels like ours (N-0037).** Brand colours; dot grids and dot patterns; the six
+  signature animations: first-light horizon, pill mask, dot wave, beam line, paper seam and the
+  lockup build; plus complementary colours from the illustration palette on brand grounds (paper,
+  navy, ink). Where to find
+  them in `antelum-brand-kit/`:
+  - style summary and sample prompts: `styles/first-light-flat/style.md`, `prompt.md`;
+  - horizon, pill mask, beam line, paper seam (seam rise): `motion/systems/first-light.md`;
+  - dot wave and dot grid: `motion/spec-list.md` (Dot matrix, `antelum-dot-matrix-v1`), `antelum-patterns.html`;
+  - lockup build: `motion/logo-spec.md`; element `antelum-lockup` in the animate library;
+  - illustration palette: `illustration/style.md`, section 8 on the freer palette (option B).
+  Client films use the client's own tokens; this bullet is Antelum-only (see 2f).
 
 ## 3. The sound
 

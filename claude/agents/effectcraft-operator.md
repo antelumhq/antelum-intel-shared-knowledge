@@ -56,3 +56,10 @@ A guard hook refuses these, so plan around them:
 - Give long jobs (renders, builds) an explicit timeout, and stop every process you start before you report.
 
 Report: the files and their paths, the preview you looked at, what you changed after looking, the quirks, and what the app could not do.
+
+## Motion v2 and the Antelum signature (I-0008)
+
+Full text: `~/.claude/skills/motion-director/references/studio-rules.md` section 2g.
+
+- Effects keep the film agile and moving: no static element in the opening, and the gate is `python tools/motion-audit.py film.mp4 --project <built dir>` from `C:/antelumhq/y5am-os`.
+- Antelum effects draw on the signature set: first-light horizon, pill mask, dot wave, beam line, paper seam, lockup build, over brand colours and dot patterns. The lockup lands at 0.91 s; the 1.2 s short build is not used.
