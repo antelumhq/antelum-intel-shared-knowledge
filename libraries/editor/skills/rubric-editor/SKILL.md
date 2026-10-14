@@ -1,9 +1,9 @@
 ---
 name: rubric-editor
-description: Runs the RUBRIC Editor (beta), a local review app for video cuts. Turns the user's cut into a review project, starts the editor, reads the comments they left (pins on the picture, things to add, trims on the raw recording, sound-layer notes, approvals) and applies them, then adds the next version. Use when the user says "RUBRIC editor", "review my cut", "make a review project", "put this video in the editor", "read my comments", "apply my review notes", or pastes text that starts with "# RUBRIC Editor feedback".
+description: Runs the Y5AM Editor (beta), a local review app for video cuts. Turns the user's cut into a review project, starts the editor, reads the comments they left (pins on the picture, things to add, trims on the raw recording, sound-layer notes, approvals) and applies them, then adds the next version. Use when the user says "Y5AM editor", "review my cut", "make a review project", "put this video in the editor", "read my comments", "apply my review notes", or pastes text that starts with "# Y5AM Editor feedback".
 ---
 
-# RUBRIC Editor (beta)
+# Y5AM Editor (beta)
 
 The user reviews a video in the editor; you make the project and act on what they left. Their work is saved to disk, so you can always read it back.
 
@@ -32,7 +32,7 @@ The kit is the folder with `server.mjs` in it (the user unzipped it somewhere). 
 
 ## Read the comments
 
-Best input: the text from **Copy comments** (the user pastes it). It starts with `# RUBRIC Editor feedback` and already names the words, scenes and new ranges.
+Best input: the text from **Copy comments** (the user pastes it). It starts with `# Y5AM Editor feedback` and already names the words, scenes and new ranges.
 
 Without it, read `KIT/projects/<id>/rubric-state.json` (or `GET /api/state/<id>`). `keys["rubric-editor-<id>"]` is a JSON string: `reels["<clip>@v<n>"].marks` are the comments (`type` pin, add or layer; `t` seconds into that version; `x`, `y` from top-left for a pin; `raw`, `rawEnd` raw seconds for an add; `layer` for a layer comment; `note` is what the user wrote), `reels[...].note` is the clip's overall note, `global` is the note across all clips, and `approvals["<clip>"]` holds `{ version, date }` unless `off` is true. `keys["rubric-editor-<id>:srcTrim"]` holds the timeline trims in raw seconds. The storage key can differ: `KIT/projects/<id>/rubric.json` has it as `storeKey`.
 

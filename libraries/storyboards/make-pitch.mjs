@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * RUBRIC Storyboards (beta) · make a pitch: a board of planned stills, one per shot, before anything is produced.
+ * Y5AM Storyboards (beta) · make a pitch: a board of planned stills, one per shot, before anything is produced.
  *
  *   node make-pitch.mjs <spec.json> [--reset-times]
  *

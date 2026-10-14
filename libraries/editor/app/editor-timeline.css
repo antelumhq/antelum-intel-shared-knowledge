@@ -1,4 +1,4 @@
-/* RUBRIC Editor PROTOTYPE 2: the one timeline, one player (prototype-v2-timeline.js). Every class starts with st- so nothing clashes with the editor. */
+/* Y5AM Editor PROTOTYPE 2: the one timeline, one player (prototype-v2-timeline.js). Every class starts with st- so nothing clashes with the editor. */
 :root, html[data-theme="dark"] { --st-clip:#17395A; --st-clipline:rgba(255,255,255,.3); --st-trim:#e5484d; --st-hatch:rgba(255,255,255,.08); }
 html[data-theme="light"] { --st-clip:#D9DEE5; --st-clipline:rgba(2,21,41,.35); --st-trim:#d4383d; --st-hatch:rgba(2,21,41,.08); }
 

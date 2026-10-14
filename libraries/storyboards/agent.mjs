@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * RUBRIC Storyboards (beta) · your agent, run headless.
+ * Y5AM Storyboards (beta) · your agent, run headless.
  *
  * AGENT_CMD in env.local is the one command that runs your agent once, with no one at the keyboard. The app sends the
  * prompt on standard input and runs the command in a fresh, empty work folder. Two steps use it:

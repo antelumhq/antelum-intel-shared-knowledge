@@ -1,4 +1,4 @@
-/* RUBRIC Storyboards (beta) · wireframe player.
+/* Y5AM Storyboards (beta) · wireframe player.
    Draws a step 1 storyboard (prompts.mjs WIREFRAME_SCHEMA) as a grey-box animatic on a canvas.
    draw(t) is a pure function of t, so playing, scrubbing and screenshots always agree. */
 (function () {

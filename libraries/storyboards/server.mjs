@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * RUBRIC Storyboards (beta) · a local app for planning a video as a storyboard and reviewing it with pinned comments.
+ * Y5AM Storyboards (beta) · a local app for planning a video as a storyboard and reviewing it with pinned comments.
  *
  *   Board    a project can carry `board` panels: one still per shot (id, file, t, title, caption, and optional start,
  *            end, animate, bullets, clip, answers). The page shows them as a grid; a click pins a comment on a still
@@ -32,7 +32,7 @@ import { loadTrackerProjects, decideProject, UNSORTED } from './project-name.mjs
 
 const [NODE_MAJOR] = process.versions.node.split('.').map(Number);
 if (NODE_MAJOR < 18) {
-  console.error(`\n  RUBRIC Storyboards needs Node.js 18 or newer. You are running ${process.version}\n`);
+  console.error(`\n  Y5AM Storyboards needs Node.js 18 or newer. You are running ${process.version}\n`);
   process.exit(1);
 }
 
@@ -713,7 +713,7 @@ server.on('error', e => {
 server.listen(PORT, '127.0.0.1', () => {
   const a = agentStatus();
   const agent = a.error ? `AGENT_CMD problem: ${a.error}` : a.configured ? `connected${a.dryRun ? ' (dry run: nothing will run)' : ''}` : 'not connected (boards and comments work; set AGENT_CMD in env.local for the wireframe and final steps)';
-  console.log(`\n  RUBRIC Storyboards (beta) v${VERSION} on http://127.0.0.1:${PORT}/`);
+  console.log(`\n  Y5AM Storyboards (beta) v${VERSION} on http://127.0.0.1:${PORT}/`);
   console.log(`  projects: ${DATA}`);
   console.log(`  your agent: ${agent}`);
   if (!HAS_ENV_FILE) console.log('  env.local: not found, using the defaults (copy env.example to env.local to change them)');

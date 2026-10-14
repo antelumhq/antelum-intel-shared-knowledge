@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RUBRIC Editor (beta): the small local server for the review app. No dependencies, nothing to install.
+// Y5AM Editor (beta): the small local server for the review app. No dependencies, nothing to install.
 //
 //   node server.mjs                  then open http://127.0.0.1:50002/
 //   node server.mjs --port 50010     any free port (or set PORT in env.local)
@@ -10,7 +10,7 @@
 
 const [major] = process.versions.node.split('.').map(Number);
 if (major < 18) {
-  console.error('\n  RUBRIC Editor needs Node.js 18 or newer. You are running ' + process.version + '\n');
+  console.error('\n  Y5AM Editor needs Node.js 18 or newer. You are running ' + process.version + '\n');
   process.exit(1);
 }
 
@@ -184,7 +184,7 @@ function editorPage(p, pre = '') {
   const swap = (a, b) => { if (!h.includes(a)) throw new Error('editor.html is missing ' + a); h = h.split(a).join(b); };
   swap('href="editor-timeline.css"', 'href="' + pre + '/__rubric/timeline.css"');
   swap('<script src="editor-timeline.js"></script>', `<script src="${pre}/__rubric/timeline.js?ns=${encodeURIComponent(p.ns)}"></script>`);
-  h = h.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(p.title)} · RUBRIC Editor (beta)</title>`)
+  h = h.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(p.title)} · Y5AM Editor (beta)</title>`)
        .replace(/const STORE_KEY = '[^']*';/, () => `const STORE_KEY = ${JSON.stringify(p.storeKey)};`)
        .replace(/<div class="kicker batch-kicker">[\s\S]*?<\/div>/, () => `<div class="kicker batch-kicker">${esc(p.title)}` +
          (p.kicker ? ` · <span style="color:var(--accent)">${esc(p.kicker)}</span>` : '') + '</div>');
@@ -370,6 +370,6 @@ server.on('error', e => {
 });
 server.listen(PORT, '127.0.0.1', () => {
   const n = projects().length;
-  console.log(`\n  RUBRIC Editor (beta) ${VERSION} on http://127.0.0.1:${PORT}/`);
+  console.log(`\n  Y5AM Editor (beta) ${VERSION} on http://127.0.0.1:${PORT}/`);
   console.log(`  ${n} project${n === 1 ? '' : 's'} in ${PROJECTS}${TOKEN ? '\n  RUBRIC_TOKEN is on: /api calls need the x-rubric-token header' : ''}\n`);
 });

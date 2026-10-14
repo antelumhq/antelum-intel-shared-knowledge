@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * RUBRIC Storyboards (beta) · optional image tool for the final-video step. Off unless IMAGE_TOOL=on in env.local.
+ * Y5AM Storyboards (beta) · optional image tool for the final-video step. Off unless IMAGE_TOOL=on in env.local.
  *
  * A small MCP server (stdio) that gives your agent one extra ability during a final-video run: generate images with
  * GPT Image 2.5 (Flare) on fal.ai, under a hard budget. The app writes an MCP config that points here and passes its

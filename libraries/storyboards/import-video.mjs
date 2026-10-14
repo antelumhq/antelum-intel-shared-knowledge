@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * RUBRIC Storyboards (beta) · import a finished video as a board of stills.
+ * Y5AM Storyboards (beta) · import a finished video as a board of stills.
  *
  * Makes (or refreshes) a project in projects/<id>/ from an MP4 and a shot list: copies the video in as video.mp4,
  * pulls one still per shot into board/ with ffmpeg, and writes project.json with kind "video", the video's facts and

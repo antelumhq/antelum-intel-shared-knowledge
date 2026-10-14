@@ -1,5 +1,5 @@
 /**
- * RUBRIC Storyboards (beta) · settings.
+ * Y5AM Storyboards (beta) · settings.
  *
  * env.local (a copy of env.example) fills in anything the real environment doesn't set. Every setting is optional:
  * with none at all, the app runs, the sample pitch opens, and boards, comments and shot times all work. Only the two

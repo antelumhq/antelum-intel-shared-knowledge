@@ -1,9 +1,9 @@
 ---
 name: rubric-storyboards
-description: Work with RUBRIC Storyboards (beta), the local app where a video is planned as a board of stills and reviewed with pinned comments. Use it to read and act on the user's storyboard comments, make a pitch board from images, import a finished video for review, or explain the wireframe and final-video steps. Triggers on "storyboard", "my comments on the board", "apply the storyboard comments", "make a pitch", "RUBRIC Storyboards".
+description: Work with Y5AM Storyboards (beta), the local app where a video is planned as a board of stills and reviewed with pinned comments. Use it to read and act on the user's storyboard comments, make a pitch board from images, import a finished video for review, or explain the wireframe and final-video steps. Triggers on "storyboard", "my comments on the board", "apply the storyboard comments", "make a pitch", "Y5AM Storyboards".
 ---
 
-# RUBRIC Storyboards (beta)
+# Y5AM Storyboards (beta)
 
 A local app (`node server.mjs`, default http://127.0.0.1:5303/) that shows a video as a board of stills, one per shot. The user clicks a still to pin a comment, writes overall notes about the whole video, and drags shot times on the timeline. Everything lives on disk, so you can read it directly.
 

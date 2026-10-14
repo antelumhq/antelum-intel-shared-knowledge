@@ -1,6 +1,6 @@
-![RUBRIC Storyboards (beta)](assets/banner.png)
+![Y5AM Storyboards (beta)](assets/banner.png)
 
-# RUBRIC Storyboards (beta)
+# Y5AM Storyboards (beta)
 
 Plan a video as a storyboard, then fix it with pinned comments before anything gets built. Every shot is a still on a board. Click a still to pin a note on the exact spot, drag the cuts on the timeline to change how long each shot runs, and hand every comment to your agent in one copy. Connect your agent and it can also sketch a playable wireframe from a one-line request, then build the final motion-graphics video and export it as an MP4.
 

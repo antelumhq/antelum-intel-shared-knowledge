@@ -1,4 +1,4 @@
-// RUBRIC Editor (beta): the timeline and the one player. Each part the cut kept sits on the raw recording, with the parts
+// Y5AM Editor (beta): the timeline and the one player. Each part the cut kept sits on the raw recording, with the parts
 // it removed between them: drag a clip edge out to bring footage back or in to trim more, cut a clip in two (C), delete a
 // whole clip, hide the cuts to see the clips back to back. The raw footage plays inside the main preview window (#stVideo
 // sits on top of the finished clip in the same box) while you drag an edge, while the new edit or the raw recording plays,

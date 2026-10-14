@@ -1,4 +1,4 @@
-"""RUBRIC Storyboards (beta) · exports a final video to MP4. The app runs it from the Export MP4 button.
+"""Y5AM Storyboards (beta) · exports a final video to MP4. The app runs it from the Export MP4 button.
 
 The final page exposes window.__reel = { duration, fps, width, height, seek(t), audio(sampleRate) } (the contract
 in prompts.mjs). This seeks every frame, screenshots it at the page's own size, pipes the frames into ffmpeg,

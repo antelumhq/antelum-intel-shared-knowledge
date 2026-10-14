@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RUBRIC Editor (beta): turn your own cut into a project the editor can open.
+// Y5AM Editor (beta): turn your own cut into a project the editor can open.
 //
 //   node tools/make-project.mjs path/to/spec.json
 //

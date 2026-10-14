@@ -1,6 +1,6 @@
-![RUBRIC Editor (beta)](assets/banner.png)
+![Y5AM Editor (beta)](assets/banner.png)
 
-# RUBRIC Editor (beta)
+# Y5AM Editor (beta)
 
 A review app for your video cuts that runs on your own computer. Open a cut, click the picture to pin a comment on any spot, mark what's missing, drag a clip's edge on the raw-footage timeline to bring back something the cut removed, and approve a version when it's right. Everything saves to a file in the project folder. When you're done, one button copies all of it as a clean list your agent can act on: every comment with its time, spot, the words being said, and the exact new ranges to re-cut.
 
@@ -148,7 +148,7 @@ Add the raw recording and the parts of it your cut uses (`keeps`, in seconds, in
 
 Paste this to your agent from inside the `video-editor-beta` folder:
 
-> Read the README of this kit and set up the RUBRIC Editor for me. Check Node.js and ffmpeg, start the server, and give me the link to the sample project. Then ask me where my own video cuts live and make a project from the one I pick. Install the skill from skills/video-editor so you can read my comments later.
+> Read the README of this kit and set up the Y5AM Editor for me. Check Node.js and ffmpeg, start the server, and give me the link to the sample project. Then ask me where my own video cuts live and make a project from the one I pick. Install the skill from skills/video-editor so you can read my comments later.
 
 ## Keyboard shortcuts
 
@@ -240,7 +240,7 @@ To change saved comments, use the editor. An edit to `rubric-state.json` made wh
 ## Troubleshooting
 
 - **"Port 50002 is already in use":** `node server.mjs --port 50010`, or set `PORT` in `env.local`.
-- **A red "Can't reach the RUBRIC Editor server" note:** the server stopped. Start it again; your changes save by themselves.
+- **A red "Can't reach the Y5AM Editor server" note:** the server stopped. Start it again; your changes save by themselves.
 - **"ffmpeg was not found":** install ffmpeg and open a new terminal so your PATH updates.
 - **A video won't play:** make-project converts anything that isn't mp4 or webm. If you replaced a file by hand, run make-project again.
 - **Timeline and cut don't line up:** check `keeps` against your cut. make-project prints a note when the cut's length and the kept parts differ by more than half a second. Adding `rawWords` lets the timeline line them up by the words they share.

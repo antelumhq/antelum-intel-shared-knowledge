@@ -1,4 +1,4 @@
-// RUBRIC Editor (beta): loaded first in every editor page. The editor keeps its work in the browser's localStorage; this
+// Y5AM Editor (beta): loaded first in every editor page. The editor keeps its work in the browser's localStorage; this
 // copies the project's saved work from disk into localStorage before the editor reads it, then sends every change back to
 // the server, which writes it to projects/<project>/rubric-state.json. A change the server hasn't confirmed stays in a
 // pending list in this browser, so a moment offline loses nothing.

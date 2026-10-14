@@ -1,4 +1,4 @@
-// What RUBRIC Storyboards (beta) asks your agent for, in two steps. Each prompt goes to AGENT_CMD on standard input.
+// What Y5AM Storyboards (beta) asks your agent for, in two steps. Each prompt goes to AGENT_CMD on standard input.
 // Step 1: a wireframe storyboard as JSON (a fast model is plenty; the schema is in the prompt, and the app cleans up
 //         whatever comes back so it always plays).
 // Step 2: the final video, built from the approved storyboard and the comments (a strong model, allowed to write files).
