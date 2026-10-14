@@ -59,7 +59,7 @@ What the code shows, before the table:
 | Tracker | 5069 | console | `data/backlog.json`, `data/tracker.db` | `/api/sprint/tasks` (GET, POST with `_action`), `/config`, `/history`, `/stats`, `/commits`, `/projects` | shell, board (direct), calendar server, agents | tickets unreadable, board sprint block empty, Progress page, agent ticket updates fail |
 | Studio (`generations`) | 5066 | console | `data/generation-starred.json`, `generation-styles.json`, `generation-models.json`, `media-index.json`, `generations/` files, job queue in memory | `/api/generations` (list, star, delete, refs, status, create, jobs, index), `/api/generation-styles`, `/api/generation-models` | shell, tools scripts, editor pipeline | queued and running jobs lost, no resume |
 | Docs | 5055 | console | `data/comments`; reads and writes the knowledge roots | `/api/docs`, `/api/doc-comments`, `/config.json` | shell; brain indexes the same files | docs tab and comments |
-| Knowledge | 5062 | console | reads practices in the knowledge repo | `/api/knowledge`, `/read`, `/open` | shell (Practices tab, fails to fetch today) | Practices tab |
+| Knowledge | 5062 (retired, Y-0067) | console | reads practices in the knowledge repo | `/api/knowledge`, `/read` now answered by Docs on 5055; `/open` dropped | shell (the Practices lens of `/docs`) | Practices lens |
 | Library | 5068 | console | `data/entries.json`, `fits.json`, `modules.json`; reads three roots | `/api/library`, `/api/library/file/` (GET, no token, for images) | shell | library tab and its images |
 | Links | 5058 | console | `data/links.json` (79-line server) | `/api/links` | shell | Links tab |
 | Calendar (`sprints`) | 5060 | retired (Y-0068) | none | none; `/calendar` is a shell page reading `/board/api/calendar` and `/board/api/calendar-range` | shell | Calendar page |
@@ -376,7 +376,7 @@ The Open in criterion of Y-0026 is unchanged and stays in that ticket.
 Four parts, 6a to 6d, each shippable alone and each its own ticket when the owner creates them.
 
 Acceptance criteria:
-1. (6a) Knowledge is merged into docs: the Practices lens loads, `/api/knowledge` answers from port 5055, and port 5062 no longer listens.
+1. (6a) Knowledge is merged into docs: the Practices lens loads, `/api/knowledge` answers from port 5055, and port 5062 no longer listens. Done in Y-0067 (14 Oct 2026): the docs service serves `/api/knowledge` and `/api/knowledge/read` (`console/docs/knowledge-feed.mjs`), the registry entry is `start: "retired"` with `api: []`, an old `/knowledge` link redirects at the edge to `/docs?pane=practices`, and the old server stays in `console/knowledge/` as superseded. The `/open` endpoint (it started a file on the device) was not carried over; the shell never called it.
 2. (6b) `/calendar` renders the same two weeks from the board calendar and tracker in-progress tickets through registry APIs, and port 5060 no longer listens.
 3. (6c) The Team service on 5057 returns the same JSON as the console for a recorded set of requests, and the console file no longer holds the team, skill-tree, crons or flows blocks.
 4. (6c) The playbooks page updates live through `/events`, not a console WebSocket, and agent hooks that post to `/api/agent-status` keep working at the same URL.
