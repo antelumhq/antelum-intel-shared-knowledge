@@ -15,6 +15,8 @@ Core address for agents and scripts: `http://127.0.0.1:5069` (`:5050` answers th
 | `POST /api/productions/{id}/members/{memberId}/exclude` | `{by?, note?}` |
 | `POST /api/productions/{id}/flag` | `{reason, by?}`: the review flag |
 
+Run link (migration 0023, `runs.run.production`, soft): `POST /api/runs` also takes `production`; 422 for a malformed or unknown id. Runs show `production` and `productionLink`; `GET /api/runs?production=<id>` filters; reproduce and sub-recipes inherit it; `run.*` events carry it. The resolver rule `run_production` attaches such runs (an archived Production is skipped by a live pass).
+
 Kinds: `film`, `ad_set`, `post_set`, `campaign`. Tiers: `S`, `M`, `L` (the `motion-director` tier). Member status: `active`, `excluded`, `suggested`, `gone`.
 
 Resolver: `docker exec y5am-worker python -m app.production_resolver --dry-run --spec N-0039=n-0039-the-layer` shows what a live pass would add, change and suggest and writes nothing; `--production <id>` runs one live pass. The seed of the first 19 Productions is `docker exec y5am-worker python -m app.seed_productions [--dry-run]`; it is idempotent and already applied.
