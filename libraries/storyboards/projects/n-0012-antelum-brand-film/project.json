@@ -1,0 +1,70 @@
+{
+ "id": "n-0012-antelum-brand-film",
+ "kind": "video",
+ "title": "Antelum brand film (pilot, English)",
+ "request": "N-0012: 15 s Antelum brand film made through the motion-director harness. Shape-led thread from scattered fragments to the horizon; English cut R5.",
+ "duration": 15,
+ "aspect": "16:9",
+ "created": "2026-10-04T13:12:13.838Z",
+ "updated": "2026-10-04T13:12:13.838Z",
+ "video": {
+  "file": "video.mp4",
+  "source": "antelum-brand-film-en-16x9.mp4",
+  "duration": 15,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "audio": true,
+  "bytes": 7590868
+ },
+ "board": [
+  {
+   "id": "scattered",
+   "file": "board/01-scattered.jpg",
+   "t": 0.6,
+   "title": "Scattered",
+   "caption": "Chips slam in on beat 1; 'Your data. Scattered.'"
+  },
+  {
+   "id": "connect",
+   "file": "board/02-connect.jpg",
+   "t": 3,
+   "title": "Connect",
+   "caption": "Fragments flow into the Platform hub along connectors."
+  },
+  {
+   "id": "clarify",
+   "file": "board/03-clarify.jpg",
+   "t": 6,
+   "title": "Clarify",
+   "caption": "Fragments land as bars; 1,248 invoices reconciled; Up to date."
+  },
+  {
+   "id": "act",
+   "file": "board/04-act.jpg",
+   "t": 9.5,
+   "title": "Act",
+   "caption": "'Which sales are falling?' typed, Ask pressed."
+  },
+  {
+   "id": "a-clear-answer",
+   "file": "board/05-a-clear-answer.jpg",
+   "t": 11.3,
+   "title": "A clear answer",
+   "caption": "Falling bars highlighted, -27% in May vs April, Illustrative."
+  },
+  {
+   "id": "lockup",
+   "file": "board/06-lockup.jpg",
+   "t": 13.6,
+   "title": "Lockup",
+   "caption": "Hairline becomes the horizon; symbol, Antelum, Before the light; CTA."
+  }
+ ],
+ "wireframes": [],
+ "finals": [],
+ "job": null,
+ "lastJob": null,
+ "renamed": true,
+ "project": "Antelum content"
+}

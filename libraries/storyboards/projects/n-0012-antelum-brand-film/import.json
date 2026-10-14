@@ -1,0 +1,39 @@
+{
+ "id": "n-0012-antelum-brand-film",
+ "title": "Antelum brand film (pilot, English)",
+ "request": "N-0012: 15 s Antelum brand film made through the motion-director harness. Shape-led thread from scattered fragments to the horizon; English cut R5.",
+ "video": "C:/antelumhq/y5am-os/artifacts/work/n-0012-antelum-brand-film/renders/final/antelum-brand-film-en-16x9.mp4",
+ "width": 1280,
+ "shots": [
+  {
+   "t": 0.6,
+   "title": "Scattered",
+   "caption": "Chips slam in on beat 1; 'Your data. Scattered.'"
+  },
+  {
+   "t": 3,
+   "title": "Connect",
+   "caption": "Fragments flow into the Platform hub along connectors."
+  },
+  {
+   "t": 6,
+   "title": "Clarify",
+   "caption": "Fragments land as bars; 1,248 invoices reconciled; Up to date."
+  },
+  {
+   "t": 9.5,
+   "title": "Act",
+   "caption": "'Which sales are falling?' typed, Ask pressed."
+  },
+  {
+   "t": 11.3,
+   "title": "A clear answer",
+   "caption": "Falling bars highlighted, -27% in May vs April, Illustrative."
+  },
+  {
+   "t": 13.6,
+   "title": "Lockup",
+   "caption": "Hairline becomes the horizon; symbol, Antelum, Before the light; CTA."
+  }
+ ]
+}

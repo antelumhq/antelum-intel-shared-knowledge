@@ -1,0 +1,270 @@
+{
+ "id": "antelum-intro",
+ "kind": "board",
+ "title": "Antelum intro v2, 30 s, 16:9",
+ "request": "Logline: v2 of the intro. A hook in the first second, beats of 2 to 3 seconds, light travelling along the lines, and an ending where the logo lights itself.\nAudience: owners and managers of small and mid-size companies.\nLength and format: 30 s, 16:9, 8 shots, French, text and music only.\nTone: fast and exact, then calm. Before the light.\nStyle: Line Art (04) recoloured to the charter. The only glow is the logo own antApexGlow inside the apex, lit by the horizon arch.\nMusic: new synthesised bed with hits and risers on every cut; Kenney CC0 sounds on the transitions.\nChanges from v1: see the owner feedback on N-0007.",
+ "briefBullets": [
+  {
+   "label": "Goal",
+   "text": "Say what Antelum does, using only lines already on the site, with a hook in the first second."
+  },
+  {
+   "label": "Rhythm",
+   "text": "Eight shots of 2.5 to 4 s. Zoom-through, wipe, whip, iris match and a hard cut on the drop."
+  },
+  {
+   "label": "Pay-off",
+   "text": "The three steps converge into one line: Des données éparpillées au travail qui tourne tout seul."
+  },
+  {
+   "label": "Ending",
+   "text": "Before the light: the arch draws and brightens, light rises into the apex, the apex settles, then the wordmark and the line."
+  },
+  {
+   "label": "Glow",
+   "text": "None except the logo own gradient inside the apex. The v1 round blob is gone."
+  },
+  {
+   "label": "Music",
+   "text": "Re-cut bed: impact on frame 0, hits and risers on each cut, a drop at 21 s, chime at 24.2 s."
+  }
+ ],
+ "duration": 30,
+ "aspect": "16:9",
+ "fps": 60,
+ "captionLines": 3,
+ "created": "2026-10-02T16:40:11.189Z",
+ "updated": "2026-10-02T17:06:49.297Z",
+ "board": [
+  {
+   "id": "hook",
+   "file": "board/01-le-crochet.png",
+   "t": 1.2,
+   "start": 0,
+   "end": 2.5,
+   "title": "Le crochet",
+   "caption": "Personne ne croit les chiffres. Cela vous parle ?",
+   "animate": "Words slam in from frame 1, a small screen shake on chiffres, the question at 1.25 s. Slow push-in, then a zoom-through into the next shot.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Huge two-line question on ink."
+    },
+    {
+     "label": "Moves",
+     "text": "Word slams, shake, push-in."
+    },
+    {
+     "label": "Timing",
+     "text": "First word on screen at 0.03 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Impact on frame 0, riser to the cut."
+    }
+   ]
+  },
+  {
+   "id": "promise",
+   "file": "board/02-la-promesse.png",
+   "t": 2.5,
+   "start": 2.5,
+   "end": 5.5,
+   "title": "La promesse",
+   "caption": "Le travail est fait avant que la journée commence. Moins de copier-coller entre les applications. Plus de temps pour vos clients.",
+   "animate": "Lines slide up through a mask; avant and commence punch to sky blue; two site lines follow.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Label, headline, two supporting lines."
+    },
+    {
+     "label": "Moves",
+     "text": "Line reveal and word punches."
+    },
+    {
+     "label": "Timing",
+     "text": "Headline done by 1.4 s."
+    },
+    {
+     "label": "Sound",
+     "text": "First beat of the groove."
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "file": "board/03-3-tapes.png",
+   "t": 5.5,
+   "start": 5.5,
+   "end": 8,
+   "title": "3 étapes",
+   "caption": "3 étapes. Nous nous occupons des 3. Relier vos applications, Tout rassembler, Les mettre au travail.",
+   "animate": "A giant 3 pops with overshoot, étapes slams in, three rules draw on the beat.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Number pop and the three step labels."
+    },
+    {
+     "label": "Moves",
+     "text": "Back-ease pop, three rules in turn."
+    },
+    {
+     "label": "Timing",
+     "text": "Rules at 1.1, 1.35 and 1.6 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Three ticks and three rising notes."
+    }
+   ]
+  },
+  {
+   "id": "connect",
+   "file": "board/04-relier-vos-applications.png",
+   "t": 8,
+   "start": 8,
+   "end": 11,
+   "title": "Relier vos applications",
+   "caption": "Gardez vos outils. Nous les relions. Si ça contient des données, nous le relions.",
+   "animate": "Whip pan in. Six icons pop around a hub; a dash of light travels along each line to the hub, twice.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Hub with six icons from the Antelum set."
+    },
+    {
+     "label": "Moves",
+     "text": "Icons pop, lines draw, light travels, hub pulses."
+    },
+    {
+     "label": "Timing",
+     "text": "First light arrives at 1.2 s."
+    },
+    {
+     "label": "Sound",
+     "text": "A pluck per icon."
+    }
+   ]
+  },
+  {
+   "id": "gather",
+   "file": "board/05-tout-rassembler.png",
+   "t": 11,
+   "start": 11,
+   "end": 14,
+   "title": "Tout rassembler",
+   "caption": "Un seul endroit, les mêmes chiffres pour tous.",
+   "animate": "Iris match: the hub circle opens into paper. Six icons connect by light and fly into one navy card.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Paper scene, navy card with layers icon."
+    },
+    {
+     "label": "Moves",
+     "text": "Light along each line, icons absorbed, ring pulse."
+    },
+    {
+     "label": "Timing",
+     "text": "Card complete at 2.2 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Glass chime on the iris, ticks on absorb."
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "file": "board/06-les-mettre-au-travail.png",
+   "t": 14,
+   "start": 14,
+   "end": 17,
+   "title": "Les mettre au travail",
+   "caption": "De meilleures décisions, moins de travail répétitif. Des réponses claires, Des rapports en direct, Des assistants IA.",
+   "animate": "Whip pan. One light runs along a rail through three cards and wakes each one.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Three cards on a blue rail."
+    },
+    {
+     "label": "Moves",
+     "text": "Light arrival lights the border and draws the icon."
+    },
+    {
+     "label": "Timing",
+     "text": "Cards lit at 1.2, 1.6 and 2.0 s."
+    },
+    {
+     "label": "Sound",
+     "text": "A switch click per card."
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "file": "board/07-le-pay-off.png",
+   "t": 17,
+   "start": 17,
+   "end": 21,
+   "title": "Le pay-off",
+   "caption": "Relier vos applications, Tout rassembler, Les mettre au travail. Des données éparpillées au travail qui tourne tout seul.",
+   "animate": "Wipe in. Three nodes connect by light, three lines converge, the letters of éparpillées scatter then settle, the last words slam in sky blue.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Three step nodes over one big line."
+    },
+    {
+     "label": "Moves",
+     "text": "Build, converge, scatter to order."
+    },
+    {
+     "label": "Timing",
+     "text": "Line complete at 2.9 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Snare roll and riser into the drop."
+    }
+   ]
+  },
+  {
+   "id": "light",
+   "file": "board/08-before-the-light.png",
+   "t": 21,
+   "start": 21,
+   "end": 30,
+   "title": "Before the light",
+   "caption": "The arch draws and brightens, light rises into the apex, the apex settles. Antelum. Laissez vos données faire le travail. Before the light.",
+   "animate": "Hard cut on the drop. Arch draws left to right (21.3 s), brightens, then the light rises from the arch into the apex (22.9 to 24.15 s) through the logo own antApexGlow gradient, and the apex settles. Wordmark, line, tag.",
+   "bullets": [
+    {
+     "label": "See",
+     "text": "Symbol with its own glow, wordmark, line, tag."
+    },
+    {
+     "label": "Moves",
+     "text": "Arch draw, rising light, settle."
+    },
+    {
+     "label": "Timing",
+     "text": "Settled at 24.2 s, hold to 30 s."
+    },
+    {
+     "label": "Sound",
+     "text": "Deep boom, rising shimmer, chime at 24.2 s."
+    }
+   ]
+  }
+ ],
+ "wireframes": [],
+ "finals": [],
+ "job": null,
+ "lastJob": null,
+ "renamed": true,
+ "project": "Antelum"
+}

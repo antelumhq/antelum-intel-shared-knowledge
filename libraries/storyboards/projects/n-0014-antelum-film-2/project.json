@@ -1,0 +1,84 @@
+{
+ "id": "n-0014-antelum-film-2",
+ "kind": "video",
+ "title": "Antelum film 2: The Seam",
+ "request": "N-0014: 20 s Antelum film, one seam as thread, lane, split and horizon; English; 16:9 master.",
+ "duration": 20,
+ "aspect": "16:9",
+ "created": "2026-10-04T20:01:32.249Z",
+ "updated": "2026-10-04T20:01:32.249Z",
+ "video": {
+  "file": "video.mp4",
+  "source": "antelum-film-2-16x9.mp4",
+  "duration": 20,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "audio": true,
+  "bytes": 3918403
+ },
+ "board": [
+  {
+   "id": "spellings",
+   "file": "board/01-spellings.jpg",
+   "t": 0.2,
+   "title": "Spellings",
+   "caption": "Three spellings of one date on frame 0, the seam already cutting through them."
+  },
+  {
+   "id": "one-rule",
+   "file": "board/02-one-rule.jpg",
+   "t": 3,
+   "title": "One rule",
+   "caption": "Rows pass the rule slot into one format."
+  },
+  {
+   "id": "never-guessed",
+   "file": "board/03-never-guessed.jpg",
+   "t": 5,
+   "title": "Never guessed",
+   "caption": "31/02/24 is held for review, not guessed."
+  },
+  {
+   "id": "missing",
+   "file": "board/04-missing.jpg",
+   "t": 7.6,
+   "title": "Missing",
+   "caption": "The answer chip stops at the paper void: Missing, Q3 supplier costs."
+  },
+  {
+   "id": "answer",
+   "file": "board/05-answer.jpg",
+   "t": 10.3,
+   "title": "Answer",
+   "caption": "Q2 margin fell 4 points."
+  },
+  {
+   "id": "unfold",
+   "file": "board/06-unfold.jpg",
+   "t": 12.4,
+   "title": "Unfold",
+   "caption": "The seam opens: source, rule, result."
+  },
+  {
+   "id": "horizon",
+   "file": "board/07-horizon.jpg",
+   "t": 14.5,
+   "title": "Horizon",
+   "caption": "The seam becomes the horizon of the mark."
+  },
+  {
+   "id": "antelum",
+   "file": "board/08-antelum.jpg",
+   "t": 17.5,
+   "title": "Antelum",
+   "caption": "Lockup, Before the light, A reliable place for your business data."
+  }
+ ],
+ "wireframes": [],
+ "finals": [],
+ "job": null,
+ "lastJob": null,
+ "renamed": true,
+ "project": "Antelum content"
+}

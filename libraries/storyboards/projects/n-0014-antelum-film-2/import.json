@@ -1,0 +1,49 @@
+{
+ "id": "n-0014-antelum-film-2",
+ "title": "Antelum film 2: The Seam",
+ "request": "N-0014: 20 s Antelum film, one seam as thread, lane, split and horizon; English; 16:9 master.",
+ "video": "C:/antelumhq/y5am-os/artifacts/work/n-0014-antelum-film-2/renders/final/antelum-film-2-16x9.mp4",
+ "width": 1280,
+ "shots": [
+  {
+   "t": 0.2,
+   "title": "Spellings",
+   "caption": "Three spellings of one date on frame 0, the seam already cutting through them."
+  },
+  {
+   "t": 3,
+   "title": "One rule",
+   "caption": "Rows pass the rule slot into one format."
+  },
+  {
+   "t": 5,
+   "title": "Never guessed",
+   "caption": "31/02/24 is held for review, not guessed."
+  },
+  {
+   "t": 7.6,
+   "title": "Missing",
+   "caption": "The answer chip stops at the paper void: Missing, Q3 supplier costs."
+  },
+  {
+   "t": 10.3,
+   "title": "Answer",
+   "caption": "Q2 margin fell 4 points."
+  },
+  {
+   "t": 12.4,
+   "title": "Unfold",
+   "caption": "The seam opens: source, rule, result."
+  },
+  {
+   "t": 14.5,
+   "title": "Horizon",
+   "caption": "The seam becomes the horizon of the mark."
+  },
+  {
+   "t": 17.5,
+   "title": "Antelum",
+   "caption": "Lockup, Before the light, A reliable place for your business data."
+  }
+ ]
+}
