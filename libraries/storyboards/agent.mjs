@@ -94,6 +94,7 @@ export function safeEnv() {
   const env = { ...process.env };
   delete env.FAL_KEY;
   delete env.RUBRIC_TOKEN;
+  delete env.ANTELUM_TOKEN;
   return env;
 }
 

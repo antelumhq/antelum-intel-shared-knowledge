@@ -23,6 +23,9 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { createRequire } from 'node:module';
+const TC = (() => { try { return createRequire(import.meta.url)('../../../y5am-os/console/token-compat.cjs'); } catch { return null; } })();   // W-0140: shared token helper when the OS repo is next door
+const tokenMatches = (req, want) => TC ? TC.tokenOk(req, want) : (req.headers['x-antelum-token'] || req.headers['x-rubric-token']) === want;
 import { spawn } from 'node:child_process';
 import { CONFIG, HERE, HAS_ENV_FILE, VERSION } from './config.mjs';
 import { EFFORTS, agentStatus, imageToolStatus, prepareRun, spawnAgent, stopTree, splitCommand, safeEnv,
@@ -413,7 +416,7 @@ function sendFile(req, res, file) {
 }
 function sendApp(res) {
   let html = fs.readFileSync(`${HERE}/app.html`, 'utf8');
-  if (CONFIG.token) html = html.replace('</head>', `<script>window.RUBRIC_TOKEN=${JSON.stringify(CONFIG.token).replace(/</g, '\\u003c')};</script></head>`);
+  if (CONFIG.token) html = html.replace('</head>', `<script>window.ANTELUM_TOKEN=${JSON.stringify(CONFIG.token).replace(/</g, '\\u003c')};window.RUBRIC_TOKEN=window.ANTELUM_TOKEN;</script></head>`);
   send(res, 200, html, 'text/html; charset=utf-8');
 }
 
@@ -485,8 +488,7 @@ const OWN_ORIGINS = new Set([`http://127.0.0.1:${PORT}`, `http://localhost:${POR
 const originOk = req => !req.headers.origin || OWN_ORIGINS.has(req.headers.origin);
 function tokenOk(req) {
   if (!CONFIG.token) return true;
-  const got = Buffer.from(String(req.headers['x-rubric-token'] || '')), want = Buffer.from(CONFIG.token);
-  return got.length === want.length && crypto.timingSafeEqual(got, want);
+  return tokenMatches(req, CONFIG.token);
 }
 const COMMENT_ID = /^[A-Za-z0-9_-]{1,40}$/;
 const isoOr = (v, d) => (typeof v === 'string' && v.length <= 40 && !isNaN(Date.parse(v)) ? v : d);
@@ -533,7 +535,7 @@ const server = http.createServer(async (req, res) => {
 
     if (parts[0] !== 'api') return send(res, 404, { error: 'not found' });
     if (!originOk(req)) return send(res, 403, { error: 'origin not allowed' });
-    if (!tokenOk(req)) return send(res, 401, { error: 'missing or wrong x-rubric-token (see RUBRIC_TOKEN in env.local)' });
+    if (!tokenOk(req)) return send(res, 401, { error: 'missing or wrong x-antelum-token (see ANTELUM_TOKEN in env.local)' });
     if (['POST', 'PUT', 'PATCH'].includes(req.method) && !/^application\/json\b/i.test(String(req.headers['content-type'] || ''))) {
       return send(res, 415, { error: 'send JSON (Content-Type: application/json)' });
     }

@@ -23,7 +23,7 @@
 
   var url = (C.base || '') + '/api/state/' + encodeURIComponent(C.project)   /* antelum-y0025-apps */, timer = null, busy = false, banner = null;
   var headers = { 'Content-Type': 'application/json' };
-  if (C.token) headers['x-rubric-token'] = C.token;
+  if (C.token) headers['x-antelum-token'] = C.token;
   function showOffline(on, why) {
     if (on && !banner && document.body) {
       banner = document.createElement('div');

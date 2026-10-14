@@ -26,7 +26,7 @@ The kit is the folder with `server.mjs` in it (the user unzipped it somewhere). 
 
 ## Start the editor
 
-1. Check whether it's already running: `GET http://127.0.0.1:50002/health` (or the `PORT` in `KIT/env.local`). It needs no token and answers `{"ok":true,"name":"editor","uptime_s":...,"busy":false}`. The old `/api/health` now needs the `x-rubric-token` header (the editor checks the console token on its own port) and answers 401 without it. Inside Y5AM OS, `GET http://localhost:5050/api/services` (token required) lists the health of every service. If it answers, skip the next step.
+1. Check whether it's already running: `GET http://127.0.0.1:50002/health` (or the `PORT` in `KIT/env.local`). It needs no token and answers `{"ok":true,"name":"editor","uptime_s":...,"busy":false}`. The old `/api/health` now needs the `x-antelum-token` header (the editor checks the console token on its own port) and answers 401 without it. Inside Y5AM OS, `GET http://localhost:5050/api/services` (token required) lists the health of every service. If it answers, skip the next step.
 2. Run `node server.mjs` in `KIT` as a background process. Node.js 18+ is needed. If the port is busy, use `node server.mjs --port <free port>`.
 
 ## Make a project from the user's cut

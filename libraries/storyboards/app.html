@@ -563,7 +563,7 @@
   // every write is JSON (the server refuses anything else), plus the optional RUBRIC_TOKEN the server puts in the page
   async function api(method, url, body) {
     const headers = {};
-    if (window.RUBRIC_TOKEN) headers['x-rubric-token'] = window.RUBRIC_TOKEN;
+    if (window.ANTELUM_TOKEN || window.RUBRIC_TOKEN) headers['x-antelum-token'] = window.ANTELUM_TOKEN || window.RUBRIC_TOKEN;
     const writes = method === 'POST' || method === 'PUT' || method === 'PATCH';
     if (writes) headers['Content-Type'] = 'application/json';
     const r = await fetch((window.Y5BASE || '') + url, { method, headers, body: writes ? JSON.stringify(body || {}) : undefined });

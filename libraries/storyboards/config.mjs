@@ -63,7 +63,7 @@ export const CONFIG = {
   envUnset: env('AGENT_ENV_UNSET').split(',').map(s => s.trim()).filter(Boolean),
   dryRun: on('AGENT_DRY_RUN'),
   python: env('PYTHON') || (process.platform === 'win32' ? 'python' : 'python3'),
-  token: env('RUBRIC_TOKEN'),
+  token: env('ANTELUM_TOKEN') || env('RUBRIC_TOKEN'),
   imageTool: on('IMAGE_TOOL'),
   falKey: env('FAL_KEY'),
 };

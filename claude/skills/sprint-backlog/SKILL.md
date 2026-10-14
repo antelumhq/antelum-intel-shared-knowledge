@@ -14,8 +14,8 @@ The tracker is the Sprint and Backlog tabs of the Y5AM console. Both group ticke
 Base URL `http://localhost:5050/api/sprint/tasks`. Every call carries the console token, read from the file at call time. Print the token nowhere: not in a ticket, not in code.
 
 ```bash
-TOKEN=$(cat C:/antelumhq/y5am-os/console/.rubric-token)
-curl -s -H "x-rubric-token: $TOKEN" http://localhost:5050/api/sprint/tasks
+TOKEN=$(cat C:/antelumhq/y5am-os/console/.antelum-token)
+curl -s -H "x-antelum-token: $TOKEN" http://localhost:5050/api/sprint/tasks
 ```
 
 If the console is down (`curl` fails), say so and ask the owner to run `node start.js`. Do not start it yourself. A body without `_action` creates a ticket, so every call that is not a create carries `_action`.
@@ -45,7 +45,7 @@ Default cadence is monthly, label `YYYY-MM` (`date +%Y-%m`). A project can run w
 Ask the owner before creating more than three tickets at once: list them (Type, epic, title, assignee, due) and wait for a yes.
 
 ```bash
-curl -s -X POST -H "x-rubric-token: $TOKEN" -H 'Content-Type: application/json' \
+curl -s -X POST -H "x-antelum-token: $TOKEN" -H 'Content-Type: application/json' \
   http://localhost:5050/api/sprint/tasks \
   -d '{"epic":"Contact form","theme":"Web","task":"Contact form sends an email to the owner","assignee":"web-engineer","priority":"High","effort":"S","sprint":"2026-10","due":"2026-10-23","project":"antelum-website"}'
 ```

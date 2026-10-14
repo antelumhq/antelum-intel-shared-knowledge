@@ -11,7 +11,7 @@ The method is `practices/delivery/way-of-working.md` in `C:/antelumhq/antelum-in
 
 ## Tracker access
 
-- API: `http://localhost:5050/api/sprint/tasks`, header `x-rubric-token: $(cat C:/antelumhq/y5am-os/console/.rubric-token)`.
+- API: `http://localhost:5050/api/sprint/tasks`, header `x-antelum-token: $(cat C:/antelumhq/y5am-os/console/.antelum-token)`.
 - Create: POST without `_action`. Update: POST `{"_action":"update","id":"<id>","updates":{...}}`. Note: POST `{"_action":"add_note","id":"<id>","note":"...","by":"<you>"}`.
 - The `sprint-backlog` skill has the full field list. Work is grouped Project, Epic, Ticket: the project is the repository or engagement, the epic is the outcome (3 to 12 tickets), the ticket is the story. The work type is its own field, `theme`, shown as **Type** (Design, Web, Data, AI, Content, Cloud, Delivery, UI/UX). Ids carry the Type's letter. Epics are listed in `console/tracker/config.json` under `epics`.
 - Set all three on every ticket: `project`, `epic` (an outcome, never a practice or a project name) and `theme` (the Type).

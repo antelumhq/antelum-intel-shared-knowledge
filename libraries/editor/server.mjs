@@ -18,6 +18,9 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const TC = (() => { try { return createRequire(import.meta.url)('../../../y5am-os/console/token-compat.cjs'); } catch { return null; } })();   // W-0140: shared token helper when the OS repo is next door
+const tokenMatches = (req, want) => TC ? TC.tokenOk(req, want) : (req.headers['x-antelum-token'] || req.headers['x-antelum-token']) === want;
 
 const VERSION = '0.1.0-beta';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -41,7 +44,7 @@ function loadEnvFile(file) {
 loadEnvFile(path.join(HERE, 'env.local'));
 const argPort = (() => { const i = process.argv.indexOf('--port'); return i > 0 ? Number(process.argv[i + 1]) : 0; })();
 const PORT = argPort || Number(process.env.PORT) || 50002;
-const TOKEN = String(process.env.RUBRIC_TOKEN || '').trim();
+const TOKEN = String(process.env.ANTELUM_TOKEN || process.env.RUBRIC_TOKEN || '').trim();
 const PROJECTS = path.resolve(HERE, String(process.env.PROJECTS_DIR || '').trim() || 'projects');
 const APP = path.join(HERE, 'app');
 const STATE = 'rubric-state.json';
@@ -108,9 +111,9 @@ function commentCount(p, st) {
 }
 // Fire and forget to the gateway the OS gave this service (Y5_GATEWAY, RUBRIC_TOKEN). Outside the OS both are unset and nothing is sent.
 function emitEvent(type, id, data) {
-  const gw = process.env.Y5_GATEWAY, tok = process.env.RUBRIC_TOKEN;
+  const gw = process.env.Y5_GATEWAY, tok = process.env.ANTELUM_TOKEN || process.env.RUBRIC_TOKEN;
   if (!gw || typeof fetch !== 'function') return;
-  fetch(gw + '/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tok ? { 'x-rubric-token': tok } : {}) },
+  fetch(gw + '/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tok ? { 'x-antelum-token': tok } : {}) },
     body: JSON.stringify({ type, id, data, source: 'editor' }), signal: AbortSignal.timeout(500) }).catch(() => {});
 }
 
@@ -272,7 +275,7 @@ const server = http.createServer(async (req, res) => {
     if (y25to) { res.writeHead(302, { Location: y25to, 'Cache-Control': 'no-store' }); return res.end(); }
 
     if (p.startsWith('/api/')) {
-      if (TOKEN && req.headers['x-rubric-token'] !== TOKEN) return json(res, { error: 'Missing or wrong x-rubric-token' }, 401);
+      if (TOKEN && !tokenMatches(req, TOKEN)) return json(res, { error: 'Missing or wrong x-antelum-token' }, 401);
       if (p === '/api/health' && req.method === 'GET') return json(res, { ok: true, app: 'rubric-editor', version: VERSION, projects: projects().length });
       if (p === '/api/projects' && req.method === 'GET') return json(res, { projects: projects().map((x) => card(x, pre)) });
       /* antelum-u0028-videos: one project with every version */
@@ -371,5 +374,5 @@ server.on('error', e => {
 server.listen(PORT, '127.0.0.1', () => {
   const n = projects().length;
   console.log(`\n  Y5AM Editor (beta) ${VERSION} on http://127.0.0.1:${PORT}/`);
-  console.log(`  ${n} project${n === 1 ? '' : 's'} in ${PROJECTS}${TOKEN ? '\n  RUBRIC_TOKEN is on: /api calls need the x-rubric-token header' : ''}\n`);
+  console.log(`  ${n} project${n === 1 ? '' : 's'} in ${PROJECTS}${TOKEN ? '\n  ANTELUM_TOKEN is on: /api calls need the x-antelum-token header' : ''}\n`);
 });

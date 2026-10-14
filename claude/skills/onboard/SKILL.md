@@ -83,7 +83,7 @@ Once intent is clear, proceed. If the project has full `coordinate` structure, a
 ## Where it applies
 
 - **Personal projects**: the project workspace described by `coordinate`, with `context.md` and `session-log.md`.
-- **Antelum work**: the tracker holds the state. Read the ticket (`GET :5050/api/sprint/tasks`, header `x-rubric-token`), its notes, the project's `AGENTS.md` and the practice page. A `context.md` in another tree would be a second copy of the truth.
+- **Antelum work**: the tracker holds the state. Read the ticket (`GET :5050/api/sprint/tasks`, header `x-antelum-token`), its notes, the project's `AGENTS.md` and the practice page. A `context.md` in another tree would be a second copy of the truth.
 
 What carries everywhere: **brief, then ask, then wait.** Never start the work in the same message as the brief. And verify a directory was fully listed before reporting that something does not exist.
 

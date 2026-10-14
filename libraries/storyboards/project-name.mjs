@@ -4,27 +4,28 @@
  *   2. an "antelum-" prefix on the id -> "Antelum"
  *   2b. a ticket id in the request (new boards have a dated id, so the request is where the ticket shows) -> its project
  *   3. otherwise "Unsorted"
- * The tracker is read from the console API (default http://127.0.0.1:5050) with the x-rubric-token from
- * RUBRIC_TOKEN or y5am-os/console/.rubric-token. The token is never printed or sent to the browser.
+ * The tracker is read from the console API (default http://127.0.0.1:5050) with the x-antelum-token from
+ * ANTELUM_TOKEN (or RUBRIC_TOKEN) or y5am-os/console/.antelum-token. The token is never printed or sent to the browser.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const TOKEN_FILE = process.env.RUBRIC_TOKEN_FILE || path.resolve(HERE, '../../../y5am-os/console/.rubric-token');
+const TOKEN_DIR = path.resolve(HERE, '../../../y5am-os/console');
+const TOKEN_FILE = process.env.RUBRIC_TOKEN_FILE || path.join(TOKEN_DIR, fs.existsSync(path.join(TOKEN_DIR, '.antelum-token')) ? '.antelum-token' : '.rubric-token');   // new name first (W-0140)
 const BASE = process.env.Y5_CONSOLE_URL || 'http://127.0.0.1:5050';
 export const UNSORTED = 'Unsorted';
 const TICKET_START = /^([a-z])-(\d{4})(?!\d)/i;
 const TICKET_ANY = /\b([a-z])-(\d{4})\b/i;
 
 function token() {
-  if (process.env.RUBRIC_TOKEN) return process.env.RUBRIC_TOKEN;
+  if (process.env.ANTELUM_TOKEN || process.env.RUBRIC_TOKEN) return process.env.ANTELUM_TOKEN || process.env.RUBRIC_TOKEN;
   try { return fs.readFileSync(TOKEN_FILE, 'utf8').trim(); } catch { return ''; }
 }
 
 async function getJson(route, ms = 15000) {
-  const res = await fetch(BASE + route, { headers: { 'x-rubric-token': token() }, signal: AbortSignal.timeout(ms) });
+  const res = await fetch(BASE + route, { headers: { 'x-antelum-token': token() }, signal: AbortSignal.timeout(ms) });
   if (!res.ok) throw new Error(`${route} answered ${res.status}`);
   return res.json();
 }

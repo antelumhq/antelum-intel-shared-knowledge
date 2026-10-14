@@ -39,7 +39,7 @@ The user may also paste the output of the app's **Copy comments** button. It lis
 1. Read `project.json` and `comments.json`. Group the open comments by shot, overall notes first.
 2. Say back in plain words what you'll change, one line per comment, and ask before anything expensive.
 3. Make the change where the shot comes from. For a pitch built with `make-pitch.mjs`, edit its spec (captions, bullets, lengths) and its images, then run `node make-pitch.mjs <spec.json>` again. Comments stay attached because each shot keeps its `id`.
-4. Mark each comment you handled as applied. With the app running, use the API: `PUT http://127.0.0.1:<port>/api/projects/<id>/comments/<comment id>` with the JSON body `{"status": "applied", "appliedIn": "stills v2"}` and the header `Content-Type: application/json` (plus `x-rubric-token` if `RUBRIC_TOKEN` is set in `env.local`). If the app isn't running, edit `comments.json` directly: set `status` and `appliedIn`, keep everything else, and write valid JSON.
+4. Mark each comment you handled as applied. With the app running, use the API: `PUT http://127.0.0.1:<port>/api/projects/<id>/comments/<comment id>` with the JSON body `{"status": "applied", "appliedIn": "stills v2"}` and the header `Content-Type: application/json` (plus `x-antelum-token` if `ANTELUM_TOKEN` is set in `env.local`). If the app isn't running, edit `comments.json` directly: set `status` and `appliedIn`, keep everything else, and write valid JSON.
 5. Never delete the user's comments, and never edit their `text`.
 
 Shot times the user dragged are in `project.json` (`start`, `end`, `t` per shot, and `duration`). Treat them as decisions: keep them unless a comment asks for a change.

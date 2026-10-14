@@ -205,7 +205,7 @@ document.addEventListener('mouseover', e => {
   card.classList.add('playing'); v.play().catch(() => {});
   card.addEventListener('mouseleave', () => { card.classList.remove('playing'); v.pause(); }, { once: true });
 });
-fetch((CONF.base || '') + '/api/projects', { headers: CONF.token ? { 'x-rubric-token': CONF.token } : {} })
+fetch((CONF.base || '') + '/api/projects', { headers: CONF.token ? { 'x-antelum-token': CONF.token } : {} })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => { ITEMS = d.projects || []; render(); })
   .catch(() => { document.getElementById('view').innerHTML = '<p class="empty">Couldn\'t load the projects. Is the server still running?</p>'; });
