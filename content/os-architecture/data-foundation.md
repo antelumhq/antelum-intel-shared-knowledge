@@ -243,10 +243,10 @@ Resource limits. The VM cap in `.wslconfig` governs the whole engine. Inside it,
 
 | Service | `mem_limit` | Notes |
 | --- | --- | --- |
-| `pg` | 1 GB | `shared_buffers=256MB` |
-| `core` | 768 MB | Includes the in-process worker until increment 6 |
+| `pg` | 2 GB | `shared_buffers=512MB`, `max_connections=200` |
+| `core` | 2 GB | Four uvicorn workers, each with its own database pool |
 | `worker` | 1.5 GB | The ONNX model, about 120 MB quantised (estimate) |
-| `edge` | 128 MB | Caddy |
+| `edge` | 256 MB | Caddy, with an idle timeout and a self-restart wrapper |
 
 **Stop rule for increment 0.** If the engine idles above 3 GB resident, a cold start takes more than 90 s, or containers cannot reach the gateway, stop and decide with the owner. The fallback from the draft remains: the core runs on the host with uvicorn and SQLite, with the same Pydantic models and interfaces.
 
@@ -343,7 +343,7 @@ Sequential. Each ships alone; the next starts after the previous is checked.
 - **Problem.** The OS has no container runtime and no database server. Every later increment needs both, and their cost on this machine is only estimated.
 - **Solution.** The owner installs WSL 2 and Docker Desktop with the steps in this record. Build the `pg` image, run it from one compose file bound to 127.0.0.1, register it, and prove backup and restore.
 - **Criteria.**
-  1. `wsl --version` reports 2.1.5 or newer, `.wslconfig` caps the VM at 6 GB, and `docker compose version` answers.
+  1. `wsl --version` reports 2.1.5 or newer, `.wslconfig` caps the VM at 12 GB and 8 CPUs, and `docker compose version` answers.
   2. `docker compose up -d pg` builds the image from `apache/age:release_PG18_1.7.0` pinned by digest, is healthy within 30 s, and listens only on 127.0.0.1:55432.
   3. In the database, `CREATE EXTENSION` succeeds for `vector`, `pg_trgm`, `unaccent`, `pgcrypto` and `age`, and a session that runs `LOAD 'age'` creates and queries a test graph.
   4. The data sits on a named volume mounted at `/var/lib/postgresql`, `SHOW data_directory` returns `/var/lib/postgresql/18/docker`, and a test table survives `docker compose down` and `up`.
@@ -357,7 +357,7 @@ Sequential. Each ships alone; the next starts after the previous is checked.
 - **Problem.** Tickets live in one JSON file loaded whole per request, with no relations and no backup beyond git.
 - **Solution.** Build the core image, import the tickets and their history into Postgres, and serve the tracker's read endpoints from a `tickets` module on 127.0.0.1:5072, compared with the Node tracker by a parity script. Nothing is routed to it yet.
 - **Criteria.**
-  1. The core image (Python 3.13, uv lock file, FastAPI, Pydantic v2, SQLAlchemy 2 with psycopg 3) runs in compose with a read-only root file system and a 768 MB limit.
+  1. The core image (Python 3.13, uv lock file, FastAPI, Pydantic v2, SQLAlchemy 2 with psycopg 3) runs in compose with a read-only root file system and a memory limit.
   2. The import loads tickets, criteria, notes, history events, commits and repos, and every count equals its source.
   3. For a recorded set of read requests (list, one ticket, config, history, stats, projects) the parity script finds zero differences against the Node tracker.
   4. Without the token, `/api/` returns 401 on port 5072, and the core refuses to start when the token secret is missing.

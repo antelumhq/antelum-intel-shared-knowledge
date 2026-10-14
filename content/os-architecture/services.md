@@ -1,6 +1,8 @@
 # Y-0028. Y5AM OS runs as one app on one origin, with a thin gateway and a registry of services
 
-Date: 2026-10-02 · Status: proposed (the owner approves the map) · Addendum to `decision.md` (Y-0022, Option C). Design only, no code changed.
+Date: 2026-10-02 · Status: built · Addendum to `decision.md` (Y-0022, Option C). The sections below keep the design as decided; `data/README.md` records each increment as built.
+
+As built, the core (not a Node process) answers Team, skills, routines, config, agent status and Flows (`data/core/app/team.py` and `flows.py`). The Node console no longer holds them and has no rollback for them. The edge passes a skill request whose id contains a dot-segment to the core, so the caller gets the core's 400. `/search` is a shell page of the console. Container sizing is in `data/README.md`.
 
 ## Summary
 
