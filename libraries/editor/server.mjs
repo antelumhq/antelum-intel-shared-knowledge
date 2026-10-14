@@ -6,7 +6,7 @@
 //
 // Every project is a folder in projects/ that tools/make-project.mjs wrote. The editor page is built from app/ on every
 // request, so a project always opens the current editor. Everything you do on a project (comments, notes, trims,
-// approvals) is saved to projects/<project>/rubric-state.json, where your agent can read it.
+// approvals) is saved to projects/<project>/antelum-state.json, where your agent can read it.
 
 const [major] = process.versions.node.split('.').map(Number);
 if (major < 18) {
@@ -47,7 +47,7 @@ const PORT = argPort || Number(process.env.PORT) || 50002;
 const TOKEN = String(process.env.ANTELUM_TOKEN || process.env.RUBRIC_TOKEN || '').trim();
 const PROJECTS = path.resolve(HERE, String(process.env.PROJECTS_DIR || '').trim() || 'projects');
 const APP = path.join(HERE, 'app');
-const STATE = 'rubric-state.json';
+const STATE = 'antelum-state.json', STATE_OLD = 'rubric-state.json';   // W-0141: write the new name; read the old as the fallback
 const BODY_CAP = 1024 * 1024;                                   // 1 MB for any request body
 const STUBS = {                                                 // data files a project may leave out
   'resolutions.js': 'window.RESOLVED = {};\n', 'fixes.js': 'window.FIXES = {};\n',
@@ -75,7 +75,12 @@ const validId = id => typeof id === 'string' && /^[A-Za-z0-9][A-Za-z0-9_.-]{0,80
 const urlOf = (id, rel, pre = '') => rel ? pre + '/projects/' + encodeURIComponent(id) + '/' + String(rel).split('/').map(encodeURIComponent).join('/') : null;
 
 // ---------- projects ----------
-function readConf(dir) { try { return JSON.parse(fs.readFileSync(path.join(dir, 'rubric.json'), 'utf8')) || {}; } catch (_) { return {}; } }
+function pickFile(dir, next, old) {   // W-0141: prefer the new name; when only the old file exists, copy it to the new name (old stays)
+  const n = path.join(dir, next), o = path.join(dir, old);
+  if (!fs.existsSync(n) && fs.existsSync(o)) { try { fs.copyFileSync(o, n); } catch (_) { return o; } }
+  return fs.existsSync(n) ? n : o;
+}
+function readConf(dir) { try { return JSON.parse(fs.readFileSync(pickFile(dir, 'antelum.json', 'rubric.json'), 'utf8')) || {}; } catch (_) { return {}; } }
 function project(id) {
   if (!validId(id)) return null;
   const dir = path.join(PROJECTS, id);
@@ -92,7 +97,7 @@ function projects() {
   try { names = fs.readdirSync(PROJECTS, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name); } catch (_) {}
   return names.map(project).filter(Boolean);
 }
-const loadState = p => { try { return JSON.parse(fs.readFileSync(path.join(p.dir, STATE), 'utf8')); } catch (_) { return { keys: {} }; } };
+const loadState = p => { try { return JSON.parse(fs.readFileSync(pickFile(p.dir, STATE, STATE_OLD), 'utf8')); } catch (_) { return { keys: {} }; } };
 function saveState(p, st) {
   st.project = p.id; st.updated = new Date().toISOString();
   const f = path.join(p.dir, STATE), text = JSON.stringify(st, null, 1);
@@ -350,7 +355,7 @@ const server = http.createServer(async (req, res) => {
       let rel; try { rel = decodeURIComponent(m[2]); } catch (_) { return notFound(res); }
       const parts = rel.split('/');
       // never through here: your saved work (read it with the API), or hidden files
-      if (parts.some(s => !s || s.startsWith('.') || s === '..') || /^rubric-state\.json/i.test(parts[parts.length - 1])) return notFound(res);
+      if (parts.some(s => !s || s.startsWith('.') || s === '..') || /^(antelum|rubric)-state\.json/i.test(parts[parts.length - 1])) return notFound(res);
       const f = path.resolve(proj.dir, ...parts);
       if (!inside(proj.dir, f)) return notFound(res);
       if (!fs.existsSync(f) && parts.length === 1 && STUBS[rel]) return send(res, 200, 'text/javascript; charset=utf-8', STUBS[rel]);

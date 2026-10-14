@@ -173,7 +173,7 @@ function rawToEdit(t, keeps) {
 }
 
 // ---------- build ----------
-const conf0 = (() => { try { return JSON.parse(fs.readFileSync(path.join(OUT, 'rubric.json'), 'utf8')); } catch (_) { return {}; } })();
+const conf0 = (() => { try { return JSON.parse(fs.readFileSync(path.join(OUT, fs.existsSync(path.join(OUT, 'antelum.json')) ? 'antelum.json' : 'rubric.json'), 'utf8')); } catch (_) { return {}; } })();
 const REELS = [], SOURCE = {}, FIXES = {};
 let orientation = spec.orientation === 'vertical' || spec.orientation === 'landscape' ? spec.orientation : null;
 const seen = new Set();
@@ -286,7 +286,7 @@ if (!fs.existsSync(path.join(OUT, 'resolutions.js'))) writeJs('resolutions.js', 
 const conf = { ...conf0, title, kicker: String(spec.kicker ?? conf0.kicker ?? ''), orientation: orientation || 'landscape',
   created: conf0.created || new Date().toISOString(), built: new Date().toISOString(), spec: shown(SPEC_FILE),
   storeKey: conf0.storeKey || `rubric-editor-${ID}`, ns: conf0.ns || conf0.storeKey || `rubric-editor-${ID}` };
-fs.writeFileSync(path.join(OUT, 'rubric.json'), JSON.stringify(conf, null, 1) + '\n');
+fs.writeFileSync(path.join(OUT, 'antelum.json'), JSON.stringify(conf, null, 1) + '\n');
 
 let port = 50002;
 try { const m = fs.readFileSync(path.join(KIT, 'env.local'), 'utf8').match(/^\s*PORT\s*=\s*(\d+)\s*$/m); if (m) port = Number(m[1]); } catch (_) {}
