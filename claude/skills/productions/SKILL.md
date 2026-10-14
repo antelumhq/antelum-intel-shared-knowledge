@@ -3,7 +3,7 @@ name: productions
 description: "Open, move and fill a Production in Y5AM OS: one film, ad set, post set or campaign from brief to delivered cut, its members, owner gates and resolver. Triggers: \"new production\", \"attach to the production\", \"move to review\"."
 ---
 
-Updated: 2026-10-14
+Updated: 2026-10-15
 
 # Productions
 
@@ -26,12 +26,15 @@ A ticket's eight stages track one piece of work; a Production's state tracks the
 - One Production per deliverable, not per ticket. A ticket can feed several Productions (one script for six films); attach it to each.
 - A `manual` member (an attach or an exclusion) is never changed by the resolver.
 - An `archived` Production is read-only; only the owner moves it back.
+- Nothing is hard-deleted. The owner bins a Production with `POST /api/productions/{id}/bin` and brings it back with `.../restore`, both `{by: "Owner"}` (403 otherwise), two-step confirm in the UI; lists hide binned ones unless `include_hidden=true`.
+- A member whose object is gone is never dropped. The nightly sweep (`media_orphans`) marks it `gone` with `detail.missing.reason`, relinks a media member only on a recorded matching sha256, flags the Production, and the page shows "missing" with the reason.
 - Something stale or wrong is flagged, never removed: `POST .../flag` with `{reason, by}`.
 - Test Productions (id prefix `t-`, or a review flag starting `TEST`) are hidden from the list by default; `include_hidden=true` shows them. Probes use a `t-` id and flag themselves `TEST`.
 - Client Productions follow the client's provider approvals; the record holds names and links, no client files.
 
 ## Lessons
 
+- 2026-10-15: members of deleted tickets and media lingered as active and a run or Production could not leave the lists → bin is a soft delete with restore, and the sweep marks missing members instead of leaving them active.
 - 2026-10-14: a run started for a Production without `production` is found only by ticket and may be missed → pass `production` on every run, Studio Create and publish made for a Production.
 - 2026-10-14: a trigger test called `/api/productions` without the token and got 401 → the address and the token header sit in the skill body, not only in the reference file.
 

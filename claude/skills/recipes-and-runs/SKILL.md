@@ -3,7 +3,7 @@ name: recipes-and-runs
 description: "Start, dry-run, schedule, watch, retry or reproduce a recipe run in Y5AM OS, and write or publish a recipe. Paid steps wait for the owner. Triggers: \"run the recipe\", \"dry run\", \"schedule this\", \"why did the run fail\"."
 ---
 
-Updated: 2026-10-14
+Updated: 2026-10-15
 
 # Recipes and runs
 
@@ -33,9 +33,11 @@ Use a run whenever a chain the OS already has as a recipe would otherwise be run
 - Host steps (Kokoro, Studio register, GPU work) need the host runner: `GET /api/host/runners` shows it with its actions and free slots. Offline: say so; it restarts from the Task Scheduler entry "Y5AM host runner" and the five-minute watchdog. Do not start it by hand.
 - A run refused at the door answers 422 with reasons (licence block, bad inputs, unknown recipe). Fix the inputs; never work around a licence block.
 - Retire and restore, never delete: `POST /api/recipes/{id}/retire` hides a recipe (no new version or schedule; runs and versions stay), `POST /api/recipes/{id}/restore` brings it back (active, or draft with no version). Body `{by?}`.
+- Nothing is hard-deleted. The owner bins a finished run with `POST /api/runs/{id}/bin` and restores it with `.../restore`, both `{by: "Owner"}` (403 otherwise; 409 for a run still active), two-step confirm in the UI. `GET /api/runs` hides binned runs unless `include_hidden=true`.
 - Lists hide test work by default, and `include_hidden=true` shows it: `GET /api/recipes` hides retired recipes and category `test`; `GET /api/runs` hides runs of a hidden recipe and runs whose requester names a test or probe (`Owner-test`, `*-probe`, `*-check`); `GET /api/productions` hides the `t-` id prefix and a `TEST` review flag. Naming a status or category (recipes), a recipe, ticket, production or batch (runs), or `q` or `member` (productions) shows matches. Fetch by id always works. Give a test recipe a `test-` id and category `test`, and a probe a requester ending `-probe`, so it stays off the owner's pages.
 
 ## Lessons
 
+- 2026-10-15: no code could remove a run, so the "restorable bin" rule had no path → a run goes to the bin by `binned_at`/`binned_by` (migration 0024), never by delete.
 - 2026-10-14: test Productions and dry runs showed on the owner's pages → every list hides test work by default; name test things so the filters catch them.
 - 2026-10-14: the generation chain still said recipes were "not available yet" after the build shipped → when a capability ships, the routing skill and the chain step that names it change the same day.
