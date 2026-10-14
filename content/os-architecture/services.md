@@ -359,6 +359,8 @@ Acceptance criteria:
 5. `start.js --restart=<name>` restarts one service and leaves the other process ids unchanged.
 6. The shell shows one status dot per service from `/api/services`.
 
+Built as Y-0028 and finished in Y-0065. The shim `tools/y5-health.cjs` answers `{status, version, uptime}` beside `ok`, `name`, `uptime_s` and `busy` (`jobs` while busy), for every service `start.js` spawns; the containers and the probe keep their own `/health`. `GET /api/services` (served by the core since 7g) lists every registry entry that is not `retired` with `health`, `state` (`up`, `busy`, `down`, `off`), `latency_ms` and `checked`, probes in parallel with a one-second timeout and caches for four seconds. Studio's drain is 300 seconds; `start.js --restart` and `--restart=studio` poll `/health` every second, log the wait every five seconds and name any job cut at the limit.
+
 ### 5. Events (Y-0026, changed) (M)
 
 Acceptance criteria:
