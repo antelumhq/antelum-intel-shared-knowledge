@@ -55,6 +55,13 @@ Small tickets still pass every stage; a stage can be one line ("Spec: fix the ty
 - **Ask first** for what the safety or house rules gate: a paid generation, a download, publishing or deploying, a ticket gate (out of Spec, to Done), deleting, voice-clone consent. When several pile up, send them once, numbered, each with a one-line recommendation.
 - **A remark is not an instruction.** Praise or a comment on work in progress is noted (and saved to memory if it shows taste); a running agent is left alone. Send an agent a message only when the owner asks for a change.
 
+## Token budget
+
+- Opus at medium effort takes a ticket from Backlog to Ready; Sonnet at medium builds, fixes and checks. High effort only when the owner asks.
+- Spec step stays lean: brain_find first, targeted reads, reuse the research record, one pass.
+- Two agents at a time. Internal pages are checked at 1440 light and 390 dark only.
+- Briefs open with brain first; reports stay under about 300 words. Owner changes wait for the next ticket unless they block the work.
+
 ## Rules
 
 - One assignee per ticket. The owner holds both gates: spec approval and review close.
