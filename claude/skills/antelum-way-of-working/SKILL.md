@@ -59,7 +59,7 @@ Small tickets still pass every stage; a stage can be one line ("Spec: fix the ty
 
 - Opus at medium effort takes a ticket from Backlog to Ready; Sonnet at medium builds, fixes and checks. High effort only when the owner asks.
 - Spec step stays lean: brain_find first, targeted reads, reuse the research record, one pass.
-- Two agents at a time. Internal pages are checked at 1440 light and 390 dark only.
+- Up to three agents (the tracker limit). Internal pages are checked at 1440 light and 390 dark only.
 - Briefs open with brain first; reports stay under about 300 words. Owner changes wait for the next ticket unless they block the work.
 
 ## Rules

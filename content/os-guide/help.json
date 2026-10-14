@@ -611,6 +611,26 @@
       }
     },
     {
+      "path": "/craft",
+      "title": "Craft apps",
+      "what": "Seven free open-source alpha editors that stand in for Photoshop, Premiere Pro, After Effects, Illustrator, Lightroom, Acrobat and InDesign. Each card has the version, the command-line path to copy, a smoke-test preview, what it is good for, one thing it cannot do yet, links to its operator agent, the Craft apps skill and its repo, and a ready prompt to copy.",
+      "try": "Copy the prompt on a card and paste it into a session. Keep the paid tools for client-critical work.",
+      "related": [
+        {
+          "label": "Skill: craft-apps",
+          "path": "/skills/craft-apps"
+        },
+        {
+          "label": "Agents",
+          "path": "/agents"
+        },
+        {
+          "label": "Library",
+          "path": "/library"
+        }
+      ]
+    },
+    {
       "path": "/library/:section",
       "title": "Library section",
       "what": "The items of one library section, with search and filters.",
