@@ -522,6 +522,7 @@ const server = http.createServer(async (req, res) => {
     try { parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent); } catch { return send(res, 400, { error: 'bad address' }); }
 
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) return sendApp(res);
+    if (req.method === 'GET' && /^\/assets\/fonts\/[\w.-]+\.woff2$/.test(url.pathname)) return sendFile(req, res, `${HERE}${url.pathname}`);   /* U-0137: brand fonts served locally */
     if (req.method === 'GET' && url.pathname === '/player.js') return sendFile(req, res, `${HERE}/player.js`);
 
     // a project's own files (stills, clips, the video, finals): read only, never outside the project's folder
