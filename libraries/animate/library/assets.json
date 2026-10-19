@@ -2348,10 +2348,14 @@
         "Architecture editorial"
       ],
       "provenance": {
-        "model": "gpt-image-2-text-to-image",
+        "model": "openai/gpt-image",
         "prompt": "{\"type\":\"Premium fictional website design screenshot, portrait 4:5 crop of a mobile-friendly homepage\",\"format\":\"A flat edge-to-edge website UI image. No physical device, no outer mockup, no browser chrome. This is a fictional design concept, not a capture of an existing site. No real brand logos.\",\"craft\":\"Award-caliber art direction. Oversized striking typography and carefully chosen imagery, exceptional composition and whitespace. The most important headline and image should dominate. Only the short text specified below, no long paragraphs. Crisp polished interface, distinct editorial identity. Keep all important text inside a 6% safe margin.\",\"brand\":\"STILLFORM\",\"palette\":\"Warm white, charcoal, pale stone\",\"headline\":\"Space to breathe.\",\"visual\":\"A beautiful full-width photograph of a sculptural pale limestone courtyard with curved walls, a single olive tree and long afternoon shadows. Quiet architectural luxury.\",\"layout\":\"Tiny wordmark and minimal menu at top. Enormous elegant thin serif title above a large horizontal building photograph. Below the photograph, an asymmetrical two-column editorial row with the short title Selected spaces and a small square detail photograph. Strong negative space and fine black rules. Completely flat white editorial design.\"}",
         "fictionalConcept": true,
-        "sha256": "628bd86a2fdeb02cf2ae8e08ad6df1131479257629827baffbb528ef9ee372c1"
+        "sha256": "628bd86a2fdeb02cf2ae8e08ad6df1131479257629827baffbb528ef9ee372c1",
+        "modelAsRecorded": "gpt-image-2-text-to-image",
+        "tool": "GPT Image (text to image)",
+        "originType": "AI-generated",
+        "originEvidence": "provenance.model \"gpt-image-2-text-to-image\""
       },
       "links": [
         {
@@ -2854,7 +2858,11 @@
       "provenance": {
         "provider": "OpenAI native image_gen",
         "prompt": "Create a premium editorial 3D-style illustration asset for a professional video explaining how good design tools turn website ingredients into a polished webpage. One coherent isolated sculpture: an elegant ivory browser panel with a beautifully composed abstract orange-and-black website layout (large orange circular product photograph motif, balanced black geometric typography shapes with NO readable text, cream whitespace) and three tangible design ingredients arranged closely around it: orange color swatch tile, ivory typography block bearing only a large black A, and a black geometric layout grid tile. Sophisticated physical materials, subtly glossy lacquer, soft studio lighting, detailed beveled edges, controlled shadows falling only on the objects themselves, front three-quarter view. Restrained palette warm cream, ink black, vivid #ff6b1a orange. Central compact composition with generous padding. True transparent alpha background, no floor, no backdrop, no checkerboard, no caption, no watermark, no brand logos. Image will be placed in upper half of portrait presenter video and must read immediately at small screen size. Make it surprisingly beautiful, crafted and coherent rather than a collage of random icons.",
-        "generatedAt": "2026-09-12T10:24:44.586Z"
+        "generatedAt": "2026-09-12T10:24:44.586Z",
+        "model": "openai/gpt-image",
+        "tool": "GPT Image (OpenAI native image generation)",
+        "originType": "AI-generated",
+        "originEvidence": "provenance.provider \"OpenAI native image_gen\""
       },
       "status": "Reusable",
       "sha256": "679be29a1469f1b2a2d27f71cf6478f8c60dda24bc88609b1ed3e82c35a0c35b",
@@ -3061,7 +3069,11 @@
         "provider": "OpenAI native image generation",
         "prompt": "Create one premium editorial illustration for a warm light technology explainer reel. A compact, beautifully organized developer toolkit: an open cream organizer case with exactly four distinct physical objects neatly fitted into compartments: a small orange architectural wireframe sculpture, a black precision cursor tool, a cream code-bracket shaped block, and a tidy orange cable loop. Communicate a clean uncluttered setup through disciplined arrangement and elegant negative space, not text. Three-quarter isometric perspective, tactile matte ceramic and softly polished metal, warm cream #f2efe8, ink black #1c1a16, vivid orange #ff6b1a only. Sophisticated high quality product illustration, strong readable silhouette, naturally grounded subtle contact shadows inside the object. No people, no brands, no logos, no letters, no numbers, no background surface, no scenery. Entire organizer and objects isolated on genuinely transparent alpha background, clean edges with no halo, all objects fully within frame. Square image composition, centered object occupies 80 percent.\n",
         "source": "exec-3c9a9db1-5624-4dc7-a53d-4627d65a9d2a.png",
-        "generatedFor": "Four Plugins v9"
+        "generatedFor": "Four Plugins v9",
+        "model": "openai/gpt-image",
+        "tool": "GPT Image (OpenAI native image generation)",
+        "originType": "AI-generated",
+        "originEvidence": "provenance.provider \"OpenAI native image generation\""
       },
       "links": [
         {
@@ -3089,12 +3101,16 @@
       ],
       "provenance": {
         "provider": "Kie AI",
-        "model": "Kling 3.0 Pro",
+        "model": "kuaishou/kling-3.0",
         "prompt": "Portrait 9:16 cinematic 32-bit pixel-art animation, crisp deliberate pixel clusters and rich hand-crafted shading like a sophisticated retro game. A warm charcoal creative workshop contains a large cream website canvas standing upright at the center. Orange and cream modular design pieces glide from tidy workbenches into place on the canvas, assembling a beautifully balanced editorial website with a bold rectangular hero image, clear rounded button, and elegant image panels. No legible text, no letters, no numbers, no logos, no brands, no people. Slow smooth camera push toward the finished website, subtle warm desk-lamp light and restrained orange highlights, dimensional diorama depth while maintaining pure pixel-art surfaces and edges. One continuous coherent shot, calm controlled motion, pieces settle cleanly, premium visual craft. Black, warm cream, vivid orange palette. No neon, no holograms, no scan lines, no rapid cuts, no camera shake, no smeared pixels.",
         "duration": 5,
         "aspectRatio": "9:16",
         "audio": false,
-        "postproduction": "Tracked pixel bars replace garbled lettering. Original generated workshop, camera and imagery retained. Original MP4 and cleanup provenance preserved with the master."
+        "postproduction": "Tracked pixel bars replace garbled lettering. Original generated workshop, camera and imagery retained. Original MP4 and cleanup provenance preserved with the master.",
+        "modelAsRecorded": "Kling 3.0 Pro",
+        "tool": "Kling 3.0 Pro via Kie AI",
+        "originType": "Composite with AI parts",
+        "originEvidence": "provenance.model \"Kling 3.0 Pro\"; generated clip with tracked pixel bars replacing garbled lettering"
       },
       "links": [
         {
@@ -3778,14 +3794,18 @@
       ],
       "provenance": {
         "provider": "Kie AI",
-        "model": "kling-3.0/video",
+        "model": "kuaishou/kling-3.0",
         "mode": "pro",
         "duration": 5,
         "aspectRatio": "16:9",
         "sound": false,
         "taskId": "6319fca60f87820f71ee46e2b36ac89b",
         "costUSD": 0.45,
-        "source": "Four native-painted image layers, composed in HTML as the starting frame"
+        "source": "Four native-painted image layers, composed in HTML as the starting frame",
+        "modelAsRecorded": "kling-3.0/video",
+        "tool": "Kling 3.0 via Kie AI",
+        "originType": "AI-generated",
+        "originEvidence": "provenance.model \"kling-3.0/video\", taskId recorded"
       },
       "links": [
         {
@@ -4043,7 +4063,11 @@
       "provenance": {
         "provider": "OpenAI native image generation",
         "prompt": "Create a premium editorial 3D illustration for a vertical creator video about generic AI design output. A small conveyor of three IDENTICAL boring miniature website panels stamped out of one matte cream mechanical mould, with one vivid orange ceramic creative spark hovering above them. No characters, no faces, no letters, no legible UI text, no fake logos. The panels are tangible little cream product objects with blank black placeholder bars and a tiny orange rectangle. Sophisticated clean art direction, satin ivory ceramic, soft warm highlights, graphite details, subtle physical depth and bevels, studio render, restrained orange #ff6b1a accent, centered isolated object group fitting landscape 4:3. Entire background MUST be truly transparent alpha, no white rectangular backdrop, no checkerboard, no floor, no cast shadow outside the object, no text. Crisp silhouettes, visually simple and readable at phone size. This illustrates monotonous templated output, not a screenshot of any actual product.\n",
-        "sourceImage": "exec-d52284ed-0050-4569-92e9-d30eb57e3deb.png"
+        "sourceImage": "exec-d52284ed-0050-4569-92e9-d30eb57e3deb.png",
+        "model": "openai/gpt-image",
+        "tool": "GPT Image (OpenAI native image generation)",
+        "originType": "AI-generated",
+        "originEvidence": "provenance.provider \"OpenAI native image generation\""
       },
       "links": [
         {
