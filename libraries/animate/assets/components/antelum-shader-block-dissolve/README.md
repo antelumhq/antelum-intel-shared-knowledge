@@ -6,6 +6,7 @@ The outgoing shot breaks into square blocks that drop out in a fixed order. The 
 - Contract: `create({container,width,height,config}) -> {ready,renderAt,setConfig,resize,dispose,failed}`. Drive `renderAt(sceneLocalSeconds)` from the timeline. In HyperFrames call it from the `hf-seek` event and register the returned promise with `e.detail.waitUntil(...)`; the film must render with fast capture off (`--experimental-fast-capture=false`).
 - Config: `from`, `to` (a local image, or `{ token: 'ink' }` for a brand colour), `at`, `dur` (0.4 s, the scene role), `ease` (a brand ease name, default `scene`, expo.inOut), blockSize (fraction of the frame), softness (0 to 1).
 - Brand: the two default shots are Antelum key visuals; colours come only from `tokens/antelum.tokens.json`. No glow, no glass; the feather is a soft edge, not a wash.
-- Reduced motion: show the end shot (the poster is the end state); the preview.mp4 is the fallback where WebGPU is missing.
+- Reduced motion: show the end shot. The poster is the frame at the middle of the transition; preview.mp4 is the fallback where WebGPU is missing.
+- Timing: at the scene role (0.4 s, expo.inOut) most of the change falls in 3 to 5 frames at 30 fps. `dur` and `ease` are config values from the brand motion tokens if a piece needs more.
 - Origin: Made in code. Engine and the one additive build patch: `antelum-shader-transitions/README.md`.
 - Key: `antelum-shader-block-dissolve-v1`. Built for N-0056.
