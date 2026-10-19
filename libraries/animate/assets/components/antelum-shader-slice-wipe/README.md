@@ -1,0 +1,11 @@
+# Antelum slice wipe
+
+The outgoing shot leaves in parallel slices that move one after another. The Shaders `SliceWipe` component, driven by the host timeline and rendered frame-locked, so the same time always gives the same pixels (N-0056).
+
+- Global: `window.AntelumSliceWipe`, script `element.js`. Needs the shared engine `../antelum-shader-transitions/engine.iife.js` (loaded on demand) and a browser with WebGPU.
+- Contract: `create({container,width,height,config}) -> {ready,renderAt,setConfig,resize,dispose,failed}`. Drive `renderAt(sceneLocalSeconds)` from the timeline. In HyperFrames call it from the `hf-seek` event and register the returned promise with `e.detail.waitUntil(...)`; the film must render with fast capture off (`--experimental-fast-capture=false`).
+- Config: `from`, `to` (a local image, or `{ token: 'ink' }` for a brand colour), `at`, `dur` (0.4 s, the scene role), `ease` (a brand ease name, default `scene`, expo.inOut), angle (degrees), sliceCount.
+- Brand: the two default shots are Antelum key visuals; colours come only from `tokens/antelum.tokens.json`. No glow, no glass; the feather is a soft edge, not a wash.
+- Reduced motion: show the end shot (the poster is the end state); the preview.mp4 is the fallback where WebGPU is missing.
+- Origin: Made in code. Engine and the one additive build patch: `antelum-shader-transitions/README.md`.
+- Key: `antelum-shader-slice-wipe-v1`. Built for N-0056.

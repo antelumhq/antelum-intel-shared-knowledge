@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-14T06:52:12.174Z",
+  "updatedAt": "2026-10-19T14:36:59.961Z",
   "items": [
     {
       "category": "3D objects",
@@ -8525,6 +8525,222 @@
       },
       "sha256": "eb44e90b67dd953778890feb62153dd9238cc601e42e2b5d0c7750b07d128ac7",
       "id": "asset-mv7871kg"
+    },
+    {
+      "key": "antelum-shader-linear-wipe-v1",
+      "name": "Antelum linear wipe v1",
+      "category": "Motion",
+      "tier": "Core",
+      "shareable": true,
+      "status": "Reusable",
+      "description": "A straight edge with a soft feather sweeps across the frame and takes the outgoing shot with it. Shaders LinearWipe, frame-locked: the same time gives the same pixels. 0.4 s, expo.inOut (the scene role). Between two Antelum key visuals by default; brand colours only. Needs WebGPU; preview.mp4 is the fallback. N-0056.",
+      "image": "assets/components/antelum-shader-linear-wipe/poster.png",
+      "video": "assets/components/antelum-shader-linear-wipe/preview.mp4",
+      "element": "AntelumLinearWipe",
+      "elementPath": "assets/components/antelum-shader-linear-wipe/element.js",
+      "config": {
+        "at": 1,
+        "dur": 0.4
+      },
+      "loopSeconds": 3,
+      "tags": [
+        "antelum",
+        "brand",
+        "shaders",
+        "transition",
+        "webgpu",
+        "16:9",
+        "n-0056",
+        "v1"
+      ],
+      "provenance": {
+        "tool": "Shaders 4.0.4 on HyperFrames",
+        "originType": "Made in code",
+        "originEvidence": "Built in code from the MIT Shaders library and Antelum key visuals; no generated media."
+      },
+      "links": [],
+      "sha256": "aa1b218644168b3c8ddbdfad062b7e5b4387482f30e066cfab0801d19d1e7305",
+      "id": "asset-mvfcyhaa"
+    },
+    {
+      "key": "antelum-shader-slice-wipe-v1",
+      "name": "Antelum slice wipe v1",
+      "category": "Motion",
+      "tier": "Core",
+      "shareable": true,
+      "status": "Reusable",
+      "description": "The outgoing shot leaves in parallel slices that move one after another. Shaders SliceWipe, frame-locked: the same time gives the same pixels. 0.4 s, expo.inOut (the scene role). Between two Antelum key visuals by default; brand colours only. Needs WebGPU; preview.mp4 is the fallback. N-0056.",
+      "image": "assets/components/antelum-shader-slice-wipe/poster.png",
+      "video": "assets/components/antelum-shader-slice-wipe/preview.mp4",
+      "element": "AntelumSliceWipe",
+      "elementPath": "assets/components/antelum-shader-slice-wipe/element.js",
+      "config": {
+        "at": 1,
+        "dur": 0.4
+      },
+      "loopSeconds": 3,
+      "tags": [
+        "antelum",
+        "brand",
+        "shaders",
+        "transition",
+        "webgpu",
+        "16:9",
+        "n-0056",
+        "v1"
+      ],
+      "provenance": {
+        "tool": "Shaders 4.0.4 on HyperFrames",
+        "originType": "Made in code",
+        "originEvidence": "Built in code from the MIT Shaders library and Antelum key visuals; no generated media."
+      },
+      "links": [],
+      "sha256": "74bcd35774ae902c69918d372d27199657775f487c26d1b20096d1330ea3930c",
+      "id": "asset-mvfcyhfj"
+    },
+    {
+      "key": "antelum-shader-radial-wipe-v1",
+      "name": "Antelum radial wipe v1",
+      "category": "Motion",
+      "tier": "Core",
+      "shareable": true,
+      "status": "Reusable",
+      "description": "A hand sweeps round the frame centre like a clock and uncovers the incoming shot. Shaders RadialWipe, frame-locked: the same time gives the same pixels. 0.4 s, expo.inOut (the scene role). Between two Antelum key visuals by default; brand colours only. Needs WebGPU; preview.mp4 is the fallback. N-0056.",
+      "image": "assets/components/antelum-shader-radial-wipe/poster.png",
+      "video": "assets/components/antelum-shader-radial-wipe/preview.mp4",
+      "element": "AntelumRadialWipe",
+      "elementPath": "assets/components/antelum-shader-radial-wipe/element.js",
+      "config": {
+        "at": 1,
+        "dur": 0.4
+      },
+      "loopSeconds": 3,
+      "tags": [
+        "antelum",
+        "brand",
+        "shaders",
+        "transition",
+        "webgpu",
+        "16:9",
+        "n-0056",
+        "v1"
+      ],
+      "provenance": {
+        "tool": "Shaders 4.0.4 on HyperFrames",
+        "originType": "Made in code",
+        "originEvidence": "Built in code from the MIT Shaders library and Antelum key visuals; no generated media."
+      },
+      "links": [],
+      "sha256": "bd95758fa8a9aa6e056dee19083d9998220527c050aedaf08980d3d6230c9e8d",
+      "id": "asset-mvfcyhje"
+    },
+    {
+      "key": "antelum-shader-noise-dissolve-v1",
+      "name": "Antelum noise dissolve v1",
+      "category": "Motion",
+      "tier": "Core",
+      "shareable": true,
+      "status": "Reusable",
+      "description": "The outgoing shot dissolves through a fixed noise field. The seed makes the pattern repeatable. Shaders NoiseDissolve, frame-locked: the same time gives the same pixels. 0.4 s, expo.inOut (the scene role). Between two Antelum key visuals by default; brand colours only. Needs WebGPU; preview.mp4 is the fallback. N-0056.",
+      "image": "assets/components/antelum-shader-noise-dissolve/poster.png",
+      "video": "assets/components/antelum-shader-noise-dissolve/preview.mp4",
+      "element": "AntelumNoiseDissolve",
+      "elementPath": "assets/components/antelum-shader-noise-dissolve/element.js",
+      "config": {
+        "at": 1,
+        "dur": 0.4
+      },
+      "loopSeconds": 3,
+      "tags": [
+        "antelum",
+        "brand",
+        "shaders",
+        "transition",
+        "webgpu",
+        "16:9",
+        "n-0056",
+        "v1"
+      ],
+      "provenance": {
+        "tool": "Shaders 4.0.4 on HyperFrames",
+        "originType": "Made in code",
+        "originEvidence": "Built in code from the MIT Shaders library and Antelum key visuals; no generated media."
+      },
+      "links": [],
+      "sha256": "d6a491d0174eac533efcea2dc618193683d45b8dde8c811b6740a86c46bb6f35",
+      "id": "asset-mvfcyhmr"
+    },
+    {
+      "key": "antelum-shader-block-dissolve-v1",
+      "name": "Antelum block dissolve v1",
+      "category": "Motion",
+      "tier": "Core",
+      "shareable": true,
+      "status": "Reusable",
+      "description": "The outgoing shot breaks into square blocks that drop out in a fixed order. Shaders BlockDissolve, frame-locked: the same time gives the same pixels. 0.4 s, expo.inOut (the scene role). Between two Antelum key visuals by default; brand colours only. Needs WebGPU; preview.mp4 is the fallback. N-0056.",
+      "image": "assets/components/antelum-shader-block-dissolve/poster.png",
+      "video": "assets/components/antelum-shader-block-dissolve/preview.mp4",
+      "element": "AntelumBlockDissolve",
+      "elementPath": "assets/components/antelum-shader-block-dissolve/element.js",
+      "config": {
+        "at": 1,
+        "dur": 0.4
+      },
+      "loopSeconds": 3,
+      "tags": [
+        "antelum",
+        "brand",
+        "shaders",
+        "transition",
+        "webgpu",
+        "16:9",
+        "n-0056",
+        "v1"
+      ],
+      "provenance": {
+        "tool": "Shaders 4.0.4 on HyperFrames",
+        "originType": "Made in code",
+        "originEvidence": "Built in code from the MIT Shaders library and Antelum key visuals; no generated media."
+      },
+      "links": [],
+      "sha256": "093305e913fdcefa675abd0ada8d67ad0fc71084f43f237621854a3cdc03a02d",
+      "id": "asset-mvfcyhq9"
+    },
+    {
+      "key": "antelum-shader-ripple-wipe-v1",
+      "name": "Antelum ripple wipe v1",
+      "category": "Motion",
+      "tier": "Core",
+      "shareable": true,
+      "status": "Reusable",
+      "description": "Rings spread from the centre; the incoming shot arrives ring by ring. Shaders RippleWipe, frame-locked: the same time gives the same pixels. 0.4 s, expo.inOut (the scene role). Between two Antelum key visuals by default; brand colours only. Needs WebGPU; preview.mp4 is the fallback. N-0056.",
+      "image": "assets/components/antelum-shader-ripple-wipe/poster.png",
+      "video": "assets/components/antelum-shader-ripple-wipe/preview.mp4",
+      "element": "AntelumRippleWipe",
+      "elementPath": "assets/components/antelum-shader-ripple-wipe/element.js",
+      "config": {
+        "at": 1,
+        "dur": 0.4
+      },
+      "loopSeconds": 3,
+      "tags": [
+        "antelum",
+        "brand",
+        "shaders",
+        "transition",
+        "webgpu",
+        "16:9",
+        "n-0056",
+        "v1"
+      ],
+      "provenance": {
+        "tool": "Shaders 4.0.4 on HyperFrames",
+        "originType": "Made in code",
+        "originEvidence": "Built in code from the MIT Shaders library and Antelum key visuals; no generated media."
+      },
+      "links": [],
+      "sha256": "ba1656cfece39b9bc8c8d810578813da1dd8c27264ec9b869c89fec891415fd7",
+      "id": "asset-mvfcyhtl"
     }
   ]
 }
