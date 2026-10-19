@@ -386,6 +386,22 @@
   }
   body.tdrag, body.tdrag * { cursor:ew-resize !important; user-select:none; }
 </style>
+<link rel="stylesheet" href="/assets/y5am-tokens.css">
+<link rel="stylesheet" href="/assets/y5-ui.css">
+<style>
+  /* W-0120: the handoff row of a shot (Send to Studio, the made item, Approve). The controls are the shared .os-btn and .os-chip; only the row's layout is here. */
+  .bhand { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px; }
+  .bitem { display:inline-flex; align-items:center; gap:8px; min-width:0; }
+  .bitem img { width:64px; height:36px; object-fit:cover; border-radius:4px; display:block; background:#000; }
+  .bitem a { display:inline-flex; align-items:center; gap:8px; color:var(--text); font-size:12px; text-decoration:none; min-width:0; }
+  .bitem a span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:110px; }
+  .handoff { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; padding:8px 16px; border-bottom:1px solid var(--line); }
+  .handoff[hidden] { display:none; }
+  #handoffNote { font-size:13px; color:var(--muted); }
+  #handoffNote a { color:var(--text); font-weight:600; }
+  .bhand .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .bcard.hash-sel { box-shadow:6px 6px 0 var(--accent); }
+</style>
 </head>
 <body>
 <header class="top">
@@ -423,6 +439,10 @@
           </div>
         </div>
         <div class="brief-body" id="briefBody" hidden></div>
+      </div>
+      <div class="handoff" id="handoffBar" hidden>
+        <span id="handoffNote"></span>
+        <button type="button" class="os-btn os-sm os-secondary" id="sendEditor" disabled>Send to Editor</button>
       </div>
       <div class="stage-area" id="stageArea">
         <div class="stage-wrap" id="stageWrap">
@@ -591,7 +611,7 @@
 
   /* ---------------- theme + layout ---------------- */
   const root = document.documentElement;
-  const applyTheme = t => { root.dataset.theme = t; root.style.colorScheme = t; };
+  const applyTheme = t => { root.dataset.theme = t; root.dataset.ground = t; root.style.colorScheme = t; };
   applyTheme(store.get('rsb-theme', 'dark'));
   $('themeBtn').onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('rsb-theme', t); applyTheme(t); };
   const layout = store.get('rsb-layout', {});
@@ -892,7 +912,11 @@
     await loadStoryboard();
     S.lastJobKey = jobKey();
     renderAll();
+    if (hasBoard()) loadHandoff();   // W-0120: the Production and the items made for the shots
+    const shot = openShot; openShot = '';
+    if (shot) setTimeout(() => { const c = document.querySelector(`#board .bcard[data-panel="${CSS.escape(shot)}"]`); if (c) { c.scrollIntoView({ block: 'center' }); c.classList.add('hash-sel'); } }, 60);
   }
+  let openShot = '';
 
   async function loadStoryboard() {
     // the board, an imported video, and a final built without a wireframe are timed by the board's stills
@@ -1260,6 +1284,73 @@
     if (long) return `<div class="bans long"><span>Answers</span>${A.map(a => `<div class="arow">${chip(a)}<i>${esc(label(a))}</i></div>`).join('')}</div>`;
     return `<div class="bans" title="Answers ${esc(A.map(label).join(' · '))}"><span>Answers</span>${A.map(chip).join('')}<i>${esc(A.map(a => a.note).join(' · '))}</i></div>`;
   }
+  /* ---------------- W-0120: shot handoff ----------------
+   * The shot id is the panel id. Send to Studio opens Create with that shot's prompt and references and this storyboard's Production; the items made from it
+   * (Studio finds them by their origin) show on the shot, and Approve marks the one the Editor takes. Send to Editor places each shot's approved media in shot order. */
+  const HAND = { sb: null, prod: null, items: {} };
+  const tokenHeaders = () => { const h = {}; const t = window.ANTELUM_TOKEN || window.RUBRIC_TOKEN; if (t) h['x-antelum-token'] = t; return h; };
+  const studioHref = b => `/studio/create?shot=${encodeURIComponent(S.id)}:${encodeURIComponent(b.id)}${HAND.sb === S.id && HAND.prod ? "&production=" + encodeURIComponent(HAND.prod.id) : ""}`;
+  const itemThumb = it => (it.kind === 'image' && it.url ? '/ext/generations' + it.url : (it.kind === 'video' && it.url ? '/ext/generations' + it.url.replace('/generations/', '/generations/posters/').replace(/\.[^.]+$/, '.jpg') : ''));
+  /** The Production this storyboard belongs to (the one still open), and the Studio items made for its shots. */
+  async function loadHandoff() {
+    const id = S.id; if (!id) return;
+    HAND.sb = id; HAND.prod = null; HAND.items = {};
+    try {
+      const r = await fetch('/api/productions?member=' + encodeURIComponent('storyboard:' + id), { headers: tokenHeaders() });
+      const rows = r.ok ? await r.json() : [];
+      HAND.prod = rows.find(x => x.state !== 'archived' && !x.binnedAt) || null;
+    } catch (e) { /* the core is down: Send to Studio still works, without a Production */ }
+    try {
+      const r = await fetch('/api/generations/index?q=' + encodeURIComponent(`storyboard-shot:${id}:`), { headers: tokenHeaders() });
+      const j = r.ok ? await r.json() : null;
+      for (const it of (j && (j.items || j)) || []) {
+        if (!it.origin || it.origin.storyboard !== id) continue;
+        (HAND.items[it.origin.shot] = HAND.items[it.origin.shot] || []).push(it);
+      }
+      Object.values(HAND.items).forEach(l => l.sort((a, b) => String(b.created).localeCompare(String(a.created))));
+    } catch (e) { /* Studio is down: the shots show no items */ }
+    if (S.id !== id) return;
+    paintHandoff();
+  }
+  /** The item a shot shows: the approved one, else the newest. */
+  const shotItem = b => { const l = HAND.sb === S.id ? (HAND.items[b.id] || []) : []; return l.find(x => x.id === b.approved) || l[0] || null; };
+  function paintHandoff() {
+    if (!S.p) return;
+    const loaded = HAND.sb === S.id, prod = loaded ? HAND.prod : null;
+    document.querySelectorAll('#board .bhand').forEach(row => {
+      const b = board().find(x => x.id === row.dataset.shot); if (!b) return;
+      row.querySelector('[data-send-studio]').href = studioHref(b);
+      const it = shotItem(b), slot = row.querySelector('[data-item]'), more = it ? (HAND.items[b.id] || []).length - 1 : 0;
+      if (!it) { slot.innerHTML = ''; return; }
+      const th = itemThumb(it), on = b.approved === it.id;
+      slot.innerHTML = `<a href="/studio/${encodeURIComponent(it.short)}" target="_top" title="Open in Studio">${th ? `<img src="${esc(th)}" alt="" loading="lazy">` : ''}<span>${esc(it.title || it.short)}</span></a>` +
+        `<button type="button" class="os-chip os-tint" data-approve="${esc(it.id)}" aria-pressed="${on}">${on ? 'Approved' : 'Approve'}</button>` + (more > 0 ? `<span class="hint">+${more} more</span>` : '');
+    });
+    const n = board().filter(b => b.approved).length, btn = $('sendEditor'), note = $('handoffNote');
+    $('handoffBar').hidden = !hasBoard(); btn.disabled = n === 0;
+    note.innerHTML = (prod ? `Production <a href="/productions/${encodeURIComponent(prod.id)}" target="_top">${esc(prod.title)}</a> · ` : (loaded ? 'No open Production · ' : '')) + `${n} of ${board().length} shots approved`;
+  }
+  document.addEventListener('click', async e => {
+    const ap = e.target.closest('[data-approve]'); if (ap) {
+      const row = ap.closest('.bhand'), id = ap.dataset.approve, on = ap.getAttribute('aria-pressed') === 'true';
+      try {
+        const r = await api('POST', `/api/projects/${encodeURIComponent(S.id)}/shots/${encodeURIComponent(row.dataset.shot)}/approve`, { item: on ? null : id });
+        const b = board().find(x => x.id === row.dataset.shot); if (b) { if (r.approved) b.approved = r.approved; else delete b.approved; }
+        paintHandoff(); toast(on ? 'Approval cleared' : 'Approved for the Editor');
+      } catch (err) { toast('Could not save that: ' + err.message); }
+      return;
+    }
+    if (e.target.closest('#sendEditor')) {
+      const btn = $('sendEditor'); btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const r = await api('POST', `/api/projects/${encodeURIComponent(S.id)}/send-to-editor`, { production: HAND.prod ? HAND.prod.id : '' });
+        const order = r.clips.map(c => c.position).join(', ');
+        toast(`Sent ${r.clips.length} shot${r.clips.length === 1 ? '' : 's'} to the Editor in shot order (${order})` + (r.skipped.length ? `; ${r.skipped.length} not approved yet` : ''));
+        $('handoffNote').innerHTML += ` · <a href="/videos/${encodeURIComponent(r.project)}" target="_top">Open in the Editor</a>`;
+      } catch (err) { toast('Not sent: ' + err.message); }
+      btn.textContent = 'Send to Editor'; paintHandoff();
+    }
+  });
   let boardKey = null;
   /** Builds the cards once per board (so the stills never reload); pins and the current shot update on their own. */
   function renderBoard() {
@@ -1278,7 +1369,9 @@
           <button class="benl" data-enlarge title="Open large (or double-click the still)" aria-label="Open large">${ENLARGE}</button></div>
         <div class="bcap"><span class="bn">${pad2(i + 1)}</span><div class="btx"><div class="bt" title="${esc(b.title)}">${esc(b.title)}</div>${bl.length ? '' : `<div class="bc${full ? ' full' : ''}" title="${esc(b.caption)}">${esc(b.caption)}</div>`}${answersHtml(b)}${bl.length ? '' : animHtml(b)}</div><span class="btime"></span></div>
         ${bl.length ? qbHtml(bl, 'bbul') : ''}
+        <div class="bhand" data-shot="${esc(b.id)}"><a class="os-btn os-sm os-secondary" data-send-studio target="_top" href="${esc(studioHref(b))}">Send to Studio<span class="sr-only"> for shot ${esc(b.title)}</span></a><span class="bitem" data-item></span></div>
       </div>`; }).join('');
+      paintHandoff();
       // muted clips may autoplay; nudge them in case the attribute was not enough
       box.querySelectorAll('video.bclip').forEach(v => { v.muted = true; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); });
     }
@@ -1828,7 +1921,8 @@
       $('finEffortRow').style.display = a.usesEffort ? '' : 'none';
     } catch (e) { toast('The app server is not answering'); }
     await loadList();
-    const want = decodeURIComponent(location.hash.slice(1)) || store.get('rsb-last', '');
+    const [want0, shot0] = (decodeURIComponent(location.hash.slice(1)) || store.get('rsb-last', '')).split('/');   // #<project> or #<project>/<shot> (W-0120)
+    const want = want0; openShot = shot0 || '';
     const pick = S.list.find(p => p.id === want) || S.list[0];
     if (pick) await openProject(pick.id); else renderAll();
     if (document.fonts) document.fonts.ready.then(() => { fitStage(); layoutBoard(); });

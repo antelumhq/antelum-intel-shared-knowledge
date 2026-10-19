@@ -32,6 +32,7 @@ import { EFFORTS, agentStatus, imageToolStatus, prepareRun, spawnAgent, stopTree
   extractStoryboard, resultMeta, readProgressLine } from './agent.mjs';
 import { wireframePrompt, finalPrompt } from './prompts.mjs';
 import { loadTrackerProjects, decideProject, UNSORTED } from './project-name.mjs';
+import { ensureShotIds, findShot, handoffOf, setApproved, sendToEditor } from './handoff.mjs';   // W-0120: shot ids, Send to Studio, approval, Send to Editor
 
 const [NODE_MAJOR] = process.versions.node.split('.').map(Number);
 if (NODE_MAJOR < 18) {
@@ -70,6 +71,7 @@ function loadProject(id) {
   if (!Array.isArray(p.wireframes)) p.wireframes = [];
   if (!Array.isArray(p.finals)) p.finals = [];
   if (!p.updated) p.updated = p.created || new Date(0).toISOString();
+  if (ensureShotIds(p)) { try { writeJSON(`${pdir(id)}/project.json`, p); } catch { /* read-only folder: the ids still hold for this request */ } }   // W-0120: a shot with no usable id gets one and keeps it
   return p;
 }
 function saveProject(p) { p.updated = new Date().toISOString(); writeJSON(`${pdir(p.id)}/project.json`, p); }
@@ -615,6 +617,27 @@ const server = http.createServer(async (req, res) => {
         if (err) return send(res, 400, { error: err });
         saveProject(cur);
         return send(res, 200, { project: cur });
+      }
+      // W-0120: shots. handoff = what Send to Studio fills in; approve = the Studio item picked for the shot; send-to-editor = the approved media on an Editor timeline, in shot order
+      if (what === 'shots' && parts[4] && parts[5] === 'handoff' && req.method === 'GET') {
+        const b = findShot(p, parts[4]);
+        return b ? send(res, 200, handoffOf(p, b)) : send(res, 404, { error: 'no such shot' });
+      }
+      if (what === 'shots' && parts[4] && parts[5] === 'approve' && req.method === 'POST') {
+        const b = await body(req, res);
+        if (!b) return;
+        const cur = fresh(), shot = findShot(cur, parts[4]);
+        if (!shot) return send(res, 404, { error: 'no such shot' });
+        const err = setApproved(shot, b.item === undefined ? null : b.item);
+        if (err) return send(res, 400, { error: err });
+        saveProject(cur);
+        return send(res, 200, { shot: shot.id, approved: shot.approved || null });
+      }
+      if (what === 'send-to-editor' && req.method === 'POST') {
+        const b = await body(req, res);
+        if (!b) return;
+        if (typeof b.production === 'string' && b.production && !/^[a-z]-\d{4}-[a-z0-9-]{1,48}$/.test(b.production)) return send(res, 400, { error: 'production is not a Production id' });
+        try { return send(res, 200, await sendToEditor(p.id, b.production || '')); } catch (e) { return send(res, 422, { error: String(e.message || e).slice(0, 400) }); }
       }
       if (what === 'wireframe' && req.method === 'GET') {
         const v = Number(parts[4]) || latestWireframe(p)?.v;
