@@ -81,6 +81,17 @@
   .sbp-h { margin:0; font:inherit; }
   .sbp-t { display:flex; align-items:center; gap:8px; width:100%; min-height:44px; padding:0 10px; border:1px solid var(--line); border-radius:8px; background:var(--well); color:var(--text);
     font:600 14px/1.2 'Outfit', sans-serif; text-align:left; cursor:pointer; transition:background .12s; }
+  .sbp-n { font:600 18px/1.2 'Outfit', sans-serif; }   /* U-0142: the project title is the loudest line */
+  .yp-topic { display:flex; flex-direction:column; gap:8px; }
+  .yp-th { display:flex; align-items:center; gap:8px; margin:0; padding:0 10px 0 22px; min-height:44px; border-top:1px solid var(--line); font:600 14px/1.2 'Outfit', sans-serif; color:var(--text); }
+  .yp-tt { display:inline-flex; align-items:center; gap:8px; flex:1; min-height:44px; padding:0; border:0; background:none; color:var(--text); font:inherit; cursor:pointer; text-align:left; min-width:0; }
+  .yp-tt:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .yp-ic { flex:none; transition:transform .12s ease; }
+  .yp-tt[aria-expanded="false"] .yp-ic { transform:rotate(-90deg); }
+  .yp-tn { min-width:0; overflow-wrap:anywhere; }
+  .yp-tc { margin-left:auto; font:400 12.5px 'IBM Plex Sans', sans-serif; color:var(--muted); }
+  .yp-tb { display:flex; flex-direction:column; gap:8px; }
+  .yp-tb[hidden] { display:none; }
   .sbp-t:hover { background:var(--hover); }
   .sbp-t:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   .sbp-ic { flex:none; transition:transform .12s ease; }
@@ -92,7 +103,7 @@
   #projSel { max-width:170px; padding:7px 8px; border-radius:8px; border:1px solid var(--line); background:var(--well); color:var(--text); font:inherit; font-size:12.5px; }
   #projSel[hidden] { display:none; }
   @media (max-width:600px) { #projSel { max-width:110px; } }
-  @media (prefers-reduced-motion:reduce) { .sbp-ic, .sbp-t { transition:none; } }
+  @media (prefers-reduced-motion:reduce) { .sbp-ic, .sbp-t, .yp-ic { transition:none; } }
   .proj:hover { transform:translate(-1px,-2px); }
   .proj.on { border-color:var(--accent); }
   .proj.dragging { opacity:.4; }
@@ -583,6 +594,7 @@
 
 <script>/* antelum-y0025-apps: the mount prefix, empty on the own port */ window.Y5BASE = location.pathname.indexOf('/storyboards') === 0 ? '/storyboards' : '';</script>
 <script src="player.js"></script>
+<script src="y5-projects.js"></script>
 <script>
 (function () {
   'use strict';
@@ -856,9 +868,24 @@
       return `<div class="proj${p.id === S.id ? ' on' : ''}" data-id="${esc(p.id)}" draggable="true"><h4>${esc(p.title)}</h4>
         <div class="meta">${status}<span>${esc(p.duration)}s · ${esc(p.aspect)}${p.shots ? ` · ${p.shots} shots` : ''}</span>${p.open ? `<span>· ${p.open} open</span>` : ''}</div></div>`;
     };
-    // sections by tracker project (A to Z, Unsorted last); the manual order holds inside each section
+    // sections by tracker project (A to Z, Unsorted last); the manual order holds inside each section.
+    // U-0142: the project comes from the one shared list (y5-projects.js): the stored project, then the ticket in the id, then the Production, else Unsorted.
+    const Y = window.Y5Projects;
+    const projectOf = p => {
+      if (!Y) return p.project || 'Unsorted';
+      let c = Y.canonicalProject(p.project);
+      if (Y.isKnown(c) && c !== Y.UNSORTED) return c;
+      if (Y.ticketIdOf(p.id)) { c = Y.canonicalProject(p.id); if (Y.isKnown(c) && c !== Y.UNSORTED) return c; }
+      const pr = Y.productionOfMember('storyboard:' + p.id);
+      return (pr && Y.matchName(pr.trackerProject)) || Y.UNSORTED;
+    };
+    // inside a project: the Production or film first, then the kind of storyboard; each topic folds
+    const topics = (name, items) => !Y ? items.map(card).join('') : Y.topicsHtml(Y.topicsFor(items, p => ({
+      refs: ['storyboard:' + p.id], usedIn: [], ticket: Y.ticketIdOf(p.id), title: p.title, tags: [],
+      kind: p.kind === 'video' ? { key: 'video', label: 'Video storyboards', order: 1 } : { key: 'board', label: 'Boards', order: 2 } })),
+      { foldKey: 'y5am-storyboards-topics', scope: name, noun: '', itemsHtml: its => its.map(card).join('') });
     const groups = new Map();
-    list.forEach(p => { const g = p.project || 'Unsorted'; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(p); });
+    list.forEach(p => { const g = projectOf(p); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(p); });
     const names = [...groups.keys()].sort((a, b) => (a === 'Unsorted') - (b === 'Unsorted') || a.localeCompare(b));
     const folded = new Set(store.get('y5am-storyboards-fold', []));
     $('projList').innerHTML = names.map((n, i) => {
@@ -866,7 +893,7 @@
       return `<section class="sbp"><h3 class="sbp-h"><button type="button" class="sbp-t" data-fold="${esc(n)}" aria-expanded="${open}" aria-controls="sbp-b${i}">
         <svg class="sbp-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="sbp-n">${esc(n)}</span><span class="sbp-c">${groups.get(n).length}</span></button></h3>
-        <div class="sbp-b" id="sbp-b${i}"${open ? '' : ' hidden'}>${groups.get(n).map(card).join('')}</div></section>`;
+        <div class="sbp-b" id="sbp-b${i}"${open ? '' : ' hidden'}>${topics(n, groups.get(n))}</div></section>`;
     }).join('') || '<div class="hint">No videos yet.</div>';
   }
   $('projList').addEventListener('click', e => {
@@ -896,7 +923,7 @@
     box.addEventListener('dragend', () => { if (!drag) return; drag.classList.remove('dragging'); drag = null; store.set('rsb-order', [...box.querySelectorAll('.proj')].map(el => el.dataset.id)); });
   })();
 
-  async function loadList() { try { S.list = await api('GET', '/api/projects'); renderList(); } catch (e) { /* app restarting */ } }
+  async function loadList() { try { S.list = await api('GET', '/api/projects'); renderList(); if (window.Y5Projects) window.Y5Projects.load().then(renderList); } catch (e) { /* app restarting */ } }
 
   async function openProject(id, keepView) {
     const prevId = S.id;

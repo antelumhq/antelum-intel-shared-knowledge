@@ -526,6 +526,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) return sendApp(res);
     if (req.method === 'GET' && /^\/assets\/fonts\/[\w.-]+\.woff2$/.test(url.pathname)) return sendFile(req, res, `${HERE}${url.pathname}`);   /* U-0137: brand fonts served locally */
     if (req.method === 'GET' && url.pathname === '/player.js') return sendFile(req, res, `${HERE}/player.js`);
+    if (req.method === 'GET' && url.pathname === '/y5-projects.js') return sendFile(req, res, `${HERE}/y5-projects.js`);   /* U-0142: copy of y5am-os/assets/y5-projects.js */
 
     // a project's own files (stills, clips, the video, finals): read only, never outside the project's folder
     if (parts[0] === 'p' && parts[1] && req.method === 'GET') {
