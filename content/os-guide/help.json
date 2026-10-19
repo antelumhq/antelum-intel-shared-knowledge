@@ -889,6 +889,306 @@
         "id": "first-day",
         "step": 1
       }
+    },
+    {
+      "path": "/styles",
+      "title": "Styles",
+      "what": "The saved looks for Antelum work, with the current default. Each card says where the style fits and links to its style.md. Below them sit the named motion systems read from the brand kit.",
+      "try": "Open a style.md, or press Make default on another one. A brief that names a style overrides the default.",
+      "related": [
+        {
+          "label": "Library",
+          "path": "/library"
+        },
+        {
+          "label": "Studio",
+          "path": "/studio"
+        },
+        {
+          "label": "Docs",
+          "path": "/docs"
+        }
+      ]
+    },
+    {
+      "path": "/docs/how-y5am-works",
+      "title": "How Y5AM OS works",
+      "what": "The owner's guide to how the OS fits together, told in eight short scenes: services, data, events, Claude, tools, team, scenarios and the system map. A legend explains where each part runs.",
+      "try": "Pick a numbered section in the overview. Press Pause the scenes if you want the pictures to hold still.",
+      "related": [
+        {
+          "label": "Architecture",
+          "path": "/docs/architecture"
+        },
+        {
+          "label": "System map",
+          "path": "/system-map"
+        },
+        {
+          "label": "Guide",
+          "path": "/guide"
+        }
+      ]
+    },
+    {
+      "path": "/docs/how-y5am-works/:slug",
+      "title": "How Y5AM OS works, one section",
+      "what": "One section of the guide to how the OS works, with its own scene and a short explanation.",
+      "try": "Use the numbered list to jump to the next section, or go back to the overview.",
+      "related": [
+        {
+          "label": "How Y5AM OS works",
+          "path": "/docs/how-y5am-works"
+        },
+        {
+          "label": "Architecture",
+          "path": "/docs/architecture"
+        },
+        {
+          "label": "System map",
+          "path": "/system-map"
+        }
+      ]
+    },
+    {
+      "path": "/docs/architecture",
+      "title": "Architecture",
+      "what": "The technical reference for the OS, in eleven numbered sections from context to runbooks. It covers the door, the core, the worker, the data, the events, the host processes and how it is secured.",
+      "try": "Start at section 1, Context, then follow the numbers. Press Pause the scenes to freeze the pictures.",
+      "related": [
+        {
+          "label": "How Y5AM OS works",
+          "path": "/docs/how-y5am-works"
+        },
+        {
+          "label": "System map",
+          "path": "/system-map"
+        },
+        {
+          "label": "Docs",
+          "path": "/docs"
+        }
+      ]
+    },
+    {
+      "path": "/docs/architecture/:slug",
+      "title": "Architecture, one section",
+      "what": "One section of the architecture reference, such as Containers. It shows its own scene, a short note on what you can do there and where each part runs.",
+      "try": "Use the numbered list to move between sections, and the overview to see where each part runs.",
+      "related": [
+        {
+          "label": "Architecture",
+          "path": "/docs/architecture"
+        },
+        {
+          "label": "How Y5AM OS works",
+          "path": "/docs/how-y5am-works"
+        },
+        {
+          "label": "System map",
+          "path": "/system-map"
+        }
+      ]
+    },
+    {
+      "path": "/decisions",
+      "title": "Decisions",
+      "what": "The one queue for what waits for your yes. It counts paid steps, specs to approve, tickets to close from Review, and tickets or routines that are late or need attention, by kind and by day.",
+      "try": "Press a count in the table to list its items below, then open one to decide.",
+      "related": [
+        {
+          "label": "Tickets",
+          "path": "/tickets"
+        },
+        {
+          "label": "Runs",
+          "path": "/runs"
+        },
+        {
+          "label": "Routines",
+          "path": "/routines"
+        }
+      ]
+    },
+    {
+      "path": "/spend",
+      "title": "Spend",
+      "what": "What we pay for, read from local files: Claude Code and Codex use, Higgsfield credits and the cost of each registered tool. Token counts are exact. Dollar figures come from an editable price table, so they are estimates.",
+      "try": "Read today, this week and this month at the top, then open a tool card to see where the spend comes from.",
+      "related": [
+        {
+          "label": "Tools",
+          "path": "/tools"
+        },
+        {
+          "label": "Runs",
+          "path": "/runs"
+        },
+        {
+          "label": "Settings",
+          "path": "/settings"
+        }
+      ]
+    },
+    {
+      "path": "/sound",
+      "title": "Sound",
+      "what": "Every music bed, voice, effect, mix and dub, with its loudness, licence and where it came from. Drafts stay hidden until you ask for them.",
+      "try": "Filter by kind or project, or switch Group by to Epic. Turn on Show drafts to see the unregistered ones.",
+      "related": [
+        {
+          "label": "Studio",
+          "path": "/studio"
+        },
+        {
+          "label": "Library",
+          "path": "/library"
+        },
+        {
+          "label": "Productions",
+          "path": "/productions"
+        }
+      ]
+    },
+    {
+      "path": "/tools",
+      "title": "Tools",
+      "what": "Every tool in the register with its version, licence, cost and the routes that use it. It is read only: update status comes from the public feeds, and nothing here installs or updates anything.",
+      "try": "Search for a tool, or group by Kind, Runtime or Cost to see what is free, on a plan or paid.",
+      "related": [
+        {
+          "label": "Craft apps",
+          "path": "/craft"
+        },
+        {
+          "label": "Spend",
+          "path": "/spend"
+        },
+        {
+          "label": "Settings",
+          "path": "/settings"
+        }
+      ]
+    },
+    {
+      "path": "/system-map",
+      "title": "System map",
+      "what": "A live map of the parts of the OS and how they connect: screens, the door, the core and worker, Node services, the event hub, Postgres, files, the host and schedules. It rebuilds every 15 minutes.",
+      "try": "Search for a part or action, then open it to see what it links to.",
+      "related": [
+        {
+          "label": "How Y5AM OS works",
+          "path": "/docs/how-y5am-works"
+        },
+        {
+          "label": "Architecture",
+          "path": "/docs/architecture"
+        },
+        {
+          "label": "Settings",
+          "path": "/settings"
+        }
+      ]
+    },
+    {
+      "path": "/runs",
+      "title": "Runs",
+      "what": "Recipes and their runs in one place: the paid steps waiting for your yes, the recipes with a dry run, the schedules and the history of recent runs.",
+      "try": "Start with Dry run on a recipe to see its steps and quotes. Nothing paid starts without your yes.",
+      "related": [
+        {
+          "label": "Decisions",
+          "path": "/decisions"
+        },
+        {
+          "label": "Productions",
+          "path": "/productions"
+        },
+        {
+          "label": "Routines",
+          "path": "/routines"
+        }
+      ]
+    },
+    {
+      "path": "/productions",
+      "title": "Productions",
+      "what": "Every film, ad set and post set as one record, with its ticket, storyboards, editor projects and media. Filter by state, kind or project, and show test items if you need them.",
+      "try": "Search for a production, or switch the state to Live to see only what is in progress.",
+      "related": [
+        {
+          "label": "Studio",
+          "path": "/studio"
+        },
+        {
+          "label": "Videos",
+          "path": "/videos"
+        },
+        {
+          "label": "Runs",
+          "path": "/runs"
+        }
+      ]
+    },
+    {
+      "path": "/productions/:id",
+      "title": "Production",
+      "what": "The detail page for one production. It is a simple page for now, and it says so when the id is not in the record.",
+      "try": "Go back to All productions and open one from the list.",
+      "related": [
+        {
+          "label": "Productions",
+          "path": "/productions"
+        },
+        {
+          "label": "Studio",
+          "path": "/studio"
+        },
+        {
+          "label": "Videos",
+          "path": "/videos"
+        }
+      ]
+    },
+    {
+      "path": "/flows",
+      "title": "Flows",
+      "what": "How a piece of work moves, drawn as a diagram you can play. Each flow names its agent and its steps. Switch between the list and the diagram.",
+      "try": "Pick a flow, then press play on the diagram to watch the steps in order.",
+      "related": [
+        {
+          "label": "Docs",
+          "path": "/docs"
+        },
+        {
+          "label": "Agents",
+          "path": "/agents"
+        },
+        {
+          "label": "Runs",
+          "path": "/runs"
+        }
+      ]
+    },
+    {
+      "path": "/flows/:id",
+      "title": "Flow",
+      "what": "One flow opened on its own, with its agent and its steps, in the list or as a diagram.",
+      "try": "Switch to Diagram and play it, or go back to the list to pick another flow.",
+      "related": [
+        {
+          "label": "Flows",
+          "path": "/flows"
+        },
+        {
+          "label": "Agents",
+          "path": "/agents"
+        },
+        {
+          "label": "Docs",
+          "path": "/docs"
+        }
+      ]
     }
   ]
 }
