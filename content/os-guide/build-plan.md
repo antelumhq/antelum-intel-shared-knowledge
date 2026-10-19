@@ -83,7 +83,7 @@ Names are kebab-case and unique within a screen. The shell owns the first row; e
 | `/videos/:project` | `video-project`, `version-list`, `open-in` |
 | `/videos/:project/:version` | `video-version`, `version-player` |
 | `/docs` | `docs`, `docs-tree`, `docs-playbooks`, `docs-recent` |
-| `/docs?pane=playbooks` | `docs-stages`, `docs-playbook-list`, `flows-view` |
+| `/docs?pane=playbooks&view=list` | `flows-view` |
 | `/docs?pane=playbooks&view=graph` | `docs-flows`, `flows-view`, `flows-visualize` |
 | `/docs/*path` | `doc`, `doc-actions` |
 | `/search` | `search` |
