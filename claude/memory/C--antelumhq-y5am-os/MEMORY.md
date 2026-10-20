@@ -15,11 +15,20 @@
 - [Clean model over speed](clean-model-over-speed.md) — the model wins; Gold keeps source values, no translation, no boolean conversion.
 - [Key naming and prefixes](key-naming-and-prefixes.md) — pk_/fk_/nk_, prefix only where ambiguous, schema is the one place a name lives.
 - [Fabric Spark lessons](fabric-spark-lessons.md) — try_cast, nullif trap, TIMESTAMP_NTZ, SQL endpoint lag, concurrent merge retry, IF EXISTS kind.
-- [Y5AM system map](y5am-system-map.md) — board, brain, console, tracker (5069) and Progress; one source of truth per fact; HTML pages build local.
+- [Y5AM system map](y5am-system-map.md) — board, brain, console behind a Caddy front door and the Python core, tickets in Postgres, worker and host agent; one source of truth per fact; HTML pages build local.
 - [Y5AM console and palette](y5am-console-and-palette.md) — palette, four-form recolour sweep, console template traps.
 - [Y5AM local model tools](y5am-local-model-tools.md) — local mail triage, DuckDB fact store, Ollama gotchas, browser MCP.
 - [Y5AM intel feed](y5am-intel-feed.md) — the knowledge repo feeds the brain, Knowledge tab, ring and Micro Apps; sync.mjs for skills and memory.
 - [Patch script traps](y5am-patch-script-traps.md) — function replacers, unique anchors, CRLF, restart before testing, kill by port.
-- [Console token](y5am-console-token.md) — x-rubric-token on every /api/ call; token file, hooks, 421 on foreign Host.
+- [Console token](y5am-console-token.md): x-antelum-token on every /api/ call; console/.antelum-token, hooks, 421 on foreign Host; old names removed (W-0152).
+- [Retired-names check](y5am-docs-retired-check.md): `node tools/docs-retired-check.mjs` fails a doc that names a retired part; run it after any doc edit, add a name the day something is retired.
 - [Community kits](y5am-community-kits.md) — the three-part test, what was adopted or skipped, baselines for the next diff.
 - [This PC and the projects](C:/Users/ykamm/.claude/projects/C--antelumhq-antelum-website/memory/machine-layout.md) — where Antelum, LAI Studio and the OS live; work vs personal; calendar route; Claude desktop vs Code
+- [Creative way of working](creative-way-of-working.md) — final only, never a try: creative-toolchain route table, free exploration, pre-flight sheet, one paid call, shared gate.
+- [Tracker down with Docker (2026-10-13)](C:/Users/ykamm/.claude/projects/C--antelumhq-clients-lai-studio/memory/y5am-tracker-down-docker.md) — :5050 lives in Docker; check it first, queue writes, ask before restarting Docker
+- [Calendar feed stale since 9 Oct](calendar-feed-stale-2026-10-09.md) — every calendar read fails; board shows the 9 Oct snapshot; owner reruns google-calendar auth
+- [Tool split, quality first](tool-split-quality-first.md) — Claude orchestrates, Codex images, Higgsfield approved finals, Craft apps edit; local only for music, voice, transcription; no hardware upgrade; musicgen dropped.
+- [Licence gate option A](licence-gate-option-a.md) — unknown licences warn with details; non-commercial blocked on client projects; internal passes; LAI is the owner's own.
+- [Chatterbox needs consent](chatterbox-consent-only.md) — cloning only with a signed record in data/voice-consent.
+- [GSAP not in builders](gsap-not-in-builders.md) — GSAP never ships in a builder surface; Anime.js 4.5.0 is the fallback.
+- [No AI credit](no-ai-credit.md) — no Claude/AI credit on code, commits, PRs, docs (I-0038); generated media KEEPS "Generated with <model>" provenance and C2PA.

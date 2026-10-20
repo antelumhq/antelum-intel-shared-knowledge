@@ -2,6 +2,10 @@
 
 Date: 2026-10-02 · Status: proposed (the owner picks the option)
 
+> Record, not instructions. This is a dated design record. It keeps the names of parts the OS has since retired (the Node gateway, the rollback switches, the old token names, the Node tracker and its `tracker.db`). For how the OS runs now, read `AGENTS.md` in the OS repo and the guide "How Y5AM OS works".
+
+<!-- retired-names:record-file -->
+
 ## Context
 
 Y5AM OS is a set of local servers. Each serves one page, and the console shell moves several of them into one window with hash tabs. The owner asked for real paths instead of one-page servers, and for an architecture that helps the surfaces talk to each other. Today nothing is addressable below the tab: a ticket, a Studio image, a video version or a doc has no URL, so one surface cannot link to an object in another, and a finished render cannot announce itself to the board.

@@ -47,3 +47,8 @@ Updated: 2026-10-09. Read this before any Craft job. Every line here cost a retr
 ## Windows shell
 
 - **Windows caches shortcut icons by file path.** Replacing an .ico in place, clearing the cache with `ie4uinit` and sending SHChangeNotify did not refresh the Y5AM OS desktop icon (D-0053). Pointing the shortcut at a new file name (`assets/y5am-2026.ico`) did. When an icon changes, write it under a new name and repoint the .lnk; `tools/make-icon.ps1` keeps the copy in step.
+
+## Host runner (N-0061, 2026-10-19)
+
+- **Python venvs made inside the Claude desktop app are unreachable from the Task Scheduler host runner.** The app virtualises AppData, so a venv whose `home` is `C:\Users\<you>\AppData\Roaming\uv\python\...` answers "No Python at ..." (exit 103) outside the app, and a font in `AppData\Local\Microsoft\Windows\Fonts` answers "cannot open resource". Use files under `C:/tools`, or the physical `executable` line of `pyvenv.cfg` with the venv's `Lib/site-packages` added by hand (`venvScript` in `tools/publish.mjs`).
+- **The core bakes `run_actions.py` into its image.** A new action id needs `docker compose -f compose.yaml -f compose.https.yaml up -d --build core worker` in `data/`, then a host runner restart (`node tools/host-runner-task.mjs stop`, then `run`) so it reports the new ids.

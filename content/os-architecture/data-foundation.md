@@ -2,6 +2,10 @@
 
 Date: 2026-10-03 · Status: proposed, final design after the Opus review. The owner approves; nothing is built from this record. · Ticket Y-0037 (Spec) · Related: Y-0028 (services), Y-0038 (nightly backup), Y-0027 (search), Y-0026 (events) · Replaces the draft at commit d03f7f0, which keeps the full inventory and per-case tables.
 
+> Record, not instructions. This is a dated design record. It keeps the names of parts the OS has since retired (the Node gateway, the rollback switches, the old token names, the Node tracker and its `tracker.db`). For how the OS runs now, read `AGENTS.md` in the OS repo and the guide "How Y5AM OS works".
+
+<!-- retired-names:record-file -->
+
 ## Decision summary
 
 | Choice | Decision | Changed from the draft |

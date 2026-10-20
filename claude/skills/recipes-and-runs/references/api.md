@@ -2,7 +2,7 @@ Updated: 2026-10-14
 
 # Run API calls
 
-Core address for agents and scripts: `http://127.0.0.1:5069` (the `:5050` door does not route `/api/recipes` or `/api/runs`). Every call carries the console token; print it nowhere.
+Core address for agents and scripts: `http://127.0.0.1:5069` (the `:5050` door routes `/api/recipes` and `/api/runs` to the same core; 5069 and 5072 are the core's own ports). Every call carries the console token; print it nowhere.
 
 ```bash
 TOKEN=$(cat C:/antelumhq/y5am-os/console/.antelum-token)
@@ -30,7 +30,7 @@ H=(-H "x-antelum-token: $TOKEN" -H 'Content-Type: application/json')
 | `POST $CORE/api/runs` | `{recipe, version?, inputs, project?, ticket?, dryRun?, priority?, by, note?}` plus `Idempotency-Key`; 201 new, 200 repeat, 409 same key with another body, 422 reasons |
 | `GET $CORE/api/runs` | filters `status`, `recipe`, `project`, `ticket`, `production`, `trigger`, `batch`, `limit`; runs of retired or `test` recipes and of test requesters hidden unless `include_hidden=true` or a recipe, ticket, production or batch is named |
 | `GET $CORE/api/runs/{id}` | the timeline |
-| `GET $CORE/api/runs/{id}/steps/{key}/log?attempt=n` | redacted log |
+| `GET $CORE/api/runs/{id}/steps/{key}/log?attempt=n&tail=N` | token required; JSON `{log, step, attempt, bytes, truncated}`; latest attempt unless `attempt`; `tail` keeps the last N lines; the last 512 KB at most; 404 when no log or an unsafe id or key |
 | `POST $CORE/api/runs/{id}/cancel` | running host steps are ended at their next heartbeat; a paid call already sent runs to its end |
 | `POST $CORE/api/runs/{id}/steps/{key}/retry` | resets the step and its skipped dependants |
 | `POST $CORE/api/runs/{id}/reproduce` | `{confirm: true, dryRun?}`: a new run of the same version and inputs; paid steps pass the gate again |

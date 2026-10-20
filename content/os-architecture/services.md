@@ -2,6 +2,10 @@
 
 Date: 2026-10-02 · Status: built · Addendum to `decision.md` (Y-0022, Option C). The sections below keep the design as decided; `data/README.md` records each increment as built.
 
+> Record, not instructions. This is a dated design record. It keeps the names of parts the OS has since retired (the Node gateway, the rollback switches, the old token names, the Node tracker and its `tracker.db`). For how the OS runs now, read `AGENTS.md` in the OS repo and the guide "How Y5AM OS works".
+
+<!-- retired-names:record-file -->
+
 As built, the core (not a Node process) answers Team, skills, routines, config, agent status and Flows (`data/core/app/team.py` and `flows.py`). The Node console no longer holds them and has no rollback for them. The edge passes a skill request whose id contains a dot-segment to the core, so the caller gets the core's 400. `/search` is a shell page of the console. Container sizing is in `data/README.md`.
 
 ## Summary

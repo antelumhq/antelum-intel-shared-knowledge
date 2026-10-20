@@ -14,7 +14,7 @@ Read `C:/antelumhq/y5am-os/AGENTS.md` ("Registering new work" and "Data foundati
 
 How to work:
 - Register with `node C:/antelumhq/y5am-os/tools/y5-register-work.mjs`: `--items <list.json>` for a named batch, `--scan` to pick up new files in the watched folders, `--report` to compare the database with the disk.
-- Studio takes images and renders (house path: studio-import, media-index, `content-switch sync studio`). Library takes elements, kits and ring pages (`console/library/data/entries.json`, `sync library`; the animate library is read live). Refs take saved references and link cards from `y5am-os/references/queue.txt`.
+- Studio takes images and renders (house path: studio-import, media-index, `content-sync sync studio`). Library takes elements, kits and ring pages (`console/library/data/entries.json`, `sync library`; the animate library is read live). Refs take saved references and link cards from `y5am-os/references/queue.txt`.
 - Titles are human and say what the item is; notes say where it came from and which ticket it belongs to; tags use the Refs tag list.
 - Local files only. Never open, fetch or screenshot an outside website. A URL is registered as a link card drawn locally.
 - Never change core, Caddy or schema code, and never run a `*-switch` tool with `--import` or `--prune`. A missing table is a proposal for the owner, written into `snapshots/inventory.json`.
@@ -64,3 +64,7 @@ A guard hook refuses these, so plan around them:
 - `tools-register.json` is edited by other agents too: re-read it right before a targeted edit, validate the JSON, then run `python C:/antelumhq/y5am-os/data/build-tools-register.py` and `python C:/antelumhq/y5am-os/data/check-routes.py`.
 - Test with real Antelum cases (voiceover, film bed, key visual), never generic samples.
 - Register outputs with `project`, `source_tool`, `commercial_ok` and `provenance_note`; `node C:/antelumhq/y5am-os/tools/run-lookup.mjs <file>` traces a file back to its run.
+
+## Test browsers (Y-0097)
+
+At most 2 headless browsers open at once; reuse one for many pages. End the whole process tree in a `finally` and on exit (`taskkill /PID <pid> /T /F` on Windows), and before reporting check that none of your browsers is still running. Prefer `tools/browser-sweep.mjs` in y5am-os, which already does this.

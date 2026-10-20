@@ -23,10 +23,10 @@ If the console is down (`curl` fails), say so and ask the owner to run `node sta
 ## Project, epic, Type, id
 
 - **Project**: a repository or client engagement (`project` field).
-- **Epic**: an outcome inside a project, done when the outcome is true. Name it for the result ("Studio generation"), never for a practice or a project. The epics are listed in `console/tracker/config.json` under `epics`.
-- **Type**: the practice, sent as `theme`. It gives the id letter: the tracker reads `types` in `config.json` (Design D, Web W, Data A, AI I, Content N, Delivery L, Cloud C, UI/UX U). Old ids keep their letters (Y, R); a ticket with no Type gets `Y`. Numbers run per letter: `W-0004`.
+- **Epic**: an outcome inside a project, done when the outcome is true. Name it for the result ("Studio generation"), never for a practice or a project. The epics are in `epics` of `GET /api/sprint/config`. The core (Postgres) holds that configuration; `console/tracker/config.json` is a nightly mirror, never the source, so never read or edit it for this.
+- **Type**: the practice, sent as `theme`. It gives the id letter: the tracker reads `types` from the configuration (Design D, Web W, Data A, AI I, Content N, Delivery L, Cloud C, UI/UX U). Old ids keep their letters (Y, R); a ticket with no Type gets `Y`. Numbers run per letter: `W-0004`.
 
-Assignees: the list in `config.json` under `assignees` (`Owner`, `y5am` and the practice roles). One per ticket; pick the role by Type.
+Assignees: `assignees` in `GET /api/sprint/config` (`Owner`, `y5am` and the practice roles). One per ticket; pick the role by Type.
 
 ## The eight stages (status)
 
@@ -38,7 +38,7 @@ Assignees: the list in `config.json` under `assignees` (`Owner`, `y5am` and the 
 
 ## Sprint label
 
-Default cadence is monthly, label `YYYY-MM` (`date +%Y-%m`). A project can run weekly (`Wk40`) or biweekly (`2026-W39`) through `projects` in `config.json`. `"sprint":"$CURRENT"` resolves to the current sprint of the ticket's project. Leave `sprint` empty for tickets not picked yet. Carried-over tickets move to the next month with a note.
+Default cadence is monthly, label `YYYY-MM` (`date +%Y-%m`). A project can run weekly (`Wk40`) or biweekly (`2026-W39`) through the project's entry (`GET /api/sprint/projects`). `"sprint":"$CURRENT"` resolves to the current sprint of the ticket's project. Leave `sprint` empty for tickets not picked yet. Carried-over tickets move to the next month with a note.
 
 A ticket that starts or finishes this month carries this month's label. When a ticket moves to In Progress, set `sprint` to the current month in the same update, even if it was planned ahead with a later label: the board, the Sprint widget and Progress count the current sprint only. After each batch, check that every In Progress ticket carries the current label.
 
@@ -78,12 +78,13 @@ The method's steps live in fields (`context`, `spec`, `specLink`, `acceptance`, 
 - **Ready check.** A move into Ready, In Progress, Review or Done, and a create in one of them, returns `422` with a `missing` list until the context, the spec (problem, solution, MVP, out of scope), three to seven acceptance criteria, a design note or "not needed", an effort of S, M or L and a due date are written. Write the fields, then move.
 - **WIP limit.** At most 3 tickets In Progress in total and 1 per assignee; over that returns `409 {"error":"WIP limit"}`. A second slot for one assignee exists only as a time-limited grant the owner approved, recorded with `POST /api/sprint/wip-grants` `{assignee, cap, until (ISO UTC), reason, by: "Owner"}` (it lands in `wipLimit.exceptions`; `DELETE` with `{assignee}` ends it early); it lapses by itself and pairs only separate areas. Do not retry or work around it. Tell the owner which ticket must finish first.
 - **Owner gates.** Moving a ticket out of Spec, or to Done, returns `403 {"error":"Owner gate"}` unless the request carries `"by":"Owner"`. An agent stops at Spec and at Review: write the spec or verdict as a note, move the ticket there, and wait. Send `"by":"Owner"` only when the owner told you, in this conversation, to make that exact move.
+- **Steps used (W-0029).** A visual ticket can record `stepsUsed`: null, or exactly seven `{step, used, reason}` entries in the order of the visual-work list in the `motion-director` skill (the single source of the seven names). Any other shape is refused with the reason. A step that did not apply is `used:false` with a reason.
 - **Due dates.** `due` is `YYYY-MM-DD`. Late tickets (due before today, not Done) show red on the board.
 - **Needs you.** The console home shows a needs-you strip, and the nav tab a badge, for tickets waiting on the owner (Spec, Review) and tickets due within 3 days or late. A ticket in Spec or Review is how an agent asks for the owner.
 
 ## Projects
 
-A project's entry in `config.json` is `projects.<name> = {cadence, repo, description}`: `cadence` is `monthly`, `biweekly`, `weekly` or `none` (not planned in sprints, off the sprint board), `repo` the GitHub repository name used for commit links. Add or edit one with `POST http://localhost:5050/api/sprint/projects` and `{"name","cadence","repo","description"}`. A ticket with no `project` shows under "No project".
+A project's entry (`GET /api/sprint/projects`) is `{cadence, repo, description, aliases}`: `cadence` is `monthly`, `biweekly`, `weekly` or `none` (not planned in sprints, off the sprint board), `repo` the GitHub repository name used for commit links. Add or edit one with `POST http://localhost:5050/api/sprint/projects` and `{"name","cadence","repo","description"}`. `aliases` lists the other spellings of the name (U-0142): a stored ticket or media value with an old spelling stays valid, and `GET /api/sprint/projects?resolve=<spelling>` says which kept project it means. Add spellings with `{"name","aliases"}`; `{"name","remove":true}` drops an entry that is only a spelling of another. Never edit the mirror file. A ticket with no `project` shows under "No project".
 
 ## Commits name the ticket
 

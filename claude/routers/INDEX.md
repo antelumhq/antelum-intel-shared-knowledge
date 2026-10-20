@@ -7,6 +7,7 @@ One hop to the right place. Start here rather than searching.
 | `ANTELUM.md` | Work: the Antelum site, client projects (LAI Studio) and Y5AM OS as Antelum's internal OS |
 | `WAY-OF-WORKING.md` | House rules, the ten steps, the skill estate and how skills and subagents are managed |
 | `Y5AM.md` | The local system: the board, the second brain and the console (data runbook: `C:/antelumhq/y5am-os/data/README.md`) |
+| `C:/antelumhq/y5am-os/AGENTS.md` | Not a router, the OS map: layout, hard rules, shared helpers. `Y5AM.md` lists where each OS fact lives |
 | `PERSONAL.md` | Things done for fun (the Cabo Verde journal, design experiments), kept apart from work |
 | `SKILLS.md` | Every agent with its preloaded and on-demand skills, and one line per skill on when to use it (generated: `python C:/antelumhq/y5am-os/tools/skills-index.py`) |
 
