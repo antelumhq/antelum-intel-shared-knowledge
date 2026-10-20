@@ -2,18 +2,16 @@
 <html lang="en" data-theme="light" data-ground="light" data-mode="work">
 <head>
 <meta charset="utf-8">
+<script src="/assets/y5-theme-boot.js"></script><!-- U-0143: one theme everywhere (data-ground and data-theme from the shell key) -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Y5AM Editor</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Crect width='240' height='150' fill='%23021529'/%3E%3Cpath fill='%23fff' d='M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z'/%3E%3Cpath fill='%230C91F6' d='M12 132Q120 62 228 132Q120 87 12 132Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script>
-/* U-0057: the Editor wears the console shell. Ground is decided before first paint, as the shell does (key y5am-console-ground); data-theme mirrors it. */
+/* U-0057: the Editor wears the console shell. U-0143: the ground (data-ground, mirrored on data-theme) is set before first paint by /assets/y5-theme-boot.js, above. */
 (function () {
-  var d = document.documentElement, g = null;
-  try { g = localStorage.getItem('y5am-console-ground'); } catch (e) {}
-  if (g !== 'dark' && g !== 'light') g = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  d.setAttribute('data-ground', g); d.setAttribute('data-theme', g);
+  var d = document.documentElement;
   window.Y5_OWN_SHELL = true;
   if (window.top !== window) d.classList.add('framed');
 })();

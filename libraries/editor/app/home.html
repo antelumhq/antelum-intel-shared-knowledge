@@ -1,4 +1,5 @@
 <!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<script src="/assets/y5-theme-boot.js"></script><!-- U-0143: one theme everywhere (data-ground and data-theme from the shell key) -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Y5AM Editor</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Crect width='240' height='150' fill='%23021529'/%3E%3Cpath fill='%23fff' d='M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z'/%3E%3Cpath fill='%230C91F6' d='M12 132Q120 62 228 132Q120 87 12 132Z'/%3E%3C/svg%3E">
@@ -116,8 +117,8 @@ footer a { color:inherit; }
 const CONF = window.__RUBRIC_APP || {};
 const root = document.documentElement;
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
-root.dataset.theme = store.get('rubric-theme') || 'dark';
-document.getElementById('themeToggle').onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = t; store.set('rubric-theme', t); };
+/* U-0143: the theme is the whole OS's (y5am-console-ground), set before first paint by /assets/y5-theme-boot.js; the toggle goes through the same owner */
+document.getElementById('themeToggle').onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; if (window.Y5Theme) window.Y5Theme.set(t); else root.dataset.theme = t; };
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
