@@ -15,3 +15,6 @@ Thumbs.db
 
 # Editor projects are built from samples/*/spec.json with tools/make-project.mjs (videos and filmstrips, large)
 libraries/editor/projects/*/
+
+# Element Picker is members-licensed (no redistribution): it lives in C:/tools/element-picker only
+libraries/element-picker/
