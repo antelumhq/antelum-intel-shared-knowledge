@@ -55,6 +55,7 @@ Where each fact lives, so a router never copies it:
 | Layout, hard rules, gotchas, the shared helpers and recent tools | `y5am-os/AGENTS.md` |
 | What the OS is, how to start it, licences | `y5am-os/README.md`, `LICENSE`, `NOTICE` |
 | Containers, core, worker, host agent, backup | `y5am-os/data/README.md` (build records are marked as records) |
+| ARMS v2 additions (skills, mods, capture, micro apps, ported features, Jev, efficiency) | ring hub `C:/antelumhq/y5am-os/artifacts/work/arms-v2-hub.html` |
 | How Y5AM OS works (guide), tours, per-screen help | knowledge repo `content/os-guide`; built into the OS by `tools/os-guide-sync.mjs` |
 | Architecture pages | generated: `tools/arch-docs.mjs`, `tools/how-guide-build.mjs`; records `artifacts/work/research/A-0007`, `A-0008` |
 | Retired names | `node tools/docs-retired-check.mjs` fails a doc that names a retired part |

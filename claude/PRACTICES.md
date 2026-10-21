@@ -54,6 +54,8 @@ What Y5AM can deliver: websites that work like apps, internal tools, integration
 | `cinematic-sites` with `libraries/cinematic-sites` (30 modules, charter fit marked) and `libraries/image-cloud` (3D photo cloud) | Antelum |
 | `gsap-core`, `gsap-scrolltrigger`, `motion-framer`, `lottie-animations`, `threejs-webgl`, `react-three-fiber`, `web3d-integration-patterns` | Generic |
 | `architect-web-drawings` (antelum-website project skill) | Antelum |
+| `chromify`: Edge and Chrome extensions (Manifest V3) with a registry; Element Picker and the capture mode of the Y5AM References extension for references | House |
+| Recos (`/recos`) and Carousel review (`/carousel-review`): two micro apps of Y5AM OS | Antelum |
 | `code-verifier` agent | House |
 | Agent `web-engineer` | Antelum |
 
@@ -106,8 +108,13 @@ What Y5AM can deliver: AI chat and automation (the hands), agents tied to real t
 | --- | --- |
 | Built-in `claude-api`, `workflow-authoring`, `skill-creator`, `writing-for-agents` | Generic / House |
 | Y5AM OS itself (board, brain, console) | House, in the Antelum identity |
-| Model Router, Jev (community) | Reviewed and skipped: they send data outside (`practices/ai/community-kit-review.md`) |
-| Agent `ai-engineer` | Antelum |
+| Model Router and community Jev proxies | Reviewed and skipped: they put a proxy in front of the model and send data outside (`practices/ai/community-kit-review.md`) |
+| `jev`: the Y5AM Jev layer in `y5am-os/tools/jev/`, typed decisions over a short text, advice only, scrubbed prompts, a monthly budget guard, log first; panel at `/jev` | Antelum |
+| `handoff`: writes the session handoff file at the context ceiling or before a cold resume, from one template | Antelum |
+| `recos`: weekly audit of Apps, Routines, Memory and Skills into the Recos page | Antelum |
+| `calibrate` (with the save-one method), `note` (parks feedback per skill until the owner says apply), `grammar` (mistakes only) | House |
+| Claude Code mods in `C:/tools/claude-mods/` (Clear mods, Ribbon, the Y5AM mods): vetted through `outside-intake`, loaded from one place, log first | Antelum |
+| Agent `ai-engineer`: owns the skills, the mods, the Jev layer and the browser extensions | Antelum |
 
 Gaps: a client-safe agent pattern (scoped access, logging, "no training on your data" wording) that matches the data-handling band on the pattern board.
 
@@ -127,6 +134,7 @@ What Y5AM can deliver: decks, explainer videos and social clips for Antelum and 
 | `motion-director` (method page `practices/content/motion-direction.md`): the director harness in front of every video, deck, chart and page (studio rules, brand files, reference grammar, beat grid, free audio, critique loop) | Antelum |
 | `production-sheets`: character and location sheets that keep every later shot consistent | Antelum |
 | `productions` and `recipes-and-runs`: the Production record of a deliverable, and recipes run with their steps, costs and the owner gate recorded in Y5AM OS | Antelum |
+| `tone` (the owner's voice in three registers), `hooks` (three spoken hooks through `tone`), `thumb` (thumbnail know-how), `wildcard` (one surprise version of a piece of work) | House, adapted from the ARMS skills pack |
 | Agent `content-producer` | Antelum |
 | `render-studio` (`libraries/render-studio`): Instagram carousels for Antelum's own marketing; needs FAL_KEY and OPENROUTER_API_KEY | Antelum |
 | `carousel` (`kits/antelum-carousel`): Antelum social carousels, 1080x1350 PNGs rendered locally from a content JSON | Antelum |

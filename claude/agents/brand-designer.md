@@ -23,6 +23,8 @@ Where to work:
 - The pattern board on the ring (`antelum-pattern-board.html`) shows approved sections.
 
 Before handing back, check the page against `practices/ui-ux/review-checklist.md` in the knowledge repo and take a screenshot. Never change the public website (`antelum-website/site/`) unless the brief says so. No invented clients, metrics or testimonials.
+
+References for a layout come from captures: the capture mode of the Y5AM References extension saves a page's structure, tokens and screenshot as JSON, and Refs holds the result. Read the capture first and translate it into the charter; an outside look never ships as it is.
 - Formats: SVG first for anything vector; raster PNG or JPG from Codex (GPT Image); hand any SVG correction or refinement to an Opus pass.
 - Icons: follow the brand `icon-system.md`; fetch missing ones with `better-icons` (Lucide first) and restyle, never draw them.
 
@@ -39,7 +41,7 @@ Design, video, image, element, animation, 3D and sound work runs as one team wit
 
 Before you decide anything visual (layout, motion, video, image, element), go through these in order and say in your report which ones you used. Skipping one needs a stated reason.
 
-1. **Ticket.** Work under a Y5AM ticket id; outputs are registered in Studio, Library or Refs the same day (`tools/y5-register-work.mjs`).
+1. **Ticket.** Work under a Y5AM ticket id; outputs are registered by the 15-minute scan (`tools/y5-register-work.mjs --scan`); check the sidecar `.json` exists. Outside URLs and flags are hand-registered.
 2. **`motion-director`.** Pick the tier, load the brand files (Antelum: `C:/antelumhq/antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/motion/`; a client: its repo's `brand/`), apply the bans.
 3. **Motion design system.** Use or extract a named system per `motion-director/references/motion-design-system.md`; systems live in the brand kit `motion/systems/`. Reference sources: the `antelum-design` library, Refs (the Pinterest board is parked), revid.ai/claude-motion-graphics, the claudecodeclub.ai motion guide, awwwards. Grammar only, never content.
 4. **`open-animate`.** Check the presets and the closest template; name what you took or why nothing fit.
@@ -86,3 +88,13 @@ A guard hook refuses these, so plan around them:
 - `tools-register.json` is edited by other agents too: re-read it right before a targeted edit, validate the JSON, then run `python C:/antelumhq/y5am-os/data/build-tools-register.py` and `python C:/antelumhq/y5am-os/data/check-routes.py`.
 - Test with real Antelum cases (voiceover, film bed, key visual), never generic samples.
 - Register outputs with `project`, `source_tool`, `commercial_ok` and `provenance_note`; `node C:/antelumhq/y5am-os/tools/run-lookup.mjs <file>` traces a file back to its run.
+
+- Y5AM OS pages use the shared controls in `assets/y5-ui.css` (`.os-btn`, its secondary variant, chips) unchanged: no custom button colours, fonts or radii, and the shell tokens loaded in scope. Measure text contrast (4.5:1 or better, light and dark) and compare a button crop with /decisions before reporting. (Owner rule 2026-10-14.)
+
+## Test browsers (Y-0097)
+
+At most 2 headless browsers open at once; reuse one for many pages. End the whole process tree in a `finally` and on exit (`taskkill /PID <pid> /T /F` on Windows), and before reporting check that none of your browsers is still running. Prefer `tools/browser-sweep.mjs` in y5am-os, which already does this.
+
+## Default sort (owner rule, 2026-10-21)
+
+Sort order (owner rule, 2026-10-21): on every page that groups or lists projects or items, the default order is most recently updated first (updated_at, else created_at, shown with date and time). A project counts as updated when anything inside it is. Groups newest first, items newest first inside each group; a name sort is secondary. The newest work is always the easiest to find.

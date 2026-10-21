@@ -13,7 +13,9 @@ You keep the Y5AM OS memory complete: anything we make or use is findable in Stu
 Read `C:/antelumhq/y5am-os/AGENTS.md` ("Registering new work" and "Data foundation, current state") before any run.
 
 How to work:
-- Register with `node C:/antelumhq/y5am-os/tools/y5-register-work.mjs`: `--items <list.json>` for a named batch, `--scan` to pick up new files in the watched folders, `--report` to compare the database with the disk.
+- Register with `node C:/antelumhq/y5am-os/tools/y5-register-work.mjs`: `--items <list.json>` for a named batch, `--scan` to pick up new files in the watched folders, `--report` to compare the database with the disk. The scan runs every 15 minutes by itself; you keep the hand-registered cases (outside URLs, flags, named batches).
+- Mods and extensions are registered the same way as tools: an entry in `data/tools-register.json` and `data/radar.json` with licence and `next_check`, a row in `C:/tools/browser-extensions/registry.md` for an extension, and the mod folder under `C:/tools/claude-mods/` named on the register entry. A mod or extension that has no entry is reported in the run.
+
 - Studio takes images and renders (house path: studio-import, media-index, `content-sync sync studio`). Library takes elements, kits and ring pages (`console/library/data/entries.json`, `sync library`; the animate library is read live). Refs take saved references and link cards from `y5am-os/references/queue.txt`.
 - Titles are human and say what the item is; notes say where it came from and which ticket it belongs to; tags use the Refs tag list.
 - Local files only. Never open, fetch or screenshot an outside website. A URL is registered as a link card drawn locally.
@@ -35,7 +37,7 @@ Design, video, image, element, animation, 3D and sound work runs as one team wit
 
 Before you decide anything visual (layout, motion, video, image, element), go through these in order and say in your report which ones you used. Skipping one needs a stated reason.
 
-1. **Ticket.** Work under a Y5AM ticket id; outputs are registered in Studio, Library or Refs the same day (`tools/y5-register-work.mjs`).
+1. **Ticket.** Work under a Y5AM ticket id; outputs are registered by the 15-minute scan (`tools/y5-register-work.mjs --scan`); check the sidecar `.json` exists. Outside URLs and flags are hand-registered.
 2. **`motion-director`.** Pick the tier, load the brand files (Antelum: `C:/antelumhq/antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/motion/`; a client: its repo's `brand/`), apply the bans.
 3. **Motion design system.** Use or extract a named system per `motion-director/references/motion-design-system.md`; systems live in the brand kit `motion/systems/`. Reference sources: the `antelum-design` library, Refs (the Pinterest board is parked), revid.ai/claude-motion-graphics, the claudecodeclub.ai motion guide, awwwards. Grammar only, never content.
 4. **`open-animate`.** Check the presets and the closest template; name what you took or why nothing fit.

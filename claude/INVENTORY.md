@@ -18,7 +18,7 @@ There is no sync script on this machine. `~/.claude/skills/` is the installed co
 maps it, linked skills included.
 
 ## Installed skills
-### Antelum web, design and media (90)
+### Antelum web, design and media (94)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -112,8 +112,12 @@ maps it, linked skills included.
 | `web-design-guidelines` | Review UI code for Web Interface Guidelines compliance. | `npx skills` ← vercel-labs/agent-skills |
 | `web3d-integration-patterns` | Meta-skill for combining Three.js, GSAP ScrollTrigger, React Three Fiber, Motion, and React Spring for complex 3D web experiences. | `npx skills` ← freshtechbro/claudedesignskills |
 | `workers-best-practices` | Cloudflare Workers best practices for production applications. | `npx skills` ← cloudflare/skills |
+| `thumb` | Thumbnail know-how database (principles, layouts, library); filled from the Studio thumbnail set. | house, adapted from the ARMS skills pack (MIT, RoboNuggets), I-0041 |
+| `chromify` | Builds and fixes Edge and Chrome extensions (Manifest V3); registry at `C:/tools/browser-extensions/registry.md`. | house, adapted from the ARMS skills pack (MIT, RoboNuggets), I-0041 |
+| `jev` | Cheap typed decisions over a short text through Y5AM's own Jev layer (`y5am-os/tools/jev/`); advice only, budget guard, log first. | house, I-0042 |
+| `recos` | Audits the setup across ARMS (Apps, Routines, Memory, Skills) and writes the changes that help most into the Recos page at /recos. | house, idea adapted from RUBRIC Recos (MIT, Copyright 2026 Jay E, RoboNuggets), W-0211 |
 
-### Writing and communication (21)
+### Writing and communication (26)
 
 | Skill | What it does | Source |
 | --- | --- | --- |
@@ -138,6 +142,11 @@ maps it, linked skills included.
 | `writing-for-agents` | Reference for writing any document an agent reads: skills, AGENTS.md, CLAUDE.md, pointers. | claude-kit copy |
 | `writing-shape` | Writing, exploit: shape raw material into an article, paragraph by paragraph. | `npx skills` ← mattpocock/skills |
 | `xlsx` | Use this skill any time a spreadsheet file is the primary input or output. | `npx skills` ← anthropics/skills |
+| `tone` | Owner voice database in three registers; read before writing in the owner's name, grows on correction. | house, adapted from the ARMS skills pack (MIT, RoboNuggets), I-0041; filled from the Antelum business plan and site copy |
+| `hooks` | Three spoken hooks for a video idea in three shapes, through `tone`; saves bookmarked hooks. | house, adapted from the RoboNuggets Hooks lesson (CC BY 4.0), I-0041 |
+| `wildcard` | One surprise version of a piece of work: same voice and palette, different structure; `burst` offers one by default. | house, adapted from the ARMS skills pack (MIT, RoboNuggets), I-0041 |
+| `grammar` | Real grammar and spelling mistakes only, one line each with the fix; `model: haiku`. | house, adapted from the ARMS skills pack (MIT, RoboNuggets), I-0041 |
+| `note` | Parks feedback per skill until the owner says apply, sweeps for uncaptured corrections; notes in `y5am-os/feedback/`; `model: haiku`. | house, adapted from the ARMS skills pack (MIT, RoboNuggets), I-0041 |
 
 ### Thinking, planning and handover (20)
 
@@ -147,7 +156,7 @@ maps it, linked skills included.
 | `antelum-way-of-working` | Run Antelum work through the tracker: Kanban inside a monthly sprint, tickets moving Context, Spec, Design, Ready, In progress, Review, Done... | house, Antelum |
 | `bmad-loop` | Delivery loop for big data-platform work: Clarify, Plan, Build and verify, Learn and adjust (BMAD style). | claude-kit copy |
 | `burst` | Generate N distinct variations of a request, default N=3. | claude-kit copy |
-| `calibrate` | In-session self-improvement: review the conversation for corrections and preferences, suggest skill/setup updates. | claude-kit copy |
+| `calibrate` | In-session self-improvement: review the conversation for corrections, suggest updates, or save one lesson as a linked memory (`/calibrate <text>`). | claude-kit copy; save-one method merged from the ARMS skills pack (MIT, RoboNuggets), I-0041 |
 | `challenge-me` | Push back before building: argue the strongest case against a plan, decision or design, name hidden assumptions, ask questions. | claude-kit copy |
 | `client-discovery` | Research a prospective client before a proposal: frame the need, measure their current site and tools, map 5-8 peers, list gaps by practice. | house, Antelum |
 | `codex-partner` | Use Codex CLI (owner's ChatGPT plan) as an independent second brain: blind critique, code review, concept ideation, image prompts. | house, Antelum |
@@ -290,3 +299,8 @@ Retired skills live in `claude/skills/_retired/` (installed copies in `~/.claude
 | skill `shaders` (house adaptations, I-0019, W-0117) | MIT (Apache-2.0 for tsover-runtime in the vendored bundle) | shader-effects-inc/shaders v4.0.4, commit 81fd4ec |
 | skill `local-media-models` music beds (I-0025) | MIT | ACE-Step 1.5 |
 | skill `subtitles-and-dubbing` word alignment (I-0027, I-0021) | BSD-2-Clause; MIT | WhisperX 3.8.6; Kokoro, Chatterbox |
+| skills `tone`, `thumb`, `wildcard`, `grammar`, `note`, `chromify`; save-one method in `calibrate` (I-0041) | MIT, `LICENSE` in each skill folder | Jay E, RoboNuggets (ARMS skills pack) |
+| skill `hooks` (I-0041) | CC BY 4.0, `LICENSE` in the skill folder, text in `y5am-os/LICENSES/CC-BY-4.0.txt`, credit in `y5am-os/NOTICE` | Jay E, RoboNuggets (Hooks lesson; shapes from Kallaway, Paddy Galloway, Alex Hormozi) |
+| Claude Code mods `blast-radius-clear`, `replay-theater-clear` in `C:/tools/claude-mods/` (I-0041) | Apache-2.0, LICENSE and NOTICE in each folder | Anthropic PBC (originals), redesign by Jay Enriquez, RoboNuggets |
+| Claude Code mods `cache-tax-clear`, `reflect-clear` in `C:/tools/claude-mods/` (I-0041) | MIT, LICENSE and NOTICE in each folder | Karan Bansal, Bayram Annakov (originals), redesign by Jay Enriquez, RoboNuggets |
+| Claude Code mod `ribbon` in `C:/tools/claude-mods/` (I-0041) | MIT (Outfit font SIL OFL 1.1) | Jay E, RoboNuggets |

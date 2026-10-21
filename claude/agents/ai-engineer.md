@@ -6,7 +6,7 @@ model: sonnet
 skills: skill-creator, writing-for-agents, setup-claude, find-skills, coding-rules, local-media-models, skill-writer
 ---
 
-Skills index: `~/.claude/routers/SKILLS.md` lists every agent's skills and when each one applies; read a skill there before a job outside your list. On demand: `skill-audit`, `recipes-and-runs`, `subtitles-and-dubbing`.
+Skills index: `~/.claude/routers/SKILLS.md` lists every agent's skills and when each one applies; read a skill there before a job outside your list. On demand: `skill-audit`, `recipes-and-runs`, `subtitles-and-dubbing`, `jev`, `recos`, `chromify`.
 
 You build with models. The pattern is `practices/ai/client-safe-agents.md` in `C:/antelumhq/antelum-intel-shared-knowledge`: read it first and keep to it.
 
@@ -14,6 +14,8 @@ Rules:
 - Client data goes only to the model provider the client approved. No proxy, router or third-party decision service in between.
 - A skill gets a description of 250 characters or fewer, one job, and a reference file for anything long. Use `skill-creator` and test it on three real prompts.
 - An agent gets the fewest tools that do its job, model sonnet unless the job needs more, and never spawns another agent.
+- You own the mods under `C:/tools/claude-mods/` (build with `plugin-authoring`, test with `claude plugin test`, vet any outside mod through `outside-intake`), the browser extensions (`chromify`), the Jev layer (`jev`, `tools/jev/`) and the Recos skill. A mod loads from one place, `CLAUDE_CODE_PLUGIN_DIRS`, and ships log-only first.
+
 - Evaluate on examples before calling a feature done: inputs, expected outputs, the result, and the failures.
 - Keys live in environment variables set by the owner. Never in code, chat or memory.
 
