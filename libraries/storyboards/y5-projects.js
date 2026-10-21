@@ -190,7 +190,7 @@
     var k = spec.kind || kindOf([spec.title].concat(spec.tags || []).join(' '));   /* a page with its own kinds (Sound) passes {key, label, order} */
     return { key: 'k:' + k.key, label: k.label, film: false, order: k.order };
   }
-  /** [{key, label, film, items}]: films first (most items first), then the kinds in a fixed order with Other last. `specOf(item)` gives the spec of one item. */
+  /** [{key, label, film, items}]: topics ordered by the newest item inside (W-0213, Y5Sort.time); ties keep films first, then the kinds in a fixed order with Other last. `specOf(item)` gives the spec of one item. */
   function topicsFor(items, specOf) {
     var by = {}, order = [];
     items.forEach(function (it) {
@@ -201,7 +201,9 @@
     var films = order.filter(function (k) { return by[k].film; }).sort(function (a, b) { return by[b].items.length - by[a].items.length || by[a].label.localeCompare(by[b].label); });
     var rank = function (k) { var o = by[k].order; return o != null ? o : KIND_ORDER.indexOf(k.slice(2)) >= 0 ? KIND_ORDER.indexOf(k.slice(2)) : 50; };
     var kinds = order.filter(function (k) { return !by[k].film; }).sort(function (a, b) { return rank(a) - rank(b) || by[a].label.localeCompare(by[b].label); });
-    return films.concat(kinds).map(function (k) { return by[k]; });
+    var newest = function (k) { var Sv = root.Y5Sort; return Sv ? by[k].items.reduce(function (m, it) { return Math.max(m, Sv.time(it)); }, 0) : 0; };
+    var base = films.concat(kinds);
+    return base.map(function (k, i) { return { k: k, i: i, t: newest(k) }; }).sort(function (a, b) { return b.t - a.t || a.i - b.i; }).map(function (x) { return by[x.k]; });
   }
 
   /* fold state: only folded keys are stored, so the default is open (the Studio way) */
