@@ -15,7 +15,7 @@ How it reaches the OS:
 - **Micro Apps.** Board rows are added only by patch scripts (`_install/antelum-microapps.js`, `antelum-microapps-2.js`), each keyed on its own marker. A new batch gets a new script and marker.
 - **Skills and memory.** `node claude/sync.mjs export` copies `~/.claude` skills, agents, routers and the memory of the listed projects into the repo; `install` goes the other way. The owner runs the export and commit for memory, because copying memory into a GitHub-bound repo is blocked for Claude.
 
-`libraries/` uses Git LFS for media. Members-only community kits (video-design-templates, element-picker, storyboards, editor) live there for internal use and are never published or put on the ring.
+`libraries/` uses Git LFS for media. Members-only community kits (video-design-templates, storyboards, editor) live there; the Element Picker is local only in `C:/tools/element-picker/` for internal use and are never published or put on the ring.
 
 **Why:** the owner wants one place for company knowledge that Y5AM reads, saved in GitHub (2026-10-02).
 

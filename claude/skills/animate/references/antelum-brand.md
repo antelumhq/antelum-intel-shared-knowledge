@@ -57,4 +57,4 @@ New Antelum elements go under `assets/components/antelum-<name>/` and are regist
 
 ## Picking elements back out
 
-To reuse a piece of a finished video, run the Element Picker: `py serve.py <video-folder>` from `C:/antelumhq/antelum-intel-shared-knowledge/libraries/element-picker/`, open the link it prints, pause, click the element, save. It copies selector, box and time for the agent. Register anything reused in the library as `antelum-<name>`.
+To reuse a piece of a finished video, run the Element Picker: `py serve.py <video-folder>` from `C:/tools/element-picker/` (local only, never in a repo; members licence), open the link it prints, pause, click the element, save. It copies selector, box and time for the agent. Register anything reused in the library as `antelum-<name>`.

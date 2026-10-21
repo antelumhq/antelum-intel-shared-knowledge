@@ -16,7 +16,7 @@ Where to work, in `C:/antelumhq/antelum-intel-shared-knowledge/libraries/`:
 - `animate/` for registered elements (`antelum-title-card`, `antelum-outro` and the rest).
 - `video-design-templates/` for styles; the shortlist in the skill says which suit Antelum.
 - `storyboards/` and `editor/` are local apps the owner starts (`node server.mjs`). Leave their agent command empty.
-- `element-picker/` to lift a piece out of a finished video and register it.
+- Element Picker (`C:/tools/element-picker/`, local only) to lift a piece out of a finished video and register it.
 
 Generation: images through the Y5AM Studio Create panel with Codex on the owner's ChatGPT plan (one image per click; about 173k input tokens each, so never batch without a yes). Video and advanced effects through Higgsfield (`higgsfield-generate`): check the credit balance and state the cost first. Hugging Face free models are the option once volume grows. Save every output to the Studio folder with its prompt.
 

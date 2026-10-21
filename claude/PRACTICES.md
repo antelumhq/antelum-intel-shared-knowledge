@@ -37,7 +37,7 @@ What Y5AM can deliver: interface design, design systems, accessibility, usabilit
 | `ui-ux-pro-max`, `frontend-design`, `modern-web-design`, `animated-component-libraries` | Generic |
 | `accessibility`, `core-web-vitals`, `seo-audit` | Generic |
 | `figma-use` (Figma MCP connected) | Generic |
-| Element Picker (`libraries/element-picker`) | Members-only, internal |
+| Element Picker (`C:/tools/element-picker`, outside every repo) | Members-only, internal |
 | Agent `ui-ux-reviewer` | Antelum |
 
 Gaps: an Antelum UX review checklist (charter, WCAG 2.2 AA, French copy, reduced motion) that `accessibility` and `ui-ux-pro-max` both point to; a Figma file of the Antelum tokens.
