@@ -110,6 +110,7 @@ What Y5AM can deliver: AI chat and automation (the hands), agents tied to real t
 | Y5AM OS itself (board, brain, console) | House, in the Antelum identity |
 | Model Router and community Jev proxies | Reviewed and skipped: they put a proxy in front of the model and send data outside (`practices/ai/community-kit-review.md`) |
 | `jev`: the Y5AM Jev layer in `y5am-os/tools/jev/`, typed decisions over a short text, advice only, scrubbed prompts, a monthly budget guard, log first; panel at `/jev` | Antelum |
+| Skills per agent (`practices/ai/skills-per-agent.md`): core, kit, house core, `team-rules`, the Kit line and its hook, the per-agent budget enforced by `skills-index.py --check`, and the replay quality test an agent passes before it moves to a lighter setup; Jev logs a kit pick beside the lead's | Antelum |
 | `handoff`: writes the session handoff file at the context ceiling or before a cold resume, from one template | Antelum |
 | `recos`: weekly audit of Apps, Routines, Memory and Skills into the Recos page | Antelum |
 | `calibrate` (with the save-one method), `note` (parks feedback per skill until the owner says apply), `grammar` (mistakes only) | House |

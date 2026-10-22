@@ -228,6 +228,39 @@ maps it, linked skills included.
 | `goal-setting` | Write objectives, development goals and review answers with a FAST frame and SMART evidence, for the owner or a client team. | claude-kit copy |
 | `weekly-client-update` | Write the weekly status email to a client engagement's sponsor from the board snapshot, git log and memory. | house |
 
+## Skill loading: kits, house cores and team rules
+
+How agents load skills: a core in the agent file, a kit named in the brief, shared rules once. Method: `practices/ai/skills-per-agent.md`.
+
+### Kits (`~/.claude/kits/`)
+
+| Kit | Holds | Source |
+| --- | --- | --- |
+| `site-build` | `accessibility`, `web-design-guidelines`, `core-web-vitals` | house, Antelum |
+| `site-api` | Workers, Next.js on Cloudflare, endpoints and feeds | house, Antelum |
+| `web-motion` | `gsap-core`, `gsap-scrolltrigger`, `review-animations` | house, Antelum |
+| `3d-webgl` | `threejs-webgl`, `web3d-integration-patterns`, `shaders` | house, Antelum |
+| `page-review` | `web-design-guidelines`, `impeccable`, `design-taste-frontend`, `review-animations`, `core-web-vitals`, `apple-hig` | house, Antelum |
+| `film` | HyperFrames, storyboards, media, blind critique and motion review | house, Antelum |
+| `deck-and-layout` | `master-slides`, `slide-principles`, `icon-system`, `humanizer` | house, Antelum |
+| `script-and-copy` | Scripts, voiceover, captions and website copy | house, Antelum |
+
+### House cores (`~/.claude/kits/cores/`)
+
+| House core | Digest of | Source |
+| --- | --- | --- |
+| `hallmark` | `hallmark`: disciplines, slop test, audit verb | house digest, upstream hash recorded |
+| `emil-design-eng` | `emil-design-eng`: decision rules and review checklist | house digest, upstream hash recorded |
+| `design-taste-frontend` | `design-taste-frontend`: direction picker and bans | house digest, upstream hash recorded |
+| `humanizer` | `humanizer`: pattern list without the long examples | house digest, upstream hash recorded |
+
+### Team rules skills
+
+| Skill | What it does | Source |
+| --- | --- | --- |
+| `team-rules` | Standing rules every agent shares: shell hygiene, the test-browser cap, the pointer to the visual-work order. | house |
+| `team-rules-creative` | Rules for the creative agents: hand-offs, the generation chain and its lessons, the visual-work pointer. | house |
+
 ## Subagents (38)
 
 Installed in `~/.claude/agents/`, all on the Y5AM Console's Team tab and in the skill tree.
