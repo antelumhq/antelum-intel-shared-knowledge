@@ -1,8 +1,8 @@
 # The Claude estate
 
 One page for everything Claude-related on this machine: which skills and subagents are
-installed, and where each one comes from. Regenerated on 12 October 2026 from what is actually in
-`~/.claude/skills/` and `~/.claude/agents/`; run `/skill-audit` to check it again.
+installed, and where each one comes from. Written on 12 October 2026 from what is actually in
+`~/.claude/skills/` and `~/.claude/agents/`, with the kits, house cores and team rules added on 22 October 2026; run `/skill-audit` to check it again.
 
 ## Where each thing is canonical
 
