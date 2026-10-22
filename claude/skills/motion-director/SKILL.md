@@ -3,7 +3,7 @@ name: motion-director
 description: "Direction harness in front of every visual build (film, deck, chart, page): tier, brand files, reference grammar, beat grid, sound, scored critique. Triggers: \"direct this\", \"brief this video\", \"level up the design\", \"critique this video\"."
 ---
 
-Updated: 2026-10-14
+Updated: 2026-10-21
 
 # Motion director
 
@@ -79,6 +79,18 @@ Tool choice and the final-only method for any creative job (which tools, in what
     film can take many rounds and hours; agree the ceiling first.
 13. **Owner film and design rules.** Style library default, apps as floating cards on the halo, no
     arrows, launch structure, pace, voice and lockup timing: `studio-rules.md` sections 2c and 2d.
+
+## The visual-work order
+
+The seven steps every visual job goes through, in this order (layout, motion, video, image, element). This list is the single source: the ticket field `stepsUsed` names exactly these seven steps, and other skills and agents link here instead of repeating them. Say in your report which you used; a skipped step is recorded with its reason, never left out.
+
+1. **ticket**: work under a Y5AM ticket id; the 15-minute scan (`tools/y5-register-work.mjs --scan`) registers outputs in Studio, Library or Refs the same day; check the sidecar `.json` exists. Outside URLs and flags are hand-registered.
+2. **motion-director**: pick the tier, load the brand files (Antelum: `C:/antelumhq/antelum-website/antelum-graphic-identity-kit/antelum-brand-kit/motion/`; a client: its repo's `brand/`), apply the bans.
+3. **motion system**: use or extract a named system per `motion-director/references/motion-design-system.md`; systems live in the brand kit `motion/systems/`. Reference sources: the `antelum-design` library, Refs (the Pinterest board is parked), revid.ai/claude-motion-graphics, the claudecodeclub.ai motion guide, awwwards. Grammar only, never content. When the brief points at an existing animation or a reference page, pick the element first: Element Picker (`C:/tools/element-picker/`, local only) for HyperFrames, GSAP, CSS and canvas scenes (selector, time range, region PNG), or the capture button of the Y5AM References extension for a live site (`<web-capture>` JSON with styles and timing hints). Say which you used.
+4. **open-animate**: check the presets and the closest template; name what you took or why nothing fit.
+5. **free first**: the animate library (`libraries/animate`), `libraries/y5am-ui`, SVG and code (HyperFrames, GSAP, Lottie, Three.js); Codex images on the owner's plan for raster.
+6. **generation-budget** (paid last, and only when final): a paid tool (Higgsfield or any credit-billed model) gets one call for a locked job, never an experiment; explore and iterate on free tools only (Codex stills, SVG and code previz, HyperFrames previews, storyboards). Before the paid call, write a pre-flight sheet on the ticket: the approved free draft it reproduces and the owner's yes on it; the locked prompt, reference images, model and settings (duration, resolution, aspect, seed); why this tool beats the free route; the live quote and bucket; what done looks like. If the result misses, stop and report: no retry without a new pre-flight and a new yes. Runs through `generation-budget`: Studio or the guarded connector only, caps 10 credits per call and 40 a day.
+7. **critique**: `motion-director` critique loop: 8 or more on every axis, three rounds at most; ui-ux-reviewer checks pages.
 
 ## Workflow
 

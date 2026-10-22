@@ -31,6 +31,12 @@ this loop on every draft, for videos, decks, charts and pages alike.
    (`brand_check.py <file> --type still|illustration|social_9x16|deck_slide`, command and limits in
    `creative-toolchain/references/generation-chain.md` step 6). It warns only; aim for 10, fix what it
    names, and put its overall score in the report. It cannot see font, easing or fade-only text.
+1a. **Timing variations** (before scoring, for any piece whose feel depends on ease, duration or stagger). Run
+   `node C:/antelumhq/y5am-os/tools/timing-variations.mjs --comp <hyperframes project> --out <folder>`: it renders
+   three token sets (calm, standard, energetic) using only values from the brand motion tokens, and writes a contact
+   sheet (one row per variation) and a side-by-side clip to a new `run-NNN` folder. The composition exposes its
+   timing as CSS variables (`--t-ease`, `--t-dur`, `--t-stagger`) or data attributes. Score the rows, pick one with
+   the reason, then run the loop on the pick only. Never add an ease or duration that is not a token.
 2. Score each axis with one line of evidence pointing at a still or timestamp.
 3. Fix the lowest axis first. Change one thing per axis per round.
 4. Re-render and rescore. Stop when every applicable axis is 8 or more (mark the others n/a).

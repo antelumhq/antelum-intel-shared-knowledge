@@ -1,10 +1,10 @@
 # EffectCraft (After Effects-style motion graphics)
 
-Updated: 2026-10-08 · tested on 0.6.0
+Updated: 2026-10-21 · tested on 0.13.0
 
 See also: learnings in `references/learnings/effectcraft.md` (tips, gap fillers, open bugs).
 
-CLI: `C:/tools/craft-apps/effectcraft/effectcraft-0.6.0-windows-x64-portable/effectcraft-cli.exe`
+CLI: `C:/tools/craft-apps/effectcraft/effectcraft-0.13.0-windows-x64-portable/effectcraft-cli.exe`
 Repo: github.com/storytold/effectcraft · docs/agents.md in the repo has the cookbook.
 
 ## Subcommands
@@ -36,7 +36,7 @@ issue #190), no `.prproj`.
 `renderQueue.render {"wait":true}`, `essential.set` (template controls), `file.exportLottie`,
 `footage.check`. Name every layer when it is created. A `batch` is one undo step.
 
-## Tested recipe: 2 s title comp, preview, MP4, Lottie (0.6.0)
+## Tested recipe: 2 s title comp, preview, MP4, Lottie (0.13.0)
 
 `smoke.jsx`:
 
@@ -56,7 +56,7 @@ pos.setValueAtTime(1, [420, 360]);
 ```sh
 effectcraft-cli script smoke.jsx --empty --save-as smoke.ecproj
 effectcraft-cli render-frame smoke.ecproj --time 1.5 --max-side 1280 --out smoke-preview.png --json
-effectcraft-cli render --comp Main --out smoke.mp4 --format h264 smoke.ecproj     # 0.7 s for 2 s of 720p
+effectcraft-cli render --comp Main --out smoke.mp4 --format h264 smoke.ecproj     # under 1 s for 2 s of 720p
 effectcraft-cli exec file.exportLottie '{"comp":"Main","path":"smoke.json"}' smoke.ecproj --json
 ```
 
@@ -68,7 +68,7 @@ took about 10 minutes on the guide's machine.
 
 | Quirk | Fix |
 |---|---|
-| `layer.property("Position")` and `layer.sourceText` return null in 0.6.0 (a TypeError at that line) | Use `layer.transform.position` and `layer.text.sourceText` (or `property("Transform").property("Position")`) |
+| `layer.property("Position")` and `layer.sourceText` returned null in 0.6.0 (a TypeError at that line); both return a property in 0.13.0 | The long forms `layer.transform.position` and `layer.text.sourceText` still work |
 | Script errors print `file:line:col: message` and exit 1, but the project is still saved with what ran before | Read the exit status and message, delete nothing, re-run from `--empty` |
 | Scripts cannot write files or reach the network | Preferences, Scripting and Expressions, Allow Scripts to Write Files; otherwise write files from the shell |
 | Particle Birth Rate keys ignored (guide) | Scripted spark layers |

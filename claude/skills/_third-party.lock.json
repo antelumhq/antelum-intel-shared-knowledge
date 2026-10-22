@@ -6,19 +6,19 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/blader/humanizer.git",
       "skillPath": "SKILL.md",
-      "skillFolderHash": "225a6f39ac85f76ee48dbad772ea4abe4ed6c9d8",
+      "skillFolderHash": "8c307f367c91bd974002f10f2be2965d642c13df",
       "pluginName": "humanizer",
       "installedAt": "2026-10-02T06:41:05.799Z",
-      "updatedAt": "2026-10-02T06:41:05.799Z"
+      "updatedAt": "2026-10-21T09:42:57.181Z"
     },
     "i-have-adhd": {
       "source": "ayghri/i-have-adhd",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ayghri/i-have-adhd.git",
       "skillPath": "skills/i-have-adhd/SKILL.md",
-      "skillFolderHash": "72dc6e3e9d0f8d906579a235edb7b2a402d7b8e1",
+      "skillFolderHash": "759f1e56d0d2fdd3819d2a53b81e72767c08d914",
       "installedAt": "2026-10-02T06:41:08.407Z",
-      "updatedAt": "2026-10-02T06:41:08.407Z"
+      "updatedAt": "2026-10-21T09:42:58.672Z"
     },
     "gsap-core": {
       "source": "greensock/gsap-skills",
@@ -80,18 +80,18 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
       "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
-      "skillFolderHash": "48a35ed8010c1667ad9ab22c9c307949ac4eeb6f",
+      "skillFolderHash": "0b6619c11598d7ce32041044cb2e6fc6adea1efc",
       "installedAt": "2026-10-02T06:41:31.444Z",
-      "updatedAt": "2026-10-02T06:41:31.444Z"
+      "updatedAt": "2026-10-21T09:43:01.693Z"
     },
     "figma-use": {
       "source": "figma/mcp-server-guide",
       "sourceType": "github",
       "sourceUrl": "https://github.com/figma/mcp-server-guide.git",
       "skillPath": "skills/figma-use/SKILL.md",
-      "skillFolderHash": "c5d264245779f34ac68dc4e18ee0b21a867ebfe4",
+      "skillFolderHash": "c9dac0f5837fe77e27acb822e0bebff0c39b2f7d",
       "installedAt": "2026-10-02T06:41:35.173Z",
-      "updatedAt": "2026-10-02T06:41:35.173Z"
+      "updatedAt": "2026-10-21T09:43:03.869Z"
     },
     "higgsfield-generate": {
       "source": "higgsfield-ai/skills",
@@ -108,9 +108,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/sanity-io/agent-toolkit.git",
       "skillPath": "skills/sanity-best-practices/SKILL.md",
-      "skillFolderHash": "1d07d98b5bd19a0d348ebaddce9087a4b9f95d59",
+      "skillFolderHash": "cb6f8439c3ac666b7a20d097e73219a2ee7ede0a",
       "installedAt": "2026-10-02T06:41:41.729Z",
-      "updatedAt": "2026-10-02T06:41:41.729Z"
+      "updatedAt": "2026-10-21T09:43:05.975Z"
     },
     "nextjs-on-cloudflare": {
       "source": "cloudflare/skills",
@@ -126,9 +126,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/skills.git",
       "skillPath": "skills/workers-best-practices/SKILL.md",
-      "skillFolderHash": "46b2eac6a1a81c6bfbc01164f93f0432ee3d9751",
+      "skillFolderHash": "60b76163741cb3464f710138ee2023e06403aaa5",
       "installedAt": "2026-10-02T06:41:47.607Z",
-      "updatedAt": "2026-10-02T06:41:47.607Z"
+      "updatedAt": "2026-10-21T09:43:07.538Z"
     },
     "core-web-vitals": {
       "source": "addyosmani/web-quality-skills",
@@ -162,9 +162,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
       "skillPath": "skills/seo-audit/SKILL.md",
-      "skillFolderHash": "88e419e823dc951fc243243ec91e888c5088f7f1",
+      "skillFolderHash": "dedc690c587c376951526c087a567f207c070595",
       "installedAt": "2026-10-02T06:41:59.548Z",
-      "updatedAt": "2026-10-02T06:41:59.548Z"
+      "updatedAt": "2026-10-21T09:43:10.559Z"
     },
     "find-skills": {
       "source": "vercel-labs/skills",
@@ -243,9 +243,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/jeffallan/claude-skills.git",
       "skillPath": "skills/spark-engineer/SKILL.md",
-      "skillFolderHash": "c3609b8383f9365262ebd29fae298a7bb34d6b86",
+      "skillFolderHash": "508af28c58d07391f33ab4b37b47f963c672dac8",
       "installedAt": "2026-10-02T07:20:40.022Z",
-      "updatedAt": "2026-10-02T07:20:40.022Z"
+      "updatedAt": "2026-10-21T09:43:13.030Z"
     },
     "docx": {
       "source": "anthropics/skills",
@@ -292,9 +292,383 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/pbakaus/impeccable.git",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "skillFolderHash": "08f8aeb10beb9b8f70f90660f0a1634551304926",
+      "skillFolderHash": "f09f5ad7f7d913f9d4eeecd464c59868b27406ba",
       "installedAt": "2026-10-02T19:26:24.279Z",
-      "updatedAt": "2026-10-02T19:26:24.279Z"
+      "updatedAt": "2026-10-21T09:43:17.702Z"
+    },
+    "motion-graphics": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "skillPath": "skills/motion-graphics/SKILL.md",
+      "skillFolderHash": "b91d621a3b589e2046266979c9135599b16b99ab",
+      "installedAt": "2026-10-04T13:33:22.971Z",
+      "updatedAt": "2026-10-19T14:14:51.184Z"
+    },
+    "gsap-plugins": {
+      "source": "greensock/gsap-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/greensock/gsap-skills.git",
+      "skillPath": "skills/gsap-plugins/SKILL.md",
+      "skillFolderHash": "e31ccbdb75cf41f0e7df0fec567f6e07956eaca9",
+      "installedAt": "2026-10-04T13:33:25.697Z",
+      "updatedAt": "2026-10-04T13:33:25.697Z"
+    },
+    "review-animations": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/emilkowalski/skills.git",
+      "skillPath": "skills/review-animations/SKILL.md",
+      "skillFolderHash": "0e0d3cb3e07ca307fe946ccaf57f6c82eb75124a",
+      "installedAt": "2026-10-04T13:33:28.749Z",
+      "updatedAt": "2026-10-04T13:33:28.749Z"
+    },
+    "design-taste-frontend": {
+      "source": "leonxlnx/taste-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/leonxlnx/taste-skill.git",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "skillFolderHash": "2a22452297d559ea5ad97c178879d30ee3ec8022",
+      "installedAt": "2026-10-04T13:33:31.696Z",
+      "updatedAt": "2026-10-21T09:43:51.964Z"
+    },
+    "brandkit": {
+      "source": "leonxlnx/taste-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/leonxlnx/taste-skill.git",
+      "skillPath": "skills/brandkit/SKILL.md",
+      "skillFolderHash": "d278ff748cafab01e4ae5dd7758fc0b53258621c",
+      "installedAt": "2026-10-04T13:37:03.654Z",
+      "updatedAt": "2026-10-04T13:37:03.654Z"
+    },
+    "better-icons": {
+      "source": "better-auth/better-icons",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/better-auth/better-icons.git",
+      "skillPath": "skills/SKILL.md",
+      "skillFolderHash": "49c97e1227b9611b44248acd341c7f188582f937",
+      "installedAt": "2026-10-04T13:37:06.197Z",
+      "updatedAt": "2026-10-04T13:37:06.197Z"
+    },
+    "icon-system": {
+      "source": "owl-listener/designer-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/owl-listener/designer-skills.git",
+      "skillPath": "design-systems/skills/icon-system/SKILL.md",
+      "skillFolderHash": "5a787ca2c23f4355803fb01a4791edee2cdfd167",
+      "installedAt": "2026-10-04T13:37:08.926Z",
+      "updatedAt": "2026-10-04T13:37:08.926Z"
+    },
+    "higgsfield-product-photoshoot": {
+      "source": "higgsfield-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/higgsfield-ai/skills.git",
+      "skillPath": "higgsfield-product-photoshoot/SKILL.md",
+      "skillFolderHash": "80f784106cf0f65f06c82b19931770fa898ec4bc",
+      "pluginName": "higgsfield",
+      "installedAt": "2026-10-06T10:23:25.887Z",
+      "updatedAt": "2026-10-06T10:23:25.887Z"
+    },
+    "higgsfield-marketplace-cards": {
+      "source": "higgsfield-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/higgsfield-ai/skills.git",
+      "skillPath": "higgsfield-marketplace-cards/SKILL.md",
+      "skillFolderHash": "afadf8e315ed8ffa4f8f955002d3e853cc2982fb",
+      "pluginName": "higgsfield",
+      "installedAt": "2026-10-06T10:23:28.448Z",
+      "updatedAt": "2026-10-06T10:23:28.448Z"
+    },
+    "higgsfield-brandkit": {
+      "source": "higgsfield-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/higgsfield-ai/skills.git",
+      "skillPath": "higgsfield-brandkit/SKILL.md",
+      "skillFolderHash": "6b8210a422abc915a92b529eb46bdb4aa02c54a1",
+      "pluginName": "higgsfield",
+      "installedAt": "2026-10-06T10:23:31.403Z",
+      "updatedAt": "2026-10-06T10:23:31.403Z"
+    },
+    "higgsfield-video-explainer": {
+      "source": "higgsfield-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/higgsfield-ai/skills.git",
+      "skillPath": "higgsfield-video-explainer/SKILL.md",
+      "skillFolderHash": "5644c0955628d76a7c4bd8e76e2b0f7e6fc79ebd",
+      "pluginName": "higgsfield",
+      "installedAt": "2026-10-06T10:23:34.050Z",
+      "updatedAt": "2026-10-06T10:23:34.050Z"
+    },
+    "higgsfield-websites": {
+      "source": "higgsfield-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/higgsfield-ai/skills.git",
+      "skillPath": "higgsfield-websites/SKILL.md",
+      "skillFolderHash": "e29119fdaaa117b342a49e23c598263eb96e3e00",
+      "pluginName": "higgsfield",
+      "installedAt": "2026-10-06T10:23:37.106Z",
+      "updatedAt": "2026-10-06T10:23:37.106Z"
+    },
+    "higgsfield-soul-id": {
+      "source": "higgsfield-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/higgsfield-ai/skills.git",
+      "skillPath": "higgsfield-soul-id/SKILL.md",
+      "skillFolderHash": "0f85f4287bddaf59054bfed9be9c139dc1002ce0",
+      "pluginName": "higgsfield",
+      "installedAt": "2026-10-06T10:23:39.891Z",
+      "updatedAt": "2026-10-06T10:23:39.891Z"
+    },
+    "higgsfield-youtube-thumbnail": {
+      "source": "higgsfield-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/higgsfield-ai/skills.git",
+      "skillPath": "higgsfield-youtube-thumbnail/SKILL.md",
+      "skillFolderHash": "0d80160217529b5c91f2f6517591d7e43662bd62",
+      "pluginName": "higgsfield",
+      "installedAt": "2026-10-06T10:23:42.590Z",
+      "updatedAt": "2026-10-06T10:23:42.590Z"
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "skillFolderHash": "3116f3e62dbd02b44a598b1aa690d2a8938e8f89",
+      "installedAt": "2026-10-06T11:33:50.538Z",
+      "updatedAt": "2026-10-06T11:33:50.538Z"
+    },
+    "emil-design-eng": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/emilkowalski/skills.git",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "skillFolderHash": "db7a20dc1d8ad26a0307dcb45ebc79fc372f5c69",
+      "installedAt": "2026-10-06T11:33:53.166Z",
+      "updatedAt": "2026-10-06T11:33:53.166Z"
+    },
+    "hallmark": {
+      "source": "nutlope/hallmark",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nutlope/hallmark.git",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "skillFolderHash": "747c924c4767b4d5fa6f1c59985c87a21c918334",
+      "installedAt": "2026-10-06T11:33:57.735Z",
+      "updatedAt": "2026-10-06T11:33:57.735Z"
+    },
+    "imagegen-frontend-web": {
+      "source": "leonxlnx/taste-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/leonxlnx/taste-skill.git",
+      "skillPath": "skills/imagegen-frontend-web/SKILL.md",
+      "skillFolderHash": "3b5117d349200e33f9c3399344681620079dcc18",
+      "installedAt": "2026-10-06T11:34:00.827Z",
+      "updatedAt": "2026-10-06T11:34:00.827Z"
+    },
+    "writing-beats": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "skillPath": "skills/in-progress/writing-beats/SKILL.md",
+      "skillFolderHash": "3a28fb076fdaaec0927080718abb98fc0f340011",
+      "installedAt": "2026-10-06T14:58:22.350Z",
+      "updatedAt": "2026-10-06T14:58:22.350Z"
+    },
+    "writing-shape": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "skillPath": "skills/in-progress/writing-shape/SKILL.md",
+      "skillFolderHash": "ac92229646fccf7315ae139c37b479b3790617f2",
+      "installedAt": "2026-10-06T14:58:25.530Z",
+      "updatedAt": "2026-10-06T14:58:25.530Z"
+    },
+    "faceless-explainer": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "skillPath": "skills/faceless-explainer/SKILL.md",
+      "skillFolderHash": "43a49f7ff976951ff456975b6316172682f89cd0",
+      "installedAt": "2026-10-06T14:58:28.537Z",
+      "updatedAt": "2026-10-19T14:14:51.171Z"
+    },
+    "music-to-video": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "skillPath": "skills/music-to-video/SKILL.md",
+      "skillFolderHash": "cd5cb49b2ccc621f3dc5a7f21b7d88d4d1880a27",
+      "installedAt": "2026-10-06T14:58:44.125Z",
+      "updatedAt": "2026-10-15T06:39:35.084Z"
+    },
+    "technical-video-script": {
+      "source": "samber/developer-relations-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/developer-relations-skills.git",
+      "skillPath": "skills/technical-video-script/SKILL.md",
+      "skillFolderHash": "54f62cf448f08ef9482934f1efaa05d56c626d18",
+      "installedAt": "2026-10-06T14:58:49.039Z",
+      "updatedAt": "2026-10-06T14:58:49.039Z"
+    },
+    "hyperframes": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "skillFolderHash": "1677476734685435e91839cf62871443c4b83dfc",
+      "installedAt": "2026-10-06T20:53:23.214Z",
+      "updatedAt": "2026-10-21T09:43:19.622Z"
+    },
+    "hyperframes-animation": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "skillPath": "skills/hyperframes-animation/SKILL.md",
+      "skillFolderHash": "284a8f10bb196a6087d52ff6e0e13827602d10ed",
+      "pluginName": "core-skills",
+      "installedAt": "2026-10-06T20:53:23.218Z",
+      "updatedAt": "2026-10-19T14:14:51.177Z"
+    },
+    "hyperframes-audio": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "skillPath": "skills/hyperframes-audio/SKILL.md",
+      "skillFolderHash": "a0f60ce0e9bfc8f7b406b8f366cd899150b3f765",
+      "pluginName": "core-skills",
+      "installedAt": "2026-10-06T20:53:23.221Z",
+      "updatedAt": "2026-10-13T17:18:55.070Z"
+    },
+    "hyperframes-cli": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "skillPath": "skills/hyperframes-cli/SKILL.md",
+      "skillFolderHash": "6386daeb43e830f6a346edd72398869fac235fc6",
+      "pluginName": "core-skills",
+      "installedAt": "2026-10-06T20:53:23.222Z",
+      "updatedAt": "2026-10-19T14:14:51.180Z"
+    },
+    "hyperframes-core": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "skillPath": "skills/hyperframes-core/SKILL.md",
+      "skillFolderHash": "2585691179d4e90b29fc406fb6cac55ff30b6699",
+      "pluginName": "core-skills",
+      "installedAt": "2026-10-06T20:53:23.223Z",
+      "updatedAt": "2026-10-19T14:14:51.181Z"
+    },
+    "hyperframes-creative": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "skillPath": "skills/hyperframes-creative/SKILL.md",
+      "skillFolderHash": "9f6199a8f8cceeb215e1d97129079c80383be4eb",
+      "installedAt": "2026-10-06T20:53:23.224Z",
+      "updatedAt": "2026-10-21T09:43:33.582Z"
+    },
+    "hyperframes-keyframes": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "skillPath": "skills/hyperframes-keyframes/SKILL.md",
+      "skillFolderHash": "3f631bbe5e46e487c9d73af4cbc60a0cc4f48cd3",
+      "pluginName": "core-skills",
+      "installedAt": "2026-10-06T20:53:23.225Z",
+      "updatedAt": "2026-10-06T20:53:23.225Z"
+    },
+    "hyperframes-registry": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "skillPath": "skills/hyperframes-registry/SKILL.md",
+      "skillFolderHash": "44e994d09c67b38791680e8f3ee33d454f7b98e2",
+      "pluginName": "core-skills",
+      "installedAt": "2026-10-06T20:53:23.226Z",
+      "updatedAt": "2026-10-06T20:53:23.226Z"
+    },
+    "hyperframes-studio": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "skillPath": "skills/hyperframes-studio/SKILL.md",
+      "skillFolderHash": "d6839000fac37b56ff86526e115074f8d7ecc2bd",
+      "pluginName": "core-skills",
+      "installedAt": "2026-10-06T20:53:23.226Z",
+      "updatedAt": "2026-10-15T06:39:35.080Z"
+    },
+    "media-use": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "skillPath": "skills/media-use/SKILL.md",
+      "skillFolderHash": "9bb4d31b5e0e4de1e66a345f9dd1bfa24fc686f5",
+      "installedAt": "2026-10-06T20:53:23.227Z",
+      "updatedAt": "2026-10-21T09:43:48.587Z"
+    },
+    "product-launch-video": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "skillPath": "skills/product-launch-video/SKILL.md",
+      "skillFolderHash": "9148e9bb921d4c90219c411553eaf63eceef96d0",
+      "installedAt": "2026-10-06T20:53:23.228Z",
+      "updatedAt": "2026-10-19T14:14:51.186Z"
+    },
+    "isometric-animation": {
+      "source": "iart-ai/explainer-video-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/iart-ai/explainer-video-skills.git",
+      "skillPath": "skills/isometric-animation/SKILL.md",
+      "skillFolderHash": "e1592b1bf94fa406c0511810794a2598c14b24a6",
+      "installedAt": "2026-10-07T09:48:24.384Z",
+      "updatedAt": "2026-10-07T09:48:24.384Z"
+    },
+    "text-to-speech": {
+      "source": "elevenlabs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/elevenlabs/skills.git",
+      "skillPath": "text-to-speech/SKILL.md",
+      "skillFolderHash": "2e48d8845efb3e2a29a3c6684af7a1bf358884ec",
+      "installedAt": "2026-10-07T09:48:27.701Z",
+      "updatedAt": "2026-10-21T09:43:53.908Z"
+    },
+    "cinematic-scroll-storytelling": {
+      "source": "mengto/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mengto/skills.git",
+      "skillPath": "agent-skills/web-design/cinematic-scroll-storytelling/SKILL.md",
+      "skillFolderHash": "421071f24e9cd73c7ded930fd7664650a2b53781",
+      "installedAt": "2026-10-07T17:27:31.000Z",
+      "updatedAt": "2026-10-07T17:27:31.000Z"
+    },
+    "gsap-scrolltrigger-storytelling": {
+      "source": "mengto/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mengto/skills.git",
+      "skillPath": "agent-skills/web-design/gsap-scrolltrigger-storytelling/SKILL.md",
+      "skillFolderHash": "2099f43a1ef8cc32a9f4cdf95f0f4d40044d3f90",
+      "installedAt": "2026-10-07T17:27:47.035Z",
+      "updatedAt": "2026-10-07T17:27:47.035Z"
+    },
+    "collage-layout-expert": {
+      "source": "curiositech/some_claude_skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/curiositech/some_claude_skills.git",
+      "skillPath": ".claude/skills/collage-layout-expert/SKILL.md",
+      "skillFolderHash": "382a3f794006c7a132f0488d81028b827ed1d542",
+      "installedAt": "2026-10-07T17:28:29.841Z",
+      "updatedAt": "2026-10-07T17:28:29.841Z"
+    },
+    "after-effects": {
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/iart-ai/motion-design-skills.git",
+      "skillPath": "skills/after-effects/SKILL.md",
+      "skillFolderHash": "d733363c7547f724d3201824c745649c87d9031c",
+      "installedAt": "2026-10-08T20:37:51.138Z",
+      "updatedAt": "2026-10-08T20:37:51.138Z"
     }
   },
   "dismissed": {}

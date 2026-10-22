@@ -1,10 +1,10 @@
 # DesignCraft (InDesign-style page layout)
 
-Updated: 2026-10-08 · tested on 0.4.0
+Updated: 2026-10-21 · tested on 0.10.0
 
 See also: learnings in `references/learnings/designcraft.md` (tips, gap fillers, open bugs).
 
-CLI: `C:/tools/craft-apps/designcraft/designcraft-0.4.0-windows-x64-portable/designcraft-cli.exe`
+CLI: `C:/tools/craft-apps/designcraft/designcraft-0.10.0-windows-x64-portable/designcraft-cli.exe`
 Repo: github.com/storytold/designcraft · docs/agents.md in the repo is the agent guide.
 
 ## Subcommands
@@ -40,7 +40,7 @@ Preflight: `preflight.run {"minPpi":150}`.
 - Data merge: `data.source.select {"path"}`, `data.placeholder.add`, `data.merge` (makes a new document).
 - Other: `footnote.insert`, `xref.insert`, `table` and `style.table.*`, `font.list`, `font.replace`.
 
-## Tested recipe: one A4 page to PDF and PNG (0.4.0)
+## Tested recipe: one A4 page to PDF and PNG (0.10.0)
 
 `smoke.dcs`:
 

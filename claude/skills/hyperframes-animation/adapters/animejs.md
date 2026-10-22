@@ -5,6 +5,19 @@ description: Anime.js adapter patterns for HyperFrames. Use when writing Anime.j
 
 # Anime.js for HyperFrames
 
+## Contents
+
+- [Contract](#contract)
+- [Loading v4](#loading-v4)
+- [Basic Pattern](#basic-pattern)
+- [Timeline Pattern](#timeline-pattern)
+- [Module Builds](#module-builds)
+- [Determinism](#determinism)
+- [Good Uses](#good-uses)
+- [Avoid](#avoid)
+- [Validation](#validation)
+- [Credits And References](#credits-and-references)
+
 HyperFrames can seek Anime.js instances through its `animejs` runtime adapter. The composition owns the animation objects; HyperFrames owns the clock.
 
 **This page targets v4 (examples pinned to 4.5.0, MIT).** v4 is a hard break from v3 — there is no callable `anime()`, `easing:` is now `ease:`, and ease names lost their `ease` prefix. Writing v3 from memory produces a composition that throws or silently animates nothing.
@@ -128,12 +141,3 @@ npx hyperframes check
 - HyperFrames adapter source: `packages/core/src/runtime/adapters/animejs.ts`.
 - Anime.js v4 docs: https://animejs.com/documentation/
 - v3 → v4 migration (not on animejs.com): https://github.com/juliangarnier/anime/wiki/Migrating-from-v3-to-v4
-
-## House adaptations
-
-Updated: 2026-10-14
-
-- **Vendored, pinned build.** Use `C:/antelumhq/y5am-os/vendor/animejs/4.5.0/anime.umd.min.js` (4.5.0, MIT, published 2026-06-22, sha512 in `INTEGRITY.json`; `node vendor/animejs/verify.mjs` checks it) instead of the CDN line above. `anime.esm.min.js` sits beside it for module use.
-- **Registration helper.** Load `vendor/animejs/hf-register.js` after the bundle. `Y5Anime.register(tl)` pauses the instance and pushes it to `window.__hfAnime`; `Y5Anime.seek(seconds)` seeks every registered instance, for a preview or a headless frame grab. HyperFrames' own adapter still drives the render. Wrap `seek` calls in a statement that returns nothing when you drive them from Playwright, or the timeline object is serialised and the page crashes.
-- **Why it exists.** GSAP's licence bars it from visual animation builders; Anime.js is the fallback there. Choice rule: `hyperframes-animation/SKILL.md`, House adaptations. Worked port: `artifacts/work/research/i-0028/logo-outro.animejs.html` against `logo-outro.gsap.html`.
-- **Known differences from GSAP.** No auto-registration on v4; `to` tweens need explicit from-values for seek-safe frames; the `filter` string interpolates (drop-shadow) but only if both ends have the same function list.

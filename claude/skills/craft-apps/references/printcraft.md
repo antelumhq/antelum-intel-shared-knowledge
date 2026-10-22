@@ -1,12 +1,12 @@
 # PrintCraft (Acrobat-style PDF editor)
 
-Updated: 2026-10-08 · tested on 0.4.0
+Updated: 2026-10-21 · tested on 0.10.1
 
 See also: learnings in `references/learnings/printcraft.md` (tips, gap fillers, open bugs).
 
 PrintCraft is the product name; the repo is `storytold/pdfcraft` and the CLI is `pdfcraft-cli`
-(the guide's `printcraft-cli` does not exist in 0.4.0).
-CLI: `C:/tools/craft-apps/pdfcraft/pdfcraft-0.4.0-windows-x64-portable/pdfcraft-cli.exe`
+(the guide's `printcraft-cli` does not exist, checked 0.10.1).
+CLI: `C:/tools/craft-apps/pdfcraft/pdfcraft-0.10.1-windows-x64-portable/pdfcraft-cli.exe`
 Usage header: `apps/pdfcraft-cli/src/main.rs` in the repo (the AGENTS.md there is contributor rules).
 
 ## Subcommands
@@ -44,7 +44,7 @@ and `comment_reply`, `comment_set_status`, `comments_summarize`; `text_find`, hi
 `redact_mark` then `redact_apply`; `doc_compare`; `ocr_recognize`; `accessibility_check` and
 `accessibility_fix`; `doc_optimize`, `doc_reduce`; `doc_save`; `page_render` (image via `"out"`).
 
-## Tested recipe: review pass on a copy (0.4.0)
+## Tested recipe: review pass on a copy (0.10.1)
 
 `steps.json`:
 

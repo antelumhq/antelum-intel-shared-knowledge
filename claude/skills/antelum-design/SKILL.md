@@ -3,7 +3,7 @@ name: antelum-design
 description: "Design any Antelum or client page from the local reference libraries: borrow layout and motion from 35 reference sites, render in the Antelum charter or a client palette. Triggers: \"in Antelum style\", \"use a design ref\", \"pick a palette\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-21
 
 # Antelum design
 
@@ -54,6 +54,7 @@ Glows, text shadows, `backdrop-filter`, purple or lavender palettes, radial-grad
 ## Workflow
 
 1. Name the job (Antelum or client) and the page type.
+1b. **Pick an element** when a reference is a live page or a running animation: use the capture button in the Y5AM References extension (click an element or drag a region; Copy gives a `<web-capture>` JSON with selector, computed styles, rules and timing hints) or, for a local HyperFrames or canvas scene, the Element Picker at `C:/tools/element-picker/` (local only, never in a repo). Record the result under outside-intake as a reference: grammar only, never content, then translate it to the charter tokens.
 2. Pick sections from the pattern board; open a reference only for a pattern the board lacks, and read the cited class or function rather than the whole file.
 3. Build on `antelum.css` tokens (or the client's `DESIGN.md` tokens). No hex values in component CSS.
 4. Run `C:/antelumhq/antelum-intel-shared-knowledge/practices/ui-ux/review-checklist.md`. At minimum check before showing: one horizon curve, only Outfit and Plex Sans, no beam-coloured text on light, no glow or blur, reduced motion works, no horizontal scroll at 390px, every placeholder labelled.
@@ -73,3 +74,7 @@ SVG or code first. Icons, illustrations, diagrams and charts are SVG (or drawn i
 For any UI, dashboard or app screen, also apply the `apple-hig` skill: layering, type, spacing, motion, navigation and target sizes. The charter still decides colour and fonts.
 
 ## Lessons
+
+## Default sort (owner rule, 2026-10-21)
+
+Sort order (owner rule, 2026-10-21): on every page that groups or lists projects or items, the default order is most recently updated first (updated_at, else created_at, shown with date and time). A project counts as updated when anything inside it is. Groups newest first, items newest first inside each group; a name sort is secondary. The newest work is always the easiest to find.

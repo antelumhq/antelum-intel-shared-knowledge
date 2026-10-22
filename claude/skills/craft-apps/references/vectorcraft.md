@@ -1,10 +1,10 @@
 # VectorCraft (Illustrator-style vector editor)
 
-Updated: 2026-10-08 · tested on 0.7.0
+Updated: 2026-10-21 · tested on 0.14.0
 
 See also: learnings in `references/learnings/vectorcraft.md` (tips, gap fillers, open bugs).
 
-CLI: `C:/tools/craft-apps/vectorcraft/vectorcraft-0.7.0-windows-x64-portable/vectorcraft-cli.exe`
+CLI: `C:/tools/craft-apps/vectorcraft/vectorcraft-0.14.0-windows-x64-portable/vectorcraft-cli.exe`
 Repo: github.com/storytold/vectorcraft · docs/mcp.md in the repo (large; read by heading).
 
 ## Subcommands
@@ -33,7 +33,7 @@ Write: `.vectorcraft`, `.svg`, `.svgz`, `.pdf`, `.png`, `.jpg`, `.gif`, `.webp`,
 - Text: `text.create {"x","y","text","size","font","color"}`, `text.setStyle`, `text.fonts`,
   `text.fontList`, `text.createInPath`. Pathfinder and path commands: `commands | grep pathfinder`.
 
-## Tested recipe: matching icon set (0.7.0)
+## Tested recipe: matching icon set (0.14.0)
 
 ```sh
 vectorcraft-cli run --cmd file.new --params '{"width":512,"height":512,"units":"Pixels"}' \
@@ -54,7 +54,7 @@ native file). Open the SVG and check names, fills and viewBox before it goes to 
 
 | Quirk | Fix |
 |---|---|
-| `paint.none` right after `paint.setFill` sets the fill to none (0.7.0, I-0013) | Use `paint.setStroke {"none":true}` to drop the stroke |
+| `paint.none` right after `paint.setFill` sets the fill to none (0.7.0, I-0013; confirmed 0.14.0) | Use `paint.setStroke {"none":true}` to drop the stroke |
 | Default style is a white fill with a 1 pt black stroke | Set `paint.setFill` and `paint.setStroke` or `paint.none` on every object |
 | The last stroke setting sticks to new shapes (guide; confirmed 0.7.0: a weight of 9 reached the next ellipse) | `stroke.set` or `paint.default` before each new shape |
 | Tracking shifts centred text (guide) | Re-centre after any tracking change |

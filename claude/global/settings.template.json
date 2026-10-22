@@ -1,5 +1,4 @@
 {
-  "model": "claude-sonnet-5-5",
   "permissions": {
     "allow": [
       "Read(//c/antelumhq/**)",
@@ -10,13 +9,27 @@
       "Bash(curl -s http://localhost:*)",
       "Bash(curl http://localhost:*)",
       "Bash(curl -s -X POST http://localhost:*)",
+      "Bash(curl * http://localhost:5050/api/sprint/*)",
       "Bash(node C:/antelumhq/y5am-os/tools/*)",
       "Bash(node C:/antelumhq/antelum-intel-shared-knowledge/claude/tools/*)",
       "mcp__d1d995c8-8297-402f-bb5c-e697782a7f4a__search_threads",
       "mcp__d1d995c8-8297-402f-bb5c-e697782a7f4a__get_thread",
       "mcp__brain__brain_find",
-      "mcp__brain__brain_read"
+      "mcp__brain__brain_read",
+      "Edit(//c/Users/ykamm/.claude/skills/**)",
+      "Edit(//c/Users/ykamm/.claude/agents/**)",
+      "Bash(curl * http://localhost:5050/api/sprint/*)",
+      "Edit(C:/antelumhq/y5am-os/data/core/app/**)",
+      "Bash(docker compose -f compose.yaml -f compose.cutover.yaml -f compose.https.yaml *)"
     ]
+  },
+  "model": "claude-sonnet-5-5",
+  "statusLine": {
+    "type": "command",
+    "command": "node C:/antelumhq/y5am-os/tools/claude-statusline.mjs"
+  },
+  "skillOverrides": {
+    "higgsfield-websites": "name-only"
   },
   "hooks": {
     "SessionStart": [
@@ -24,7 +37,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -m 1 -X POST http://localhost:5050/api/agent-status -H \"Content-Type: application/json\" -H \"x-rubric-token: $(cat C:/antelumhq/y5am-os/console/.rubric-token 2>/dev/null)\" -d '{\"agent\":\"y5am\",\"status\":\"active\",\"task\":\"session started\"}' >/dev/null 2>&1 || true",
+            "command": "curl -s -m 1 -X POST http://localhost:5050/api/agent-status -H \"Content-Type: application/json\" -H \"x-antelum-token: $(cat C:/antelumhq/y5am-os/console/.antelum-token 2>/dev/null)\" -d '{\"agent\":\"y5am\",\"status\":\"active\",\"task\":\"session started\"}' >/dev/null 2>&1 || true",
             "timeout": 5,
             "async": true
           },
@@ -47,22 +60,143 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -m 1 -X POST http://localhost:5050/api/agent-status -H \"Content-Type: application/json\" -H \"x-rubric-token: $(cat C:/antelumhq/y5am-os/console/.rubric-token 2>/dev/null)\" -d '{\"agent\":\"y5am\",\"status\":\"idle\",\"task\":\"session ended\"}' >/dev/null 2>&1 || true",
+            "command": "curl -s -m 1 -X POST http://localhost:5050/api/agent-status -H \"Content-Type: application/json\" -H \"x-antelum-token: $(cat C:/antelumhq/y5am-os/console/.antelum-token 2>/dev/null)\" -d '{\"agent\":\"y5am\",\"status\":\"idle\",\"task\":\"session ended\"}' >/dev/null 2>&1 || true",
             "timeout": 5,
             "async": true
           }
         ]
       }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" C:/antelumhq/y5am-os/tools/agent-status-hook.js",
+            "timeout": 3,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" C:/antelumhq/y5am-os/tools/agent-status-hook.js",
+            "timeout": 3,
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" C:/antelumhq/y5am-os/tools/ticket-hook.mjs",
+            "timeout": 5,
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" C:/antelumhq/y5am-os/tools/skill-run-logger.mjs",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" C:/antelumhq/y5am-os/tools/jev/prompt-triage-hook.mjs",
+            "timeout": 2
+          },
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" C:/antelumhq/y5am-os/tools/context-ceiling/hook.mjs",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" C:/antelumhq/y5am-os/tools/agent-status-hook.js",
+            "timeout": 3,
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" C:/antelumhq/y5am-os/tools/ticket-hook.mjs",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" C:/antelumhq/y5am-os/tools/jev/agent-check-hook.mjs",
+            "timeout": 2
+          },
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" C:/antelumhq/y5am-os/tools/kit-line-hook.mjs",
+            "timeout": 3
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__473b2be1-448c-41f4-b279-d0d9515581c4__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" C:/antelumhq/y5am-os/tools/higgsfield-guard-hook.js",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" C:/antelumhq/y5am-os/tools/higgsfield-guard-hook.js",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "\"C:/Program Files/nodejs/node.exe\" C:/antelumhq/y5am-os/tools/shell-guard-hook.js",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   },
-  "effortLevel": "medium",
   "enabledPlugins": {
     "engineering@inline": false,
     "data@inline": false,
     "cowork-plugin-management@inline": false,
     "anthropic-skills@inline": false
   },
+  "effortLevel": "medium",
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
-  "remoteControlAtStartup": false
+  "remoteControlAtStartup": false,
+  "agentPushNotifEnabled": true,
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "cleanupPeriodDays": 365,
+  "env": {
+    "CLAUDE_CODE_PLUGIN_DIRS": "C:/tools/claude-mods/y5am-band;C:/tools/claude-mods/ring-drop-card;C:/tools/claude-mods/review-gate-card;C:/tools/claude-mods/blast-radius-clear;C:/tools/claude-mods/cache-tax-clear;C:/tools/claude-mods/reflect-clear;C:/tools/claude-mods/ribbon;C:/tools/claude-mods/agent-feed;C:/tools/claude-mods/owner-waiting-card;C:/tools/claude-mods/services-health;C:/tools/claude-mods/browser-cap-watch;C:/tools/claude-mods/no-ticket-watch;C:/tools/claude-mods/brand-check-card;C:/tools/claude-mods/scan-status;C:/tools/claude-mods/spend-card;C:/tools/claude-mods/turn-replay-link;C:/tools/claude-mods/change-map;C:/tools/claude-mods/tokens-per-task;C:/tools/claude-mods/brand-sounds;C:/tools/claude-mods/re-entry-card;C:/tools/claude-mods/morning-brief;C:/tools/claude-mods/roster-load;C:/tools/claude-mods/evidence-draft;C:/tools/claude-mods/cost-forecast;C:/tools/claude-mods/review-queue;C:/tools/claude-mods/decision-capture;C:/tools/claude-mods/handoff-autopilot;C:/tools/claude-mods/weekly-digest;C:/tools/claude-mods/quality-guard;C:/tools/claude-mods/spoken-status;C:/tools/claude-mods/stale-watch"
+  }
 }

@@ -1,9 +1,9 @@
 # SoundCraft (Pro Tools-style audio workstation)
 
-Updated: 2026-10-08 · tested on 0.3.0
+Updated: 2026-10-21 · tested on 0.10.0
 
 CLI: `C:/tools/craft-apps/soundcraft/current/soundcraft-cli.exe`
-Repo: github.com/storytold/soundcraft · MIT OR Apache-2.0 · 460 commands in 0.3.0. Docs read: README, AGENTS.md (data only).
+Repo: github.com/storytold/soundcraft · MIT OR Apache-2.0 · command registry: run `commands`. Docs read: README, AGENTS.md (data only).
 
 ## Subcommands
 
@@ -22,7 +22,7 @@ Repo: github.com/storytold/soundcraft · MIT OR Apache-2.0 · 460 commands in 0.
 pitch shifter, gain, trim and dither plugins (`soundcraft-cli plugins`), `subtractive_synth` and
 `drum_synth` instruments, markers, automation, `file.*` import and bounce. Bounce to wav at 16, 24 or 32f.
 
-## Tested recipe (0.3.0)
+## Tested recipe (0.10.0)
 
 ```sh
 soundcraft-cli run --demo --cmd 'mix.volume={"track":"Kick","db":-6}' --bounce smoke.wav --save smoke.scraft

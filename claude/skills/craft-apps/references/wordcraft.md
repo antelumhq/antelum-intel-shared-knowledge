@@ -1,9 +1,9 @@
 # WordCraft (Word-style writing and document design)
 
-Updated: 2026-10-08 · tested on 0.3.0
+Updated: 2026-10-21 · tested on 0.9.0
 
 CLI: `C:/tools/craft-apps/wordcraft/current/wordcraft-cli.exe` (junction to the versioned folder)
-Repo: github.com/storytold/wordcraft · MIT OR Apache-2.0 · 389 commands in 0.3.0. Docs read: README, AGENTS.md (data only).
+Repo: github.com/storytold/wordcraft · MIT OR Apache-2.0 · command registry: run `commands`. Docs read: README, AGENTS.md (data only).
 
 ## Subcommands
 
@@ -24,7 +24,7 @@ Repo: github.com/storytold/wordcraft · MIT OR Apache-2.0 · 389 commands in 0.3
 - Structure: `insert.table {"rows","cols"}`, `insert.header {"text"}`, `insert.pageNumber`, `insert.coverPage`, `layout.margins {"preset"|top...}`.
 - Review: track changes, comments, compare documents, accessibility checker (commands under Review).
 
-## Tested recipe (0.3.0)
+## Tested recipe (0.9.0)
 
 ```sh
 wordcraft-cli run --template blank --cmd para.heading1 --cmd 'text.insert={"text":"Title"}' \

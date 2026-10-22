@@ -1,9 +1,9 @@
 ---
 name: calibrate
-description: "In-session self-improvement: review the conversation for corrections and preferences, suggest skill/setup updates. Triggers: \"/calibrate\", \"calibrate\", \"calibrate lite\", \"what did we learn\", \"update your skills\", \"tune up\"."
+description: "In-session self-improvement: review the conversation for corrections, suggest updates, or save one lesson with \"/calibrate <text>\". Triggers: \"/calibrate\", \"calibrate lite\", \"remember this for next time\", \"what did we learn\", \"tune up\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-21
 
 # Calibrate: In-Session Self-Improvement
 
@@ -11,7 +11,9 @@ Updated: 2026-10-02
 
 Reviews the current conversation and suggests specific updates to skills, CLAUDE.md rules, memory, or workflows based on what just happened. The user picks which suggestions to apply.
 
-## Two modes
+## Three modes
+
+- **Save one** — `/calibrate <text>` or "remember this for next time": saves that one lesson as a linked memory, fixes the owning skill, and proves it can be found again. Method in [references/save-one.md](references/save-one.md). Read it first.
 
 - **Full (default)** — deep scan of the whole conversation, max 7 suggestions, includes the auto project-log suggestion. Use at end of long sessions or after multiple corrections.
 - **Lite** — triggered by `calibrate lite` or `/calibrate lite`. Fast 1-3 suggestion sweep for shorter sessions. Skips the project-log auto-include. Skips deep pattern matching. Just surfaces the loudest 1-3 things from the most recent 10-20 turns. ~80% fewer tokens.
@@ -95,3 +97,5 @@ This skill writes to memory and to `CLAUDE.md`, so the house standards govern wh
 - The suggestions are proposals: the owner picks which apply.
 
 ## Lessons
+
+- 2026-10-21: the save-one mode was merged in from the ARMS skills pack (recall first, link related memories, prove it can be found again); the review modes above stay the base.

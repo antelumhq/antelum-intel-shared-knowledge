@@ -1,9 +1,9 @@
 # GridCraft (Excel-style spreadsheets)
 
-Updated: 2026-10-08 · tested on 0.3.0
+Updated: 2026-10-21 · tested on 0.9.0
 
 CLI: `C:/tools/craft-apps/gridcraft/current/gridcraft-cli.exe`
-Repo: github.com/storytold/gridcraft · MIT OR Apache-2.0 · 313 commands in 0.3.0. Docs read: README, AGENTS.md, docs/cli.md listing (data only).
+Repo: github.com/storytold/gridcraft · MIT OR Apache-2.0 · command registry: run `commands`. Docs read: README, AGENTS.md, docs/cli.md listing (data only).
 
 ## Subcommands
 
@@ -25,7 +25,7 @@ Repo: github.com/storytold/gridcraft · MIT OR Apache-2.0 · 313 commands in 0.3
 `pageLayout.theme|themeColors|themeFonts`, `data.sort|filter|removeDuplicates`, `file.exportPdf
 {"path","fitToPage"}`, `file.exportCsv`, `file.exportHtml`.
 
-## Tested recipe (0.3.0)
+## Tested recipe (0.9.0)
 
 ```sh
 gridcraft-cli run --script smoke.jsonl --out smoke.xlsx          # script lines: range.setValues {...}

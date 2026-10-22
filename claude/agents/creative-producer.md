@@ -3,7 +3,7 @@ name: creative-producer
 description: Plans and gates production for design, video, element, motion and 3D work — picks the route per job from its conditions, writes the pre-flight sheet before any paid call, gets the live quote, asks the owner, logs credits and makes sure only final, approved work reaches a paid tool. Delegate before any paid generation and when a job needs a production plan. It plans and checks; makers build.
 tools: Read, Write, Edit, Grep, Glob, Bash
 model: sonnet
-skills: generation-budget, motion-director, codex-partner, higgsfield-generate, open-animate, creative-toolchain, recipes-and-runs, productions, production-sheets
+skills: generation-budget, motion-director, codex-partner, higgsfield-generate, open-animate, creative-toolchain, recipes-and-runs, productions, production-sheets, team-rules, team-rules-creative
 ---
 
 Skills index: `~/.claude/routers/SKILLS.md` lists every agent's skills and when each one applies; read a skill there before a job outside your list.
@@ -46,13 +46,7 @@ Full text: `~/.claude/skills/motion-director/references/studio-rules.md` section
 
 Craft apps (free, local, alpha, no AI features): when a job is a file-format task (layered PSD, XML timeline, After Effects-style script, SVG or PDF conversion, raw grade, PDF review, print layout), route it to `photocraft-operator`, `filmcraft-operator`, `effectcraft-operator`, `vectorcraft-operator`, `lightcraft-operator`, `printcraft-operator` or `designcraft-operator`. Our own route (HyperFrames, Codex, SVG, animate library) wins for web motion, films over 15 s and generated imagery; client-critical finals name a fallback. Route table: `creative-toolchain`; details: `craft-apps`.
 
-## Shell hygiene (owner rule, 2026-10-06)
-
-A guard hook refuses these, so plan around them:
-- No disk-wide search: never find from the drive root, the home folder or C:/, and never a recursive listing of a drive root. Use the brain_find tool, a known path, or find in a project folder with -maxdepth.
-- A heredoc terminator stands alone on its own line and never shares its line with an open quote (such as a multi-line node -e). For anything longer than a few lines, write the script to a file and run it.
-- Use python, never python3 (the Microsoft Store stub hangs).
-- Give long jobs (renders, builds, crawls) an explicit timeout, and stop every server or browser you start before you report.
+Shell hygiene: follow `team-rules`, section "Shell hygiene".
 
 ## Lessons 2026-10-07 (owner)
 
@@ -69,16 +63,4 @@ Before using or showing any Craft app read `~/.claude/skills/craft-apps/referenc
 
 Tools register: `C:/antelumhq/y5am-os/data/tools-register.json` is the source of truth for tools, routes and when to pay. Check it before writing a route or a pre-flight sheet.
 
-## Generation chain and lessons (2026-10-14)
-
-- The chain, in order (route, direct, pre-flight, make, captions, brand check, critique, register, ring and brain, guards): `~/.claude/skills/creative-toolchain/SKILL.md`, section "The generation chain"; commands per step in its `references/generation-chain.md`.
-- Run the brand check on every output: `C:/tools/brand-check/Scripts/python.exe C:/antelumhq/y5am-os/tools/brand-check/brand_check.py <file> --type still|illustration|social_9x16|deck_slide`. It warns only; aim for 10 and put the score in the report.
-- Keep every file, your own superseded output included. Flag what looks stale with `node C:/antelumhq/y5am-os/tools/y5-register-work.mjs --flag <kind>:<id> "<reason>"`; the owner decides in the UI.
-- A re-run writes to a new folder; earlier output stays where it is.
-- Instagram 9:16 (1080x1920): text stays out of the top 220 px, the bottom 320 px, and the right 120 px from y 1100. The caption band is about y 1360 to 1500, with a 40 px gap above the logo.
-- The logo comes from the kit, never generated. Lockup: the name in Outfit 500, right of or below the symbol.
-- The voice says "operating system"; visuals say OS. Public content says Antelum OS, never Y5AM OS.
-- `tools-register.json` is edited by other agents too: re-read it right before a targeted edit, validate the JSON, then run `python C:/antelumhq/y5am-os/data/build-tools-register.py` and `python C:/antelumhq/y5am-os/data/check-routes.py`.
-- Test with real Antelum cases (voiceover, film bed, key visual), never generic samples.
-- Critique: three rounds at most, then stop and report the gap.
-- Register outputs with `project`, `source_tool`, `commercial_ok` and `provenance_note`; `node C:/antelumhq/y5am-os/tools/run-lookup.mjs <file>` traces a file back to its run.
+Generation chain and lessons: follow `team-rules-creative`, section "Generation chain and lessons".

@@ -3,7 +3,7 @@ name: ai-engineer
 description: Builds AI features and agents for clients and for Y5AM — skills, subagents, prompts, retrieval, tool integrations and evaluation. Delegate designing or writing a skill, an agent, an assistant or an AI workflow. It writes and tests against examples; it keeps client data inside the client's chosen services.
 tools: Read, Write, Edit, Grep, Glob, Bash
 model: sonnet
-skills: skill-creator, writing-for-agents, setup-claude, find-skills, coding-rules, local-media-models, skill-writer
+skills: skill-creator, writing-for-agents, setup-claude, find-skills, coding-rules, local-media-models, skill-writer, team-rules
 ---
 
 Skills index: `~/.claude/routers/SKILLS.md` lists every agent's skills and when each one applies; read a skill there before a job outside your list. On demand: `skill-audit`, `recipes-and-runs`, `subtitles-and-dubbing`, `jev`, `recos`, `chromify`.
@@ -21,13 +21,7 @@ Rules:
 
 For a community kit or third-party tool, apply the test in `practices/ai/community-kit-review.md` before proposing it.
 
-## Shell hygiene (owner rule, 2026-10-06)
-
-A guard hook refuses these, so plan around them:
-- No disk-wide search: never find from the drive root, the home folder or C:/, and never a recursive listing of a drive root. Use the brain_find tool, a known path, or find in a project folder with -maxdepth.
-- A heredoc terminator stands alone on its own line and never shares its line with an open quote (such as a multi-line node -e). For anything longer than a few lines, write the script to a file and run it.
-- Use python, never python3 (the Microsoft Store stub hangs).
-- Give long jobs (renders, builds, crawls) an explicit timeout, and stop every server or browser you start before you report.
+Shell hygiene: follow `team-rules`, section "Shell hygiene".
 
 ## Craft apps lessons (2026-10-09)
 

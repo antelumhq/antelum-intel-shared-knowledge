@@ -1,9 +1,9 @@
 ---
 name: y5am-refresh
-description: "Bring the Y5AM system back into step: sync skills, refresh board feeds, rescan the Second Brain, scan for new things, capture learning into memory. Triggers: \"refresh y5am\", \"sync everything\", \"update the brain\", \"rescan\", \"what is new\"."
+description: "Bring the Y5AM system back into step: run the refresh script, sync skills, refresh board feeds, rescan the Second Brain, scan for new things, capture learning into memory; also the first stop when the OS looks wrong (blank page, 503, 404 on a new page, not measured). Triggers: \"refresh y5am\", \"sync everything\", \"update the brain\", \"rescan\", \"what is new\", \"the OS looks wrong\"."
 ---
 
-Updated: 2026-10-14
+Updated: 2026-10-21
 
 # Y5AM refresh
 
@@ -35,17 +35,14 @@ tab shows every installed skill.
 Skills load at session start, so a change only takes effect next session. Say that plainly
 rather than implying it is live.
 
-### Flows
+### The script first
 
-The flows under Docs (`console/flows/data/workflows.json`) describe the methods in these skills. Run `node C:/antelumhq/y5am-os/tools/flows-drift.mjs --flag`: it compares each flow's source files with the fingerprint stored at its last review and marks a drifted flow stale. Report each one, update it against its changed source, then `--accept <id>`. A flow merged into another stays, flagged as merged; nothing is deleted.
+Run `node C:/antelumhq/y5am-os/tools/y5-refresh.mjs`. It makes no model call and runs, each with a timeout: the routines feed (and reports task folders that share one description), spend and usage, `skills-index.py --check`, `system-map.mjs --check`, `flows-drift.mjs` (report only), the brain rescan and the Recos evidence peek. It prints one table and writes `data/refresh/last.json`; it fixes nothing. Report every row that is not OK, then fix what follows, with the owner's yes where it is structural:
 
-### Skills index
-
-`~/.claude/routers/SKILLS.md` lists every agent with its preloaded and on-demand skills. Run `python C:/antelumhq/y5am-os/tools/skills-index.py --check`; exit 1 means an agent file or a skill description changed since the last build: run it without `--check` and report the line it prints. A line "assigned but not installed" names a skill an agent lists that does not exist: fix the agent file.
-
-### System map
-
-`data/system-map.json` is the generated graph of the OS (services, containers, stores, apps, agents, skills, MCP servers, AI tools, host jobs, schedules, topics) that the System map page reads; record A-0006. Run `node C:/antelumhq/y5am-os/tools/system-map.mjs --check`. Exit 0 means the map matches its sources. Exit 1 lists each node and edge that was added, removed or changed: rebuild with `node C:/antelumhq/y5am-os/tools/system-map.mjs` and report the counts and the new `gaps`. Exit 3 means the secret scan refused a value: report the JSON path it names and fix the source rule in the generator, never the scan. Never edit the JSON by hand. Run it while the containers are up, because the tables, the observed topics and the Windows tasks come from the live system; with `--no-live` it compares only what the files define.
+- **Flows** drifted: update the flow against its changed source, then `node tools/flows-drift.mjs --accept <id>`. A flow merged into another stays, flagged as merged; nothing is deleted.
+- **Skills index** exit 1: an agent file or a skill description changed. Run `python tools/skills-index.py` without `--check` and report the line it prints; "assigned but not installed" means an agent file names a missing skill, so fix the agent file.
+- **System map** exit 1: rebuild with `node tools/system-map.mjs` and report the counts and new `gaps`. Exit 3 means the secret scan refused a value: report the JSON path it names and fix the generator's rule, never the scan. Never edit `data/system-map.json` by hand; run it while the containers are up.
+- **Brain rescan** failed, or any row failed for a reason that is not obvious: `references/troubleshoot.md`.
 
 ## 2 · Refresh the board feeds
 
@@ -67,10 +64,10 @@ Restart the board only if `os-config.json` changed — it is read once at boot.
 
 ## 3 · Rescan the Second Brain
 
-The brain rescans on load, so a browser refresh is usually enough. Restart its server when
+The script's brain row ran the rescan; a browser refresh is otherwise enough. Restart its server when
 `brain/config/*.json` changed.
 
-Then check the scan is still honest:
+Then check the scan is still honest (and that a "where is it" question for something you know opens two or three files, `references/troubleshoot.md`):
 
 - Compare the file and markdown counts against the previous run. A large drop usually means a
   mount went missing, not that work disappeared.

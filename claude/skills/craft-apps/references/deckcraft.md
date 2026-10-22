@@ -1,9 +1,9 @@
 # DeckCraft (PowerPoint-style presentations)
 
-Updated: 2026-10-08 · tested on 0.3.0
+Updated: 2026-10-21 · tested on 0.9.0
 
 CLI: `C:/tools/craft-apps/deckcraft/current/deckcraft-cli.exe`
-Repo: github.com/storytold/deckcraft · MIT OR Apache-2.0 · 222 commands in 0.3.0. Docs read: README, AGENTS.md (data only).
+Repo: github.com/storytold/deckcraft · MIT OR Apache-2.0 · command registry: run `commands`. Docs read: README, AGENTS.md (data only).
 
 ## Subcommands
 
@@ -23,7 +23,7 @@ Repo: github.com/storytold/deckcraft · MIT OR Apache-2.0 · 222 commands in 0.3
 - Brand: `design.colors {"colors":{"dk2","accent1",...}}`, `design.fonts {"major","minor"}`, `design.background {"color","all"}`, `design.slideSize`, `design.headerFooter`.
 - Master: `view.slideMaster`, `master.insertLayout`, `master.insertPlaceholder`, `view.closeMaster`.
 
-## Tested recipe (0.3.0)
+## Tested recipe (0.9.0)
 
 ```sh
 deckcraft-cli run --cmd 'file.new={"blank":true}' --cmd 'slide.new={"layout":"title"}' \
@@ -37,8 +37,9 @@ Smoke test: `C:/tools/craft-apps/_smoke/deckcraft/` (two slides, dark background
 
 | Quirk | Fix |
 |---|---|
-| Dark `design.background` leaves text black (0.3.0) | Set theme colours or text colour with the background; look at the PNG |
-| `render --all OUT.png` makes a folder called OUT.png | Name the folder without an extension |
+| Dark `design.background` leaves text black (0.3.0; confirmed 0.9.0) | Set theme colours or text colour with the background; look at the PNG |
+| `render --all OUT.png` makes a folder called OUT.png (confirmed 0.9.0) | Name the folder without an extension |
+| `render --slide N` is 0-based (`--slide 1` on a one-slide deck fails with "no slide index 1"; 0.9.0) | Use `--slide 0` for the first slide; `--all` names files `slide-01.png` from 1 |
 | Shape ids come from `slide.inspect`, not from a counter | Read ids after `slide.new` |
 | `file.new` returns no placeholders text; titles start empty | Use `text.set` per placeholder |
 

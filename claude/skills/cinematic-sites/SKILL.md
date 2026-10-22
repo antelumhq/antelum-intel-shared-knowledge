@@ -3,7 +3,7 @@ name: cinematic-sites
 description: "Build a cinematic single-page site from a brand: brand card, 3D hero scene animated into a scroll-driven frame sequence, 2-4 modules. Antelum charter or client brand. Triggers: \"cinematic site\", \"make this site cinematic\"."
 ---
 
-Updated: 2026-10-03
+Updated: 2026-10-21
 
 # Cinematic sites
 
@@ -11,10 +11,7 @@ Builds a scroll-driven, single-file cinematic site. The full method (hard rules,
 
 ## Director harness (read first)
 
-Before building, pick the `motion-director` tier (S, M or L) and run its harness: the brand files
-first, the bans always, a reference and a grid for M and L, sound scored to `beats.json` for films,
-and the critique loop (8 or more on every applicable axis, three rounds at most). This skill owns
-the build and its house limits; `motion-director` owns the direction.
+Before building, pick the `motion-director` tier (S, M or L) and run its harness (brand files, bans, reference and grid, sound, critique loop). This skill owns the build and its house limits; `motion-director` owns the direction.
 
 ## Steps
 

@@ -3,7 +3,7 @@ name: antelum-infographic
 description: "Static infographics, dot-matrix numerals and textures, slides, course pages, app shells and cards in the Antelum charter. Use for a screenshot-ready visual. Triggers: \"infographic\", \"dot-matrix\", \"one-pager graphic\", \"antelum-infographic\"."
 ---
 
-Updated: 2026-10-03
+Updated: 2026-10-21
 
 # Antelum infographic
 
@@ -11,10 +11,7 @@ Builds static, professional visuals in the Antelum charter: one idea per graphic
 
 ## Director harness (read first)
 
-Before building, pick the `motion-director` tier (S, M or L) and run its harness: the brand files
-first, the bans always, a reference and a grid for M and L, sound scored to `beats.json` for films,
-and the critique loop (8 or more on every applicable axis, three rounds at most). This skill owns
-the build and its house limits; `motion-director` owns the direction.
+Before building, pick the `motion-director` tier (S, M or L) and run its harness (brand files, bans, reference and grid, sound, critique loop). This skill owns the build and its house limits; `motion-director` owns the direction.
 
 ## Route by what you build
 

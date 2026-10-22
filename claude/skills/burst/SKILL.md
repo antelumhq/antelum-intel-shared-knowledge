@@ -3,7 +3,7 @@ name: burst
 description: "Generate N distinct variations of a request, default N=3. Flags long tasks and paid generation first. Triggers: \"/burst {N} [request]\", \"burst N [thing]\", \"give me N variations\"."
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-21
 
 # Burst
 
@@ -102,6 +102,8 @@ Variations, on demand. Two house notes:
   rendering rule, not a taste one. Comma, colon, or rewrite.
 - **Deliverables still get the `humanizer` pass** after a burst is picked. Variation is not the
   same as clean writing.
+
+- **One wildcard by default** - one of the N options is made by the `wildcard` skill (same voice and palette, different structure), labelled Wildcard; N=1 stays a single plain option. A wildcard still obeys the brand bans.
 
 Where it earns its place here: naming things, ticket titles, announcement openings, deck headlines,
 palette and layout directions on the personal board. It is not for generating variations of a

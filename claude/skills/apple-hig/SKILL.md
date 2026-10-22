@@ -138,3 +138,7 @@ Fetched 2 October 2026 from developer.apple.com/design:
 ## Lessons
 
 - 2026-10-06: the U-0052 review found this skill's glass and motion table contradicting the charter. Owner ruled the charter wins: no glass anywhere, brand kit eases only.
+
+## Default sort (owner rule, 2026-10-21)
+
+Sort order (owner rule, 2026-10-21): on every page that groups or lists projects or items, the default order is most recently updated first (updated_at, else created_at, shown with date and time). A project counts as updated when anything inside it is. Groups newest first, items newest first inside each group; a name sort is secondary. The newest work is always the easiest to find.

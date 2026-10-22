@@ -1,10 +1,10 @@
 # LightCraft (Lightroom-style photo library and raw developer)
 
-Updated: 2026-10-08 · tested on 0.4.0
+Updated: 2026-10-21 · tested on 0.10.0
 
 See also: learnings in `references/learnings/lightcraft.md` (tips, gap fillers, open bugs).
 
-CLI: `C:/tools/craft-apps/lightcraft/lightcraft-0.4.0-windows-x64-portable/lightcraft-cli.exe`
+CLI: `C:/tools/craft-apps/lightcraft/lightcraft-0.10.0-windows-x64-portable/lightcraft-cli.exe`
 Repo: github.com/storytold/lightcraft · docs/mcp.md in the repo; the control protocol is in docs/control-protocol.md.
 
 ## Subcommands
@@ -39,7 +39,7 @@ presets, `.lrtemplate`, Luminar looks and zip bundles. A library is a plain fold
 - Masks: `mask.add {"kind":"sky|subject|background|linear|radial|brush|luminanceRange|colorRange|object|prompt"}`.
 - Export: `app.export {"path","longEdge","quality","format"}`.
 
-## Tested recipe: grade a folder to one look (0.4.0)
+## Tested recipe: grade a folder to one look (0.10.0)
 
 ```sh
 lightcraft-cli render source.png -o preview.jpg --set light.exposure=0.4 --set color.vibrance=20 --size 800

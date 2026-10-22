@@ -3,7 +3,7 @@ name: animate
 description: "Build HyperFrames (HTML to MP4) videos from the Antelum elements library: reels, motion graphics, 3D, infographics; register new elements back. Triggers: \"/animate\", \"make a reel\", \"motion graphics\", \"register this asset\"."
 ---
 
-Updated: 2026-10-03
+Updated: 2026-10-21
 
 # Animate
 
@@ -25,10 +25,7 @@ Read only the file for the job in hand.
 
 ## Director harness (read first)
 
-Before building, pick the `motion-director` tier (S, M or L) and run its harness: the brand files
-first, the bans always, a reference and a grid for M and L, sound scored to `beats.json` for films,
-and the critique loop (8 or more on every applicable axis, three rounds at most). This skill owns
-the build and its house limits; `motion-director` owns the direction.
+Before building, pick the `motion-director` tier (S, M or L) and run its harness (brand files, bans, reference and grid, sound, critique loop). This skill owns the build and its house limits; `motion-director` owns the direction.
 
 ## Universal rules (never skipped)
 
@@ -44,6 +41,7 @@ the build and its house limits; `motion-director` owns the direction.
 1. **Brief.** Confirm count, format (9:16, 16:9 or both), review depth (screenshots first, or straight to finished files) and delivery. Done when each has an answer.
 2. **Prepare footage** (presenter reels only). Transcribe, cut for speech-safe boundaries, re-encode with 1-second keyframes; see source preparation in the production manual. Done when `assets/source.mp4` plays clean at true 30 fps.
 3. **Plan the batch.** Write the opening, layout sequence, infographic structure and motion pattern for every video before building, and vary them across the batch. Done when no two videos share an opening or an infographic scaffold.
+3b. **Pick an element** (when the brief points at an existing animation or a reference page). Run the Element Picker (`C:/tools/element-picker/`, local only, never in a repo: `python serve.py <folder> 8765`, open `http://localhost:8765/__picker/index.html?page=<file>`). DOM mode on a HyperFrames composition returns the CSS selector, an HTML snippet and the on-screen time range; Region mode cuts a frame from a canvas or WebGL scene as a PNG. Paste its "Copy for your agent" list into the plan. For a live site, use the capture button in the Y5AM References extension (element or region as `<web-capture>` JSON with computed styles and timing hints). Grammar only, never content. Done when each picked piece has a selector or box, a time and a note on what to reuse.
 4. **Pick elements.** Open the library, preview, Add. Build only what is missing, using the element contract. Done when every planned scene names its elements.
 5. **Compose.** One composition per video from `templates/composition-template.html`: scenes under 6 seconds, transitions 0.4 seconds with sharp ease and moving blur. Done when lint passes with 0 errors.
 6. **Preview.** Headless screenshots at representative times; a Studio tab only on request. Done when the user has approved, or asked for finished files directly.

@@ -22,7 +22,7 @@ The headline picks one thing, in that same order. A widget that lists categories
 
 ## Antelum tracker (default)
 
-Read `GET http://localhost:5050/api/sprint/tasks` with the header `x-antelum-token` from `C:/antelumhq/y5am-os/console/.antelum-token` (never print it). Group by `status` and `updated`; group by `epic` when the owner asks what an outcome still needs. The console's needs-you strip (header of every tab) and its badge already list tickets in Spec or Review, tickets due within three days or late, and routines due within 24 hours. Take those as given and add the Continue, Stuck and Close lists.
+Read `GET http://localhost:5050/api/sprint/tasks` with the header `x-antelum-token` from `C:/antelumhq/y5am-os/console/.antelum-token` (never print it). Group by `status` and `updated`; group by `epic` when the owner asks what an outcome still needs. The console's needs-you strip (header of every tab) and its badge already list tickets in Spec or Review, tickets due within three days or late, and routines due within 24 hours. Take those as given and add the Continue, Stuck and Close lists. Also read `GET http://localhost:5050/recos/api/waiting` and `http://localhost:5050/carousel-review/api/waiting` the same way (token header; the lists are empty when an app is down) and add one line naming the hand-backs still waiting for the lead (Recos picks not done, carousel pins not resolved); `/decisions` shows the same tiles.
 
 If the console is down, say so and wait; do not start it.
 

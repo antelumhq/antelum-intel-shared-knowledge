@@ -13,44 +13,44 @@ the method in `antelum-way-of-working`. Skill rules: `skill-writer`.
 
 | Agent | Model | Preloaded | On demand |
 | --- | --- | --- | --- |
-| `ai-engineer` | sonnet | skill-creator, writing-for-agents, setup-claude, find-skills, coding-rules, local-media-models, skill-writer | skill-audit, recipes-and-runs, subtitles-and-dubbing, jev, recos, chromify |
-| `brand-designer` | sonnet | motion-director, open-animate, antelum-design, frontend-design, master-slides, slide-principles, icon-system, humanizer, generation-budget, creative-toolchain, diagram-layout | shaders, production-sheets, apple-hig, modern-web-design, swiss-editorial-design, deck-images, excalidraw, higgsfield-brandkit, hallmark, emil-design-eng, imagegen-frontend-web, collage-layout-expert, cinematic-scroll-storytelling |
-| `cadcraft-operator` | sonnet | craft-apps, creative-toolchain | - |
-| `cloud-engineer` | sonnet | terraform-skill, terraform-module-library, terraform-style-guide, workers-best-practices, coding-rules | - |
-| `code-verifier` | sonnet | diagnosing-bugs, coding-rules | - |
-| `content-producer` | sonnet | motion-director, open-animate, animate, video-design-templates, hyperframes, lottie-animations, product-launch-video, storyboards, media-use, higgsfield-generate, generation-budget, higgsfield-product-photoshoot, higgsfield-marketplace-cards, higgsfield-video-explainer, higgsfield-youtube-thumbnail, imagegen-frontend-web, creative-toolchain | productions, recipes-and-runs, production-sheets, subtitles-and-dubbing, thumb, wildcard |
-| `copywriter-storyteller` | opus | writing-beats, writing-shape, faceless-explainer, product-launch-video, technical-video-script, motion-director, creative-toolchain, humanizer, stop-slop, codex-partner | productions, tone, hooks |
-| `creative-producer` | sonnet | generation-budget, motion-director, codex-partner, higgsfield-generate, open-animate, creative-toolchain, recipes-and-runs, productions, production-sheets | - |
-| `creative-technologist` | sonnet | motion-director, threejs-webgl, web3d-integration-patterns, react-three-fiber, core-web-vitals, review-animations, codex-partner, antelum-design, generation-budget, open-animate, creative-toolchain, shaders | diagram-layout, recipes-and-runs, gsap-core, gsap-scrolltrigger, emil-design-eng |
-| `data-architect` | opus | e2e-medallion-architecture, domain-modeling, data-model-review, fabric-lakehouse | diagram-layout |
-| `data-engineer` | sonnet | coding-rules, spark-engineer, fabric-lakehouse, e2e-medallion-architecture | - |
-| `deckcraft-operator` | sonnet | craft-apps, creative-toolchain | - |
-| `designcraft-operator` | sonnet | craft-apps, creative-toolchain | - |
-| `doc-writer` | sonnet | documentation, doc-review, humanizer, stop-slop | diagram-layout |
-| `effectcraft-operator` | sonnet | craft-apps, creative-toolchain, motion-director | - |
-| `entity-reporter` | sonnet | entity-docs, documentation, humanizer, stop-slop | - |
-| `filmcraft-operator` | sonnet | craft-apps, creative-toolchain, motion-director | - |
-| `gridcraft-operator` | sonnet | craft-apps, creative-toolchain | - |
-| `illustration-animator` | sonnet | motion-director, creative-toolchain, animate, hyperframes, hyperframes-animation, hyperframes-keyframes, lottie-animations, motion-graphics, open-animate, codex-partner, generation-budget, emil-design-eng | production-sheets, productions |
-| `librarian` | sonnet | y5am-refresh, generation-budget, open-animate | productions, recipes-and-runs |
-| `lightcraft-operator` | sonnet | craft-apps, creative-toolchain | - |
-| `localisation-operator` | sonnet | subtitles-and-dubbing, local-media-models | recipes-and-runs, productions |
-| `model-reviewer` | sonnet | data-model-review | - |
-| `motion-designer` | sonnet | motion-director, open-animate, codex-partner, motion-graphics, animate, hyperframes, hyperframes-animation, hyperframes-keyframes, hyperframes-core, generation-budget, creative-toolchain | productions, production-sheets, shaders, hyperframes-audio, media-use, video-design-templates, antelum-infographic, carousel, higgsfield-generate, higgsfield-product-photoshoot, cinematic-scroll-storytelling, gsap-scrolltrigger-storytelling, collage-layout-expert, thumb, wildcard, emil-design-eng |
-| `photocraft-operator` | sonnet | craft-apps, creative-toolchain, motion-director | - |
-| `printcraft-operator` | sonnet | craft-apps, creative-toolchain | - |
-| `proposal-writer` | sonnet | client-discovery, antelum-proposal, research, docx, pdf, humanizer, stop-slop | - |
-| `solution-architect` | sonnet | domain-modeling, grill-with-docs, challenge-me, writing-for-agents, diagram-layout | recipes-and-runs, productions |
-| `sonic-brand-designer` | opus | motion-director, media-use, hyperframes-audio, music-to-video, creative-toolchain, generation-budget, codex-partner | recipes-and-runs |
-| `sound-designer` | sonnet | motion-director, media-use, hyperframes-audio, hyperframes-core, generation-budget, codex-partner, creative-toolchain, local-media-models | recipes-and-runs, productions, subtitles-and-dubbing |
-| `soundcraft-operator` | sonnet | craft-apps, creative-toolchain | - |
-| `source-verifier` | sonnet | source-check | - |
-| `ticket-writer` | sonnet | jira-ticketing, ticket-spec, ticket-review | - |
-| `ui-ux-reviewer` | sonnet | ui-ux-pro-max, apple-hig, impeccable, open-animate, accessibility, core-web-vitals, chrome-devtools, motion-director, generation-budget, hallmark, web-design-guidelines, emil-design-eng, design-taste-frontend, creative-toolchain | diagram-layout, shaders, seo-audit |
-| `vectorcraft-operator` | sonnet | craft-apps, creative-toolchain, motion-director | - |
-| `web-engineer` | sonnet | coding-rules, client-site, html, nextjs-on-cloudflare, workers-best-practices, accessibility, generation-budget, motion-director, open-animate, web-design-guidelines, creative-toolchain | recipes-and-runs, productions, diagram-layout, shaders, chromify, gsap-core, gsap-scrolltrigger, motion-framer, sanity-best-practices, hallmark, emil-design-eng |
-| `web-motion-designer` | sonnet | motion-director, open-animate, codex-partner, antelum-design, impeccable, frontend-design, gsap-core, gsap-scrolltrigger, accessibility, core-web-vitals, generation-budget, creative-toolchain | shaders, diagram-layout, gsap-plugins, design-taste-frontend, lottie-animations, threejs-webgl, cinematic-sites, tweak, hallmark, cinematic-scroll-storytelling, gsap-scrolltrigger-storytelling, collage-layout-expert, emil-design-eng |
-| `wordcraft-operator` | sonnet | craft-apps, creative-toolchain | - |
+| `ai-engineer` | sonnet | skill-creator, writing-for-agents, setup-claude, find-skills, coding-rules, local-media-models, skill-writer, team-rules | skill-audit, recipes-and-runs, subtitles-and-dubbing, jev, recos, chromify |
+| `brand-designer` | sonnet | motion-director, open-animate, antelum-design, frontend-design, master-slides, slide-principles, icon-system, humanizer, generation-budget, creative-toolchain, diagram-layout, team-rules, team-rules-creative | shaders, production-sheets, apple-hig, modern-web-design, swiss-editorial-design, deck-images, excalidraw, higgsfield-brandkit, hallmark, emil-design-eng, imagegen-frontend-web, collage-layout-expert, cinematic-scroll-storytelling |
+| `cadcraft-operator` | sonnet | craft-apps, creative-toolchain, team-rules | - |
+| `cloud-engineer` | sonnet | terraform-skill, terraform-module-library, terraform-style-guide, workers-best-practices, coding-rules, team-rules | - |
+| `code-verifier` | sonnet | diagnosing-bugs, coding-rules, team-rules | - |
+| `content-producer` | sonnet | motion-director, open-animate, animate, team-rules, team-rules-creative | productions, recipes-and-runs, production-sheets, subtitles-and-dubbing, thumb, wildcard, lottie-animations, product-launch-video, video-design-templates, higgsfield-generate, higgsfield-product-photoshoot, higgsfield-marketplace-cards, higgsfield-video-explainer, higgsfield-youtube-thumbnail, imagegen-frontend-web, creative-toolchain, generation-budget |
+| `copywriter-storyteller` | opus | writing-beats, stop-slop, motion-director, team-rules, team-rules-creative | productions, tone, hooks, technical-video-script, product-launch-video, writing-shape, creative-toolchain, codex-partner, humanizer |
+| `creative-producer` | sonnet | generation-budget, motion-director, codex-partner, higgsfield-generate, open-animate, creative-toolchain, recipes-and-runs, productions, production-sheets, team-rules, team-rules-creative | - |
+| `creative-technologist` | sonnet | motion-director, open-animate, codex-partner, team-rules, team-rules-creative | diagram-layout, recipes-and-runs, gsap-core, gsap-scrolltrigger, emil-design-eng, react-three-fiber, core-web-vitals, review-animations, antelum-design, creative-toolchain, generation-budget |
+| `data-architect` | opus | e2e-medallion-architecture, domain-modeling, data-model-review, fabric-lakehouse, team-rules | diagram-layout |
+| `data-engineer` | sonnet | coding-rules, spark-engineer, fabric-lakehouse, e2e-medallion-architecture, team-rules | - |
+| `deckcraft-operator` | sonnet | craft-apps, creative-toolchain, team-rules | - |
+| `designcraft-operator` | sonnet | craft-apps, creative-toolchain, team-rules | - |
+| `doc-writer` | sonnet | documentation, doc-review, humanizer, stop-slop, team-rules | diagram-layout |
+| `effectcraft-operator` | sonnet | craft-apps, creative-toolchain, motion-director, team-rules | - |
+| `entity-reporter` | sonnet | entity-docs, documentation, humanizer, stop-slop, team-rules | - |
+| `filmcraft-operator` | sonnet | craft-apps, creative-toolchain, motion-director, team-rules | - |
+| `gridcraft-operator` | sonnet | craft-apps, creative-toolchain, team-rules | - |
+| `illustration-animator` | sonnet | motion-director, open-animate, animate, team-rules, team-rules-creative | production-sheets, productions, hyperframes-animation, hyperframes-keyframes, lottie-animations, motion-graphics, creative-toolchain, generation-budget, emil-design-eng |
+| `librarian` | sonnet | y5am-refresh, generation-budget, open-animate, team-rules, team-rules-creative | productions, recipes-and-runs |
+| `lightcraft-operator` | sonnet | craft-apps, creative-toolchain, team-rules | - |
+| `localisation-operator` | sonnet | subtitles-and-dubbing, local-media-models, team-rules, team-rules-creative | recipes-and-runs, productions |
+| `model-reviewer` | sonnet | data-model-review, team-rules | - |
+| `motion-designer` | sonnet | motion-director, open-animate, animate, team-rules, team-rules-creative | productions, production-sheets, shaders, hyperframes-audio, video-design-templates, antelum-infographic, carousel, higgsfield-generate, higgsfield-product-photoshoot, cinematic-scroll-storytelling, gsap-scrolltrigger-storytelling, collage-layout-expert, thumb, wildcard, emil-design-eng, hyperframes-core, hyperframes-animation, hyperframes-keyframes, motion-graphics, creative-toolchain, generation-budget |
+| `photocraft-operator` | sonnet | craft-apps, creative-toolchain, motion-director, team-rules | - |
+| `printcraft-operator` | sonnet | craft-apps, creative-toolchain, team-rules | - |
+| `proposal-writer` | sonnet | client-discovery, antelum-proposal, research, docx, pdf, humanizer, stop-slop, team-rules | - |
+| `solution-architect` | sonnet | domain-modeling, grill-with-docs, challenge-me, writing-for-agents, diagram-layout, team-rules | recipes-and-runs, productions |
+| `sonic-brand-designer` | opus | motion-director, media-use, hyperframes-audio, music-to-video, creative-toolchain, generation-budget, codex-partner, team-rules, team-rules-creative | recipes-and-runs |
+| `sound-designer` | sonnet | motion-director, media-use, hyperframes-audio, hyperframes-core, generation-budget, codex-partner, creative-toolchain, local-media-models, team-rules, team-rules-creative | recipes-and-runs, productions, subtitles-and-dubbing |
+| `soundcraft-operator` | sonnet | craft-apps, creative-toolchain, team-rules | - |
+| `source-verifier` | sonnet | source-check, team-rules | - |
+| `ticket-writer` | sonnet | jira-ticketing, ticket-spec, ticket-review, team-rules | - |
+| `ui-ux-reviewer` | sonnet | accessibility, motion-director, chrome-devtools, team-rules, team-rules-creative | ui-ux-pro-max, open-animate, hallmark, design-taste-frontend, creative-toolchain, generation-budget, diagram-layout, shaders, seo-audit |
+| `vectorcraft-operator` | sonnet | craft-apps, creative-toolchain, motion-director, team-rules | - |
+| `web-engineer` | sonnet | coding-rules, client-site, html, motion-director, open-animate, team-rules, team-rules-creative | sprint-backlog, recipes-and-runs, productions, diagram-layout, shaders, chromify, gsap-core, gsap-scrolltrigger, motion-framer, sanity-best-practices, hallmark, emil-design-eng |
+| `web-motion-designer` | sonnet | motion-director, open-animate, codex-partner, team-rules, team-rules-creative | shaders, diagram-layout, gsap-plugins, design-taste-frontend, lottie-animations, threejs-webgl, cinematic-sites, tweak, hallmark, cinematic-scroll-storytelling, gsap-scrolltrigger-storytelling, collage-layout-expert, emil-design-eng, accessibility, core-web-vitals, antelum-design, impeccable, frontend-design, creative-toolchain, generation-budget |
+| `wordcraft-operator` | sonnet | craft-apps, creative-toolchain, team-rules | - |
 
 ## By skill
 
@@ -58,12 +58,12 @@ Skills held by at least one agent.
 
 | Skill | When to use | Agents |
 | --- | --- | --- |
-| `accessibility` | Audit and improve web accessibility following WCAG 2.2 guidelines. Use when asked to "improve accessibility", "a11y audit", "WCAG compliance", "screen reader support"... | ui-ux-reviewer, web-engineer, web-motion-designer |
+| `accessibility` | Audit and improve web accessibility following WCAG 2.2 guidelines. Use when asked to "improve accessibility", "a11y audit", "WCAG compliance", "screen reader support"... | ui-ux-reviewer, web-motion-designer (on demand) |
 | `animate` | Build HyperFrames (HTML to MP4) videos from the Antelum elements library: reels, motion graphics, 3D, infographics; register new elements back. | content-producer, illustration-animator, motion-designer |
-| `antelum-design` | Design any Antelum or client page from the local reference libraries: borrow layout and motion from 35 reference sites, render in the Antelum charter or a client palette. | brand-designer, creative-technologist, web-motion-designer |
+| `antelum-design` | Design any Antelum or client page from the local reference libraries: borrow layout and motion from 35 reference sites, render in the Antelum charter or a client palette. | brand-designer, creative-technologist (on demand), web-motion-designer (on demand) |
 | `antelum-infographic` | Static infographics, dot-matrix numerals and textures, slides, course pages, app shells and cards in the Antelum charter. Use for a screenshot-ready visual. | motion-designer (on demand) |
 | `antelum-proposal` | Write an Antelum client proposal as a private web page (English by default) in the house format: En bref card, the problem with measured facts, price early, plan, what... | proposal-writer |
-| `apple-hig` | Apply Apple's Human Interface Guidelines as Antelum rules. Use when designing or reviewing any UI, page, dashboard or app: hierarchy, two layers (solid, no glass), type... | brand-designer (on demand), ui-ux-reviewer |
+| `apple-hig` | Apply Apple's Human Interface Guidelines as Antelum rules. Use when designing or reviewing any UI, page, dashboard or app: hierarchy, two layers (solid, no glass), type... | brand-designer (on demand) |
 | `carousel` | Builds an on-brand Antelum social carousel (1080x1350 PNGs) from a content JSON with the carousel kit. Use for LinkedIn or Instagram slides. | motion-designer (on demand) |
 | `challenge-me` | Push back before building: argue the strongest case against a plan, decision or design, name hidden assumptions, ask questions. | solution-architect |
 | `chrome-devtools` | Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. Use when debugging web pages, automating browser interactions, analyzing... | ui-ux-reviewer |
@@ -72,15 +72,15 @@ Skills held by at least one agent.
 | `cinematic-sites` | Build a cinematic single-page site from a brand: brand card, 3D hero scene animated into a scroll-driven frame sequence, 2-4 modules. Antelum charter or client brand. | web-motion-designer (on demand) |
 | `client-discovery` | Research a prospective client before a proposal: frame the need, measure their current site and tools, map 5-8 peers, list gaps by practice. Writes the client's... | proposal-writer |
 | `client-site` | Build a client website from the Antelum starter kit: client DESIGN.md to tokens, content files per language, static build, Cloudflare Worker with the contact form.... | web-engineer |
-| `codex-partner` | Use Codex CLI (owner's ChatGPT plan) as an independent second brain: blind critique, code review, concept ideation, image prompts. Prompt templates, safe flags... | copywriter-storyteller, creative-producer, creative-technologist, illustration-animator, motion-designer, sonic-brand-designer, sound-designer, web-motion-designer |
+| `codex-partner` | Use Codex CLI (owner's ChatGPT plan) as an independent second brain: blind critique, code review, concept ideation, image prompts. Prompt templates, safe flags... | copywriter-storyteller (on demand), creative-producer, creative-technologist, sonic-brand-designer, sound-designer, web-motion-designer |
 | `coding-rules` | Coding rules for writing or reviewing code, with PySpark, Delta Lake and Fabric specifics and notebook documentation style. | ai-engineer, cloud-engineer, code-verifier, data-engineer, web-engineer |
 | `collage-layout-expert` | 'Expert in ALL computational collage composition: photo mosaics, grid layouts, scrapbook/journal styles, magazine editorial, vision boards, mood boards, social media... | brand-designer (on demand), motion-designer (on demand), web-motion-designer (on demand) |
-| `core-web-vitals` | Optimize Core Web Vitals (LCP, INP, CLS) for better page experience using field and lab evidence. Use when asked to "improve Core Web Vitals", "fix LCP", "reduce CLS"... | creative-technologist, ui-ux-reviewer, web-motion-designer |
+| `core-web-vitals` | Optimize Core Web Vitals (LCP, INP, CLS) for better page experience using field and lab evidence. Use when asked to "improve Core Web Vitals", "fix LCP", "reduce CLS"... | creative-technologist (on demand), web-motion-designer (on demand) |
 | `craft-apps` | Run the 12 free ArtCraft apps from their CLIs: PhotoCraft, FilmCraft, EffectCraft, VectorCraft, LightCraft, PrintCraft, DesignCraft, WordCraft, GridCraft, DeckCraft... | cadcraft-operator, deckcraft-operator, designcraft-operator, effectcraft-operator, filmcraft-operator, gridcraft-operator, lightcraft-operator, photocraft-operator, printcraft-operator, soundcraft-operator, vectorcraft-operator, wordcraft-operator |
-| `creative-toolchain` | Which tools, in what order, for any creative job (still, vector, motion, 3D, video, reel, film, deck, sound): the generation chain from route to register, pre-flight... | brand-designer, cadcraft-operator, content-producer, copywriter-storyteller, creative-producer, creative-technologist, deckcraft-operator, designcraft-operator, effectcraft-operator, filmcraft-operator, gridcraft-operator, illustration-animator, lightcraft-operator, motion-designer, photocraft-operator, printcraft-operator, sonic-brand-designer, sound-designer, soundcraft-operator, ui-ux-reviewer, vectorcraft-operator, web-engineer, web-motion-designer, wordcraft-operator |
+| `creative-toolchain` | Which tools, in what order, for any creative job (still, vector, motion, 3D, video, reel, film, deck, sound): the generation chain from route to register, pre-flight... | brand-designer, cadcraft-operator, content-producer (on demand), copywriter-storyteller (on demand), creative-producer, creative-technologist (on demand), deckcraft-operator, designcraft-operator, effectcraft-operator, filmcraft-operator, gridcraft-operator, illustration-animator (on demand), lightcraft-operator, motion-designer (on demand), photocraft-operator, printcraft-operator, sonic-brand-designer, sound-designer, soundcraft-operator, ui-ux-reviewer (on demand), vectorcraft-operator, web-motion-designer (on demand), wordcraft-operator |
 | `data-model-review` | Review a dimensional model against Kimball and the data: grain, keys, bridge vs fact, redundancy. | data-architect, model-reviewer |
 | `deck-images` | Search, download and generate images from free providers (Openverse, Wikimedia, Pexels, Unsplash, Gemini) with licence and attribution recorded. | brand-designer (on demand) |
-| `design-taste-frontend` | >- | ui-ux-reviewer, web-motion-designer (on demand) |
+| `design-taste-frontend` | >- | ui-ux-reviewer (on demand), web-motion-designer (on demand) |
 | `diagnosing-bugs` | Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow. | code-verifier |
 | `diagram-layout` | Lay out any diagram of connections (system map, architecture, flow, data lineage, org of parts) so links read cleanly: grouped blocks, routed and bundled links, few... | brand-designer, creative-technologist (on demand), data-architect (on demand), doc-writer (on demand), solution-architect, ui-ux-reviewer (on demand), web-engineer (on demand), web-motion-designer (on demand) |
 | `doc-review` | Strict three-pass review of a doc before publishing: wiki page, README, entity report, design doc, PR description. Use when asked if a doc is ready, too long, repetitive... | doc-writer |
@@ -88,92 +88,89 @@ Skills held by at least one agent.
 | `docx` | Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention... | proposal-writer |
 | `domain-modeling` | Build and sharpen a project's domain model: challenge terms, write the CONTEXT.md glossary, record ADRs. | data-architect, solution-architect |
 | `e2e-medallion-architecture` | Implement Bronze/Silver/Gold lakehouse patterns in Microsoft Fabric with PySpark, Delta Lake and pipelines. | data-architect, data-engineer |
-| `emil-design-eng` | This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great. | brand-designer (on demand), creative-technologist (on demand), illustration-animator, motion-designer (on demand), ui-ux-reviewer, web-engineer (on demand), web-motion-designer (on demand) |
+| `emil-design-eng` | This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great. | brand-designer (on demand), creative-technologist (on demand), illustration-animator (on demand), motion-designer (on demand), web-engineer (on demand), web-motion-designer (on demand) |
 | `entity-docs` | Standard for documenting a data entity (dimensions, facts, references, bridges) in the docs repo and the client's wiki: pages, sections, relationships. | entity-reporter |
 | `excalidraw` | Create hand-drawn Excalidraw diagrams, built locally and registered on the Landing Pad for paste onto the live canvas. | brand-designer (on demand) |
 | `fabric-lakehouse` | 'Use this skill to get context about Fabric Lakehouse and its features for software systems and AI-powered functions. It offers descriptions of Lakehouse data... | data-architect, data-engineer |
-| `faceless-explainer` | Turn arbitrary text — an article, notes, a topic, a brief — into a faceless explainer video: there is no site or footage to capture, so the visuals are invented per... | copywriter-storyteller |
 | `find-skills` | Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or express interest in... | ai-engineer |
-| `frontend-design` | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices... | brand-designer, web-motion-designer |
-| `generation-budget` | Budget and free-first ladder before any image, video, element, motion graphic, product kit or website-visual generation, and any Higgsfield, Codex image or fal call.... | brand-designer, content-producer, creative-producer, creative-technologist, illustration-animator, librarian, motion-designer, sonic-brand-designer, sound-designer, ui-ux-reviewer, web-engineer, web-motion-designer |
+| `frontend-design` | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices... | brand-designer, web-motion-designer (on demand) |
+| `generation-budget` | Budget and free-first ladder before any image, video, element, motion graphic, product kit or website-visual generation, and any Higgsfield, Codex image or fal call.... | brand-designer, content-producer (on demand), creative-producer, creative-technologist (on demand), illustration-animator (on demand), librarian, motion-designer (on demand), sonic-brand-designer, sound-designer, ui-ux-reviewer (on demand), web-motion-designer (on demand) |
 | `grill-with-docs` | A relentless interview that sharpens a plan or design and writes the ADRs and glossary as it goes. | solution-architect |
-| `gsap-core` | Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsive, prefers-reduced-motion). Use when... | creative-technologist (on demand), web-engineer (on demand), web-motion-designer |
+| `gsap-core` | Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsive, prefers-reduced-motion). Use when... | creative-technologist (on demand), web-engineer (on demand) |
 | `gsap-plugins` | Official GSAP skill for GSAP plugins — registration, ScrollToPlugin, ScrollSmoother, Flip, Draggable, Inertia, Observer, SplitText, ScrambleText, SVG and physics... | web-motion-designer (on demand) |
-| `gsap-scrolltrigger` | Official GSAP skill for ScrollTrigger — scroll-linked animations, pinning, scrub, triggers. Use when building or recommending scroll-based animation, parallax, pinned... | creative-technologist (on demand), web-engineer (on demand), web-motion-designer |
+| `gsap-scrolltrigger` | Official GSAP skill for ScrollTrigger — scroll-linked animations, pinning, scrub, triggers. Use when building or recommending scroll-based animation, parallax, pinned... | creative-technologist (on demand), web-engineer (on demand) |
 | `gsap-scrolltrigger-storytelling` | Build cinematic sticky product storytelling with GSAP ScrollTrigger, progressive UI reveals, scroll-synced animation, smooth interpolation, and immersive section... | motion-designer (on demand), web-motion-designer (on demand) |
-| `hallmark` | Anti-AI-slop design skill for greenfield pages, audits, redesigns, and design extraction from URLs or screenshots. Use when the user asks to build a new app or landing... | brand-designer (on demand), ui-ux-reviewer, web-engineer (on demand), web-motion-designer (on demand) |
+| `hallmark` | Anti-AI-slop design skill for greenfield pages, audits, redesigns, and design extraction from URLs or screenshots. Use when the user asks to build a new app or landing... | brand-designer (on demand), ui-ux-reviewer (on demand), web-engineer (on demand), web-motion-designer (on demand) |
 | `higgsfield-brandkit` | / | brand-designer (on demand) |
-| `higgsfield-generate` | / | content-producer, creative-producer, motion-designer (on demand) |
-| `higgsfield-marketplace-cards` | / | content-producer |
-| `higgsfield-product-photoshoot` | / | content-producer, motion-designer (on demand) |
-| `higgsfield-video-explainer` | / | content-producer |
-| `higgsfield-youtube-thumbnail` | / | content-producer |
+| `higgsfield-generate` | / | content-producer (on demand), creative-producer, motion-designer (on demand) |
+| `higgsfield-marketplace-cards` | / | content-producer (on demand) |
+| `higgsfield-product-photoshoot` | / | content-producer (on demand), motion-designer (on demand) |
+| `higgsfield-video-explainer` | / | content-producer (on demand) |
+| `higgsfield-youtube-thumbnail` | / | content-producer (on demand) |
 | `hooks` | Writes 3 spoken hooks for a video idea in 3 different shapes, through the tone skill; saves bookmarked hooks. | copywriter-storyteller (on demand) |
 | `html` | Produce HTML output instead of markdown for any agent task: static doc, visual artifact, interactive tool, throwaway tool. | web-engineer |
-| `humanizer` | / | brand-designer, copywriter-storyteller, doc-writer, entity-reporter, proposal-writer |
-| `hyperframes` | > | content-producer, illustration-animator, motion-designer |
-| `hyperframes-animation` | All animation knowledge for HyperFrames — atomic motion rules, multi-phase scene blueprints, scene transitions, broader motion-design techniques, AND the seven runtime... | illustration-animator, motion-designer |
+| `humanizer` | / | brand-designer, copywriter-storyteller (on demand), doc-writer, entity-reporter, proposal-writer |
+| `hyperframes-animation` | All animation knowledge for HyperFrames — atomic motion rules, multi-phase scene blueprints, scene transitions, broader motion-design techniques, AND the seven runtime... | illustration-animator (on demand), motion-designer (on demand) |
 | `hyperframes-audio` | > | motion-designer (on demand), sonic-brand-designer, sound-designer |
-| `hyperframes-core` | The HyperFrames composition contract — build one renderable project. Use for composition structure, the `data-*` timing attributes, `class="clip"`, tracks... | motion-designer, sound-designer |
-| `hyperframes-keyframes` | > | illustration-animator, motion-designer |
+| `hyperframes-core` | The HyperFrames composition contract — build one renderable project. Use for composition structure, the `data-*` timing attributes, `class="clip"`, tracks... | motion-designer (on demand), sound-designer |
+| `hyperframes-keyframes` | > | illustration-animator (on demand), motion-designer (on demand) |
 | `icon-system` | Specify an icon system — grid, sizing, stroke weight, naming, categories, and implementation. Use when standardising iconography. For broader illustration, use... | brand-designer |
-| `imagegen-frontend-web` | Elite frontend image-direction skill for generating premium, conversion-aware website design references. CRITICAL OUTPUT RULE — generate ONE separate horizontal image... | brand-designer (on demand), content-producer |
-| `impeccable` | Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing... | ui-ux-reviewer, web-motion-designer |
+| `imagegen-frontend-web` | Elite frontend image-direction skill for generating premium, conversion-aware website design references. CRITICAL OUTPUT RULE — generate ONE separate horizontal image... | brand-designer (on demand), content-producer (on demand) |
+| `impeccable` | Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing... | web-motion-designer (on demand) |
 | `jev` | Use Jev for cheap typed decisions over a short text: choice, score and noul questions. "ask Jev", "classify this prompt", "model pick", "Jev panel", "Jev budget". Logs... | ai-engineer (on demand) |
 | `jira-ticketing` | Create tickets (Epic, Story, Subtask, Task) in house style in a client's Jira via the `jira` MCP; Antelum's own work uses `sprint-backlog`. | ticket-writer |
 | `local-media-models` | Run the local media models on this machine: Kokoro, Chatterbox, ACE-Step 1.5, faster-whisper. Commands, speeds, licences, fixes. | ai-engineer, localisation-operator, sound-designer |
-| `lottie-animations` | After Effects animation rendering for web and React applications. Use this skill when implementing Lottie animations, JSON vector animations, interactive animated icons... | content-producer, illustration-animator, web-motion-designer (on demand) |
+| `lottie-animations` | After Effects animation rendering for web and React applications. Use this skill when implementing Lottie animations, JSON vector animations, interactive animated icons... | content-producer (on demand), illustration-animator (on demand), web-motion-designer (on demand) |
 | `master-slides` | Build single-file HTML decks with paper typography and isometric/cinematic graphics from a brief, with scroll-snap slides and animations. | brand-designer |
-| `media-use` | Agent Media OS for a HyperFrames project. Resolve BGM, SFX, image, icon, brand logo, voice, color grade, or LUT into a frozen local file or paste-ready block + ledger... | content-producer, motion-designer (on demand), sonic-brand-designer, sound-designer |
+| `media-use` | Agent Media OS for a HyperFrames project. Resolve BGM, SFX, image, icon, brand logo, voice, color grade, or LUT into a frozen local file or paste-ready block + ledger... | sonic-brand-designer, sound-designer |
 | `modern-web-design` | Modern web design trends, principles, and implementation patterns for 2024-2025. Use this skill when designing websites, creating interactive experiences, implementing... | brand-designer (on demand) |
 | `motion-director` | Direction harness in front of every visual build (film, deck, chart, page): tier, brand files, reference grammar, beat grid, sound, scored critique. | brand-designer, content-producer, copywriter-storyteller, creative-producer, creative-technologist, effectcraft-operator, filmcraft-operator, illustration-animator, motion-designer, photocraft-operator, sonic-brand-designer, sound-designer, ui-ux-reviewer, vectorcraft-operator, web-engineer, web-motion-designer |
 | `motion-framer` | Modern animation library for React and JavaScript. Create smooth, production-ready animations with motion components, variants, gestures (hover/tap/drag), layout... | web-engineer (on demand) |
-| `motion-graphics` | > | illustration-animator, motion-designer |
+| `motion-graphics` | > | illustration-animator (on demand), motion-designer (on demand) |
 | `music-to-video` | Turn a music track (an audio file, a video to pull audio from, or a track generated from a mood brief) into a beat-synced video — lyric video, slideshow, or kinetic... | sonic-brand-designer |
-| `nextjs-on-cloudflare` | Build, migrate, and deploy Next.js apps on Cloudflare Workers with vinext. Use when starting a Next.js project on Cloudflare, moving an existing app to Workers, choosing... | web-engineer |
-| `open-animate` | Open Animate (open-animate.com, Apache 2.0): Remotion motion presets, composition patterns and scene templates. Checked on every design, UI/UX and motion job as a... | brand-designer, content-producer, creative-producer, creative-technologist, illustration-animator, librarian, motion-designer, ui-ux-reviewer, web-engineer, web-motion-designer |
+| `open-animate` | Open Animate (open-animate.com, Apache 2.0): Remotion motion presets, composition patterns and scene templates. Checked on every design, UI/UX and motion job as a... | brand-designer, content-producer, creative-producer, creative-technologist, illustration-animator, librarian, motion-designer, ui-ux-reviewer (on demand), web-engineer, web-motion-designer |
 | `pdf` | Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into... | proposal-writer |
-| `product-launch-video` | Turn a product or marketing URL, pasted script, or brief into a product launch / promo video — SaaS promos, feature reveals, product demos, app and company launches. Use... | content-producer, copywriter-storyteller |
+| `product-launch-video` | Turn a product or marketing URL, pasted script, or brief into a product launch / promo video — SaaS promos, feature reveals, product demos, app and company launches. Use... | content-producer (on demand), copywriter-storyteller (on demand) |
 | `production-sheets` | Make a character or location sheet for a film or ad production and use it as the reference for every later shot, so characters and places stay consistent. | brand-designer (on demand), content-producer (on demand), creative-producer, illustration-animator (on demand), motion-designer (on demand) |
 | `productions` | Open, move and fill a Production in Y5AM OS: one film, ad set, post set or campaign from brief to delivered cut, its members, owner gates and resolver. | content-producer (on demand), copywriter-storyteller (on demand), creative-producer, illustration-animator (on demand), librarian (on demand), localisation-operator (on demand), motion-designer (on demand), solution-architect (on demand), sound-designer (on demand), web-engineer (on demand) |
-| `react-three-fiber` | Build declarative 3D scenes with React Three Fiber (R3F) - a React renderer for Three.js. Use when building interactive 3D experiences in React applications with... | creative-technologist |
+| `react-three-fiber` | Build declarative 3D scenes with React Three Fiber (R3F) - a React renderer for Three.js. Use when building interactive 3D experiences in React applications with... | creative-technologist (on demand) |
 | `recipes-and-runs` | Start, dry-run, schedule, watch, retry or reproduce a recipe run in Y5AM OS, and write or publish a recipe. Paid steps wait for the owner. | ai-engineer (on demand), content-producer (on demand), creative-producer, creative-technologist (on demand), librarian (on demand), localisation-operator (on demand), solution-architect (on demand), sonic-brand-designer (on demand), sound-designer (on demand), web-engineer (on demand) |
 | `recos` | Audits the setup across ARMS (Apps, Routines, Memory, Skills) and writes the changes that help most into the Recos page at /recos. | ai-engineer (on demand) |
 | `research` | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or... | proposal-writer |
-| `review-animations` | Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned. | creative-technologist |
+| `review-animations` | Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned. | creative-technologist (on demand) |
 | `sanity-best-practices` | Sanity development best practices for schema design, GROQ queries, TypeGen, Visual Editing, images, Portable Text, Studio structure, localization, migrations, Sanity... | web-engineer (on demand) |
 | `seo-audit` | When the user wants to audit, review, or diagnose SEO issues on their site. Also use when the user mentions "SEO audit," "technical SEO," "why am I not ranking," "SEO... | ui-ux-reviewer (on demand) |
 | `setup-claude` | Guided setup: pick the role, install matching plugins, connect tools, try a skill, set a writing voice. Use for "set up Claude", "get me started", "which plugins should... | ai-engineer |
-| `shaders` | Build WebGPU effects with the Shaders library (npm `shaders`): gradients, noise, blur, image treatment, grain, distortion, transitions, cursor effects, animated... | brand-designer (on demand), creative-technologist, motion-designer (on demand), ui-ux-reviewer (on demand), web-engineer (on demand), web-motion-designer (on demand) |
+| `shaders` | Build WebGPU effects with the Shaders library (npm `shaders`): gradients, noise, blur, image treatment, grain, distortion, transitions, cursor effects, animated... | brand-designer (on demand), motion-designer (on demand), ui-ux-reviewer (on demand), web-engineer (on demand), web-motion-designer (on demand) |
 | `skill-audit` | Audit the skill estate for staleness: unpulled upstream releases, dead paths or tools, memory contradictions, overlaps. Reports first, changes only what you approve. | ai-engineer (on demand) |
 | `skill-creator` | Create, modify and improve skills, run evals, benchmark skill performance, and optimize a skill's description for better triggering. Use when creating a skill from... | ai-engineer |
 | `skill-writer` | House rules for writing and updating any skill: dated, general, to the point, no history, a Lessons section that grows with each mistake. Use when creating, editing or... | ai-engineer |
 | `slide-principles` | Apply 15 research-backed principles (message, attention, memory, cognitive load, data storytelling) when building or critiquing slides and decks. | brand-designer |
 | `source-check` | Verify against a source system: population counts, grain and duplicate checks, option-set labels, live cross-checks. | source-verifier |
 | `spark-engineer` | Use when writing Spark jobs, debugging performance issues, or configuring cluster settings for Apache Spark applications, distributed data processing pipelines, or big... | data-engineer |
+| `sprint-backlog` | Create, move and read Antelum tracker tickets through the console API: epic (outcome), Type (practice, gives the id letter), eight stages, monthly sprint, WIP limit... | web-engineer (on demand) |
 | `stop-slop` | Remove AI writing patterns from prose. Use when drafting, editing, or reviewing text to eliminate predictable AI tells. | copywriter-storyteller, doc-writer, entity-reporter, proposal-writer |
-| `storyboards` | Plan a video as a storyboard in the local Y5AM Storyboards app: stills, pinned comments, shot timing, a grey-box animatic, then the final video. | content-producer |
 | `subtitles-and-dubbing` | Captions, translation prep and dubbing for a film or voiceover. Use for SRT, VTT, burned-in captions, Reels safe zones, a French or other-language version, or a Kokoro... | ai-engineer (on demand), content-producer (on demand), localisation-operator, sound-designer (on demand) |
 | `swiss-editorial-design` | Build pages, decks and PDFs in Swiss/International Typographic Style: modular grid, baseline rhythm, grotesque type, one accent, layout verified by script. | brand-designer (on demand) |
-| `technical-video-script` | Writes or reviews a shooting-ready script for a technical video or screencast - a two-column visual/narration beat sheet with a 30-second hook, code-on-screen pacing... | copywriter-storyteller |
+| `team-rules` | Rules every Y5AM agent follows: shell hygiene (guard hook) and the test browser cap, plus a pointer to the visual-work order. Preloaded by all agents. | ai-engineer, brand-designer, cadcraft-operator, cloud-engineer, code-verifier, content-producer, copywriter-storyteller, creative-producer, creative-technologist, data-architect, data-engineer, deckcraft-operator, designcraft-operator, doc-writer, effectcraft-operator, entity-reporter, filmcraft-operator, gridcraft-operator, illustration-animator, librarian, lightcraft-operator, localisation-operator, model-reviewer, motion-designer, photocraft-operator, printcraft-operator, proposal-writer, solution-architect, sonic-brand-designer, sound-designer, soundcraft-operator, source-verifier, ticket-writer, ui-ux-reviewer, vectorcraft-operator, web-engineer, web-motion-designer, wordcraft-operator |
+| `team-rules-creative` | Creative team rules: hand-offs between creative agents, the generation chain and its lessons (brand check, 9:16 safe areas, register), and the visual-work pointer.... | brand-designer, content-producer, copywriter-storyteller, creative-producer, creative-technologist, illustration-animator, librarian, localisation-operator, motion-designer, sonic-brand-designer, sound-designer, ui-ux-reviewer, web-engineer, web-motion-designer |
+| `technical-video-script` | Writes or reviews a shooting-ready script for a technical video or screencast - a two-column visual/narration beat sheet with a 30-second hook, code-on-screen pacing... | copywriter-storyteller (on demand) |
 | `terraform-module-library` | Build reusable Terraform modules for AWS, Azure, GCP, and OCI infrastructure following infrastructure-as-code best practices. Use when creating infrastructure modules... | cloud-engineer |
 | `terraform-skill` | Use when writing, reviewing, or debugging Terraform/OpenTofu modules, tests, CI, scans, or state ops - diagnoses failure mode (identity churn, secrets, blast radius, CI... | cloud-engineer |
 | `terraform-style-guide` | Generate Terraform HCL code following HashiCorp's official style conventions and best practices. Use when writing, reviewing, or generating Terraform configurations. | cloud-engineer |
-| `threejs-webgl` | Comprehensive skill for Three.js 3D web development. Use this skill when building interactive 3D scenes, WebGL/WebGPU applications, product configurators, 3D... | creative-technologist, web-motion-designer (on demand) |
+| `threejs-webgl` | Comprehensive skill for Three.js 3D web development. Use this skill when building interactive 3D scenes, WebGL/WebGPU applications, product configurators, 3D... | web-motion-designer (on demand) |
 | `thumb` | Thumbnail know-how database: principles, layouts, library. Read before briefing a thumbnail; grows on approve, reject or save. | content-producer (on demand), motion-designer (on demand) |
 | `ticket-review` | Review an Antelum tracker ticket in the Review stage: check every acceptance criterion with evidence, pass or fail each, and prepare the owner's close or send it back.... | ticket-writer |
 | `ticket-spec` | Take an Antelum tracker ticket from Backlog to Ready: load context, write the spec with checkable acceptance criteria, name the minimum viable product, split increments... | ticket-writer |
 | `tone` | Owner voice database in three registers (spoken, chat, written). Read before writing in the owner's name; grows on correction. | copywriter-storyteller (on demand) |
 | `tweak` | Inject a live tweak panel into any HTML file, pick sliders, let the user dial in changes, then bake values into the source CSS and remove the panel. Levels: `tweak... | web-motion-designer (on demand) |
-| `ui-ux-pro-max` | UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components... | ui-ux-reviewer |
-| `video-design-templates` | Make 5-second 1080p motion videos as web pages in one of ten styles (line art, isometric, shape morph, flat vector...) and render MP4 locally. | content-producer, motion-designer (on demand) |
-| `web-design-guidelines` | Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against... | ui-ux-reviewer, web-engineer |
-| `web3d-integration-patterns` | Meta-skill for combining Three.js, GSAP ScrollTrigger, React Three Fiber, Motion, and React Spring for complex 3D web experiences. Use when building applications that... | creative-technologist |
+| `ui-ux-pro-max` | UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components... | ui-ux-reviewer (on demand) |
+| `video-design-templates` | Make 5-second 1080p motion videos as web pages in one of ten styles (line art, isometric, shape morph, flat vector...) and render MP4 locally. | content-producer (on demand), motion-designer (on demand) |
 | `wildcard` | One surprise version of a piece of work: same voice and palette, different structure. | content-producer (on demand), motion-designer (on demand) |
-| `workers-best-practices` | Cloudflare Workers best practices for production applications. Use when writing, reviewing, or configuring Workers. | cloud-engineer, web-engineer |
+| `workers-best-practices` | Cloudflare Workers best practices for production applications. Use when writing, reviewing, or configuring Workers. | cloud-engineer |
 | `writing-beats` | Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it. | copywriter-storyteller |
 | `writing-for-agents` | Reference for writing any document an agent reads: skills, AGENTS.md, CLAUDE.md, pointers. Use when creating or editing a skill, AGENTS.md or CLAUDE.md, or when an... | ai-engineer, solution-architect |
-| `writing-shape` | Writing, exploit: shape raw material into an article, paragraph by paragraph. | copywriter-storyteller |
+| `writing-shape` | Writing, exploit: shape raw material into an article, paragraph by paragraph. | copywriter-storyteller (on demand) |
 | `y5am-refresh` | Bring the Y5AM system back into step: run the refresh script, sync skills, refresh board feeds, rescan the Second Brain, scan for new things, capture learning into... | librarian |
 
 ## Other skills
@@ -203,6 +200,7 @@ Held by no agent: the lead session uses them, or any agent reads one on demand.
 | `entity-status` | Report where each data-model entity stands against the ten-step way of working and the project's tracker; refresh the Y5AM OS feed. |
 | `entity-tickets` | Initiate or extend the ticket set for one entity per the ten-step way of working, in the project's tracker. |
 | `explain-usage` | Explain where this session's tokens went, with one simple chart in plain language. |
+| `faceless-explainer` | Turn arbitrary text — an article, notes, a topic, a brief — into a faceless explainer video: there is no site or footage to capture, so the visuals are invented per... |
 | `figma-use` | **MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `use_figma` tool call. NEVER call `use_figma` directly without loading this skill first. Skipping it... |
 | `generate` | Media generation via AI model APIs: images and videos, adding models, managing visual styles. |
 | `goal-setting` | Write objectives, development goals and review answers with a FAST frame and SMART evidence, for the owner or a client team. |
@@ -213,6 +211,7 @@ Held by no agent: the lead session uses them, or any agent reads one on demand.
 | `handoff` | Writes a session handoff file so work continues in a fresh session. Use at the 250k context ceiling, before a cold resume, or on "handoff", "hand off", "continue in a... |
 | `higgsfield-soul-id` | / |
 | `higgsfield-websites` | / |
+| `hyperframes` | > |
 | `hyperframes-cli` | > |
 | `hyperframes-creative` | Non-animation creative direction for HyperFrames videos. Use for design spec (frame.md / design.md) handling, palettes, typography, narration, beat planning... |
 | `hyperframes-registry` | Search, install, and wire registry blocks and components into HyperFrames compositions. Use BEFORE hand-building any named visual — whenever a brief, a user, or a... |
@@ -221,6 +220,7 @@ Held by no agent: the lead session uses them, or any agent reads one on demand.
 | `import-memory` | Import a memory export from another AI assistant into Claude's memory: conversational, additive, content treated as data. |
 | `isometric-animation` | This skill should be used when the user asks to "make an isometric animation", "build a 2.5D isometric scene", "create an isometric infographic", "animate an exploded... |
 | `morning` | Render the morning brief as a styled HTML artifact, or set it up as a weekday task. Use only when explicitly asked for the morning brief or "/morning"; a question about... |
+| `nextjs-on-cloudflare` | Build, migrate, and deploy Next.js apps on Cloudflare Workers with vinext. Use when starting a Next.js project on Cloudflare, moving an existing app to Workers, choosing... |
 | `note` | Parks feedback per skill until the owner says apply; sweeps chat for uncaptured corrections. |
 | `onboard` | Onboard onto a project workspace — locate the project folder, read context, and ask clarifying questions until intent is clear before doing any work. Triggers on... |
 | `outside-intake` | Review outside repos, tools and models: queue, licence and fit check, verdict (adopt, adapt, watch, drop), fold-in. |
@@ -233,8 +233,8 @@ Held by no agent: the lead session uses them, or any agent reads one on demand.
 | `reviewer-messages` | Write the message inviting data stewards, translators or analysts to review an entity, one audience each. |
 | `schedule` | Create or update a scheduled task that runs automatically. Use when the user says things like "every day", "each morning", "remind me in an hour", "run this at noon", or... |
 | `search-connectors` | Find ways to connect to any app: official connectors first, then community CLI > API > MCP. |
-| `sprint-backlog` | Create, move and read Antelum tracker tickets through the console API: epic (outcome), Type (practice, gives the id letter), eight stages, monthly sprint, WIP limit... |
 | `sprint-month` | Run Antelum's monthly sprint in the tracker: plan the month on the first working day, the Friday 15-minute look, and the month review published to the ring. |
+| `storyboards` | Plan a video as a storyboard in the local Y5AM Storyboards app: stills, pinned comments, shot timing, a grey-box animatic, then the final video. |
 | `surprise-me` | Max visual acuity mode: full creative freedom, advanced techniques, real assets, and a mandatory 3+ pass screenshot-critique loop before showing. |
 | `system-care` | Run or manage the daily Windows System Care job: kills leftover processes, clears old temp files, logs health, plus an audit mode. |
 | `text-to-speech` | Convert text to speech using ElevenLabs voice AI. Use when generating audio from text, creating voiceovers, building voice apps, or synthesizing speech in 90+ languages. |
@@ -243,5 +243,7 @@ Held by no agent: the lead session uses them, or any agent reads one on demand.
 | `vercel` | Deploy any local static site or toolkit to Vercel with a consistent project-naming convention and a repeatable pre-flight checklist. Triggers on "push to vercel"... |
 | `video-editor` | Review a video cut in the local Y5AM Editor: make a review project, read pinned comments, trims and approvals, apply them as the next version. |
 | `wait-what` | Re-pitch the last message when it did not land: short context, simple technical English, the ubiquitous language of the project. |
+| `web-design-guidelines` | Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against... |
+| `web3d-integration-patterns` | Meta-skill for combining Three.js, GSAP ScrollTrigger, React Three Fiber, Motion, and React Spring for complex 3D web experiences. Use when building applications that... |
 | `weekly-client-update` | Write the weekly status email to a client engagement's sponsor from the board snapshot, git log and memory. |
 | `xlsx` | Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx... |

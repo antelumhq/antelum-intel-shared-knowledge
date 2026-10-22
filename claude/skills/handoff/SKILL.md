@@ -1,25 +1,32 @@
 ---
 name: handoff
-description: "Compact the current conversation into a handoff document a fresh agent can continue from: pointers plus unrecorded state. Triggers: \"/handoff\", \"write a handoff\", \"hand this over\"."
-argument-hint: "What will the next session be used for?"
-disable-model-invocation: true
+description: Writes a session handoff file so work continues in a fresh session. Use at the 250k context ceiling, before a cold resume, or on "handoff", "hand off", "continue in a new session", "write the handoff".
 ---
 
-Updated: 2026-10-02
+Updated: 2026-10-21
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS - not the current workspace.
+# Handoff
 
-Include a "suggested skills" section in the document, which suggests skills that the agent should invoke.
+Writes `docs/plans/<date>-handoff-<topic>.md` in the repo the work belongs to, from the template in [references/handoff-template.md](references/handoff-template.md), so a fresh session picks up with no loss. The template is the only home of the section list.
 
-Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
+## Steps
 
-Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
+1. Pick the repo and topic. The repo is the one the open tickets belong to (the OS repo for Y5AM work). The topic is two or three words in kebab-case. The date is today.
+2. Collect the facts, each checked at the source and not recalled: ticket ids and their live state from the tracker, files changed this session, background processes (`ps`, ports, scheduled tasks), open owner actions, rules the owner corrected this session.
+3. Fill every section of the template. A section with nothing to say reads "None." and stays in place.
+4. Run the prose through `humanizer` and `stop-slop`. Keep ids, paths and commands exact.
+5. Save the file. Register it with `node C:/antelumhq/y5am-os/tools/y5-register-work.mjs` if the repo is the OS repo, and add the path to the ticket note.
+6. Start the fresh session: if the tool list has a session-starting tool, open one with the first prompt "Read <absolute handoff path>, then continue with the first open ticket." Otherwise give the owner one line: the new-session instruction plus the same first prompt. Name the model: Sonnet, unless the next step is design or architecture (Opus).
+7. Report the handoff path and what is still running. Do not end the old session or stop a process without the owner's yes.
 
-If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+## Rules
 
-## House adaptations
-
-- Save to the session scratchpad directory. Redaction is mandatory (tokens, connection strings, personal data).
-- Reference tickets and docs by id and path: context travels in artifacts, so a good handoff is mostly pointers plus the not-yet-recorded state.
+- The handoff holds decisions, state and pointers, never copied file content or transcripts.
+- Each fact has one home: link to the plan, the ticket or the file instead of restating it.
+- Every ticket row shows its live status from the tracker on the day written.
+- No secrets: name the environment variable, never the value.
+- The owner commits; the skill writes the file and stops.
 
 ## Lessons
+
+- 2026-10-21: sessions ran to 800k context because the habit of suggesting `/compact` produced no action → the ceiling hook asks for this skill, and the handoff is the only way across the boundary.

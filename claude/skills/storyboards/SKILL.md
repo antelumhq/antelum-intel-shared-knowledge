@@ -3,7 +3,7 @@ name: storyboards
 description: "Plan a video as a storyboard in the local Y5AM Storyboards app: stills, pinned comments, shot timing, a grey-box animatic, then the final video. Triggers: \"storyboard this video\", \"plan the video\", \"read my storyboard comments\"."
 ---
 
-Updated: 2026-10-03
+Updated: 2026-10-21
 
 > **On this machine.** The app lives in `C:/antelumhq/antelum-intel-shared-knowledge/libraries/storyboards/` (members-only licence: own and client work only; never share the app). Start it from there with `node server.mjs`; the owner starts it, not the agent. For any Antelum video, read `~/.claude/skills/animate/references/antelum-brand.md` first: Outfit and IBM Plex Sans, ink, navy and paper, blue accent only, one horizon, no glows. Client videos follow the client brand. Keep `AGENT_CMD` empty unless the owner turns it on.
 
@@ -17,10 +17,7 @@ Find the app folder first: it holds `server.mjs`, `env.local` and `projects/`. I
 
 ## Director harness (read first)
 
-Before building, pick the `motion-director` tier (S, M or L) and run its harness: the brand files
-first, the bans always, a reference and a grid for M and L, sound scored to `beats.json` for films,
-and the critique loop (8 or more on every applicable axis, three rounds at most). This skill owns
-the build and its house limits; `motion-director` owns the direction.
+Before building, pick the `motion-director` tier (S, M or L) and run its harness (brand files, bans, reference and grid, sound, critique loop). This skill owns the build and its house limits; `motion-director` owns the direction.
 
 ## Where things live
 
@@ -63,3 +60,7 @@ Bullets are what happens on screen in plain words: a bold short label (See, Move
 When `AGENT_CMD` is set in `env.local`, the app runs an agent headless for two steps: a wireframe storyboard (JSON that plays as a grey-box animatic) and the final video (one HTML page following the `window.__reel` seek contract in `prompts.mjs`), which Export MP4 renders frame by frame. The user starts these from the app. `node agent.mjs check` prints the exact command each step would run without running it. Each run's output is in `projects/<id>/logs/`.
 
 ## Lessons
+
+## Character and location sheets
+
+For consistent characters and places across shots, make a sheet first and attach it to every shot prompt: see the `production-sheets` skill (N-0057).

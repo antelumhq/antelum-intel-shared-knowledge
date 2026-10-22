@@ -12,6 +12,7 @@ The method's steps live in fields on the ticket, not in notes. Write the step in
 | `acceptance` | list of `{text, result, evidence}`; `result` is `null`, `"pass"` or `"fail"` | text in Spec, result and evidence in Review |
 | `design` | `{notNeeded: bool, text, link}` | Design |
 | `ready` | five booleans: `problemSolution`, `criteriaApproved`, `mvpNamed`, `sizeAndDue`, `noDependency` | Ready |
+| `stepsUsed` | list of exactly seven `{step, used, reason}`; UI/UX, Design and Content tickets only | Review (see below) |
 
 An update replaces the whole object or list for the field you send, so send the complete value. Keys outside the schema, a `result` other than `null`, `pass` or `fail`, an empty criterion `text` or a non-boolean in `ready` return `400 {"error":"Invalid ticket field: ..."}`. Text is limited to 5000 characters (a criterion to 500), at most 25 criteria. Every change is logged in the history with who made it, so send `"by"` with your agent name.
 
@@ -34,3 +35,24 @@ In Review, set the result and evidence per criterion by sending the full `accept
 -d '{"_action":"update","id":"W-0001","by":"ui-ux-reviewer","acceptance":[{"text":"The opening hours match website-copy.md","result":"pass","evidence":"screenshots/hours-1440.png, hours read against content/website-copy.md"},{"text":"The street address is not on the page","result":"fail","evidence":"grep finds the street name in index.html line 212"}]}'
 ```
 
+## `stepsUsed` (UI/UX, Design and Content tickets)
+
+Records which steps of the visual-work order the ticket followed. The seven steps, their meaning and their order are written once in the `motion-director` skill, section "The visual-work order"; this file does not repeat them. Reviewers read the field and `ui-ux-reviewer` fails a review when a skipped step has no reason.
+
+Shape: a list of exactly seven objects `{step, used, reason}`, in the order of that section. The `step` values are `ticket`, `motion-director`, `motion system`, `open-animate`, `free first`, `generation-budget`, `critique`. `used` is true or false. `reason` is text; it must be non-empty when `used` is false and may be empty when `used` is true.
+
+Rules:
+- A wrong step name, a wrong order or count, a non-boolean `used`, a skipped step with an empty `reason`, or an unknown key returns `400 {"error":"Invalid ticket field: stepsUsed..."}`.
+- Send the complete list each time, like the other fields. `null` clears it (the ticket shows its steps as "not recorded").
+- The field never blocks a stage move. It is shown in the ticket view (Acceptance tab, "Steps used") and checked by reviewers.
+
+```bash
+-d '{"_action":"update","id":"U-0123","by":"web-developer","stepsUsed":[
+ {"step":"ticket","used":true,"reason":""},
+ {"step":"motion-director","used":true,"reason":""},
+ {"step":"motion system","used":true,"reason":"Antelum system: draw-on lines"},
+ {"step":"open-animate","used":false,"reason":"No motion in this change"},
+ {"step":"free first","used":true,"reason":""},
+ {"step":"generation-budget","used":false,"reason":"No paid generation"},
+ {"step":"critique","used":true,"reason":"Scores 9, 8, 9; screenshots on the ticket"}]}'
+```

@@ -3,7 +3,7 @@ name: sprint-backlog
 description: "Create, move and read Antelum tracker tickets through the console API: epic (outcome), Type (practice, gives the id letter), eight stages, monthly sprint, WIP limit, owner gates. Use for any ticket, sprint or backlog request."
 ---
 
-Updated: 2026-10-14
+Updated: 2026-10-21
 
 # Sprint and backlog (the Antelum tracker)
 
@@ -92,6 +92,11 @@ Start every commit subject with the ticket id: `W-0005: add the history table`. 
 
 ## Read
 
+One line per ticket, never the full list (2 MB): `node C:/antelumhq/y5am-os/tools/ticket-line.mjs [ID ...] [--status "In Progress,Review"] [--assignee A] [--sprint current] [--all] [--json]` prints `id | status | assignee | next gate | title` for open tickets. Use it for "what is in flight", "what waits for the owner" and a status check of named ids; read one ticket in full with `GET /api/sprint/tasks/<id>`.
+
+Hooks make the routine moves (I-0047, no model call): a delegation whose description starts with `ID:` moves a Ready or Backlog ticket to In Progress with the agent as assignee and the current sprint, and the agent's final report becomes a note and moves In Progress to Review (`tools/ticket-hook.mjs`, log `os-runs/ticket-hook.log`). The lead checks the result with `ticket-line` instead of writing the move. A 422 or 409 is logged and nothing moves; Spec, Done and the owner gates are untouched. An update that moves a ticket into In Progress without a `sprint` gets the current sprint. One update may set `context`, `spec`, `acceptance`, `design` and `status` together.
+
+
 History, stats and commit queries: [references/read-calls.md](references/read-calls.md). The Progress page (`http://localhost:50000/progress`) shows the same numbers.
 
 ## Lessons
@@ -104,3 +109,4 @@ History, stats and commit queries: [references/read-calls.md](references/read-ca
 - 2026-10-14: three agents were working and the board showed 0 In Progress, because their tickets carried next month's label → set `sprint` to the current month when a ticket starts.
 - 2026-10-13: the tracker (:5050) runs in Docker; when Docker Desktop's WSL engine stopped, every write failed while the board and brain stayed up → check :5050 before relying on it, tell the owner at once, queue the changes in a file, and ask before restarting Docker (it restarts the owner's containers).
 - 2026-10-14: the grant was edited by hand in config.json → the owner's grant goes through POST /api/sprint/wip-grants with by "Owner"; never edit the file.
+- 2026-10-21: a full list read cost 2 MB and bookkeeping moves cost 7.5 tracker calls per finished ticket → read with `ticket-line`, let the hooks move In Progress and Review, write the context, spec and design in one update.

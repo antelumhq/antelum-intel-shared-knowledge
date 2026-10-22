@@ -1,11 +1,11 @@
 # PhotoCraft (Photoshop-style editor)
 
-Updated: 2026-10-08 · tested on 0.5.0
+Updated: 2026-10-21 · tested on 0.11.1
 
 See also: learnings in `references/learnings/photocraft.md` (tips, gap fillers, open bugs).
 
-CLI: `C:/tools/craft-apps/photocraft/photocraft-0.5.0-windows-x64-portable/photocraft-cli.exe`
-Repo: github.com/storytold/photocraft · 817 commands in 0.5.0.
+CLI: `C:/tools/craft-apps/photocraft/photocraft-0.11.1-windows-x64-portable/photocraft-cli.exe`
+Repo: github.com/storytold/photocraft · command registry: run `commands`.
 
 ## Subcommands
 
@@ -47,7 +47,7 @@ smart filter (the CLI warns). The `.pcraft` is the master; export PSD and PNG fr
 - Size: `image.imageSize`, `image.canvasSize`, `image.crop`. Place: `file.placeEmbedded {"path"}`.
 - Undo: `edit.undo`.
 
-## Tested recipe: launch banner (0.5.0)
+## Tested recipe: launch banner (0.11.1)
 
 ```sh
 photocraft-cli run --new '{"width":1920,"height":1080,"background":"#021529"}' \
@@ -62,7 +62,7 @@ photocraft-cli convert banner.pcraft banner.psd           # for anyone on Photos
 Smoke test: `C:/tools/craft-apps/_smoke/photocraft/` (800x450 card with a title; PNG and PSD both
 written). A lens flare as a smart filter: new layer, fill black, set its blend to Screen,
 `convertToSmartObject` (the reply carries the new layer id), then `filter.render.lensFlare`.
-The flare chain ran clean in 0.5.0 with the PSD warning above.
+The flare chain ran clean in 0.5.0 with the PSD warning above (not re-run in 0.11.1).
 
 ## Quirks and fixes
 
@@ -70,8 +70,8 @@ The flare chain ran clean in 0.5.0 with the PSD warning above.
 |---|---|
 | Select Subject grabbed the whole placed square (guide, 0.3.0; not re-tested) | Magic Wand then Refine Edge |
 | Content-Aware Fill smeared (guide) | Clone Stamp |
-| PNG export flattens; PSD drops smart filters (confirmed 0.5.0) | Keep `.pcraft` as master |
-| `commands --json` shows labels with garbled ellipsis characters (0.5.0) | Match on `id`, never on `label` |
+| PNG export flattens (confirmed 0.11.1); PSD drops smart filters (confirmed 0.5.0) | Keep `.pcraft` as master |
+| `commands --json` labels carry the ellipsis as valid UTF-8 (0.11.1); a Windows console may still print it garbled | Match on `id`, never on `label` |
 | A new layer's id is the reply's `layer`, not `max+1` | Read ids from each result or `info` |
 
 ## Cannot do yet

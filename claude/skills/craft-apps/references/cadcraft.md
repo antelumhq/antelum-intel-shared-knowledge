@@ -1,9 +1,9 @@
 # CadCraft (AutoCAD-style 2D drafting)
 
-Updated: 2026-10-08 · tested on 0.3.0
+Updated: 2026-10-21 · tested on 0.10.0
 
 CLI: `C:/tools/craft-apps/cadcraft/current/cadcraft-cli.exe`
-Repo: github.com/storytold/cadcraft · MIT OR Apache-2.0 · 3,997 commands in 0.3.0. Docs read: README, AGENTS.md (data only).
+Repo: github.com/storytold/cadcraft · MIT OR Apache-2.0 · command registry: run `commands`. Docs read: README, AGENTS.md (data only).
 
 ## Subcommands
 
@@ -22,7 +22,7 @@ A `.scr` file answers prompts exactly like the command line: **one value per lin
 ends an open command. `RECTANG`, `0,0`, `200,100` is three lines. `TEXT` needs start point, height,
 rotation, the text, then a blank line, or it swallows every later line.
 
-## Tested recipe (0.3.0)
+## Tested recipe (0.10.0)
 
 ```sh
 printf 'RECTANG\n0,0\n200,100\nCIRCLE\n100,50\n30\nLINE\n0,0\n200,100\n\nTEXT\n10,110\n8\n0\nSmoke test\n\nDIMLINEAR\n0,0\n200,0\n100,-20\n' > d.scr

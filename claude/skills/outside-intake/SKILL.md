@@ -3,7 +3,7 @@ name: outside-intake
 description: "Review outside repos, tools and models: queue, licence and fit check, verdict (adopt, adapt, watch, drop), fold-in. Triggers: \"check this repo\", \"new tool\", \"is there a better model\", \"update check\"."
 ---
 
-Updated: 2026-10-13
+Updated: 2026-10-21
 
 # Outside intake
 
@@ -18,6 +18,7 @@ Done means the radar row exists and every fold-in step below ran or is marked no
 1. **Intake** (lead). Append `URL | title | radar,<kind> | one-line why` to `queue.txt`. The librarian runs `node tools/y5-register-work.mjs --scan` and the Refs card appears, link only. The librarian never opens the site; the lead reads it with `gh`, the npm and Hugging Face APIs or `hf-mcp-server`, read-only. Nothing is cloned or run at this stage.
 2. **Review** (ai-engineer; solution-architect for a big call). Fill the fact sheet in [references/fact-sheet.md](references/fact-sheet.md): exact licence for code and weights and whether commercial use is OK, maturity (stars, contributors, last release, downloads), trust, hardware fit on this machine, overlap with `tools-register.json`, fit with the bans and the quality rule. Check the current tool first: a newcomer must beat what the register names for that job, on quality.
 3. **Test** (ai-engineer). Where the item runs free and local, a small test on an Antelum case (the real voiceover, film bed or key visual), in its own folder, with a timeout, stopping any server after. Record input, expected output, result and failures. Too heavy for the machine or paid: say so in the reason. Never a paid call; a paid tool goes to the owner with a pre-flight sheet (`generation-budget`, `creative-toolchain`).
+   - **Mods, plugins, hooks and browser extensions** get a vetting pass before any install, because they run on every session or every page: unpack into a quarantine folder, read every file, list each hook event and what it runs, every network call, every file it writes, and the permissions it asks for (`manifest.json` for an extension). Note the licence and any members-only terms (those never go into a git repository). Run its own tests (`claude plugin test <folder>`) before it is loaded, and never load a modified copy beside its original.
 4. **Verdict** (lead proposes, owner decides on paid tools, solution-architect for architecture).
    - **adopt**: use as is, pinned.
    - **adapt**: a piece goes in after brand adaptation, or only the ideas.
