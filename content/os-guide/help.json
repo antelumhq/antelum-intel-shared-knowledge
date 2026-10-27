@@ -1011,6 +1011,26 @@
       ]
     },
     {
+      "path": "/chat",
+      "title": "Chat",
+      "what": "The daily workspace for talking with Y5AM. Your chats are on the left, newest first, the conversation is in the middle and the context for the open chat is on the right. The thread, tool cards, approval cards and the model and effort picker are the same ones the Home chat dock uses.",
+      "try": "Pick a model and effort, ask a question and watch the answer stream; Stop ends it. Fold a side pane to a strip with its panel button, or open a chat from the list. Under 1280 px one pane shows at a time and the switch picks it.",
+      "related": [
+        {
+          "label": "Tickets",
+          "path": "/tickets"
+        },
+        {
+          "label": "Decisions",
+          "path": "/decisions"
+        },
+        {
+          "label": "Agents",
+          "path": "/agents"
+        }
+      ]
+    },
+    {
       "path": "/spend",
       "title": "Spend",
       "what": "What we pay for, read from local files: Claude Code and Codex use, Higgsfield credits and the cost of each registered tool. Token counts are exact. Dollar figures come from an editable price table, so they are estimates.",
@@ -1027,6 +1047,26 @@
         {
           "label": "Settings",
           "path": "/settings"
+        }
+      ]
+    },
+    {
+      "path": "/timeline",
+      "title": "Timeline",
+      "what": "What changed lately in skills, agents, routines, memory, instructions and ring pages, one row per place and one column per day, newest on the right. It is read from the brain index, so a file counts on the day of its last edit.",
+      "try": "Pick a cell to list its edits below, then open one to see where it sits in the brain. Switch between 30 and 90 days at the top.",
+      "related": [
+        {
+          "label": "Brain",
+          "path": "/brain"
+        },
+        {
+          "label": "Skills",
+          "path": "/skills"
+        },
+        {
+          "label": "Agents",
+          "path": "/agents"
         }
       ]
     },
