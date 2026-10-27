@@ -172,6 +172,7 @@ A few views keep an older layout because they do something the new page does not
 | Keys | Does |
 |---|---|
 | Ctrl K, Cmd K | Opens the command palette on any screen |
+| Ctrl I, Cmd I | On Today, opens or closes the Y5AM chat dock |
 | `/` | Opens the palette when focus is not in a field |
 | `?` | Opens the help panel for the current screen |
 | Up, Down | Move through palette results |
