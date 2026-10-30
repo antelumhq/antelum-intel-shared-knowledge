@@ -10,6 +10,16 @@
 @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/assets/fonts/outfit-latin-var.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 100 700; font-display: swap; src: url('/assets/fonts/ibm-plex-sans-latin-var.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 </style>
+<script>/* W-0307: a project that was merged into another (tag merged:<id>) opens the other one; the old address keeps working */
+(function () {
+  var A = window.__RUBRIC_APP || {}; if (!A.project) return;
+  fetch((A.base || '') + '/api/projects', { headers: A.token ? { 'x-antelum-token': A.token } : {} }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var p = d && (d.projects || []).filter(function (x) { return x.id === A.project; })[0];
+    var m = p && (p.tags || []).map(String).filter(function (t) { return t.indexOf('merged:') === 0; })[0];
+    if (m) location.replace(location.pathname.replace('/projects/' + A.project + '/', '/projects/' + m.slice(7) + '/') + location.search + location.hash);
+  }).catch(function () {});
+})();
+</script>
 <script>
 /* U-0057: the Editor wears the console shell. U-0143: the ground (data-ground, mirrored on data-theme) is set before first paint by /assets/y5-theme-boot.js, above. */
 (function () {
