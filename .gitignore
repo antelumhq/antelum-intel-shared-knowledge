@@ -18,3 +18,15 @@ libraries/editor/projects/*/
 
 # Element Picker is members-licensed (no redistribution): it lives in C:/tools/element-picker only
 libraries/element-picker/
+
+# Backup files and folders from ~/.claude edits never travel (claude/sync.mjs skips them too)
+*.bak
+*.bak[0-9]*
+*.bak-*
+*.bak_*
+*.bak.*
+*.orig
+*.orig[0-9]*
+*.orig-*
+*.orig_*
+*.orig.*

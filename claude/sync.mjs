@@ -18,10 +18,17 @@ const REPO = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z
 const MEMORY_PROJECTS = ['C--antelumhq-y5am-os', 'C--antelumhq-antelum-website', 'C--antelumhq-clients-lai-studio'];
 const SKIP_SKILLS = new Set(['stop-slop']); // its own git clone, pulled by the session hook
 
-/** Copy a directory tree, replacing the target. */
+// Backup names in use: x.bak, x.bak-<date/ticket>, x.bak2-<..>, x.bak-d0037-<date>/ (folder), x.orig-d0037.
+// Keep in step with the backup patterns in the repo .gitignore.
+const BACKUP_NAME = /\.(bak|orig)\d*([-_.].*)?$/i;
+
+/** cpSync filter: copy everything except backup files and folders. */
+const skipBackups = src => !BACKUP_NAME.test(path.basename(src));
+
+/** Copy a directory tree, replacing the target; backups never travel. */
 function mirror(src, dst) {
   fs.rmSync(dst, { recursive: true, force: true });
-  fs.cpSync(src, dst, { recursive: true, dereference: false });
+  fs.cpSync(src, dst, { recursive: true, dereference: false, filter: skipBackups });
 }
 
 /** House skills are real folders; third-party skills are symlinks into ~/.agents/skills. */
@@ -36,7 +43,7 @@ function exportEstate() {
   fs.rmSync(skillsDst, { recursive: true, force: true });
   fs.mkdirSync(skillsDst, { recursive: true });
   const names = houseSkills(path.join(HOME, 'skills'));
-  for (const n of names) fs.cpSync(path.join(HOME, 'skills', n), path.join(skillsDst, n), { recursive: true });
+  for (const n of names) fs.cpSync(path.join(HOME, 'skills', n), path.join(skillsDst, n), { recursive: true, filter: skipBackups });
   const lock = path.join(os.homedir(), '.agents', '.skill-lock.json');
   if (fs.existsSync(lock)) fs.copyFileSync(lock, path.join(skillsDst, '_third-party.lock.json'));
 
