@@ -216,7 +216,7 @@ function load(first) {
   if (loading) return; loading = true;
   return fetch((CONF.base || '') + '/api/projects', { cache: 'no-store', headers: CONF.token ? { 'x-antelum-token': CONF.token } : {} })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(d => { ITEMS = d.projects || []; render(); })
+    .then(d => { ITEMS = (d.projects || []).filter(p => !(p.tags || []).some(t => String(t).indexOf('merged:') === 0)); render(); })   /* W-0307: a project merged into another is listed once, under the other */
     .catch(() => { if (first || !ITEMS.length) document.getElementById('view').innerHTML = '<p class="empty">Could not load the projects. Is the server still running?</p>'; })
     .then(() => { loading = false; });
 }
