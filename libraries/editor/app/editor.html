@@ -5,7 +5,7 @@
 <script src="/assets/y5-theme-boot.js"></script><!-- U-0143: one theme everywhere (data-ground and data-theme from the shell key) -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Y5AM Editor</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Crect width='240' height='150' fill='%23021529'/%3E%3Cpath fill='%23fff' d='M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z'/%3E%3Cpath fill='%230C91F6' d='M12 132Q120 62 228 132Q120 87 12 132Z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20280%20140%27%3E%3Crect%20width%3D%27280%27%20height%3D%27140%27%20fill%3D%27%23021529%27%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20gradientUnits%3D%27userSpaceOnUse%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%27280%27%20y2%3D%270%27%3E%3Cstop%20offset%3D%27.08%27%20stop-color%3D%27%23006BC7%27%2F%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%230C91F6%27%2F%3E%3Cstop%20offset%3D%27.9%27%20stop-color%3D%27%236FC3F7%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M140%2016L201.73%2084.56L207.52%20100.69L204.64%20100.34L201.76%20100.00L198.89%2099.68L196.01%2099.38L193.13%2099.09L190.25%2098.82L187.37%2098.56L184.50%2098.32L181.62%2098.09L178.74%2097.88L140%2054.86L101.26%2097.88L98.38%2098.09L95.50%2098.32L92.63%2098.56L89.75%2098.82L86.87%2099.09L83.99%2099.38L81.11%2099.68L78.24%20100.00L75.36%20100.34L72.48%20100.69L78.27%2084.56Z%27%2F%3E%3Cpath%20fill%3D%27url(%23g)%27%20d%3D%27M0%20118Q140%2082%20280%20118Q140%2096%200%20118Z%27%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script>
@@ -1048,6 +1048,17 @@
   let start = null; try { const v = localStorage.getItem(STORE_KEY + ':cur'); if (v != null) start = +v; } catch (e) {}
   const startGroup = (start != null && groupOf[start]) || GROUPS[0];
   selectReel(startGroup.versions[startGroup.versions.length - 1]);
+  /* W-0302: the top-left link returns to the page that opened the Editor (?back=<path on this origin>), else to the Videos list; the older server rewrite of this link no longer matched the shared button classes */
+  (function () {
+    const link = document.querySelector('.home-link'); if (!link) return;
+    const under = !!(window.__RUBRIC_APP && window.__RUBRIC_APP.base);
+    const back = new URLSearchParams(location.search).get('back') || '';
+    const local = /^\/(?!\/)[^\\\s]*$/.test(back);
+    if (!under && !local) return;   // the editor on its own port keeps its own project list
+    link.href = local ? back : '/videos'; link.target = '_top';
+    link.textContent = local && back.indexOf('/videos') === 0 ? 'Back to Videos' : 'Back';
+    link.title = 'Back to the page that opened the Editor';
+  })();
   /* antelum-u0028-videos: /videos/<project>/<version>?t=12 frames this page as ?v=v5&t=12 (&clip=<base> when a project has several clips): open that version and seek */
   (function () {
     const q = new URLSearchParams(location.search), v = (q.get('v') || '').toLowerCase(), clipQ = q.get('clip'), at = parseFloat(q.get('t'));
