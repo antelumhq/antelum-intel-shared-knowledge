@@ -21,6 +21,16 @@ const PEAKS_PER_SEC = 50, RAW_PEAKS_PER_SEC = 100, STRIP_W = 96, STRIP_H = 54;
 
 // ---------- small helpers ----------
 function die(msg) { console.error('\n  ' + msg + '\n'); process.exit(1); }
+// Text files are read and written as UTF-8 only. A BOM is dropped, and text that is UTF-8 read as Latin-1
+// (a middle dot showing as "A-circumflex, dot") is turned back, so a spec that passed through another tool cannot garble a title.
+const UTF8 = 'utf8';
+const readText = f => fs.readFileSync(f, UTF8).replace(/^\uFEFF/, '');
+const writeText = (f, text) => fs.writeFileSync(f, text, UTF8);
+function fixMojibake(t) {
+  if (typeof t !== 'string' || !/[\u00C2\u00C3\u00E2][\u0080-\u00BF\u2018-\u203A\u20AC]/.test(t)) return t;
+  const back = Buffer.from(t, 'latin1').toString(UTF8);
+  return back.includes('\uFFFD') || Buffer.from(back, UTF8).toString('latin1') !== t ? t : back;
+}
 const fwd = p => p.split(path.sep).join('/');
 const pad2 = n => String(n).padStart(2, '0');
 const r3 = x => Math.round(x * 1000) / 1000;
@@ -55,7 +65,7 @@ if (!specArg || specArg === '--help' || specArg === '-h') {
   process.exit(specArg ? 0 : 1);
 }
 const SPEC_FILE = path.resolve(specArg);
-let spec; try { spec = JSON.parse(fs.readFileSync(SPEC_FILE, 'utf8')); } catch (e) { die(`Could not read ${SPEC_FILE}: ${e.message}`); }
+let spec; try { spec = JSON.parse(readText(SPEC_FILE)); } catch (e) { die(`Could not read ${SPEC_FILE}: ${e.message}`); }
 const SPEC_DIR = path.dirname(SPEC_FILE);
 const file = (p, what) => {
   if (!p || typeof p !== 'string') die(`${what} is missing in the spec.`);
@@ -81,7 +91,7 @@ run('ffprobe', ['-version']);
 // Accepts [{text, start, end}], {words: [...]} or {segments: [{words: [...]}]}; "word" or "t" for the text, "s"/"e" for
 // times. Seconds by default; milliseconds when the spec says "wordsUnit": "ms" or the numbers are clearly too big.
 function readWords(f, unit, mediaLen) {
-  let j; try { j = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { die(`Could not read the words file ${f}: ${e.message}`); }
+  let j; try { j = JSON.parse(readText(f)); } catch (e) { die(`Could not read the words file ${f}: ${e.message}`); }
   let list = Array.isArray(j) ? j : Array.isArray(j.words) ? j.words : Array.isArray(j.segments) ? j.segments.flatMap(s => s.words || []) : null;
   if (!list) die(`${f} has no words list. Use [{"text": "Hello", "start": 1.2, "end": 1.5}, ...].`);
   list = list.map(w => ({ t: String(w.text ?? w.word ?? w.t ?? '').trim(), s: Number(w.start ?? w.s), e: Number(w.end ?? w.e) }))
@@ -146,11 +156,11 @@ function audioCopy(src, destBase) {
 function proxy(raw, dest, t0, t1, vertical) {
   // rebuilt when the raw file changes or the kept range moves (the proxy covers t0..t1 only)
   const meta = dest + '.json', want = JSON.stringify({ t0, t1, size: fs.statSync(raw).size });
-  let had = null; try { had = fs.readFileSync(meta, 'utf8'); } catch (_) {}
+  let had = null; try { had = readText(meta); } catch (_) {}
   if (fresh(raw, dest) && had === want) return;
   ffmpeg(['-ss', String(t0), '-to', String(t1), '-i', raw, '-vf', vertical ? 'scale=540:-2' : 'scale=-2:540', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24',
     '-g', '15', '-keyint_min', '15', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', dest], 'making the raw proxy');
-  fs.writeFileSync(meta, want);
+  writeText(meta, want);
 }
 
 // ---------- time on the raw recording ----------
@@ -173,7 +183,7 @@ function rawToEdit(t, keeps) {
 }
 
 // ---------- build ----------
-const conf0 = (() => { try { return JSON.parse(fs.readFileSync(path.join(OUT, fs.existsSync(path.join(OUT, 'antelum.json')) ? 'antelum.json' : 'rubric.json'), 'utf8')); } catch (_) { return {}; } })();
+const conf0 = (() => { try { return JSON.parse(fs.readFileSync(path.join(OUT, fs.existsSync(path.join(OUT, 'antelum.json')) ? 'antelum.json' : 'rubric.json'), UTF8).replace(/^\uFEFF/, '')); } catch (_) { return {}; } })();
 const REELS = [], SOURCE = {}, FIXES = {};
 let orientation = spec.orientation === 'vertical' || spec.orientation === 'landscape' ? spec.orientation : null;
 const seen = new Set();
@@ -273,8 +283,8 @@ spec.clips.forEach((clip, ci) => {
 });
 
 // ---------- write the data files ----------
-const title = String(spec.title || ID);
-const writeJs = (name, text) => fs.writeFileSync(path.join(OUT, name), text);
+const title = fixMojibake(String(spec.title || ID));
+const writeJs = (name, text) => writeText(path.join(OUT, name), text);
 writeJs('reels-data.js', '// Written by tools/make-project.mjs. Edit the spec and run it again rather than editing this file.\n' +
   'window.REEL_BATCH = ' + JSON.stringify({ name: title, dir: shown(OUT), orientation: orientation || 'landscape' }) + ';\n' +
   'window.REELS = ' + JSON.stringify(REELS) + ';\n');
@@ -283,10 +293,10 @@ writeJs('source-data.js', '// The raw recording behind each clip that has one (k
 writeJs('fixes.js', '// What each version fixed, from "fixes" in the spec. Shows as "Fixed in V2" above the comments.\nwindow.FIXES = ' + JSON.stringify(FIXES, null, 1) + ';\n');
 if (!fs.existsSync(path.join(OUT, 'approvals.js'))) writeJs('approvals.js', '// Clips signed off outside the editor: { "<clip id>": { "version": "v2", "date": "2026-01-31" } }. A click on Approve in the editor wins.\nwindow.APPROVED = {};\n');
 if (!fs.existsSync(path.join(OUT, 'resolutions.js'))) writeJs('resolutions.js', '// Comments a later version applied, per version id: { "<clip>@v1": [{ "type": "pin", "t": 3.2, "x": 0.4, "y": 0.6, "in": "v2", "how": "..." }] }.\nwindow.RESOLVED = {};\n');
-const conf = { ...conf0, title, kicker: String(spec.kicker ?? conf0.kicker ?? ''), orientation: orientation || 'landscape',
+const conf = { ...conf0, title, kicker: fixMojibake(String(spec.kicker ?? conf0.kicker ?? '')), orientation: orientation || 'landscape',
   created: conf0.created || new Date().toISOString(), built: new Date().toISOString(), spec: shown(SPEC_FILE),
   storeKey: conf0.storeKey || `rubric-editor-${ID}`, ns: conf0.ns || conf0.storeKey || `rubric-editor-${ID}` };
-fs.writeFileSync(path.join(OUT, 'antelum.json'), JSON.stringify(conf, null, 1) + '\n');
+writeText(path.join(OUT, 'antelum.json'), JSON.stringify(conf, null, 1) + '\n');
 
 let port = 50002;
 try { const m = fs.readFileSync(path.join(KIT, 'env.local'), 'utf8').match(/^\s*PORT\s*=\s*(\d+)\s*$/m); if (m) port = Number(m[1]); } catch (_) {}
