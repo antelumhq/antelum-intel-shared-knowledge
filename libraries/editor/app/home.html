@@ -2,7 +2,7 @@
 <script src="/assets/y5-theme-boot.js"></script><!-- U-0143: one theme everywhere (data-ground and data-theme from the shell key) -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Y5AM Editor</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Crect width='240' height='150' fill='%23021529'/%3E%3Cpath fill='%23fff' d='M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z'/%3E%3Cpath fill='%230C91F6' d='M12 132Q120 62 228 132Q120 87 12 132Z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20280%20140%27%3E%3Crect%20width%3D%27280%27%20height%3D%27140%27%20fill%3D%27%23021529%27%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20gradientUnits%3D%27userSpaceOnUse%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%27280%27%20y2%3D%270%27%3E%3Cstop%20offset%3D%27.08%27%20stop-color%3D%27%23006BC7%27%2F%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%230C91F6%27%2F%3E%3Cstop%20offset%3D%27.9%27%20stop-color%3D%27%236FC3F7%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M140%2016L201.73%2084.56L207.52%20100.69L204.64%20100.34L201.76%20100.00L198.89%2099.68L196.01%2099.38L193.13%2099.09L190.25%2098.82L187.37%2098.56L184.50%2098.32L181.62%2098.09L178.74%2097.88L140%2054.86L101.26%2097.88L98.38%2098.09L95.50%2098.32L92.63%2098.56L89.75%2098.82L86.87%2099.09L83.99%2099.38L81.11%2099.68L78.24%20100.00L75.36%20100.34L72.48%20100.69L78.27%2084.56Z%27%2F%3E%3Cpath%20fill%3D%27url(%23g)%27%20d%3D%27M0%20118Q140%2082%20280%20118Q140%2096%200%20118Z%27%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +27,7 @@ html[data-theme="light"] {
 * { margin:0; padding:0; box-sizing:border-box; }
 .new-h { font-weight:500; font-size:22px; letter-spacing:-.5px; color:var(--text); margin-bottom:6px; }
 .new-btn { font:500 13px 'Outfit',sans-serif; background:var(--accent); color:var(--on-accent); border:0; border-radius:8px; padding:9px 14px; cursor:pointer; margin-top:6px; }
-.h-logo { width:56px; height:35px; flex:none; }
+.h-logo { width:84px; height:42px; flex:none; }
 ::selection { background:var(--accent); color:var(--on-accent); }
 body { background:var(--bg); color:var(--text); font:400 15px/1.45 'IBM Plex Sans',system-ui,sans-serif; transition:background .25s, color .25s; }
 .wrap { padding:44px clamp(16px,3vw,44px) 80px; }
@@ -48,12 +48,13 @@ h1 { font-weight:500; letter-spacing:-1.5px; font-size:clamp(34px,4.4vw,50px); l
 .sort { color:var(--muted); font-size:13px; }
 .sort button { font:500 13px 'Outfit',sans-serif; background:none; border:0; color:var(--muted); cursor:pointer; padding:4px 6px; }
 .sort button.on { color:var(--text); text-decoration:underline; text-underline-offset:4px; }
-.tr { position:fixed; top:16px; right:16px; z-index:100; display:flex; gap:10px; }
+.tr { position:fixed; top:calc(var(--y5-bar-h, 0px) + 12px); right:16px; z-index:100; display:flex; gap:10px; }
 .seg { display:flex; background:var(--card); border:2px solid var(--cardline); border-radius:8px; box-shadow:3px 3px 0 var(--shadow); overflow:hidden; }
 .seg button { font:500 13px 'Outfit',sans-serif; color:var(--muted); background:none; border:0; padding:0 12px; height:36px; cursor:pointer; display:flex; align-items:center; gap:7px; }
 .seg button svg { width:15px; height:15px; }
 .seg button.on { background:var(--accent); color:var(--on-accent); }
-#themeToggle { width:40px; height:40px; border:2px solid var(--cardline); background:var(--card); color:var(--text); border-radius:8px; cursor:pointer; font-size:18px; box-shadow:3px 3px 0 var(--shadow); }
+#refresh, #themeToggle { width:44px; height:44px; border:2px solid var(--cardline); background:var(--card); color:var(--text); border-radius:8px; cursor:pointer; font-size:18px; box-shadow:3px 3px 0 var(--shadow); }
+#themeToggle { width:44px; height:44px; border:2px solid var(--cardline); background:var(--card); color:var(--text); border-radius:8px; cursor:pointer; font-size:18px; box-shadow:3px 3px 0 var(--shadow); }
 #themeToggle:active, .seg:active { box-shadow:1px 1px 0 var(--shadow); transform:translate(2px,2px); }
 .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:30px 26px; }
 .card { display:flex; flex-direction:column; color:inherit; text-decoration:none; background:var(--card); border:2px solid var(--cardline);
@@ -106,9 +107,10 @@ footer a { color:inherit; }
     <button data-view="cards" title="View as cards"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>Cards</button>
     <button data-view="list" title="View as a list"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 3.5h9.5M5 8h9.5M5 12.5h9.5"/><path d="M1.5 3.5h.5M1.5 8h.5M1.5 12.5h.5"/></svg>List</button>
   </div>
+  <button id="refresh" type="button" aria-label="Refresh the project list" title="Refresh the project list">&#8635;</button>
   <button id="themeToggle" aria-label="Toggle dark / light mode">◐</button>
 </div>
-<header><h1><svg class="ant-symbol h-logo" viewBox="0 0 240 150"  aria-hidden="true"><defs><linearGradient id="antG2" x1="12" y1="0" x2="228" y2="0" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--ant-g0,#006BC7)"/><stop offset=".5" stop-color="#0C91F6"/><stop offset="1" stop-color="#6FC3F7"/></linearGradient></defs><path class="ant-apex" fill="#0B2D4F" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/><linearGradient id="antApexGlow" x1="0" y1="70" x2="0" y2="103" gradientUnits="userSpaceOnUse"><stop stop-color="#6FC3F7" stop-opacity="0"/><stop offset="1" stop-color="#6FC3F7" stop-opacity=".5"/></linearGradient><path fill="url(#antApexGlow)" d="M120 16L173.4 102.1Q160.7 98 147.9 95.8L120 58L92.1 95.8Q79.3 98 66.6 102.1Z"/><path fill="url(#antG2)" d="M12 132Q120 62 228 132Q120 87 12 132Z"/></svg>Y5AM<span class="doto">Editor</span><span class="beta-chip" title="Beta release: it works, and it will change">BETA</span></h1><div class="stats" id="stats"></div></header>
+<header><h1><svg class="ant-symbol h-logo" viewBox="0 0 280 140" role="img" aria-label="Y5AM"><defs><linearGradient id="antHorizonE" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="280" y2="0"><stop offset=".08" stop-color="#006BC7"/><stop offset=".45" stop-color="#0C91F6"/><stop offset=".9" stop-color="#6FC3F7"/></linearGradient></defs><path class="ant-apex" d="M140 16L201.73 84.56L207.52 100.69L204.64 100.34L201.76 100.00L198.89 99.68L196.01 99.38L193.13 99.09L190.25 98.82L187.37 98.56L184.50 98.32L181.62 98.09L178.74 97.88L140 54.86L101.26 97.88L98.38 98.09L95.50 98.32L92.63 98.56L89.75 98.82L86.87 99.09L83.99 99.38L81.11 99.68L78.24 100.00L75.36 100.34L72.48 100.69L78.27 84.56Z"/><path fill="url(#antHorizonE)" d="M0 118Q140 82 280 118Q140 96 0 118Z"/></svg>Y5AM<span class="doto">Editor</span><span class="beta-chip" title="Beta release: it works, and it will change">BETA</span></h1><div class="stats" id="stats"></div></header>
 <div class="bar" id="bar"></div>
 <div id="view"><p class="empty">Loading...</p></div>
 <footer>Y5AM Editor · Antelum</footer>
@@ -122,7 +124,7 @@ document.getElementById('themeToggle').onclick = () => { const t = root.dataset.
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const day = ms => { if (!ms) return '-'; const d = new Date(ms); return d.getDate() + ' ' + MON[d.getMonth()]; };
+const day = ms => { if (!ms) return '-'; const d = new Date(ms); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };   /* W-0302: date and time */
 const ago = ms => {
   if (!ms) return '-'; const m = Math.round((Date.now() - ms) / 60000);
   if (m < 1) return 'just now'; if (m < 60) return m + ' min ago';
@@ -206,9 +208,19 @@ document.addEventListener('mouseover', e => {
   card.classList.add('playing'); v.play().catch(() => {});
   card.addEventListener('mouseleave', () => { card.classList.remove('playing'); v.pause(); }, { once: true });
 });
-fetch((CONF.base || '') + '/api/projects', { headers: CONF.token ? { 'x-antelum-token': CONF.token } : {} })
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { ITEMS = d.projects || []; render(); })
-  .catch(() => { document.getElementById('view').innerHTML = '<p class="empty">Couldn\'t load the projects. Is the server still running?</p>'; });
+/* W-0302: the list is read again on load, on Refresh, when the tab returns and every 30 s while it is visible, so a project that was imported after the page opened shows without a reload */
+let loading = false;
+function load(first) {
+  if (loading) return; loading = true;
+  return fetch((CONF.base || '') + '/api/projects', { cache: 'no-store', headers: CONF.token ? { 'x-antelum-token': CONF.token } : {} })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => { ITEMS = d.projects || []; render(); })
+    .catch(() => { if (first || !ITEMS.length) document.getElementById('view').innerHTML = '<p class="empty">Could not load the projects. Is the server still running?</p>'; })
+    .then(() => { loading = false; });
+}
+document.getElementById('refresh').onclick = () => load();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+setInterval(() => { if (!document.hidden) load(); }, 30000);
+load(true);
 </script>
 </body></html>

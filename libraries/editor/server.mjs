@@ -199,6 +199,8 @@ function editorPage(p, pre = '') {
   const b = boot({ project: p.id, prefixes: p.prefixes, keys: loadState(p).keys || {}, token: TOKEN || null, base: pre });
   /* antelum-y0025-apps: "All projects" goes to the list in the shell, as the whole window */
   if (pre) h = h.split('class="btn tiny ghost home-link" href="/"').join('class="btn tiny ghost home-link" href="/videos" target="_top"');
+  /* W-0302: the shared button classes (U-0057) replaced the old ones, so the same rewrite for the current markup; editor.html also sets this link from ?back at run time */
+  if (pre) h = h.split('class="os-btn os-sm os-ghost home-link" href="/"').join('class="os-btn os-sm os-ghost home-link" href="/videos" target="_top"');
   return h.replace(/<head[^>]*>/, m => `${m}\n${b}\n<script src="${pre}/__rubric/shim.js"></script>`);
 }
 function homePage(pre = '') {
